@@ -1,0 +1,57 @@
+# Mossmark
+
+Ett lugnt litet äventyrsspel i 8-bitarsstil, sett ovanifrån. Spelas i
+webbläsaren på mobilen (pekkontroller) eller datorn (tangentbord), kan
+installeras som app (PWA) och fungerar utan uppkoppling.
+
+Ljuset i Mossmarken har slocknat. Prata med de som bor där, knuffa stenar,
+få sångstenar att sjunga, hitta nyckeln, lura trollet att springa in i
+klipporna – och tänd kristallen i templet igen.
+
+- En första värld, **Mossmarken**, med sju områden utomhus och ett tempel.
+- Gåtor: sten på tryckplatta, sångstenar i rätt ordning, låst dörr, gömd
+  hjärtbehållare. Figurerna ger ledtrådar.
+- Lite strid: små skalbaggar och ett troll som blir yrt om det rusar in i något.
+  Svimmar man vaknar man bara i Gläntan igen.
+- All grafik är pixelkonst som ritas med kod, och musiken spelas med Web Audio.
+- Tre färgteman (Dag, Skymning, Mossgrön) och ljust/mörkt läge runt spelet.
+- Framstegen sparas automatiskt i telefonen (localStorage) varje gång man
+  kommer till ett nytt område.
+
+## Styrning
+
+| | Mobil | Dator |
+|---|---|---|
+| Gå | styrkorset | piltangenter eller WASD |
+| Prata / läsa / öppna / slå med käppen | A | mellanslag (eller Enter, J, Z) |
+| Knuffa sten | gå in i stenen och håll kvar | samma |
+| Meny | ☰ | Esc |
+
+## Filer
+
+- `index.html` – sidan, kontrollerna och menyerna (CSS för ljust/mörkt läge överst)
+- `js/motor.js` – spelmotorn: rörelse, rum, dialoger, gåtor, strid, sparning
+- `js/grafik.js` – palett, teman, alla figurer och marktyper
+- `js/ljud.js` – musik (noterna står i `LATAR`) och ljudeffekter
+- `varldar/mossmarken.js` – den första världen: kartor, figurer, texter
+- `scripts/ikoner.py` – ritar ikonerna (`python scripts/ikoner.py`)
+
+## Bygga ut världen
+
+Allt innehåll ligger i `varldar/`. Överst i `varldar/mossmarken.js` finns en
+förklaring av alla tecken och alla sorters saker.
+
+- **Nytt område:** lägg till ett rum i `rum` med en ny `plats: [kolumn, rad]`
+  bredvid ett befintligt rum, och se till att öppningarna i kanterna möts.
+- **Inomhus:** ett rum utan `plats` som nås via `dorrar` (se templet).
+- **Ny gåta:** använd flaggor. Allt kan ha `om`/`inte` för att bara synas
+  ibland, och figurer kan säga olika saker beroende på vad man gjort.
+- **Ny värld:** skapa `varldar/ny-varld.js` som lägger till
+  `VARLDAR.nyVarld = {...}`, lägg till den i `index.html` och i `FILES` i
+  `sw.js`. Ge sedan portalen i templet `till: { varld: "nyVarld", rum: "...", x: 7, y: 5 }`
+  och `kraver: "kristallTand"` – då reser man dit när man trycker A vid portalen.
+- **Ny figur eller marktyp:** rita den i `FIGURER` eller `RITA_RUTA` i `js/grafik.js`.
+
+Kör lokalt: `python -m http.server 8768` i mappen och öppna
+http://localhost:8768. I webbläsarens konsol finns `Mossmark.S` (spelets
+tillstånd) för felsökning.

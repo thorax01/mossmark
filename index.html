@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>Mossmark</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="theme-color" content="#14181a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<script>
+  // Väljer ljust/mörkt läge innan sidan ritas ("auto" = följ telefonen).
+  (function () {
+    var lage = "auto";
+    try { lage = (JSON.parse(localStorage.getItem("mossmark-installningar") || "{}").lage) || "auto"; } catch (e) {}
+    if (lage === "auto") lage = matchMedia("(prefers-color-scheme: dark)").matches ? "morkt" : "ljust";
+    document.documentElement.dataset.lage = lage;
+  })();
+</script>
+<style>
+  /* Ljust och mörkt läge för allt runt spelet. Spelets egna färger byts med teman i js/grafik.js. */
+  :root, [data-lage="ljust"] {
+    color-scheme: light;
+    --bg: #e9e4d4;
+    --kort: #f7f3e8;
+    --text: #2a2a22;
+    --dov: #6d6a5a;
+    --linje: #cfc8b2;
+    --accent: #3f7d3a;
+    --pa-accent: #ffffff;
+    --knapp: #d9d2bd;
+    --knapp-tryck: #c3bba2;
+  }
+  [data-lage="morkt"] {
+    color-scheme: dark;
+    --bg: #14181a;
+    --kort: #1e2427;
+    --text: #e8e6dc;
+    --dov: #9aa39a;
+    --linje: #333c3f;
+    --accent: #8ccf5a;
+    --pa-accent: #14181a;
+    --knapp: #2a3236;
+    --knapp-tryck: #3a454a;
+  }
+
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  [hidden] { display: none !important; }
+  html, body { margin: 0; height: 100%; background: var(--bg); color: var(--text); }
+  body {
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    display: flex; flex-direction: column; height: 100dvh; overflow: hidden;
+    overscroll-behavior: none; -webkit-user-select: none; user-select: none; touch-action: manipulation;
+    padding: env(safe-area-inset-top) env(safe-area-inset-right) 0 env(safe-area-inset-left);
+  }
+  header { display: flex; align-items: center; justify-content: space-between; padding: 6px 12px; flex: 0 0 auto; }
+  header h1 { font-size: 1.05rem; margin: 0; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); }
+  #menyKnapp {
+    background: var(--knapp); color: var(--text); border: 0; border-radius: 10px;
+    width: 42px; height: 36px; font-size: 1.25rem; cursor: pointer;
+  }
+
+  #scen { flex: 0 0 auto; display: flex; justify-content: center; padding: 0 6px; }
+  #ram {
+    position: relative; border-radius: 6px; overflow: hidden;
+    box-shadow: 0 0 0 3px var(--linje), 0 8px 24px rgba(0,0,0,.25);
+  }
+  #duk { width: 100%; height: 100%; display: block; image-rendering: pixelated; image-rendering: crisp-edges; touch-action: none; }
+
+  /* Områdesnamn som tonar fram när man kommer till ett nytt område */
+  #omrade {
+    position: absolute; left: 50%; top: 13%; transform: translate(-50%, -6px);
+    background: rgba(20, 20, 30, .78); color: #f4efe0; padding: .25em .9em; border-radius: 4px;
+    font: bold 1em/1.3 ui-monospace, "Cascadia Mono", Consolas, monospace; letter-spacing: .08em;
+    opacity: 0; transition: opacity .5s, transform .5s; pointer-events: none; white-space: nowrap;
+  }
+  #omrade.visa { opacity: 1; transform: translate(-50%, 0); }
+
+  /* Dialogrutan */
+  #dialog {
+    position: absolute; left: 3%; right: 3%; bottom: 3%;
+    background: rgba(18, 18, 28, .94); color: #f4efe0;
+    border: .2em solid #f4efe0; outline: .15em solid #1b1b2a; border-radius: .3em;
+    padding: .55em .8em .7em; min-height: 4.6em; cursor: pointer;
+    font: bold 1em/1.4 ui-monospace, "Cascadia Mono", Consolas, monospace;
+  }
+  #dialog[hidden] { display: none; }
+  #dialogNamn { color: #f2d15f; margin-bottom: .15em; }
+  #dialogText { white-space: pre-line; }
+  #dialogMer { position: absolute; right: .6em; bottom: .3em; animation: gunga 1s infinite; color: #f2d15f; }
+  @keyframes gunga { 50% { transform: translateY(.2em); } }
+
+  /* Pekkontroller */
+  #kontroller {
+    flex: 1 1 auto; display: none; align-items: center; justify-content: space-between;
+    padding: 8px 22px calc(env(safe-area-inset-bottom) + 14px); max-width: 560px; width: 100%; margin: 0 auto;
+  }
+  body.pek #kontroller { display: flex; }
+  body.pek #tangenthjalp { display: none; }
+  #dpad { position: relative; width: 156px; height: 156px; touch-action: none; border-radius: 50%; flex: 0 0 auto; }
+  #dpad .arm { position: absolute; background: var(--knapp); box-shadow: inset 0 -3px 0 rgba(0,0,0,.18); }
+  #dpad .v { left: 52px; width: 52px; height: 60px; }
+  #dpad .h { top: 52px; width: 60px; height: 52px; }
+  #dpad .upp { top: 0; border-radius: 10px 10px 0 0; }
+  #dpad .ner { bottom: 0; border-radius: 0 0 10px 10px; }
+  #dpad .vanster { left: 0; border-radius: 10px 0 0 10px; }
+  #dpad .hoger { right: 0; border-radius: 0 10px 10px 0; }
+  #dpad .mitt { position: absolute; left: 52px; top: 52px; width: 52px; height: 52px; background: var(--knapp); }
+  #dpad .arm::after {
+    content: ""; position: absolute; left: 50%; top: 50%; width: 0; height: 0; border: 9px solid transparent; transform: translate(-50%, -50%);
+  }
+  #dpad .upp::after { border-bottom-color: var(--dov); margin-top: -5px; }
+  #dpad .ner::after { border-top-color: var(--dov); margin-top: 5px; }
+  #dpad .vanster::after { border-right-color: var(--dov); margin-left: -5px; }
+  #dpad .hoger::after { border-left-color: var(--dov); margin-left: 5px; }
+  #dpad.tryck-upp .upp, #dpad.tryck-ner .ner, #dpad.tryck-vanster .vanster, #dpad.tryck-hoger .hoger { background: var(--knapp-tryck); }
+
+  #knappar { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+  #knappA {
+    width: 84px; height: 84px; border-radius: 50%; border: 0; touch-action: none; cursor: pointer;
+    background: var(--accent); color: var(--pa-accent); font: bold 1.7rem/1 system-ui, sans-serif;
+    box-shadow: inset 0 -5px 0 rgba(0,0,0,.2);
+  }
+  #knappA.tryckt { transform: translateY(2px); box-shadow: inset 0 -2px 0 rgba(0,0,0,.2); }
+  #knappar small { color: var(--dov); font-size: .78rem; }
+
+  body.liggande #kontroller {
+    position: fixed; inset: 0; pointer-events: none; max-width: none; padding: 0 18px 18px; align-items: flex-end;
+  }
+  body.liggande #kontroller > * { pointer-events: auto; }
+
+  #tangenthjalp { text-align: center; color: var(--dov); font-size: .85rem; margin: 12px 8px; }
+  kbd { background: var(--knapp); border-radius: 4px; padding: 1px 6px; font-family: inherit; }
+
+  /* Titelskärm och meny */
+  .tacke {
+    position: fixed; inset: 0; display: flex; align-items: center; justify-content: center;
+    background: rgba(10, 12, 14, .55); z-index: 10; padding: 16px;
+  }
+  .tacke[hidden] { display: none; }
+  .kort {
+    background: var(--kort); color: var(--text); border-radius: 14px; padding: 22px 22px 18px;
+    width: min(380px, 100%); max-height: 100%; overflow: auto; box-shadow: 0 10px 40px rgba(0,0,0,.35);
+  }
+  #titel .kort { text-align: center; }
+  #titel h2 {
+    margin: 0 0 4px; font: bold 2.2rem/1.1 ui-monospace, "Cascadia Mono", Consolas, monospace; letter-spacing: .14em;
+    color: var(--accent); text-shadow: 3px 3px 0 rgba(0,0,0,.18);
+  }
+  #titel p { margin: 0 0 18px; color: var(--dov); }
+  .stor {
+    display: block; width: 100%; padding: 13px; margin: 8px 0; border-radius: 10px; border: 0; cursor: pointer;
+    font: 600 1.02rem system-ui, sans-serif; background: var(--knapp); color: var(--text);
+  }
+  .stor.huvud { background: var(--accent); color: var(--pa-accent); }
+  .kort h3 { margin: 16px 0 8px; font-size: .85rem; text-transform: uppercase; letter-spacing: .08em; color: var(--dov); }
+  .rad { display: flex; gap: 6px; flex-wrap: wrap; }
+  .val {
+    flex: 1 1 0; padding: 9px 6px; border-radius: 8px; border: 2px solid transparent; cursor: pointer;
+    background: var(--knapp); color: var(--text); font: 500 .92rem system-ui, sans-serif; min-width: 80px;
+  }
+  .val[aria-pressed="true"] { border-color: var(--accent); }
+  .hjalp { font-size: .88rem; color: var(--dov); line-height: 1.45; }
+  .hjalp p { margin: 6px 0; }
+  button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Mossmark</h1>
+  <button id="menyKnapp" aria-label="Meny">☰</button>
+</header>
+
+<main id="scen">
+  <div id="ram">
+    <canvas id="duk" width="256" height="192"></canvas>
+    <div id="omrade"></div>
+    <div id="dialog" hidden>
+      <div id="dialogNamn"></div>
+      <div id="dialogText"></div>
+      <div id="dialogMer">▼</div>
+    </div>
+  </div>
+</main>
+
+<div id="kontroller">
+  <div id="dpad" aria-label="Styrkors">
+    <div class="arm v upp"></div><div class="arm v ner"></div>
+    <div class="arm h vanster"></div><div class="arm h hoger"></div>
+    <div class="mitt"></div>
+  </div>
+  <div id="knappar">
+    <button id="knappA" aria-label="Handling">A</button>
+    <small>slå / prata</small>
+  </div>
+</div>
+
+<p id="tangenthjalp">
+  <kbd>←↑↓→</kbd> eller <kbd>WASD</kbd> gå &nbsp;·&nbsp; <kbd>Mellanslag</kbd> slå / prata / läs &nbsp;·&nbsp; <kbd>Esc</kbd> meny
+</p>
+
+<div id="titel" class="tacke" hidden>
+  <div class="kort">
+    <h2>MOSSMARK</h2>
+    <p>Ett lugnt litet äventyr</p>
+    <button id="knappFortsatt" class="stor huvud">Fortsätt</button>
+    <button id="knappNytt" class="stor">Börja äventyret</button>
+  </div>
+</div>
+
+<div id="meny" class="tacke" hidden>
+  <div class="kort">
+    <button id="menyStang" class="stor huvud">Fortsätt spela</button>
+
+    <h3>Spelets färger</h3>
+    <div class="rad">
+      <button class="val" data-valtema="dag">Dag</button>
+      <button class="val" data-valtema="skymning">Skymning</button>
+      <button class="val" data-valtema="mossgron">Mossgrön</button>
+    </div>
+
+    <h3>Utseende</h3>
+    <div class="rad">
+      <button class="val" data-vallage="auto">Följ telefonen</button>
+      <button class="val" data-vallage="ljust">Ljust</button>
+      <button class="val" data-vallage="morkt">Mörkt</button>
+    </div>
+
+    <h3>Ljud</h3>
+    <div class="rad">
+      <button class="val" id="valMusik">Musik: på</button>
+      <button class="val" id="valLjud">Ljudeffekter: på</button>
+    </div>
+
+    <h3>Så spelar du</h3>
+    <div class="hjalp">
+      <p>Gå med styrkorset (eller piltangenterna). Tryck <b>A</b> (mellanslag) för att prata, läsa skyltar, öppna kistor – och svinga käppen när du har fått den.</p>
+      <p>Gå in i en sten och håll kvar för att knuffa den. Lyssna på det figurerna säger – de ger ledtrådar.</p>
+      <p>Spelet sparas automatiskt varje gång du kommer till ett nytt område.</p>
+    </div>
+
+    <button id="menyTitel" class="stor">Till startskärmen</button>
+  </div>
+</div>
+
+<script src="js/grafik.js"></script>
+<script src="js/ljud.js"></script>
+<!-- Världar: lägg till nya världsfiler här (och i sw.js) -->
+<script src="varldar/mossmarken.js"></script>
+<script src="js/motor.js"></script>
+<script>
+  if ("serviceWorker" in navigator) {
+    addEventListener("load", function () { navigator.serviceWorker.register("sw.js"); });
+  }
+</script>
+</body>
+</html>
