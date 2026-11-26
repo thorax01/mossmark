@@ -575,7 +575,7 @@
         S.karta[ty][tx] = ".";
         Ljud.buske();
         poff(tx * RUTA + 8, ty * RUTA + 8, ["g", "l", "G"], 10);
-        if (Math.random() < 0.25) slappHjarta(tx * RUTA, ty * RUTA);
+        if (Math.random() < hjartChans(0.3, 0.1)) slappHjarta(tx * RUTA, ty * RUTA);
       }
     }
     // Figurer
@@ -587,7 +587,7 @@
         e.borta = true;
         Ljud.traff();
         poff(e.x + 8, e.y + 9, ["w", "L", "p"], 10);
-        if (Math.random() < 0.35) slappHjarta(e.x, e.y);
+        if (Math.random() < hjartChans(0.75, 0.2)) slappHjarta(e.x, e.y);
       } else if (e.typ === "troll") {
         trollTraff(e);
       } else if (e.typ === "klangsten") {
@@ -598,8 +598,11 @@
     }
   }
 
+  // Chansen att något tappar ett hjärta: stor när man är skadad, liten när man är frisk.
+  function hjartChans(skadad, frisk) { return S.hjartan < S.max ? skadad : frisk; }
+
   function slappHjarta(x, y) {
-    S.ent.push({ def: {}, typ: "hjartdroppe", x: x, y: y, t: 0, liv: 480, borta: false, fast: false });
+    S.ent.push({ def: {}, typ: "hjartdroppe", x: x, y: y, t: 0, liv: 600, borta: false, fast: false });
   }
 
   function poff(x, y, farger, antal) {
@@ -768,7 +771,13 @@
       var e = S.ent[i];
       if ((e.typ !== "sak" && e.typ !== "hjartdroppe") || !synlig(e) || !overlapp(pb, ruta(e))) continue;
       e.borta = true;
-      if (e.typ === "hjartdroppe") { S.hjartan = Math.min(S.max, S.hjartan + 2); Ljud.hjarta(); }
+      if (e.typ === "hjartdroppe") {
+        // Plocka bara upp hjärtat när det har landat
+        if (e.liv > 600 - 20) { e.borta = false; continue; }
+        S.hjartan = Math.min(S.max, S.hjartan + 2);
+        Ljud.hjarta();
+        poff(e.x + 8, e.y + 8, ["r", "P", "w"], 8);
+      }
       else { satt(e.def.flagga); fa(e.def.sak, e.def.text); return; }
     }
   }
@@ -875,7 +884,14 @@
         break;
       }
       case "hjartdroppe":
-        if (e.liv > 90 || (e.liv >> 3) % 2) g.drawImage(F("hjarta"), x + 4, y + 5);
+        if (e.liv > 120 || (e.liv >> 3) % 2) {
+          // Hjärtat hoppar upp när det dyker upp och gungar sedan sakta
+          var alder = 600 - e.liv;
+          var hopp = alder < 24 ? Math.round(Math.sin(alder / 24 * Math.PI) * 8) : Math.round(Math.sin(S.tid / 10));
+          skugga(g, x + 3, y + 13, 10);
+          g.drawImage(F("hjarta"), x + 4, y + 5 - hopp);
+          if (S.tid % 30 < 5) { g.fillStyle = Grafik.farg("w"); g.fillRect(x + 6, y + 6 - hopp, 1, 1); }
+        }
         break;
       case "piedestal":
         g.drawImage(F("piedestal"), x, y);
