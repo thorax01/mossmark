@@ -479,6 +479,31 @@ var Grafik = (function () {
     ]),
     stjarndamm: [".....", "..w..", ".wyw.", "..w..", "....."],
 
+    haxa: sym([
+      ".......k", "......kp", ".....kpp", "....kppp", "..kkpppp", ".kpppyyp", "kkkkkkkk", "...klllk",
+      "...klklk", "...kllll", "....kllr", "...kpppp", "..kpPppp", "..kpppPp", ".kppppPp", ".kkkkkkk"
+    ]),
+    haxa_kast: sym([
+      ".......k", "......kp", ".....kpp", "....kppp", "..kkpppp", ".kpppyyp", "kkkkkkkk", "...klllk",
+      "...klklk", "...kllll", "....klkk", "k..kpppp", "kkkpPppp", ".kkpppPp", "..kpppPp", ".kkkkkkk"
+    ]),
+    haxa_yr: sym([
+      ".......k", "......kp", ".....kpp", "....kppp", "..kkpppp", ".kpppyyp", "kkkkkkkk", "...klllk",
+      "...kwkwk", "...kllll", "....klll", "...kpppp", "..kpPppp", "..kpppPp", ".kppppPp", ".kkkkkkk"
+    ]),
+    prinsessa: sym([
+      "........", "....kyky", "....kyyy", "...kyyyy", "...kyssy", "...kysks", "...kssss", "....kssP",
+      "...kPPPP", "..kPwPPP", "..ksPPPP", "..ksPPPP", "...kPPPP", "..kPPPPP", "..kPPPPP", "..kkkkkk"
+    ]),
+    riddare: sym([
+      "........", "....kkkk", "...kLLLL", "...kLkkk", "...kLLLL", "...kLLLL", "....kLLL", "..kkeeee",
+      ".kLkeLLe", ".kLkeLLe", ".kLkeeee", "..kkeeee", "...keeke", "...kEEkE", "...kEEkE", "...kkkkk"
+    ]),
+    ring: sym([
+      "........", "........", "........", "........", ".....kkk", "....kPwP", "....kkkk", "...kYyyy",
+      "...kYkkk", "...kYk..", "...kYk..", "...kYkkk", "....kYyy", ".....kkk", "........", "........"
+    ]),
+
     // Små figurer för listen överst (8x8)
     hjarta: [".kk.kk.", "krrkrrk", "krrrrrk", ".krrrk.", "..krk..", "...k..."],
     hjarta_halv: [".kk.kk.", "krrkEEk", "krrrEEk", ".krrEk.", "..krk..", "...k..."],
@@ -503,6 +528,7 @@ var Grafik = (function () {
     ikon_fackla: ["..y..", ".yoy.", ".kok.", "..n..", "..n..", "..N.."],
     ikon_flojt: ["....kk", "...kCk", "..kck.", ".kck..", "kck...", "kk...."],
     ikon_sandaler: ["kk..kk.", "kyk.kyk", "kyk.kyk", "kyyk.ky", "kkk.kkk"],
+    ikon_ring: [".kPk.", ".kkk.", "kYyYk", "kY.Yk", "kYyYk", ".kkk."],
     ikon_mantel: ["..kRk..", ".kRrRk.", ".kRrrRk", "kRrrrRk", "kkkkkkk"],
     ikon_solros: [".y.y.", "yyNyy", ".yyy.", "..G..", ".GG.."],
     ikon_solsten: ["..k..", ".kyk.", "kywyk", ".kok.", "..k.."],
@@ -878,6 +904,13 @@ var Grafik = (function () {
       if (v & 1) { p("r", 6, 6, 1, 1); p("r", 10, 11, 1, 1); }
     },
     "q": function (v) { RITA_RUTA.b(v); },
+    "a": function (v) { // röd matta med guldkant
+      if (hoppaMark) return;
+      p("R", 0, 0, 16, 16);
+      p(modern ? blanda("R", "r", 0.4) : "r", 2, 0, 12, 16);
+      p("Y", 1, 0, 1, 16); p("Y", 14, 0, 1, 16);
+      if (v & 1) { p(blanda("r", "y", 0.4), 7, 6, 2, 2); p(blanda("r", "y", 0.4), 6, 7, 4, 1); }
+    },
     "-": function (v) { rals(v, false); }, // räls vågrät
     "|": function (v) { rals(v, true); },  // räls lodrät
     "+": function (v) { rals(v, false); rals(v, true, true); }, // korsning / kurva

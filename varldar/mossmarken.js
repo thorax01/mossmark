@@ -122,7 +122,10 @@ VARLDAR.mossmarken = {
             "En jätte som aldrig har smakat bröd? Det kan vi inte ha!",
             "Här, ta en limpa. Den kom ur ugnen alldeles nyss."
           ], satt: "brodGivet", ger: "brod", gerText: ["Du fick en limpa nybakat bröd!", "Den är varm och doftar kardemumma."] },
-          { om: "ylvaTack", rader: ["Vide och jag skriver brev till varandra nu. Portalen är en fin brevlåda!"] },
+          { om: "ylvaTack", inte: "prinsessaFri", rader: [
+            "Vide och jag skriver brev till varandra nu. Portalen är en fin brevlåda!",
+            "Förresten – öster om Stenringen ligger Silverslottet. Det sägs att prinsessan sitter inlåst där..."
+          ] },
           { om: "kristallTand", rader: [
             "Det här kommer Mossmarken att minnas länge.",
             "Har du hittat min syster Vide på andra sidan portalen? Ge henne brevet om du gör det."
@@ -225,7 +228,7 @@ VARLDAR.mossmarken = {
         "T...WWWWWWWW...T",
         "T...WWWLLWWW...T",
         "T..I...::...I..T",
-        "T....s.::......T",
+        "T....s.::.....::",
         "T.I....::....I.T",
         "T......::......T",
         "T..I...::...I..T",
@@ -238,7 +241,7 @@ VARLDAR.mossmarken = {
         oppnaText: ["Nyckeln passar! Med ett djupt muller glider dörren upp."]
       },
       dorrar: [{ x: [7, 8], y: 3, till: { rum: "templet", x: 7.5, y: 8.5, riktning: "upp" } }],
-      skyltar: { "5,5": ["LJUSETS TEMPEL", "Här vilar Mossmarkens kristall."] },
+      skyltar: { "5,5": ["LJUSETS TEMPEL", "Här vilar Mossmarkens kristall.\nÖsterut: Slottsvägen."] },
       saker: []
     },
 
@@ -276,6 +279,36 @@ VARLDAR.mossmarken = {
             "Bakom piedestalen börjar den gamla portalen surra och skimra. Ställ dig framför den och tryck A om du vågar..."
           ],
           klar: ["Ljusstenen glöder lugnt och varmt."] }
+      ]
+    },
+
+    slottsvagen: {
+      namn: "Slottsvägen",
+      plats: [2, 0],
+      karta: [
+        "TWWWWWWWWWT~~TTT",
+        "TWWWWOOWWWT~~TTT",
+        "T....::...S~~S.T",
+        "T,...::.s.S~~S.T",
+        "T....::...S~~S,T",
+        ":::::::...S~~S.T",
+        "T.........S~~S.T",
+        "T..,......S~~S.T",
+        "T.........S~~S,T",
+        "T,.....,..S~~S.T",
+        "TTTTTTTTTTT~~TTT"
+      ],
+      dorrar: [{ x: [5, 6], y: 1, till: { varld: "slottet", rum: "borggarden", x: 7.5, y: 8.4, riktning: "upp" } }],
+      skyltar: { "8,3": ["SILVERSLOTTET", "Prinsessan Linnea har inte synts på länge.\nRiddarna står stilla som stenar..."] },
+      saker: [
+        { typ: "npc", namn: "Vandraren Vilgot", figur: "fiskare", byt: { y: "n", w: "g", t: "G" }, x: 8, y: 6, prat: [
+          { om: "prinsessaFri", rader: ["Har du hört? Prinsessan Linnea är fri! Det var väl du som gjorde det?"] },
+          { rader: [
+            "Det där är Silverslottet. Förr var det fullt av musik.",
+            "Men nu sägs det att en häxa har låst in prinsessan i tornet. Ingen vågar gå in.",
+            "Om någon kunde befria henne skulle belöningen bli enorm, säger de."
+          ] }
+        ] }
       ]
     },
 

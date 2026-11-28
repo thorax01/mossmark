@@ -217,6 +217,10 @@
   .blomRad span { width: 9.5em; font-size: .85rem; color: var(--dov); }
   .blomRad canvas { image-rendering: pixelated; }
   canvas.karta { display: block; margin: 12px auto 4px; }
+  .framsteg { background: var(--knapp); border-radius: 10px; padding: 8px 10px; margin: 10px 0 4px; font-size: .88rem; }
+  .framsteg .stapel { height: 8px; border-radius: 4px; background: var(--linje); overflow: hidden; margin: 6px 0; }
+  .framsteg .stapel span { display: block; height: 100%; background: var(--accent); }
+  .framstegRader { display: grid; grid-template-columns: 1fr 1fr; gap: 2px 10px; color: var(--dov); }
 </style>
 </head>
 <body>
@@ -345,6 +349,7 @@
 <script src="varldar/solkusten.js"></script>
 <script src="varldar/underjorden.js"></script>
 <script src="varldar/djupgruvan.js"></script>
+<script src="varldar/slottet.js"></script>
 <script src="js/motor.js"></script>
 <script>
   if ("serviceWorker" in navigator) {

@@ -43,6 +43,10 @@ klipporna – och tänd kristallen i templet igen.
 - **Brunnen** i Gläntan leder ner i **Djupgruvan** – följ rälsen genom gruvgångarna till
   **Pärlstranden**, där sjöstjärnan Stella låter dig välja: en resa till **månen** (guld och
   Månstenen), Havets hjärta, guldregn eller vindsandaler.
+- **Silverslottet** öster om Stenringen: bryt två sigill, besegra häxan Grumla och befria
+  prinsessan Linnea – belöningen är rejäl, och skattkammaren står öppen efteråt.
+- **Kartan** på sakskärmen visar hur mycket som är klart i varje värld (och i hela spelet),
+  och hur många kistor, gåtor, blommor och bossar som är kvar i varje rum.
 - **Medhjälpare** vid bossarna: Bo, Tindra, måsen Stig, snöugglan Pälle och Mull
   kommer en stund in i striden och kastar saker som gör bossen sårbar.
 - **Bossrusning** i Ekohallen, **utmaningsrum** (Skalbaggsgropen, Lyktjakten),
@@ -85,6 +89,7 @@ Med handkontroll: styrkors/spak = gå, A = handling, B = använd sak (stäng i m
 - `varldar/solkusten.js` – den fjärde världen (spakar och bommar, krabbor)
 - `varldar/underjorden.js` – den femte världen (lava, kristaller, slutbossen, bossrusning)
 - `varldar/djupgruvan.js` – gruvan under brunnen, Pärlstranden och månen
+- `varldar/slottet.js` – Silverslottet med häxan och prinsessan
 - `scripts/ikoner.py` – ritar ikonerna (`python scripts/ikoner.py`)
 
 ## Bygga ut världen
