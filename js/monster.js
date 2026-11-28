@@ -20,7 +20,10 @@ var Monster = (function () {
   var FYLLNAMN = { fylld: "fylld", tom: "bara kant", halv: "halvfylld" };
   var EGENSKAPER = ["form", "antal", "farg", "fyll"];
   var ANTAL_UPPG = 6;
-  var NIVAER = [1, 1, 2, 2, 3, 3]; // hur många egenskaper som följer en regel
+  // Hur många egenskaper som följer en regel, per uppgift och svårighetsnivå
+  var NIVAER = { 1: [1, 1, 1, 2, 2, 2], 2: [1, 1, 2, 2, 3, 3], 3: [2, 2, 3, 3, 3, 3] };
+  var vald = 1;
+  var NIVANAMN = ["", "Lätt", "Medel", "Svår"];
 
   function slump(n) { return (Math.random() * n) | 0; }
   function blanda(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = slump(i + 1), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
@@ -146,7 +149,6 @@ var Monster = (function () {
 
   function hamta() {
     ["monster", "monsterRubrik", "monsterRutnat", "monsterAlt", "monsterInfo", "monsterStart", "monsterNasta", "monsterStang"].forEach(function (id) { el[id] = document.getElementById(id); });
-    el.monsterStart.onclick = starta;
     el.monsterNasta.onclick = nasta;
     el.monsterStang.onclick = stang;
   }
@@ -156,7 +158,7 @@ var Monster = (function () {
   function visa() {
     var u = omgang[nr];
     svarat = false;
-    el.monsterRubrik.textContent = "Mönster " + (nr + 1) + " av " + omgang.length + " · nivå " + u.niva;
+    el.monsterRubrik.textContent = NIVANAMN[vald] + " · mönster " + (nr + 1) + " av " + omgang.length;
     el.monsterRutnat.innerHTML = "";
     el.monsterRutnat.hidden = false;
     var rutnat = [];
@@ -208,8 +210,9 @@ var Monster = (function () {
     el.monsterNasta.focus();
   }
 
-  function starta() {
-    omgang = NIVAER.map(skapa);
+  function starta(n) {
+    if (n) vald = n;
+    omgang = NIVAER[vald].map(skapa);
     nr = 0; ratt = 0; lage = "omgang"; resultat = null;
     el.monsterStart.hidden = true;
     visa();
@@ -220,7 +223,7 @@ var Monster = (function () {
     nr++;
     if (nr >= omgang.length) {
       lage = "klar";
-      resultat = { ratt: ratt, totalt: omgang.length };
+      resultat = { ratt: ratt, totalt: omgang.length, niva: vald };
       el.monsterRutnat.hidden = true;
       el.monsterAlt.innerHTML = "";
       el.monsterRubrik.textContent = "Klart! Du fick " + ratt + " av " + omgang.length + " rätt.";
@@ -241,10 +244,10 @@ var Monster = (function () {
     el.monsterRubrik.textContent = "Mönsterkammaren";
     el.monsterRutnat.hidden = true;
     el.monsterAlt.innerHTML = "";
-    el.monsterInfo.textContent = "Du får " + ANTAL_UPPG + " mönster i ett rutnät med 3 × 3 rutor. Figurerna följer regler genom raderna – form, antal, färg och fyllning. Välj den figur som saknas. Mönstren blir svårare för varje uppgift!";
+    el.monsterInfo.textContent = "Du får " + ANTAL_UPPG + " mönster i ett rutnät med 3 × 3 rutor. Figurerna följer regler genom raderna – form, antal, färg och fyllning. Välj den figur som saknas. Välj nivå – 75 % rätt ger medalj: brons på Lätt, silver på Medel, guld på Svår.";
     el.monsterStart.hidden = false; el.monsterNasta.hidden = true;
     el.monster.hidden = false;
-    el.monsterStart.focus();
+    Akademi.nivaKnappar(el.monsterStart, starta);
   }
 
   function stang() {

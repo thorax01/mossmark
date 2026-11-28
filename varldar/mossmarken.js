@@ -73,6 +73,46 @@ VARLDAR.mossmarken = {
   musik: "lugn",
 
   rum: {
+    akademin: {
+      namn: "Kunskapsakademin",
+      inne: true,
+      morker: 0.05,
+      musik: "tempel",
+      karta: [
+        "WWWWWWWWWWWWWWWW",
+        "WHHHHHHHHHHHHHHW",
+        "WPPPPPPPPPPPPPPW",
+        "WPPPPPPPPPPPPPPW",
+        "WPPPPPPPPPPPPPPW",
+        "WPPPPPaaaaPPPPPW",
+        "WPPPPPaaaaPPPPPW",
+        "WPPPPPaaaaPPPPPW",
+        "WPPPPPPPPPPPPPPW",
+        "WPPPPPPPPPPPPPPW",
+        "WWWWWWWOOWWWWWWW"
+      ],
+      dorrar: [{ x: [7, 8], y: 10, till: { rum: "glantan", x: 4, y: 4.3, riktning: "ner" } }],
+      saker: [
+        { typ: "tavla", slag: "geografi", x: 1.5, y: 2 },
+        { typ: "tavla", slag: "ord", x: 4.5, y: 2 },
+        { typ: "tavla", slag: "engelska", x: 7.5, y: 2 },
+        { typ: "tavla", slag: "klocka", x: 10.5, y: 2 },
+        { typ: "tavla", slag: "musik", x: 13.5, y: 2 },
+        { typ: "tavla", slag: "medaljer", x: 7.5, y: 5.5 },
+        { typ: "fackla", x: 2, y: 8, tand: true },
+        { typ: "fackla", x: 13, y: 8, tand: true },
+        { typ: "npc", namn: "Magister Kväk", figur: "groda", x: 3, y: 6, prat: [
+          { rader: [
+            "Kväk! Välkommen till Kunskapsakademin. Ylva lånar ut sin stuga till mig – hon var själv lärare en gång.",
+            "Tavlorna längs väggen: geografi, ordgåtor, engelska, klockan och musikminnet. Gå fram och tryck A.",
+            "Varje ämne har tre nivåer. Minst 75 % rätt ger brons på Lätt, silver på Medel och guld på Svår.",
+            "Medaljtavlan mitt i rummet visar alla dina medaljer – också för kemin, formlerna och mönstren ute i världen.",
+            "Och den som tar guld får en hjärtbehållare. Kväk!"
+          ] }
+        ] }
+      ]
+    },
+
     glantan: {
       namn: "Gläntan",
       plats: [1, 1],
@@ -93,6 +133,7 @@ VARLDAR.mossmarken = {
         "2,8": ["GLÄNTAN", "Norrut: Stenringen. Västerut: Hagen.\nÖsterut: Bäcken. Söderut: Dammen."]
       },
       dorrText: ["Ylvas stuga. Det luktar nybakat bröd härinne."],
+      dorrar: [{ x: 4, y: 3, till: { rum: "akademin", x: 7.5, y: 8.4, riktning: "upp" } }],
       saker: [
         { typ: "blomma", x: 12, y: 4, gomd: true, flagga: "blomma_glantan" },
         { typ: "brunn", x: 10, y: 2, till: { varld: "djupgruvan", rum: "gruvingangen", x: 7.5, y: 6.4, riktning: "ner" },

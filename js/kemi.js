@@ -97,10 +97,17 @@ var Kemi = (function () {
     { text: "Vilket grundämne har symbolen Cu, och används i elkablar?", ratt: syms(["Cu"]) }
   ];
   var ANTAL = 8;
+  // Vilka frågor (index i FRAGOR) som hör till varje nivå
+  var NIVAFRAGOR = {
+    1: [4, 5, 6, 11, 12, 19, 20, 21, 22, 35],
+    2: [0, 1, 2, 3, 7, 8, 14, 16, 17, 18, 23, 32, 34],
+    3: [9, 10, 13, 15, 24, 25, 26, 27, 28, 29, 30, 31, 33]
+  };
+  var NIVANAMN = ["", "Lätt", "Medel", "Svår"];
 
   // ---------- Tavlan ----------
   var ruta, fragaEl, tavlaEl, infoEl, nastaEl, stangEl, startEl, utforskaEl;
-  var lage = "start", fragor = [], nr = 0, ratt = 0, svarat = false, resultat = null, motor = null;
+  var niva = 1, lage = "start", fragor = [], nr = 0, ratt = 0, svarat = false, resultat = null, motor = null;
 
   function hamtaEl() {
     ruta = document.getElementById("kemi");
@@ -113,7 +120,6 @@ var Kemi = (function () {
     utforskaEl = document.getElementById("kemiUtforska");
     nastaEl.onclick = nasta;
     stangEl.onclick = stang;
-    startEl.onclick = startaQuiz;
     utforskaEl.onclick = utforska;
   }
 
@@ -163,12 +169,13 @@ var Kemi = (function () {
     rensaMarkering();
     svarat = false;
     nastaEl.hidden = true;
-    fragaEl.textContent = "Fråga " + (nr + 1) + " av " + fragor.length + ": " + fragor[nr].text;
+    fragaEl.textContent = NIVANAMN[niva] + " · fråga " + (nr + 1) + " av " + fragor.length + ": " + fragor[nr].text;
     infoEl.textContent = "Rätt hittills: " + ratt;
   }
 
-  function startaQuiz() {
-    var pool = FRAGOR.slice();
+  function startaQuiz(n) {
+    if (n) niva = n;
+    var pool = NIVAFRAGOR[niva].map(function (i) { return FRAGOR[i]; });
     fragor = [];
     while (fragor.length < ANTAL && pool.length) fragor.push(pool.splice((Math.random() * pool.length) | 0, 1)[0]);
     nr = 0; ratt = 0; lage = "quiz"; resultat = null;
@@ -181,7 +188,7 @@ var Kemi = (function () {
     nr++;
     if (nr >= fragor.length) {
       lage = "klar";
-      resultat = { ratt: ratt, totalt: fragor.length };
+      resultat = { ratt: ratt, totalt: fragor.length, niva: niva };
       rensaMarkering();
       fragaEl.textContent = "Klart! Du fick " + ratt + " av " + fragor.length + " rätt.";
       infoEl.textContent = ratt === fragor.length ? "Perfekt! Alkemisten är imponerad." : ratt >= 6 ? "Riktigt bra! Stäng tavlan för att få din belöning." : "Bra försök! Sex rätt eller fler ger en belöning – försök igen!";
@@ -207,10 +214,10 @@ var Kemi = (function () {
     lage = "start"; resultat = null;
     rensaMarkering();
     fragaEl.textContent = "Alkemistens tavla – det periodiska systemet";
-    infoEl.textContent = "Svara på " + ANTAL + " frågor genom att trycka på rätt grundämne. Sex rätt ger en belöning!";
+    infoEl.textContent = "Välj nivå och svara på " + ANTAL + " frågor genom att trycka på rätt grundämne. Sex rätt ger en belöning – och medalj: brons på Lätt, silver på Medel, guld på Svår.";
     startEl.hidden = false; utforskaEl.hidden = false; nastaEl.hidden = true;
     ruta.hidden = false;
-    startEl.focus();
+    Akademi.nivaKnappar(startEl, startaQuiz);
   }
 
   function stang() {

@@ -49,6 +49,12 @@ klipporna – och tänd kristallen i templet igen.
   periodiska systemet med frågesport – svara rätt genom att trycka på grundämnena.
 - **Räknemästarens observatorium** i Lyktbyn (huset till höger): matematiska formler som
   förklaras kort, och sedan väljer man rätt svar bland fyra alternativ.
+- **Kunskapsakademin** i Ylvas stuga i Gläntan: geografi (med flaggor som ritas i spelet),
+  ordgåtor, engelska (falska vänner på svår nivå), klockan (analog klocka) och musikminnet
+  (spela efter en melodi som blir längre). Magister Kväk förklarar.
+- **Svårighetsnivåer och medaljer**: alla frågesporter har Lätt, Medel och Svår. Minst 75 % rätt
+  ger brons, silver eller guld. Medaljer ger poäng och guld ger en hjärtbehållare. Fliken
+  **Akademi** på sakskärmen och medaljtavlan i akademin visar alla medaljer och var ämnena finns.
 - **Mönsterkammaren** i Frosses stuga på Frostfjället: logiska mönsteruppgifter i ett
   rutnät med 3 × 3 rutor (form, antal, färg och fyllning) som skapas av spelet – nya varje gång.
 - **Kartan** på sakskärmen visar hur mycket som är klart i varje värld (och i hela spelet),
@@ -93,6 +99,7 @@ Med handkontroll: styrkors/spak = gå, A = handling, B = använd sak (stäng i m
 - `js/motor.js` – spelmotorn: rörelse, rum, dialoger, gåtor, strid, sparning
 - `js/grafik.js` – palett, teman, grafikstil, alla figurer och marktyper
 - `js/effekter.js` – ljus, mörker, glöd, färgton och vinjett ovanpå spelet
+- `js/akademi.js` – Kunskapsakademins frågesporter, flaggor, klockan och musikminnet
 - `js/monster.js` – mönsteruppgifterna i Mönsterkammaren (skapas av spelet)
 - `js/matte.js` – Räknemästarens formler och frågor (lägg gärna till fler i `UPPGIFTER`)
 - `js/kemi.js` – det periodiska systemet och frågorna till alkemistens tavla (lägg gärna till fler frågor i `FRAGOR`)

@@ -270,6 +270,19 @@
   .framsteg { background: var(--knapp); border-radius: 10px; padding: 8px 10px; margin: 10px 0 4px; font-size: .88rem; }
   .framsteg .stapel { height: 8px; border-radius: 4px; background: var(--linje); overflow: hidden; margin: 6px 0; }
   .framsteg .stapel span { display: block; height: 100%; background: var(--accent); }
+  /* Kunskapsakademin */
+  .nivaRad { display: flex; gap: 6px; flex-wrap: wrap; flex: 1 1 100%; }
+  .nivaRad[hidden] { display: none; }
+  .fsBild { display: block; width: min(220px, 64vw); margin: 4px auto 8px; border-radius: 6px; }
+  .fsBild[hidden] { display: none; }
+  .plattor { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; width: min(240px, 70vw); margin: 8px auto; }
+  .platta { aspect-ratio: 1; border: 0; border-radius: 14px; cursor: pointer; opacity: .55; transition: opacity .08s, transform .08s; }
+  .platta.lyser { opacity: 1; transform: scale(1.06); box-shadow: 0 0 18px rgba(255,255,255,.7); }
+  .medaljLista { display: grid; gap: 6px; }
+  .medaljRad { display: grid; grid-template-columns: 1fr auto; gap: 2px 8px; background: var(--knapp); border-radius: 10px; padding: 7px 10px; }
+  .medaljRad small { grid-column: 1 / -1; color: var(--dov); font-size: .8rem; }
+  .medaljer span { font-size: 1.15rem; margin-left: 2px; }
+  .medaljer .saknas { filter: grayscale(1); opacity: .3; }
   .framstegRader { display: grid; grid-template-columns: 1fr 1fr; gap: 2px 10px; color: var(--dov); }
 </style>
 </head>
@@ -393,7 +406,7 @@
     <div id="kemiTavla" class="kemiTavla"></div>
     <p id="kemiInfo" class="kemiInfo"></p>
     <div class="rad">
-      <button id="kemiStart" class="val">Börja frågesporten</button>
+      <div id="kemiStart" class="nivaRad"></div>
       <button id="kemiUtforska" class="val">Utforska tavlan</button>
       <button id="kemiNasta" class="val" hidden>Nästa fråga</button>
       <button id="kemiStang" class="val">Stäng</button>
@@ -413,7 +426,7 @@
     <div id="matteSvar" class="matteSvar"></div>
     <p id="matteInfo" class="kemiInfo"></p>
     <div class="rad">
-      <button id="matteStart" class="val">Börja</button>
+      <div id="matteStart" class="nivaRad"></div>
       <button id="matteNasta" class="val" hidden>Nästa uppgift</button>
       <button id="matteStang" class="val">Stäng</button>
     </div>
@@ -427,9 +440,36 @@
     <div id="monsterAlt" class="mAlternativ"></div>
     <p id="monsterInfo" class="kemiInfo"></p>
     <div class="rad">
-      <button id="monsterStart" class="val">Börja</button>
+      <div id="monsterStart" class="nivaRad"></div>
       <button id="monsterNasta" class="val" hidden>Nästa mönster</button>
       <button id="monsterStang" class="val">Stäng</button>
+    </div>
+  </div>
+</div>
+
+<div id="fsport" class="tacke" hidden>
+  <div class="kort matteRuta">
+    <p id="fsRubrik" class="kemiFraga"></p>
+    <canvas id="fsBild" class="fsBild" hidden></canvas>
+    <p id="fsFraga" class="matteFraga"></p>
+    <div id="fsNivaer" class="nivaRad"></div>
+    <div id="fsSvar" class="matteSvar"></div>
+    <p id="fsInfo" class="kemiInfo"></p>
+    <div class="rad">
+      <button id="fsNasta" class="val" hidden>Nästa fråga</button>
+      <button id="fsStang" class="val">Stäng</button>
+    </div>
+  </div>
+</div>
+
+<div id="minne" class="tacke" hidden>
+  <div class="kort matteRuta">
+    <p id="minneRubrik" class="kemiFraga"></p>
+    <div id="minnePlattor" class="plattor"></div>
+    <p id="minneInfo" class="kemiInfo"></p>
+    <div id="minneNivaer" class="nivaRad"></div>
+    <div class="rad">
+      <button id="minneStang" class="val">Stäng</button>
     </div>
   </div>
 </div>
@@ -447,6 +487,7 @@
     <div class="rad flikar">
       <button class="val" data-flik="saker">Saker</button>
       <button class="val" data-flik="karta">Karta</button>
+      <button class="val" data-flik="akademi">Akademi</button>
     </div>
     <div id="sakerInne"></div>
     <button id="sakerStang" class="stor huvud">Tillbaka till spelet</button>
@@ -455,6 +496,7 @@
 
 <script src="js/grafik.js"></script>
 <script src="js/effekter.js"></script>
+<script src="js/akademi.js"></script>
 <script src="js/kemi.js"></script>
 <script src="js/matte.js"></script>
 <script src="js/monster.js"></script>

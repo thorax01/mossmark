@@ -109,7 +109,7 @@
   function handling() { if (K.a) { K.a = false; return true; } return false; }
 
   document.addEventListener("keydown", function (e) {
-    if (e.target && e.target.tagName === "BUTTON" && (e.key === " " || e.key === "Enter") && (S.lage === "meny" || S.lage === "titel" || S.lage === "saker" || S.lage === "resa" || S.lage === "kemi" || S.lage === "matte" || S.lage === "monster")) return;
+    if (e.target && e.target.tagName === "BUTTON" && (e.key === " " || e.key === "Enter") && (S.lage === "meny" || S.lage === "titel" || S.lage === "saker" || S.lage === "resa" || S.lage === "kemi" || S.lage === "matte" || S.lage === "monster" || S.lage === "akademi")) return;
     var r = TANGENT[e.key];
     if (r) {
       e.preventDefault();
@@ -135,6 +135,7 @@
     if (e.key === "Escape" && S.lage === "kemi") { Kemi.stang(); }
     if (e.key === "Escape" && S.lage === "matte") { Matte.stang(); }
     if (e.key === "Escape" && S.lage === "monster") { Monster.stang(); }
+    if (e.key === "Escape" && S.lage === "akademi") { Akademi.stang(); }
   });
   document.addEventListener("keyup", function (e) {
     var r = TANGENT[e.key];
@@ -674,14 +675,22 @@
   function forsokInteragera() {
     var pt = framfor(10);
     var b = { x: pt.x - 4, y: pt.y - 4, w: 8, h: 8 };
+    var pt2 = framfor(16), b2 = { x: pt2.x - 4, y: pt2.y - 4, w: 8, h: 8 }; // fristående tavlor når man lite längre
     for (var i = 0; i < S.ent.length; i++) {
       var e = S.ent[i];
-      if (!synlig(e) || !overlapp(b, ruta(e))) continue;
+      if (!synlig(e) || !overlapp(e.typ === "tavla" ? b2 : b, ruta(e))) continue;
       if (e.typ === "portal" && e.def.till && (!e.def.kraver || har(e.def.kraver))) { oppnaResa(e); return true; }
       if (e.typ === "npc" || e.typ === "portal") { prata(e); return true; }
       if (e.typ === "kista" && !har(e.def.flagga)) { oppnaKista(e); return true; }
       if (e.typ === "piedestal") { piedestal(e); return true; }
-      if (e.typ === "tavla") { if (e.def.slag === "matte") oppnaMatte(); else if (e.def.slag === "monster") oppnaMonster(); else oppnaKemi(); return true; }
+      if (e.typ === "tavla") {
+        var sl = e.def.slag;
+        if (sl === "matte") oppnaMatte(); else if (sl === "monster") oppnaMonster();
+        else if (sl === "medaljer") { sakFlik = "akademi"; vaxlaSaker(); }
+        else if (Akademi.AMNEN[sl] || sl === "musik") oppnaAkademi(sl);
+        else oppnaKemi();
+        return true;
+      }
       if (e.typ === "brunn") { visaDialog(e.def.text || ["En stege leder ner i mörkret..."], null, function () { gaGenomDorr(e.def.till); }); return true; }
       if (e.typ === "spak") { vaxla(e); return true; }
       if ((e.typ === "utmaning" || e.typ === "rusning") && !S.utmaning && !S.revansch) {
@@ -1714,6 +1723,7 @@
         S.lage = "spel";
         K.a = false;
         if (!r) return;
+        medalj("matte", r);
         if (r.ratt > (S.flaggor.matteBast || 0)) { S.flaggor.matteBast = r.ratt; spara(); }
         if (r.ratt >= 5 && !har("matteKlar")) {
           satt("matteKlar");
@@ -1742,6 +1752,7 @@
         S.lage = "spel";
         K.a = false;
         if (!r) return;
+        medalj("monster", r);
         if (r.ratt > (S.flaggor.monsterBast || 0)) { S.flaggor.monsterBast = r.ratt; spara(); }
         if (r.ratt >= 5 && !har("monsterKlar")) {
           satt("monsterKlar");
@@ -1760,7 +1771,48 @@
     });
   }
 
+  // ---------- Kunskapsakademin (js/akademi.js) och medaljer ----------
+  var MEDALJAMNEN = [
+    { id: "kemi", namn: "Periodiska systemet", ikon: "⚗️", plats: "Silverslottet – Alkemistens kammare, ovanför biblioteket" },
+    { id: "matte", namn: "Formler", ikon: "📐", plats: "Skymningsskogen – Räknemästarens observatorium i Lyktbyn" },
+    { id: "monster", namn: "Mönster", ikon: "❄️", plats: "Frostfjället – Mönsterkammaren i Frosses stuga" },
+    { id: "geografi", namn: "Geografi", ikon: "🌍", plats: "Gläntan – Kunskapsakademin i Ylvas stuga" },
+    { id: "ord", namn: "Ordgåtor", ikon: "🔤", plats: "Gläntan – Kunskapsakademin i Ylvas stuga" },
+    { id: "engelska", namn: "Engelska", ikon: "🇬🇧", plats: "Gläntan – Kunskapsakademin i Ylvas stuga" },
+    { id: "klocka", namn: "Klockan", ikon: "🕒", plats: "Gläntan – Kunskapsakademin i Ylvas stuga" },
+    { id: "musik", namn: "Musikminnet", ikon: "🎵", plats: "Gläntan – Kunskapsakademin i Ylvas stuga" }
+  ];
+  var MEDALJ = ["", "brons", "silver", "guld"], MEDALJIKON = ["", "🥉", "🥈", "🥇"], MEDALJPOANG = [0, 300, 600, 1000];
+  function medaljer() { var n = 0; MEDALJAMNEN.forEach(function (m) { n += S.flaggor["medalj_" + m.id] || 0; }); return n; }
+  // Ger medalj om minst 75 % var rätt och nivån är högre än den bästa medaljen hittills.
+  function medalj(amne, r) {
+    if (!r || !r.niva || !r.totalt || r.ratt / r.totalt < 0.75) return;
+    var forr = S.flaggor["medalj_" + amne] || 0;
+    if (r.niva <= forr) return;
+    S.flaggor["medalj_" + amne] = r.niva;
+    var m = MEDALJAMNEN.filter(function (x) { return x.id === amne; })[0];
+    poang(MEDALJPOANG[r.niva]);
+    Ljud.seger();
+    spara();
+    var rader = [MEDALJIKON[r.niva] + " Du fick " + MEDALJ[r.niva] + "medalj i " + m.namn + "! +" + MEDALJPOANG[r.niva] + " poäng."];
+    if (r.niva < 3) rader.push("Prova nivån " + ["", "", "Medel", "Svår"][r.niva + 1] + " för att få " + MEDALJ[r.niva + 1] + ".");
+    visaDialog(rader, null, r.niva === 3 ? function () { fa("hjarta", ["Guldmedaljen glänser – du fick en hjärtbehållare!", "Kunskap ger kraft."]); } : null);
+  }
+  function oppnaAkademi(amne) {
+    S.lage = "akademi";
+    Akademi.oppna(amne, {
+      poang: function (n) { poang(n); },
+      ljud: function (ok) { if (ok) Ljud.ding(); else Ljud.fel(); },
+      stang: function (r) {
+        S.lage = "spel";
+        K.a = false;
+        if (r) medalj(amne, r);
+      }
+    });
+  }
+
   function kemiResultat(r) {
+    medalj("kemi", r);
     if (r.ratt > (S.flaggor.kemiBast || 0)) { S.flaggor.kemiBast = r.ratt; spara(); }
     if (r.ratt >= 6 && !har("kemiKlar")) {
       satt("kemiKlar");
@@ -2667,6 +2719,48 @@
           }
           break;
         }
+        if (d.slag === "medaljer" || Akademi.AMNEN[d.slag] || d.slag === "musik") {
+          // Akademins tavlor: träram och en liten bild för ämnet
+          g.fillStyle = Grafik.blanda("N", "k", 0.3); g.fillRect(x - 8, y, 32, 18);
+          g.fillStyle = Grafik.farg("n"); g.fillRect(x - 7, y + 1, 30, 16);
+          var bx = x - 6, by = y + 2;
+          if (d.slag === "geografi") {
+            g.fillStyle = Grafik.farg("b"); g.fillRect(bx, by, 28, 14);
+            g.fillStyle = Grafik.farg("l"); g.fillRect(bx + 3, by + 3, 7, 4); g.fillRect(bx + 5, by + 7, 3, 4); g.fillRect(bx + 15, by + 2, 9, 5); g.fillRect(bx + 18, by + 7, 4, 4);
+          } else if (d.slag === "ord") {
+            g.fillStyle = Grafik.blanda("G", "k", 0.45); g.fillRect(bx, by, 28, 14);
+            g.fillStyle = "rgba(240,240,230,0.85)";
+            g.fillRect(bx + 3, by + 3, 1, 8); g.fillRect(bx + 6, by + 3, 1, 8); g.fillRect(bx + 3, by + 3, 4, 1); g.fillRect(bx + 3, by + 7, 4, 1);
+            g.fillRect(bx + 10, by + 3, 4, 1); g.fillRect(bx + 10, by + 3, 1, 8); g.fillRect(bx + 10, by + 7, 3, 1); g.fillRect(bx + 10, by + 10, 4, 1);
+            g.fillRect(bx + 17, by + 3, 1, 8); g.fillRect(bx + 17, by + 10, 4, 1); g.fillRect(bx + 23, by + 8, 1, 3);
+          } else if (d.slag === "engelska") {
+            g.fillStyle = Grafik.farg("b"); g.fillRect(bx, by, 28, 14);
+            g.fillStyle = Grafik.farg("w"); g.fillRect(bx + 11, by, 6, 14); g.fillRect(bx, by + 5, 28, 4);
+            g.fillStyle = Grafik.farg("r"); g.fillRect(bx + 12, by, 4, 14); g.fillRect(bx, by + 6, 28, 2);
+          } else if (d.slag === "klocka") {
+            g.fillStyle = Grafik.blanda("w", "y", 0.2); g.fillRect(bx, by, 28, 14);
+            g.fillStyle = Grafik.farg("w"); g.beginPath(); g.arc(x + 8, y + 9, 6, 0, Math.PI * 2); g.fill();
+            g.strokeStyle = Grafik.farg("k"); g.lineWidth = 1; g.stroke();
+            var vm = (S.tid / 40) % (Math.PI * 2);
+            g.beginPath(); g.moveTo(x + 8, y + 9); g.lineTo(x + 8 + Math.cos(vm) * 5, y + 9 + Math.sin(vm) * 5); g.stroke();
+            g.beginPath(); g.moveTo(x + 8, y + 9); g.lineTo(x + 8, y + 6); g.stroke();
+          } else if (d.slag === "musik") {
+            g.fillStyle = Grafik.blanda("N", "k", 0.5); g.fillRect(bx, by, 28, 14);
+            ["r", "b", "l", "y"].forEach(function (f, i) {
+              var lys = ((S.tid >> 4) % 4) === i;
+              g.fillStyle = lys ? Grafik.blanda(f, "w", 0.5) : Grafik.farg(f);
+              g.fillRect(bx + 2 + i * 6.5, by + 3, 5, 8);
+            });
+          } else {
+            g.fillStyle = Grafik.blanda("N", "k", 0.5); g.fillRect(bx, by, 28, 14);
+            ["o", "w", "y"].forEach(function (f, i) {
+              g.fillStyle = Grafik.farg("r"); g.fillRect(bx + 5 + i * 8, by + 2, 2, 4);
+              g.fillStyle = Grafik.farg(f); g.beginPath(); g.arc(bx + 6 + i * 8, by + 9, 3, 0, Math.PI * 2); g.fill();
+            });
+            if ((S.tid >> 5) % 2) { g.fillStyle = Grafik.farg("w"); g.fillRect(bx + 23, by + 7, 1, 1); }
+          }
+          break;
+        }
         if (d.slag === "matte") {
           // Griffeltavla med krita
           g.fillStyle = Grafik.blanda("N", "k", 0.3); g.fillRect(x - 8, y, 32, 18);
@@ -3322,11 +3416,11 @@
     if (bk && S.lage === "spel") { K.b = true; bk = false; }
     var fokusNer = r === "ner" && padForra.r !== "ner", fokusUpp = r === "upp" && padForra.r !== "upp";
     padForra.r = r;
-    if (S.lage === "titel" || S.lage === "meny" || S.lage === "saker" || S.lage === "resa" || S.lage === "kemi" || S.lage === "matte" || S.lage === "monster") {
+    if (S.lage === "titel" || S.lage === "meny" || S.lage === "saker" || S.lage === "resa" || S.lage === "kemi" || S.lage === "matte" || S.lage === "monster" || S.lage === "akademi") {
       K.pad = null;
       if (fokusNer || fokusUpp) flyttaFokus(fokusNer ? 1 : -1);
       if (a && document.activeElement && document.activeElement.click) { Ljud.starta(); document.activeElement.click(); }
-      if (bk || start) { if (S.lage === "meny") stangMeny(); else if (S.lage === "saker") stangSaker(); else if (S.lage === "resa") stangResa(); else if (S.lage === "kemi") Kemi.stang(); else if (S.lage === "matte") Matte.stang(); else if (S.lage === "monster") Monster.stang(); }
+      if (bk || start) { if (S.lage === "meny") stangMeny(); else if (S.lage === "saker") stangSaker(); else if (S.lage === "resa") stangResa(); else if (S.lage === "kemi") Kemi.stang(); else if (S.lage === "matte") Matte.stang(); else if (S.lage === "monster") Monster.stang(); else if (S.lage === "akademi") Akademi.stang(); }
       if (sel && S.lage === "saker") stangSaker();
       return;
     }
@@ -3336,7 +3430,7 @@
     if (sel) vaxlaSaker();
   }
   function flyttaFokus(steg) {
-    var ruta = S.lage === "titel" ? titel : S.lage === "meny" ? meny : S.lage === "resa" ? resaRuta : S.lage === "kemi" ? document.getElementById("kemi") : S.lage === "matte" ? document.getElementById("matte") : S.lage === "monster" ? document.getElementById("monster") : sakSkarm;
+    var ruta = S.lage === "titel" ? titel : S.lage === "meny" ? meny : S.lage === "resa" ? resaRuta : S.lage === "kemi" ? document.getElementById("kemi") : S.lage === "matte" ? document.getElementById("matte") : S.lage === "monster" ? document.getElementById("monster") : S.lage === "akademi" ? (document.getElementById("minne").hidden ? document.getElementById("fsport") : document.getElementById("minne")) : sakSkarm;
     var knappar = Array.prototype.slice.call(ruta.querySelectorAll("button")).filter(function (k) { return k.offsetParent; });
     if (!knappar.length) return;
     var i = knappar.indexOf(document.activeElement);
@@ -3359,7 +3453,7 @@
     lasHandkontroll();
     var steg = 0;
     while (ackum >= 1000 / 60 && steg < 5) {
-      if (S.lage !== "titel" && S.lage !== "meny" && S.lage !== "saker" && S.lage !== "resa" && S.lage !== "kemi" && S.lage !== "matte" && S.lage !== "monster") uppdatera();
+      if (S.lage !== "titel" && S.lage !== "meny" && S.lage !== "saker" && S.lage !== "resa" && S.lage !== "kemi" && S.lage !== "matte" && S.lage !== "monster" && S.lage !== "akademi") uppdatera();
       else S.tid++;
       ackum -= 1000 / 60;
       steg++;
@@ -3722,7 +3816,7 @@
     document.querySelectorAll("[data-flik]").forEach(function (b) { b.setAttribute("aria-pressed", b.dataset.flik === sakFlik); });
     var inne = document.getElementById("sakerInne");
     inne.innerHTML = "";
-    if (sakFlik === "saker") byggSakLista(inne); else byggKartFlik(inne);
+    if (sakFlik === "saker") byggSakLista(inne); else if (sakFlik === "akademi") byggAkademiFlik(inne); else byggKartFlik(inne);
   }
 
   function byggSakLista(inne) {
@@ -3823,6 +3917,25 @@
 
   function harBesokt(vid) {
     return Object.keys(S.besokt || {}).some(function (k) { return k.indexOf(vid + "|") === 0; }) || vid === S.varldId;
+  }
+
+  function byggAkademiFlik(inne) {
+    var topp = document.createElement("p");
+    topp.className = "sakTopp";
+    topp.textContent = "Medaljer: " + medaljer() + " av " + MEDALJAMNEN.length * 3 + ". Minst 75 % rätt ger brons på Lätt, silver på Medel och guld på Svår.";
+    inne.appendChild(topp);
+    var lista = document.createElement("div");
+    lista.className = "medaljLista";
+    MEDALJAMNEN.forEach(function (m) {
+      var n = S.flaggor["medalj_" + m.id] || 0;
+      var rad = document.createElement("div");
+      rad.className = "medaljRad";
+      var med = "";
+      for (var i = 1; i <= 3; i++) med += '<span class="' + (i <= n ? "fatt" : "saknas") + '">' + MEDALJIKON[i] + "</span>";
+      rad.innerHTML = '<b>' + m.ikon + " " + m.namn + '</b><span class="medaljer">' + med + '</span><small>' + m.plats + "</small>";
+      lista.appendChild(rad);
+    });
+    inne.appendChild(lista);
   }
 
   function byggKartFlik(inne) {
@@ -3965,7 +4078,8 @@
         "Stjärnblommor: " + blommorHittade() + " av " + allaBlommor().length,
         "Alkemistens frågesport: " + (S.flaggor.kemiBast ? "bäst " + S.flaggor.kemiBast + " av 8" : "inte provad än"),
         "Räknemästarens formler: " + (S.flaggor.matteBast ? "bäst " + S.flaggor.matteBast + " av 6" : "inte provade än"),
-        "Mönsterkammaren: " + (S.flaggor.monsterBast ? "bäst " + S.flaggor.monsterBast + " av 6" : "inte provad än")
+        "Mönsterkammaren: " + (S.flaggor.monsterBast ? "bäst " + S.flaggor.monsterBast + " av 6" : "inte provad än"),
+        "Akademins medaljer: " + medaljer() + " av " + MEDALJAMNEN.length * 3
       ].forEach(function (t) { var p = document.createElement("p"); p.textContent = t; fs.appendChild(p); });
     }
     document.getElementById("valMusik").setAttribute("aria-pressed", inst.musik);

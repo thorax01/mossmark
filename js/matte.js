@@ -61,9 +61,11 @@ var Matte = (function () {
       fraga: "En linje går från (1, 2) till (3, 8). Vad är lutningen k?", svar: ["3", "6", "2", "4"], losning: "(8 − 2) / (3 − 1) = 6 / 2 = 3" }
   ];
   var ANTAL = 6;
+  var NIVAUPPG = { 1: [0, 1, 5, 6, 7, 8, 9, 10, 18], 2: [2, 3, 4, 11, 13, 14, 16, 17, 19], 3: [12, 15, 20, 21, 22, 23, 24] };
+  var NIVANAMN = ["", "Lätt", "Medel", "Svår"];
 
   var ruta, rubrikEl, formelNamnEl, formelEl, forklaringEl, fragaEl, svarEl, infoEl, startEl, nastaEl, stangEl;
-  var lage = "start", omgang = [], nr = 0, ratt = 0, svarat = false, resultat = null, motor = null;
+  var niva = 1, lage = "start", omgang = [], nr = 0, ratt = 0, svarat = false, resultat = null, motor = null;
 
   function hamtaEl() {
     ruta = document.getElementById("matte");
@@ -77,7 +79,6 @@ var Matte = (function () {
     startEl = document.getElementById("matteStart");
     nastaEl = document.getElementById("matteNasta");
     stangEl = document.getElementById("matteStang");
-    startEl.onclick = starta;
     nastaEl.onclick = nasta;
     stangEl.onclick = stang;
   }
@@ -132,8 +133,9 @@ var Matte = (function () {
     nastaEl.focus();
   }
 
-  function starta() {
-    omgang = blanda(UPPGIFTER).slice(0, ANTAL);
+  function starta(n) {
+    if (n) niva = n;
+    omgang = blanda(NIVAUPPG[niva].map(function (i) { return UPPGIFTER[i]; })).slice(0, ANTAL);
     nr = 0; ratt = 0; lage = "omgang"; resultat = null;
     startEl.hidden = true;
     visaUppgift();
@@ -144,7 +146,7 @@ var Matte = (function () {
     nr++;
     if (nr >= omgang.length) {
       lage = "klar";
-      resultat = { ratt: ratt, totalt: omgang.length };
+      resultat = { ratt: ratt, totalt: omgang.length, niva: niva };
       document.getElementById("matteKort").hidden = true;
       svarEl.innerHTML = "";
       rubrikEl.textContent = "Klart! Du fick " + ratt + " av " + omgang.length + " rätt.";
@@ -165,10 +167,10 @@ var Matte = (function () {
     rubrikEl.textContent = "Räknemästarens tavla";
     document.getElementById("matteKort").hidden = true;
     svarEl.innerHTML = "";
-    infoEl.textContent = "Du får " + ANTAL + " formler. Varje formel förklaras kort, och sedan väljer du rätt svar bland fyra alternativ. Fem rätt ger en belöning!";
+    infoEl.textContent = "Välj nivå. Du får " + ANTAL + " formler; varje formel förklaras kort, och sedan väljer du rätt svar bland fyra alternativ. Fem rätt ger en belöning – och medalj: brons på Lätt, silver på Medel, guld på Svår.";
     startEl.hidden = false; nastaEl.hidden = true;
     ruta.hidden = false;
-    startEl.focus();
+    Akademi.nivaKnappar(startEl, starta);
   }
 
   function stang() {

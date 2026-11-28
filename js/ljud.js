@@ -196,6 +196,7 @@ var Ljud = (function () {
     tand: function () { var t = nu(); brusStot(t, 0.25, 0.14, "bandpass", 1600); ton(300, t, 0.3, "sine", 0.12, null, 720); },
     slack: function () { var t = nu(); brusStot(t, 0.35, 0.1, "lowpass", 700); ton(420, t, 0.3, "sine", 0.08, null, 140); },
     skott: function () { var t = nu(); ton(700, t, 0.09, "triangle", 0.1, null, 1400); brusStot(t, 0.05, 0.06, "highpass", 3000); },
+    not: function (n) { ton(frek(n), nu(), 0.4, "triangle", 0.2); },
     ding: function () { var t = nu(); ton(1320, t, 0.4, "sine", 0.16); ton(1980, t, 0.2, "sine", 0.05); },
     frys: function () { var t = nu(); ton(1800, t, 0.25, "sine", 0.08, null, 900); brusStot(t, 0.2, 0.06, "highpass", 5000); },
     bom: function () { var t = nu(); ton(60, t, 0.6, "sine", 0.4, null, 30); brusStot(t, 0.7, 0.4, "lowpass", 300); },
