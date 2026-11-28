@@ -29,6 +29,7 @@ VARLDAR.frostfjallet = {
   sno: true, snoTill: "varTand",
   blekTill: "varTand",
   flugFlagga: "varTand",
+  resa: { rum: "portalkronet", x: 2, y: 2.3 },
   musik: "frost",
 
   rum: {

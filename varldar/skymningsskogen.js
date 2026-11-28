@@ -37,6 +37,7 @@ VARLDAR.skymningsskogen = {
   farger: { g: "#3f7468", G: "#22423f", l: "#79b39a", t: "#a59a8c", T: "#cdc2ae" },
   morker: 0.42, morkerTand: 0.12, morkerFarg: "12,10,40",
   flugFlagga: "manTand",
+  resa: { rum: "portalglantan", x: 2, y: 2.3 },
   musik: "skymning",
 
   rum: {

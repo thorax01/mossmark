@@ -50,6 +50,7 @@ VARLDAR.mossmarken = {
   ],
   flugFlagga: "kristallTand",
   blekTill: "kristallTand", // i modern grafik är färgerna bleka tills ljuset är tillbaka
+  resa: { rum: "templet", x: 7.5, y: 2.4 }, // dit snabbresor till Mossmarken går
   musik: "lugn",
 
   rum: {
@@ -94,6 +95,10 @@ VARLDAR.mossmarken = {
             "När jag var ung försvann min syster Vide genom den portalen. Ingen vet vart hon tog vägen.",
             "Om du någonsin hittar henne – ge henne det här."
           ], satt: "brevGivet", ger: "brev", gerText: ["Du fick Ylvas brev!", "Det är förseglat med röd vax och luktar kanel."] },
+          { omAlla: ["kristallTand", "manTand", "varTand", "fyrTand"], inte: "besokt_underjorden", rader: [
+            "Har du hört? Golvet i Ljusets tempel har öppnat sig. En trappa leder ner i mörkret...",
+            "Och därifrån hörs ett dunkande. Var försiktig, lilla vandrare."
+          ] },
           { om: "parla", rader: [
             "Oj, en pärla från havet! Vet du vad... jag syr något åt dig.",
             "*syr, syr, syr*",
@@ -167,6 +172,9 @@ VARLDAR.mossmarken = {
         "TTT,...::...,TTT",
         "TTTTTTT..TTTTTTT"
       ],
+      koder: [{ ordning: ["guld", "bla", "guld", "gron", "gron"], flagga: "guldkappKod",
+        text: ["Stenarna sjunger en uråldrig melodi, långsam och vacker...", "Ur marken stiger ett gyllene sken som virvlar runt din käpp!"],
+        ger: "guldkapp", gerText: ["Du fick Guldkäppen!", "Käppen slår nu dubbelt så hårt på bossar."] }],
       klang: { ordning: ["bla", "gron", "guld"], flagga: "klangLost", text: ["Stenarna sjunger tillsammans. En kista stiger upp ur mossan!"] },
       saker: [
         { typ: "npc", namn: "Ruva", figur: "uggla", x: 3, y: 2, prat: [
@@ -242,6 +250,8 @@ VARLDAR.mossmarken = {
         { typ: "portal", x: 7.5, y: 1, kraver: "kristallTand",
           till: { varld: "skymningsskogen", rum: "portalglantan", x: 2, y: 2.3, riktning: "ner" },
           prat: [{ rader: ["En gammal stenport. Inuti är det mörkt och stilla.", "Den verkar sova."] }] },
+        { typ: "portal", figur: "trappa", x: 7.5, y: 7, omAlla: ["kristallTand", "manTand", "varTand", "fyrTand"],
+          till: { varld: "underjorden", rum: "trappsalen", x: 7.5, y: 3.6, riktning: "ner" } },
         { typ: "piedestal", x: 7.5, y: 4, kraver: "ljussten", flagga: "kristallTand",
           fore: ["En tom piedestal. Här borde Ljusstenen vila.", "Utan den sover kristallen."],
           efter: [
@@ -257,10 +267,11 @@ VARLDAR.mossmarken = {
     backen: {
       namn: "Bäckstranden",
       plats: [2, 1],
+      dorrar: [{ x: 1, y: 1, till: { rum: "skalbaggsgropen", x: 7.5, y: 8.4, riktning: "upp" } }],
       karta: [
         "TTTTTTTTTTT~~TTT",
-        "T,......,.S~~S,T",
-        "T.........S~~S.T",
+        "TQT.....,.S~~S,T",
+        "TZ........S~~S.T",
         "T..b......S~~S.T",
         "T.........S~~S.T",
         ":::::::::::==:::",
@@ -331,6 +342,33 @@ VARLDAR.mossmarken = {
             halsning: ["GRRUMF! Du väckte mig! Och nu har jag skaffat HJÄLM!", "Din lilla käpp biter inte på den här gången!"] } },
         { typ: "sak", sak: "ljussten", x: 7.5, y: 5, om: "trollBesegrat", inte: "tagitLjussten", flagga: "tagitLjussten",
           text: ["Du fick Ljusstenen!", "Den är varm i handen och lyser svagt. Den hör hemma i templet i norr."] }
+      ]
+    },
+
+    skalbaggsgropen: {
+      namn: "Skalbaggsgropen",
+      inne: true,
+      golv: "u",
+      morker: 0.35,
+      musik: "troll",
+      karta: [
+        "VVVVVVVVVVVVVVVV",
+        "VuuuuuuuuuuuuuuV",
+        "VuuuuuuuuuuuuuuV",
+        "VuuuuuuuuuuuuuuV",
+        "VuuuuuuuuuuuuuuV",
+        "VuuuuuuuuuuuuuuV",
+        "VuuuuuuuuuuuuuuV",
+        "VuuuuuuuuuuuuuuV",
+        "VzuuuuuuuuuuuuzV",
+        "VuuuuuuuuuuuuuuV",
+        "VVVVVVVQQVVVVVVV"
+      ],
+      dorrar: [{ x: [7, 8], y: 10, till: { rum: "backen", x: 1, y: 2.3, riktning: "ner" } }],
+      saker: [
+        { typ: "utmaning", id: "skalbagg", namn: "Skalbaggsgropen", slag: "monster", antal: 12, tid: 45, x: 7.5, y: 1.5,
+          pris: "hjarta", prisText: ["Du fick en hjärtbehållare!", "Gropens gamla belöning till den som klarar utmaningen."],
+          text: ["En gammal sten med en sandklocka inristad.", "Besegra tolv monster innan sanden har runnit ut – 45 sekunder!"] }
       ]
     },
 

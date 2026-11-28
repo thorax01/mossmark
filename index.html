@@ -211,6 +211,8 @@
   .sakRad canvas { flex: 0 0 auto; image-rendering: pixelated; background: rgba(0,0,0,.12); border-radius: 8px; }
   .sakRad div { display: flex; flex-direction: column; gap: 2px; font-size: .88rem; line-height: 1.35; }
   .sakRad span { color: var(--dov); }
+  .sakRad div { flex: 1 1 auto; }
+  .sakRad .valjB { flex: 0 0 auto; min-width: 0; padding: 6px 8px; font-size: .78rem; }
   .blomRad { display: flex; align-items: center; gap: 2px; flex-wrap: wrap; margin: 4px 0; }
   .blomRad span { width: 9.5em; font-size: .85rem; color: var(--dov); }
   .blomRad canvas { image-rendering: pixelated; }
@@ -303,12 +305,22 @@
     <div class="hjalp">
       <p>Gå med styrkorset (eller piltangenterna). Tryck <b>A</b> (mellanslag) för att prata, läsa skyltar, öppna kistor – och svinga käppen när du har fått den.</p>
       <p>Gå in i en sten och håll kvar för att knuffa den. Lyssna på det figurerna säger – de ger ledtrådar.</p>
+      <p>Vad som ligger på <b>B</b> väljer du på sakskärmen (🎒), eller byter med <b>V</b> (Y på handkontrollen): slangbella, eldstenar, isstenar, bumerang eller bomber.</p>
+      <p>Vid en portal kan du resa till alla världar du redan har besökt.</p>
       <p>Har du hittat slangbellan skjuter du med <b>B</b> (X på tangentbordet). Vissa bossar går bara att träffa med den – och sprickiga klippor kan dölja hemligheter.</p>
       <p>Besegrade monster, kistor och lösta gåtor ger poäng. Var tionde monster ger dig ett hjärta till – och fler hjärtan ligger gömda under buskar, i högt gräs och under stenar.</p>
       <p>Spelet sparas automatiskt varje gång du kommer till ett nytt område.</p>
     </div>
 
     <button id="menyTitel" class="stor">Till startskärmen</button>
+  </div>
+</div>
+
+<div id="resa" class="tacke" hidden>
+  <div class="kort">
+    <h3>Vart vill du resa?</h3>
+    <div id="resaLista"></div>
+    <button id="resaStang" class="stor">Stanna här</button>
   </div>
 </div>
 
@@ -331,6 +343,7 @@
 <script src="varldar/skymningsskogen.js"></script>
 <script src="varldar/frostfjallet.js"></script>
 <script src="varldar/solkusten.js"></script>
+<script src="varldar/underjorden.js"></script>
 <script src="js/motor.js"></script>
 <script>
   if ("serviceWorker" in navigator) {

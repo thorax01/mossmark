@@ -31,6 +31,13 @@ klipporna – och tänd kristallen i templet igen.
 - **Revansch**: när en boss är besegrad dyker en ekosten upp. Väck bossen igen –
   starkare och med tidtagning. Rekordtiderna syns på sakskärmen.
 - **Byteshandel** genom alla fyra världarna, som slutar med Ylvas mantel.
+- En femte värld, **Underjorden**, under Ljusets tempel (öppnas när alla fyra
+  världarna lyser): lava, kristaller och slutbossen **Mörkerhjärtat** med eftertexter.
+- Fler redskap på B-knappen (välj på sakskärmen eller med V/Y): **bomber**,
+  **eldstenar**, **isstenar** och **bumerang**.
+- **Bossrusning** i Ekohallen, **utmaningsrum** (Skalbaggsgropen, Lyktjakten),
+  **snabbresor** mellan portalerna, en **hemlig kod** som ger Guldkäppen och
+  **Nytt spel+** när slutbossen är besegrad.
 - Lite strid: skalbaggar, fladdermöss, ett troll som blir yrt om det rusar in i
   något och en skugga som bara går att träffa i lyktsken. Svimmar man vaknar man
   bara upp igen vid världens början.
@@ -47,12 +54,13 @@ klipporna – och tänd kristallen i templet igen.
 |---|---|---|
 | Gå | styrkorset | piltangenter eller WASD |
 | Prata / läsa / öppna / slå med käppen | A | mellanslag (eller Enter, J, Z) |
-| Skjuta med slangbellan | B | X (eller C, L) |
+| Använda saken på B (slangbella, bomb ...) | B | X (eller C, L) |
+| Byta sak på B | 🎒 (sakskärmen) | V |
 | Knuffa sten | gå in i stenen och håll kvar | samma |
 | Meny | ☰ | Esc |
 | Saker och karta | 🎒 | I eller Tab |
 
-Med handkontroll: styrkors/spak = gå, A = handling, B = skjut (stäng i menyer), Start = meny, Select/Y = saker.
+Med handkontroll: styrkors/spak = gå, A = handling, B = använd sak (stäng i menyer), Y = byt sak, Start = meny, Select = saker.
 
 ## Filer
 
@@ -65,6 +73,7 @@ Med handkontroll: styrkors/spak = gå, A = handling, B = skjut (stäng i menyer)
 - `varldar/skymningsskogen.js` – den andra världen (förklarar också de nya tecknen och sakerna)
 - `varldar/frostfjallet.js` – den tredje världen (is, snö och färger som byts när våren kommer)
 - `varldar/solkusten.js` – den fjärde världen (spakar och bommar, krabbor)
+- `varldar/underjorden.js` – den femte världen (lava, kristaller, slutbossen, bossrusning)
 - `scripts/ikoner.py` – ritar ikonerna (`python scripts/ikoner.py`)
 
 ## Bygga ut världen

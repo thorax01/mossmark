@@ -31,6 +31,7 @@ VARLDAR.solkusten = {
   morker: 0, morkerTand: 0.4, morkerFarg: "20,20,60", // när fyren är tänd faller en stjärnklar natt
   blekTill: "fyrTand", blekStyrka: 0.15, // bommarnas färger måste synas
   flugFlagga: "fyrTand",
+  resa: { rum: "strandkanten", x: 2, y: 2.3 },
   musik: "sol",
 
   rum: {
@@ -188,10 +189,11 @@ VARLDAR.solkusten = {
         "SSSSSSS::SSSSSSS",
         "SSSSSSSSSSSSSSSS",
         "~~~~vvvSSvvv~~~~",
-        "~~~~~~vvvv~~~~~~",
-        "~~~~~~~~~~~~~~~~"
+        "#Q~~~~vvvv~~~~~~",
+        "##~~~~~~~~~~~~~~"
       ],
       dorrText: ["Det luktar nyrökt fisk härinne. Dörren är stängd."],
+      dorrar: [{ x: 1, y: 9, till: { rum: "fyrgrottan", x: 7.5, y: 2, riktning: "ner" } }],
       saker: [
         { typ: "sak", sak: "hjarta", x: 13, y: 4, gomd: true, inte: "hjartaFiske", flagga: "hjartaFiske",
           text: ["Under busken låg en hjärtbehållare!", "Du orkar lite mer nu."] },
@@ -217,6 +219,7 @@ VARLDAR.solkusten = {
         ] },
         { typ: "npc", namn: "Lilla Våg", figur: "fiskare", byt: { y: "c", w: "P" }, x: 10, y: 5, prat: [
           { om: "fyrTand", rader: ["Pappa kommer hem ikväll! Han har lovat att visa mig hur man knyter en riktig sjömansknut."] },
+          { om: "issten", rader: ["Ser du grottan på klippan där ute i vattnet? Ingen har varit där. Det är för djupt att vada..."] },
           { rader: ["Min pappa är fiskare. Han är ute på havet och kan inte hitta hem utan fyren.", "Jag har vadat ut i det grunda vattnet och tittat efter honom. Där ute glittrar det ibland..."] }
         ] }
       ]
@@ -248,10 +251,43 @@ VARLDAR.solkusten = {
             "Båtarna kommer hem! Nere i Fiskeläget tänds lyktorna en efter en.",
             "Du har tänt fyren på Solkusten!",
             "Mossmarken, Skymningsskogen, Frostfjället och Solkusten – alla fyra världarna lyser igen tack vare dig.",
-            "Tack för att du har spelat Mossmark! Leta gärna vidare efter stjärnblommor och gömda hjärtan."
+            "Långt bort, i Mossmarkens tempel, mullrar det till. Som om något djupt under jorden har vaknat..."
           ],
           klar: ["Fyren lyser stadigt ut över havet. Långt borta guppar en liten båt på väg hem."],
-          slutBanner: "Slut – tack för att du spelade!" }
+          slutBanner: "Något har vaknat under Ljusets tempel..." }
+      ]
+    },
+
+    fyrgrottan: {
+      namn: "Fyrgrottan",
+      inne: true,
+      golv: "u",
+      morker: 0.7,
+      musik: "grotta",
+      karta: [
+        "VVVVVVVQQVVVVVVV",
+        "VuuuuuuuuuuuuuuV",
+        "Vu~~~uuuuuu~~~uV",
+        "Vu~u~uuuuuu~u~uV",
+        "Vu~~~uuuuuu~~~uV",
+        "VuuuuuuuuuuuuuuV",
+        "Vu~~~uuuuuu~~~uV",
+        "Vu~u~uuuuuu~u~uV",
+        "Vu~~~uu~~uu~~~uV",
+        "VuuuuuuuuuuuuuuV",
+        "VVVVVVVVVVVVVVVV"
+      ],
+      dorrar: [{ x: [7, 8], y: 0, till: { rum: "fiskelaget", x: 7.5, y: 7.4, riktning: "ner" } }],
+      saker: [
+        { typ: "fackla", x: 3, y: 3 },
+        { typ: "fackla", x: 12, y: 3 },
+        { typ: "fackla", x: 3, y: 7 },
+        { typ: "fackla", x: 12, y: 7 },
+        { typ: "fackla", x: 6, y: 9 },
+        { typ: "fackla", x: 9, y: 9 },
+        { typ: "utmaning", id: "lyktjakt", namn: "Lyktjakten", slag: "lyktor", tid: 15, x: 7.5, y: 4.5,
+          pris: "hjarta", prisText: ["Du fick en hjärtbehållare!", "Fyrgrottans skatt, sparad åt den snabbaste lykttändaren."],
+          text: ["En sten med en liten fyr inristad.", "Tänd alla sex lyktorna på 15 sekunder! Några står ute på öarna – kanske behövs något som brinner?"] }
       ]
     }
   }

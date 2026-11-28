@@ -11,7 +11,7 @@
   var INSTNYCKEL = "mossmark-installningar";
 
   // Rutor man inte kan gå igenom. "G" (grind) och "L" (låst dörr) avgörs av flaggor.
-  var FAST = { "T": 1, "#": 1, "I": 1, "~": 1, "n": 1, "b": 1, "s": 1, "H": 1, "R": 1, "d": 1, "W": 1, "X": 1, "D": 1, "M": 1, "V": 1, "Y": 1, "q": 1, "K": 1 };
+  var FAST = { "T": 1, "#": 1, "I": 1, "~": 1, "n": 1, "b": 1, "s": 1, "H": 1, "R": 1, "d": 1, "W": 1, "X": 1, "D": 1, "M": 1, "V": 1, "Y": 1, "q": 1, "K": 1, "Z": 1, "F": 1, "C": 1 };
 
   // Saker man kan få. figur = hur den ser ut när man håller upp den.
   var SAKER = {
@@ -35,8 +35,16 @@
     notblad: { namn: "ett notblad", figur: "notblad" },
     iskristall: { namn: "en iskristall", figur: "iskristall" },
     parla: { namn: "en pärla", figur: "parla" },
-    mantel: { namn: "Ylvas mantel", figur: "mantel" }
+    mantel: { namn: "Ylvas mantel", figur: "mantel" },
+    bomber: { namn: "bomber", figur: "bomb" },
+    eldsten: { namn: "eldstenar", figur: "eldsten" },
+    issten: { namn: "isstenar", figur: "issten" },
+    bumerang: { namn: "en bumerang", figur: "bumerang_1" },
+    djupnyckel: { namn: "Djupnyckeln", figur: "nyckel" },
+    guldkapp: { namn: "Guldkäppen", figur: "guldkapp" }
   };
+  // Saker som kan läggas på B-knappen, i den ordning man bläddrar
+  var BSAKER = ["slangbella", "eldsten", "issten", "bumerang", "bomber"];
   var MAXHJ = 40;          // högst 20 hjärtan
   var MONSTER_PER_HJ = 10; // var tionde besegrat monster ger ett hjärta till
   var KLANGFARG = { bla: "c", gron: "l", guld: "y" };
@@ -59,7 +67,8 @@
     flaggor: {}, saker: { nycklar: 0 }, hjartan: 6, max: 6,
     sp: null, skak: 0, byte: null, dialog: null, klangFoljd: [],
     ingang: null, sett: {}, tonaIn: 0, fest: null, foreMeny: null,
-    poang: 0, dodade: 0, texter: [], ringar: [], prassel: {}, besokt: {}, vaxel: false, skott: [], revansch: null, rekord: {}
+    poang: 0, dodade: 0, texter: [], ringar: [], prassel: {}, besokt: {}, vaxel: false, skott: [], revansch: null, rekord: {},
+    bum: null, bomb: null, fskott: [], smallar: [], utmaning: null, rusning: null, bSak: null, ngPlus: 0
   };
 
   var inst = { tema: "dag", lage: "auto", musik: true, ljud: true, stil: "modern" };
@@ -72,6 +81,7 @@
   function har(n) { return !!(S.flaggor[n] || S.saker[n]); }
   function villkor(d) {
     if (!d) return true;
+    if (d.omAlla && !d.omAlla.every(har)) return false;
     if (d.om && !har(d.om)) return false;
     if (d.inte && har(d.inte)) return false;
     return true;
@@ -115,6 +125,8 @@
     if (e.key === "Escape" && S.lage === "saker") { e.preventDefault(); stangSaker(); return; }
     if (e.key === "Escape" || e.key === "m" || e.key === "M") { e.preventDefault(); vaxlaMeny(); }
     if (e.key === "i" || e.key === "I" || e.key === "Tab") { e.preventDefault(); vaxlaSaker(); }
+    if ((e.key === "v" || e.key === "V") && S.lage === "spel") { e.preventDefault(); bytB(); }
+    if (e.key === "Escape" && S.lage === "resa") { stangResa(); }
   });
   document.addEventListener("keyup", function (e) {
     var r = TANGENT[e.key];
@@ -204,12 +216,14 @@
     S.vaxel = false;
     S.skott = [];
     S.revansch = null;
+    S.bum = null; S.bomb = null; S.fskott = []; S.smallar = []; S.utmaning = null; S.rusning = null;
     for (var hy = 0; hy < RAD; hy++) for (var hx = 0; hx < KOL; hx++) {
       var hc = S.karta[hy][hx];
       if ((hc === "q" || hc === "K") && har(hemlisFlagga(hx, hy))) S.karta[hy][hx] = "Q";
+      if (hc === "Z" && har(hemlisFlagga(hx, hy))) S.karta[hy][hx] = r.golv || S.varld.golv || ".";
     }
     if (S.lage !== "titel") { S.besokt = S.besokt || {}; S.besokt[S.varldId + "|" + id] = 1; }
-    S.harVatten = r.karta.some(function (rad) { return /[~nv]/.test(rad); });
+    S.harVatten = r.karta.some(function (rad) { return /[~nvF]/.test(rad); });
     S.ljusRutor = [];
     S.vattenRutor = [];
     S.ringar = [];
@@ -219,6 +233,8 @@
       for (var tx = 0; tx < KOL; tx++) {
         var ch = S.karta[ty][tx];
         if (ch === "~") S.vattenRutor.push([tx, ty]);
+        if (ch === "F") S.ljusRutor.push({ x: tx * RUTA + 8, y: ty * RUTA + 8, r: 26, farg: "255,120,40", styrka: 0.7, glod: 0.25 });
+        if (ch === "C") S.ljusRutor.push({ x: tx * RUTA + 8, y: ty * RUTA + 8, r: 22, farg: "120,220,255", styrka: 0.6, glod: 0.3 });
         if (ch === "m" || ch === "z") S.ljusRutor.push({ x: tx * RUTA + 8, y: ty * RUTA + 9, r: 24, farg: "110,230,220", styrka: 0.75, glod: 0.3 });
         else if (r.inne && (ch === "Q" || ch === "O")) S.ljusRutor.push({ x: tx * RUTA + 8, y: ty * RUTA + 14, r: 30, farg: "190,200,255", styrka: 0.55, glod: 0.12 });
       }
@@ -275,7 +291,8 @@
       case "krabba": e.rikt = Math.random() < 0.5 ? "hoger" : "vanster"; e.t = (Math.random() * 80) | 0; break;
       case "spak": e.fast = true; break;
       case "mal": e.fast = true; e.traffad = !!(S.rum.malen && har(S.rum.malen.flagga)); e.kvar = 0; break;
-      case "ekosten": e.fast = true; break;
+      case "ekosten": case "utmaning": case "rusning": e.fast = true; break;
+      case "slutboss": e.hp = def.hp || 6; e.fas = "halsar"; e.t = 0; e.alfa = 0; break;
       case "orn": e.hp = def.hp || 4; e.tillstand = "halsar"; e.alfa = 0; e.vx = 0; e.hojd = 30; e.pinne = 0; break;
       case "troll": e.hp = def.hp || 3; e.tillstand = "halsar"; e.rx = 0; e.ry = 0; break;
       case "fackla":
@@ -298,6 +315,7 @@
       case "skugga": return { x: e.x + 7, y: e.y + 6, w: 18, h: 22 };
       case "orn": return { x: e.x + 6, y: e.y + 8 - e.hojd, w: 20, h: e.tillstand === "sitt" ? 34 : 16 }; // sittande: räcker ner över klippan
       case "mal": return { x: e.x, y: e.y, w: 16, h: 16 };
+      case "slutboss": return { x: e.x + 6, y: e.y + 6, w: 20, h: 20 };
       case "sak": case "hjartdroppe": case "blomma": return { x: e.x + 3, y: e.y + 3, w: 10, h: 10 };
       case "npc": if (e.def.stor) return { x: e.x + 4, y: e.y + 14, w: 24, h: 17 }; return { x: e.x + 1, y: e.y + 3, w: 14, h: 13 };
       default: return { x: e.x + 1, y: e.y + 3, w: 14, h: 13 };
@@ -324,6 +342,7 @@
   }
   function monsterBesegrat(e, p) {
     S.dodade = (S.dodade || 0) + 1;
+    if (S.utmaning && e.def.utm) S.utmaning.dodade++;
     vibrera(25);
     poang(p, e.x + 8, e.y);
     if (S.dodade % MONSTER_PER_HJ === 0) {
@@ -423,7 +442,7 @@
       if (!forsokInteragera() && S.saker.kapp) borjaSlag();
       return;
     }
-    if (K.b) { K.b = false; skjut(); }
+    if (K.b) { K.b = false; anvandB(); }
     var r = riktningNu(), rorde = false;
     if (r) {
       p.riktning = r;
@@ -637,11 +656,18 @@
     for (var i = 0; i < S.ent.length; i++) {
       var e = S.ent[i];
       if (!synlig(e) || !overlapp(b, ruta(e))) continue;
-      if (e.typ === "portal" && e.def.till && (!e.def.kraver || har(e.def.kraver))) { gaGenomDorr(e.def.till); return true; }
+      if (e.typ === "portal" && e.def.till && (!e.def.kraver || har(e.def.kraver))) { oppnaResa(e); return true; }
       if (e.typ === "npc" || e.typ === "portal") { prata(e); return true; }
       if (e.typ === "kista" && !har(e.def.flagga)) { oppnaKista(e); return true; }
       if (e.typ === "piedestal") { piedestal(e); return true; }
       if (e.typ === "spak") { vaxla(e); return true; }
+      if ((e.typ === "utmaning" || e.typ === "rusning") && !S.utmaning && !S.revansch) {
+        var nyckelU = "utm" + S.rumId + e.typ;
+        if (S.sett[nyckelU]) { if (e.typ === "utmaning") startaUtmaning(e); else startaRusning(e); return true; }
+        S.sett[nyckelU] = true;
+        visaDialog((e.def.text || []).concat(["Tryck A igen för att börja."]));
+        return true;
+      }
       if (e.typ === "ekosten" && !S.revansch) {
         if (S.sett["eko" + S.rumId]) { startaRevansch(e); return true; }
         S.sett["eko" + S.rumId] = true;
@@ -898,6 +924,8 @@
         vaxla(e);
       } else if (e.typ === "ekosten") {
         startaRevansch(e);
+      } else if (e.typ === "slutboss") {
+        slutbossTraff(e, true);
       } else if (e.typ === "mal") {
         Ljud.klonk();
       } else if (e.typ === "sten" || e.typ === "kista" || e.typ === "piedestal" || e.typ === "portal") {
@@ -923,6 +951,7 @@
   function skada(halvor, kalla) {
     var p = S.sp;
     if (p.osarbar > 0 || S.lage !== "spel") return;
+    halvor += S.ngPlus || 0;
     if (S.saker.mantel) halvor = Math.max(1, Math.ceil(halvor / 2));
     S.hjartan -= halvor;
     p.osarbar = 70;
@@ -961,11 +990,12 @@
 
   // ---------- Fiender och andra figurer ----------
   function uppdateraBagge(e) {
+    if (e.stel > 0) { if (--e.stel === 0) e.frusen = false; return; }
     e.t++;
     var krabba = e.typ === "krabba";
     if (e.t % 90 === 0 || e.blockad) { e.rikt = krabba ? (Math.random() < 0.5 ? "hoger" : "vanster") : slumpRikt(); e.blockad = false; }
     if (krabba && e.t % 90 > 70) { if (overlapp(ruta(e), spRuta(S.sp))) skada(1, ruta(e)); return; } // stannar och knipsar
-    var fart = krabba ? 0.7 : 0.45;
+    var fart = (krabba ? 0.7 : 0.45) * (1 + 0.25 * (S.ngPlus || 0));
     var d = RIKT[e.rikt], nx = e.x + d[0] * fart, ny = e.y + d[1] * fart;
     var b = { x: nx + 3, y: ny + 5, w: 10, h: 9 };
     if (inomRummet(b) && !rutKrock(b) && !entKrock(b, e)) { e.x = nx; e.y = ny; e.gang++; } else e.blockad = true;
@@ -989,14 +1019,14 @@
         if (e.t === 25) {
           var forsta = !S.sett[S.rumId];
           S.sett[S.rumId] = true;
-          visaDialog(forsta ? e.def.halsning : ["GRRUMF! Du igen!"], e.def.namn || "Trollet", function () {
+          halsa(e, forsta ? e.def.halsning : ["GRRUMF! Du igen!"], e.def.namn || "Trollet", function () {
             e.tillstand = "gar"; e.t = 0; Ljud.musik("troll");
             if (S.revansch && S.revansch.start == null) S.revansch.start = S.tid;
           });
         }
         break;
       case "gar":
-        var tf = e.def.fart || 1;
+        var tf = bossFart(e);
         if (Math.abs(pcx - tcx) > 2) trollFlytta(e, Math.sign(pcx - tcx) * 0.5 * tf, 0);
         if (Math.abs(pcy - tcy) > 2) trollFlytta(e, 0, Math.sign(pcy - tcy) * 0.5 * tf);
         e.gang++;
@@ -1012,7 +1042,7 @@
         break;
       case "rusar":
         e.gang += 3;
-        if (!trollFlytta(e, e.rx * 2.6 * (e.def.fart || 1), e.ry * 2.6 * (e.def.fart || 1))) {
+        if (!trollFlytta(e, e.rx * 2.6 * (bossFart(e)), e.ry * 2.6 * (bossFart(e)))) {
           e.tillstand = "yr"; e.t = 0; S.skak = 16;
           Ljud.krasch();
           vibrera(50);
@@ -1055,7 +1085,7 @@
       return;
     }
     if (e.tillstand === "yr") {
-      e.hp--;
+      e.hp -= S.saker.guldkapp && !medSkott ? 2 : 1;
       e.tillstand = "traffad"; e.t = 0;
       S.skak = 6;
       Ljud.traff();
@@ -1100,12 +1130,12 @@
   }
 
   // ---------- Slangbellan ----------
-  var SKOTT_GENOM = { "~": 1, n: 1, v: 1, _: 1 }; // stenen flyger över vatten
-  function skjut() {
+  var SKOTT_GENOM = { "~": 1, n: 1, v: 1, _: 1, F: 1 }; // stenen flyger över vatten och lava
+  function skjut(typ) {
     var p = S.sp;
     if (!S.saker.slangbella || (p.skottVila || 0) > 0) return;
     var d = RIKT[p.riktning];
-    S.skott.push({ x: p.x + 8 + d[0] * 6, y: p.y + 10 + d[1] * 6, vx: d[0] * 3.6, vy: d[1] * 3.6, liv: 60 });
+    S.skott.push({ x: p.x + 8 + d[0] * 6, y: p.y + 10 + d[1] * 6, vx: d[0] * 3.6, vy: d[1] * 3.6, liv: 60, typ: typ || "sten" });
     p.skottVila = 16;
     Ljud.skott();
   }
@@ -1119,21 +1149,45 @@
         var b = { x: q.x - 1.5, y: q.y - 1.5, w: 3, h: 3 };
         for (var i = 0; i < S.ent.length; i++) {
           var e = S.ent[i];
-          if (!synlig(e) || !overlapp(b, ruta(e))) continue;
+          if (!synlig(e) || !overlapp(b, traffRuta(e))) continue;
           if (skottTraffar(e, q)) return false;
         }
         var tx = Math.floor(q.x / RUTA), ty = Math.floor(q.y / RUTA), ch = rutaVid(tx, ty);
         if (ch === "K") { Ljud.krasch(); oppnaHemlis(tx, ty); return false; }
+        // Isstenar fryser vatten till is och får lava att stelna
+        if (q.typ === "is" && (ch === "~" || ch === "F")) {
+          S.karta[ty][tx] = ch === "~" ? "i" : "u";
+          S.kartVer++;
+          Ljud.frys();
+          poff(tx * RUTA + 8, ty * RUTA + 8, ch === "~" ? ["w", "C", "c"] : ["e", "L", "o"], 12);
+          return false;
+        }
+        // Eldstenar bränner buskar och gräs
+        if (q.typ === "eld" && (ch === "b" || ch === "h" || ch === "q")) {
+          if (ch === "q") { oppnaHemlis(tx, ty); return false; }
+          var hem = gomdVid(tx, ty);
+          S.karta[ty][tx] = ".";
+          S.kartVer++;
+          Ljud.tand();
+          poff(tx * RUTA + 8, ty * RUTA + 8, ["o", "y", "r"], 12);
+          if (hem) Ljud.hemlis();
+          return false;
+        }
         if (arFast(ch) && !SKOTT_GENOM[ch]) { poff(q.x, q.y, ["e", "L"], 4); Ljud.klonk(); return false; }
       }
       return --q.liv > 0;
     });
   }
 
+  // Smala saker (lyktor, spakar, sångstenar) träffas på hela rutan av skott och bumerang
+  var SMAL = { fackla: 1, spak: 1, klangsten: 1, ekosten: 1, utmaning: 1, rusning: 1 };
+  function traffRuta(e) { return SMAL[e.typ] ? { x: e.x + 2, y: e.y, w: 12, h: 16 } : ruta(e); }
+
   // true = stenen stannar här
   function skottTraffar(e, q) {
     switch (e.typ) {
       case "bagge": case "fladdermus": case "krabba":
+        if (q.typ === "is") { e.stel = 220; e.frusen = true; Ljud.frys(); poff(e.x + 8, e.y + 8, ["w", "C"], 8); return true; }
         e.borta = true;
         Ljud.traff();
         poff(e.x + 8, e.y + 9, e.typ === "bagge" ? ["w", "L", "p"] : e.typ === "krabba" ? ["r", "o", "w"] : ["w", "p", "v"], 10);
@@ -1143,12 +1197,16 @@
       case "troll": trollTraff(e, true); return true;
       case "skugga":
         if (!e.sarbar || (e.tillstand !== "svavar" && e.tillstand !== "blaser")) return false; // susar igenom
-        skuggaTraff(e); return true;
+        skuggaTraff(e, true); return true;
       case "orn":
         if (e.tillstand !== "sitt") return false; // för högt upp
         ornTraff(e); return true;
       case "mal": traffaMal(e); return true;
       case "klangsten": klinga(e); return true;
+      case "fackla":
+        if (q.typ === "eld" && !e.tand) { tandFackla(e); return true; }
+        Ljud.klonk(); return true;
+      case "slutboss": slutbossTraff(e, false); return true;
       case "spak": vaxla(e); return true;
       case "ekosten": startaRevansch(e); return true;
       case "sak": case "hjartdroppe": case "blomma": return false;
@@ -1181,7 +1239,7 @@
   // Cirklar högt, dyker mot spelaren och landar sedan på en klippa en stund.
   // Bara när den sitter går den att träffa – och bara med slangbellan.
   function uppdateraOrn(e) {
-    var d = e.def, pb = spRuta(S.sp), f = d.fart || 1;
+    var d = e.def, pb = spRuta(S.sp), f = bossFart(e);
     e.t++;
     switch (e.tillstand) {
       case "halsar":
@@ -1189,7 +1247,7 @@
         if (e.t === 25) {
           var forsta = !S.sett[S.rumId];
           S.sett[S.rumId] = true;
-          visaDialog(forsta ? d.halsning : ["KRIIIEH! Tillbaka i mitt näste?"], d.namn || "Örnen", function () {
+          halsa(e, forsta ? d.halsning : ["KRIIIEH! Tillbaka i mitt näste?"], d.namn || "Örnen", function () {
             e.tillstand = "cirkla"; e.t = 0; Ljud.musik("natt");
             if (S.revansch && S.revansch.start == null) S.revansch.start = S.tid;
           });
@@ -1282,6 +1340,16 @@
   }
 
   function slutRevansch(e) {
+    if (e.def.rusning && S.rusning && S.rusning.i < S.rusning.bossar.length - 1) {
+      e.borta = true;
+      S.rusning.i++;
+      poang(150, e.x + 16, e.y);
+      Ljud.losning();
+      visaOmrade("Nästa: " + S.rusning.bossar[S.rusning.i].namn, 1800);
+      efter(100, spawnaRusning);
+      return;
+    }
+    S.rusning = null;
     var r = S.revansch || { start: S.tid, namn: e.def.namn, nyckel: e.def.revansch };
     var tid = S.tid - (r.start == null ? S.tid : r.start);
     var fore = S.rekord[r.nyckel] && S.rekord[r.nyckel].tid;
@@ -1298,6 +1366,334 @@
       "Knacka på ekostenen igen om du vill försöka slå tiden."
     ], null, function () { Ljud.musik(S.rum.musik || S.varld.musik || "lugn"); });
   }
+
+  // ---------- B-knappen: välj redskap ----------
+  function harB(sak) { return sak === "eldsten" || sak === "issten" ? !!(S.saker[sak] && S.saker.slangbella) : !!S.saker[sak]; }
+  function bytB() {
+    var agda = BSAKER.filter(harB);
+    if (!agda.length) return;
+    var i = agda.indexOf(S.bSak);
+    S.bSak = agda[(i + 1) % agda.length];
+    Ljud.klick();
+    visaOmrade("B: " + (SAKER[S.bSak] ? SAKER[S.bSak].namn : S.bSak), 1200);
+  }
+  function anvandB() {
+    if (!harB(S.bSak)) S.bSak = BSAKER.filter(harB)[0] || null;
+    switch (S.bSak) {
+      case "slangbella": skjut("sten"); break;
+      case "eldsten": skjut("eld"); break;
+      case "issten": skjut("is"); break;
+      case "bumerang": kastaBumerang(); break;
+      case "bomber": laggBomb(); break;
+    }
+  }
+  function bossFart(e) { return (e.def.fart || 1) * (1 + 0.15 * (S.ngPlus || 0)); }
+  // Bossarnas hälsning – hoppas över i bossrusningen
+  function halsa(e, rader, namn, sedan) { if (e.def.tyst) sedan(); else visaDialog(rader, namn, sedan); }
+
+  // ---------- Bumerang ----------
+  var BUM_GENOM = { "~": 1, n: 1, v: 1, F: 1, C: 1, _: 1 };
+  function kastaBumerang() {
+    if (S.bum) return;
+    var p = S.sp, d = RIKT[p.riktning];
+    S.bum = { x: p.x + 8, y: p.y + 9, vx: d[0] * 3.2, vy: d[1] * 3.2, t: 0, tillbaka: false, bar: null, traffat: [] };
+    Ljud.skott();
+  }
+  function uppdateraBumerang() {
+    var b = S.bum;
+    if (!b) return;
+    b.t++;
+    if (b.t % 8 === 0) Ljud.prassel();
+    if (!b.tillbaka) {
+      b.x += b.vx; b.y += b.vy;
+      var ch = rutaVid(Math.floor(b.x / RUTA), Math.floor(b.y / RUTA));
+      if (b.t > 28 || b.x < 0 || b.y < 0 || b.x > BRED || b.y > SPELH || (arFast(ch) && !BUM_GENOM[ch])) b.tillbaka = true;
+    } else {
+      var px = S.sp.x + 8, py = S.sp.y + 9, dx = px - b.x, dy = py - b.y, d = Math.hypot(dx, dy) || 1;
+      b.x += dx / d * Math.min(d, 3.8); b.y += dy / d * Math.min(d, 3.8);
+      if (d < 8) {
+        if (b.bar) { b.bar.x = S.sp.x; b.bar.y = S.sp.y; }
+        S.bum = null;
+        return;
+      }
+    }
+    if (b.bar) { b.bar.x = b.x - 8; b.bar.y = b.y - 8; return; }
+    var ruta2 = { x: b.x - 4, y: b.y - 4, w: 8, h: 8 };
+    for (var i = 0; i < S.ent.length; i++) {
+      var e = S.ent[i];
+      if (!synlig(e) || b.traffat.indexOf(e) >= 0 || !overlapp(ruta2, traffRuta(e))) continue;
+      b.traffat.push(e);
+      switch (e.typ) {
+        case "sak": case "blomma": case "hjartdroppe":
+          if (e.typ === "hjartdroppe" && e.liv > 580) break;
+          b.bar = e; b.tillbaka = true; Ljud.plock(); return;
+        case "bagge": case "krabba": case "fladdermus":
+          e.stel = 150; Ljud.klonk(); poff(e.x + 8, e.y + 4, ["y", "w"], 6); b.tillbaka = true; return;
+        case "spak": vaxla(e); b.tillbaka = true; return;
+        case "mal": traffaMal(e); b.tillbaka = true; return;
+        case "klangsten": klinga(e); b.tillbaka = true; return;
+        case "troll": case "skugga": case "orn": case "slutboss": Ljud.klonk(); b.tillbaka = true; return;
+        default: if (e.fast) { b.tillbaka = true; return; }
+      }
+    }
+  }
+
+  // ---------- Bomber ----------
+  function laggBomb() {
+    if (S.bomb) return;
+    var pt = framfor(8);
+    S.bomb = { x: pt.x, y: pt.y, t: 100 };
+    Ljud.klick();
+  }
+  function uppdateraBomb() {
+    var b = S.bomb;
+    if (b) {
+      b.t--;
+      if (b.t % 20 === 0 || (b.t < 30 && b.t % 6 === 0)) Ljud.blip();
+      if (b.t <= 0) { S.bomb = null; explodera(b.x, b.y); }
+    }
+    S.smallar = S.smallar.filter(function (q) { return --q.t > 0; });
+  }
+  function explodera(x, y) {
+    S.smallar.push({ x: x, y: y, t: 24 });
+    Ljud.krasch(); Ljud.bom();
+    S.skak = 14;
+    vibrera(90);
+    poff(x, y, ["y", "o", "r", "e"], 24);
+    for (var ty = Math.floor(y / RUTA) - 2; ty <= Math.floor(y / RUTA) + 2; ty++) {
+      for (var tx = Math.floor(x / RUTA) - 2; tx <= Math.floor(x / RUTA) + 2; tx++) {
+        if (tx < 0 || ty < 0 || tx >= KOL || ty >= RAD) continue;
+        if (Math.hypot(tx * RUTA + 8 - x, ty * RUTA + 8 - y) > 24) continue;
+        var ch = S.karta[ty][tx];
+        if (ch === "Z") {
+          S.karta[ty][tx] = S.rum.golv || S.varld.golv || ".";
+          S.kartVer++;
+          satt(hemlisFlagga(tx, ty));
+          poff(tx * RUTA + 8, ty * RUTA + 8, ["e", "L", "E"], 14);
+          poang(20, tx * RUTA + 8, ty * RUTA);
+        } else if (ch === "K" || ch === "q") oppnaHemlis(tx, ty);
+        else if (ch === "b" || ch === "h") { S.karta[ty][tx] = "."; S.kartVer++; if (gomdVid(tx, ty)) Ljud.hemlis(); }
+      }
+    }
+    S.ent.forEach(function (e) {
+      if (!synlig(e)) return;
+      var b = ruta(e), d = Math.hypot(b.x + b.w / 2 - x, b.y + b.h / 2 - y);
+      if (d > 28) return;
+      switch (e.typ) {
+        case "bagge": case "krabba": case "fladdermus":
+          e.borta = true; poff(e.x + 8, e.y + 8, ["w", "o"], 8); monsterBesegrat(e, 15); break;
+        case "troll": if (e.tillstand === "yr") trollTraff(e, true); break;
+        case "orn": if (e.tillstand === "sitt") ornTraff(e); break;
+        case "slutboss": if (e.fas === "sten") { e.fas = "besegrad"; e.t = 0; Ljud.musik(null); } break;
+      }
+    });
+    var pb = spRuta(S.sp);
+    if (Math.hypot(pb.x + pb.w / 2 - x, pb.y + pb.h / 2 - y) < 18) skada(1, { x: x - 1, y: y - 1, w: 2, h: 2 });
+  }
+
+  // ---------- Fiendeskott (slutbossens mörkerkulor) ----------
+  function uppdateraFiendeskott() {
+    var pb = spRuta(S.sp);
+    S.fskott = S.fskott.filter(function (q) {
+      q.x += q.vx; q.y += q.vy;
+      if (q.x < 0 || q.y < 0 || q.x > BRED || q.y > SPELH) return false;
+      var ch = rutaVid(Math.floor(q.x / RUTA), Math.floor(q.y / RUTA));
+      if (arFast(ch) && !BUM_GENOM[ch]) { poff(q.x, q.y, ["v", "p"], 4); return false; }
+      if (overlapp({ x: q.x - 2, y: q.y - 2, w: 4, h: 4 }, pb)) { skada(1, { x: q.x - 1, y: q.y - 1, w: 2, h: 2 }); return false; }
+      return --q.liv > 0;
+    });
+  }
+
+  function uppdateraRedskap() {
+    uppdateraBumerang();
+    uppdateraBomb();
+    uppdateraFiendeskott();
+    uppdateraUtmaning();
+  }
+
+  // ---------- Slutbossen: Mörkerhjärtat ----------
+  // 1. Skölden: tänd alla lyktor runt hjärtat (de står bortom lavan – eldstenar!)
+  // 2. Ögat öppnas: träffa det. Efter en stund släcker hjärtat lyktorna igen.
+  // 3. När det är slut på krafter förstenas det – spräng det med en bomb.
+  function lyktorRunt() { return S.ent.filter(function (f) { return f.typ === "fackla" && synlig(f); }); }
+  function uppdateraSlutboss(e) {
+    var d = e.def, pb = spRuta(S.sp);
+    e.t++;
+    var mitt = [e.x + 16, e.y + 16];
+    switch (e.fas) {
+      case "halsar":
+        e.alfa = Math.min(1, e.t / 40);
+        if (e.t === 40) visaDialog(d.halsning || ["..."], d.namn, function () { e.fas = "skold"; e.t = 0; Ljud.musik("natt"); });
+        break;
+      case "skold": {
+        e.y = d.y * RUTA + Math.sin(S.tid / 25) * 3;
+        if (e.t % 130 === 0) {
+          var dx = pb.x + 5 - mitt[0], dy = pb.y + 3 - mitt[1], dd = Math.hypot(dx, dy) || 1;
+          S.fskott.push({ x: mitt[0], y: mitt[1], vx: dx / dd * 1.5, vy: dy / dd * 1.5, liv: 240 });
+          Ljud.morr();
+        }
+        if (e.t % 420 === 200 && S.ent.filter(function (f) { return f.typ === "fladdermus" && synlig(f); }).length < 2) {
+          S.ent.push(skapaEntitet({ typ: "fladdermus", x: d.x, y: d.y + 1 }));
+        }
+        var lyktor = lyktorRunt();
+        if (lyktor.length && lyktor.every(function (f) { return f.tand; })) {
+          e.fas = "oga"; e.t = 0;
+          Ljud.losning(); S.skak = 8;
+          visaOmrade("Skölden brister! Träffa ögat!", 2000);
+        }
+        break;
+      }
+      case "oga":
+        e.y = d.y * RUTA + Math.sin(S.tid / 40) * 1.5;
+        if (e.t > 420) {
+          // Mörkerpuls: alla lyktor slocknar
+          lyktorRunt().forEach(function (f) { f.tand = false; poff(f.x + 8, f.y + 6, ["v", "p"], 6); });
+          e.fas = "skold"; e.t = 0;
+          Ljud.slack(); S.skak = 10;
+        }
+        break;
+      case "traffad":
+        if (e.t > 30) {
+          if (e.hp <= 0) {
+            e.fas = "sten"; e.t = 0; Ljud.krasch(); S.skak = 12;
+            S.fskott = [];
+            if (!S.sett.stenTips) { S.sett.stenTips = true; visaDialog(["Mörkerhjärtat stelnar och blir till sten!", "Något riktigt kraftigt skulle kunna spräcka det..."]); }
+          } else { e.fas = "oga"; e.t = Math.max(0, e.t2 || 0); }
+        }
+        break;
+      case "sten":
+        break;
+      case "besegrad":
+        e.alfa = Math.max(0, 1 - e.t / 100);
+        if (e.t % 3 === 0) poff(mitt[0] + Math.random() * 20 - 10, mitt[1] + Math.random() * 20 - 10, ["y", "w", "C", "P"], 4);
+        if (e.t === 100) {
+          Ljud.seger();
+          monsterBesegrat(e, 1000);
+          S.ent.forEach(function (f) { if (f.typ === "fackla") { f.tand = true; f.kvar = 0; } });
+          visaDialog((d.slut || []).concat(d.eftertexter || []), null, function () {
+            satt(d.flagga);
+            e.borta = true;
+            Ljud.musik(S.rum.musik || S.varld.musik || "lugn");
+            if (d.slutBanner) visaOmrade(d.slutBanner, 7000);
+          });
+        }
+        break;
+    }
+    if ((e.fas === "skold" || e.fas === "oga") && overlapp(ruta(e), pb)) skada(1, ruta(e));
+  }
+  function slutbossTraff(e, kapp) {
+    if (e.fas === "oga") {
+      e.t2 = e.t;
+      e.hp -= kapp && S.saker.guldkapp ? 2 : 1;
+      e.fas = "traffad"; e.t = 0;
+      Ljud.traff(); vibrera(40); S.skak = 6;
+      poff(e.x + 16, e.y + 16, ["y", "w", "p"], 12);
+    } else if (e.fas === "sten") {
+      Ljud.klonk();
+    } else Ljud.klonk();
+  }
+
+  // ---------- Utmaningar ----------
+  // En utmaningssten: { typ: "utmaning", id, namn, slag: "monster" | "lyktor", antal, tid (sekunder), pris }
+  function startaUtmaning(sten) {
+    var d = sten.def;
+    S.utmaning = { def: d, start: S.tid, slut: S.tid + d.tid * 60, dodade: 0, ute: 0 };
+    Ljud.krasch(); S.skak = 6;
+    visaOmrade(d.namn + " – kör!", 1600);
+    if (d.slag === "lyktor") S.ent.forEach(function (f) { if (f.typ === "fackla") { f.tand = false; f.kvar = 0; } });
+  }
+  function uppdateraUtmaning() {
+    var u = S.utmaning;
+    if (!u) return;
+    var d = u.def;
+    if (d.slag === "monster") {
+      var levande = S.ent.filter(function (e) { return e.def.utm && synlig(e); }).length;
+      if (levande < 3 && u.ute < d.antal && S.tid % 30 === 0) {
+        for (var forsok = 0; forsok < 20; forsok++) {
+          var tx = 1 + ((Math.random() * (KOL - 2)) | 0), ty = 1 + ((Math.random() * (RAD - 2)) | 0);
+          if (arFast(S.karta[ty][tx]) || Math.hypot(tx * RUTA - S.sp.x, ty * RUTA - S.sp.y) < 48) continue;
+          var typ = u.ute % 4 === 3 ? "fladdermus" : "bagge";
+          S.ent.push(skapaEntitet({ typ: typ, x: tx, y: ty, utm: true }));
+          poff(tx * RUTA + 8, ty * RUTA + 8, ["w", "p"], 8);
+          u.ute++;
+          break;
+        }
+      }
+      if (u.dodade >= d.antal) return vinnUtmaning();
+    } else if (d.slag === "lyktor") {
+      var lyktor = lyktorRunt();
+      if (lyktor.length && lyktor.every(function (f) { return f.tand; })) return vinnUtmaning();
+    }
+    if (S.tid >= u.slut) {
+      S.utmaning = null;
+      S.ent.forEach(function (e) { if (e.def.utm) e.borta = true; });
+      Ljud.fel();
+      visaDialog(["Tiden tog slut!", "Tryck A på stenen för att försöka igen."]);
+    }
+  }
+  function vinnUtmaning() {
+    var u = S.utmaning, d = u.def, tid = S.tid - u.start;
+    S.utmaning = null;
+    var nyckel = "utm_" + d.id, fore = S.rekord[nyckel] && S.rekord[nyckel].tid, nytt = !fore || tid < fore;
+    if (nytt) S.rekord[nyckel] = { tid: tid, namn: d.namn };
+    var forsta = !har("utmKlar_" + d.id);
+    satt("utmKlar_" + d.id);
+    poang(nytt ? 300 : 150, S.sp.x + 8, S.sp.y - 4);
+    Ljud.seger();
+    spara();
+    visaDialog([d.namn + " klarad!", "Tid: " + tidText(tid) + (nytt ? " – nytt rekord!" : " (rekord " + tidText(fore) + ")")], null, function () {
+      if (forsta && d.pris) fa(d.pris, d.prisText);
+    });
+  }
+
+  // ---------- Bossrusning ----------
+  function startaRusning(sten) {
+    S.rusning = { i: 0, bossar: sten.def.bossar };
+    S.revansch = { start: null, namn: "Bossrusning", nyckel: "rusning" };
+    Ljud.krasch(); S.skak = 10;
+    spawnaRusning();
+  }
+  function spawnaRusning() {
+    if (!S.rusning) return;
+    var b = S.rusning.bossar[S.rusning.i], def = {};
+    Object.keys(b).forEach(function (k) { def[k] = b[k]; });
+    def.rusning = true; def.tyst = true; def.revansch = "rusning";
+    S.ent.push(skapaEntitet(def));
+    poff(def.x * RUTA + 16, def.y * RUTA + 16, ["w", "p", "r"], 20);
+    // Alla lyktor tänds igen inför nästa boss
+    S.ent.forEach(function (f) { if (f.typ === "fackla") { f.tand = true; f.kvar = 0; } });
+  }
+
+  // ---------- Snabbresor mellan portalerna ----------
+  var resaRuta = document.getElementById("resa");
+  function oppnaResa(portal) {
+    var lista = [{ namn: (VARLDAR[portal.def.till.varld || S.varldId] || S.varld).namn + " (portalens väg)", till: portal.def.till }];
+    Object.keys(VARLDAR).forEach(function (vid) {
+      var v = VARLDAR[vid];
+      if (!v.resa || vid === S.varldId || vid === portal.def.till.varld || !harBesokt(vid)) return;
+      lista.push({ namn: v.namn, till: { varld: vid, rum: v.resa.rum, x: v.resa.x, y: v.resa.y, riktning: "ner" } });
+    });
+    if (lista.length === 1) { gaGenomDorr(lista[0].till); return; }
+    S.foreResa = S.lage;
+    S.lage = "resa";
+    var ruta3 = document.getElementById("resaLista");
+    ruta3.innerHTML = "";
+    lista.forEach(function (m, i) {
+      var k = document.createElement("button");
+      k.className = "stor" + (i === 0 ? " huvud" : "");
+      k.textContent = m.namn;
+      k.addEventListener("click", function () { stangResa(); gaGenomDorr(m.till); });
+      ruta3.appendChild(k);
+    });
+    resaRuta.hidden = false;
+    ruta3.firstChild.focus();
+  }
+  function stangResa() {
+    resaRuta.hidden = true;
+    S.lage = S.foreResa === "resa" ? "spel" : (S.foreResa || "spel");
+    K.a = false;
+  }
+  document.getElementById("resaStang").addEventListener("click", stangResa);
 
   // ---------- Lyktor ----------
   function tandFackla(e) {
@@ -1332,13 +1728,15 @@
 
   // ---------- Fladdermöss ----------
   function uppdateraFladdermus(e) {
+    if (e.stel > 0) { if (--e.stel === 0) e.frusen = false; return; }
     e.t++;
     e.fas += 0.035;
     var pb = spRuta(S.sp), b = ruta(e), vx, vy;
     if (e.t % 170 > 125) {
       // Dyker mot spelaren en kort stund
       var dx = pb.x + 5 - (b.x + 5), dy = pb.y + 3 - (b.y + 4), d = Math.hypot(dx, dy) || 1;
-      vx = dx / d * 1.05; vy = dy / d * 1.05;
+      var nf = 1 + 0.2 * (S.ngPlus || 0);
+      vx = dx / d * 1.05 * nf; vy = dy / d * 1.05 * nf;
     } else {
       vx = Math.cos(e.fas) * 0.6; vy = Math.sin(e.fas * 1.7) * 0.45;
     }
@@ -1385,7 +1783,7 @@
         if (e.t === 25) {
           var forsta = !S.sett[S.rumId];
           S.sett[S.rumId] = true;
-          visaDialog(forsta ? e.def.halsning : ["Sssss... Tillbaka igen, lilla ljus?"], e.def.namn || "Skuggan", function () {
+          halsa(e, forsta ? e.def.halsning : ["Sssss... Tillbaka igen, lilla ljus?"], e.def.namn || "Skuggan", function () {
             e.tillstand = "svavar"; e.t = 0; Ljud.musik("natt");
             if (S.revansch && S.revansch.start == null) S.revansch.start = S.tid;
           });
@@ -1393,7 +1791,7 @@
         break;
       case "svavar": {
         var dx = pcx - m[0], dy = pcy - m[1], d = Math.hypot(dx, dy) || 1;
-        var sf = e.def.fart || 1;
+        var sf = bossFart(e);
         flyttaSkugga(e, dx / d * 0.42 * sf + Math.cos(S.tid / 30) * 0.25, dy / d * 0.42 * sf + Math.sin(S.tid / 23) * 0.25);
         if (e.t > 150) {
           var mal = narmasteFackla(e);
@@ -1413,7 +1811,7 @@
           break;
         }
         if (e.t > 400) { e.tillstand = "svavar"; e.t = 0; break; }
-        flyttaSkugga(e, mx / md * 0.8 * (e.def.fart || 1), my / md * 0.8 * (e.def.fart || 1));
+        flyttaSkugga(e, mx / md * 0.8 * (bossFart(e)), my / md * 0.8 * (bossFart(e)));
         break;
       }
       case "traffad":
@@ -1452,10 +1850,10 @@
     if ((e.tillstand === "svavar" || e.tillstand === "blaser") && overlapp(tb, pb)) skada(1, tb);
   }
 
-  function skuggaTraff(e) {
+  function skuggaTraff(e, medSkott) {
     if (e.tillstand !== "svavar" && e.tillstand !== "blaser") return;
     if (e.sarbar) {
-      e.hp--;
+      e.hp -= S.saker.guldkapp && !medSkott ? 2 : 1;
       e.tillstand = "traffad"; e.t = 0;
       S.skak = 6;
       Ljud.traff();
@@ -1470,6 +1868,19 @@
   function klinga(e) {
     e.glod = 40;
     Ljud.klang(e.def.farg);
+    S.kodFoljd = (S.kodFoljd || []).concat(e.def.farg).slice(-10);
+    (S.rum.koder || []).forEach(function (kod) {
+      if (har(kod.flagga)) return;
+      var n = kod.ordning.length, sist = S.kodFoljd.slice(-n);
+      if (sist.length === n && sist.every(function (f, i) { return f === kod.ordning[i]; })) {
+        satt(kod.flagga);
+        S.kodFoljd = [];
+        efter(40, function () {
+          Ljud.losning();
+          visaDialog(kod.text || ["Något hände!"], null, function () { if (kod.ger) fa(kod.ger, kod.gerText); });
+        });
+      }
+    });
     var k = S.rum.klang;
     if (!k || har(k.flagga)) return;
     S.klangFoljd.push(e.def.farg);
@@ -1540,6 +1951,7 @@
         case "fladdermus": uppdateraFladdermus(e); break;
         case "skugga": uppdateraSkugga(e); break;
         case "orn": uppdateraOrn(e); break;
+        case "slutboss": uppdateraSlutboss(e); break;
         case "mal": if (e.traffad && e.kvar > 0 && --e.kvar === 0) { e.traffad = false; Ljud.slack(); } break;
         case "sten":
           if (e.rorelse) {
@@ -1585,6 +1997,7 @@
         if (S.lage !== "spel") break;
         uppdateraSpelare();
         if (S.lage === "spel") uppdateraSkott();
+        if (S.lage === "spel") uppdateraRedskap();
         if (S.lage === "spel") uppdateraEntiteter();
         uppdateraPartiklar();
         break;
@@ -1598,9 +2011,9 @@
   // ---------- Ritning ----------
   // Modern stil: marken ritas i lager till en sparad bild (mark, mjuka kanter,
   // skuggor, sedan träd/stenar ovanpå) och ritas om bara när något ändras.
-  var MARKBAS = { T: ".", "#": ".", I: ".", b: ".", s: ".", D: ".", M: ".", X: "P", n: "~", Y: ".", q: "." };
+  var MARKBAS = { T: ".", "#": ".", I: ".", b: ".", s: ".", D: ".", M: ".", X: "P", n: "~", Y: ".", q: ".", Z: "." };
   var KASTAR = { T: 1, H: 1, d: 1, W: 1, D: 1, V: 1, L: 1, R: 1 };
-  var SKUGGSAK = { q: [6.5, 2.2], K: [7.5, 2.4], Y: [6, 2.2], T: [7, 2.8], D: [6, 2.4], M: [7, 2.6], "#": [7.5, 2.4], I: [5.5, 2], b: [6.5, 2.2], s: [4, 1.6], X: [6, 2] };
+  var SKUGGSAK = { Z: [7.5, 2.6], q: [6.5, 2.2], K: [7.5, 2.4], Y: [6, 2.2], T: [7, 2.8], D: [6, 2.4], M: [7, 2.6], "#": [7.5, 2.4], I: [5.5, 2], b: [6.5, 2.2], s: [4, 1.6], X: [6, 2] };
   var STIGLIK = { ":": 1, S: 1, _: 1 };
   var GRASLIK = { ".": 1, ",": 1, T: 1, b: 1, s: 1, "#": 1, I: 1, D: 1, M: 1, m: 1, h: 1, q: 1, K: 1 };
   var VATTEN = { "~": 1, n: 1, v: 1 };
@@ -1629,8 +2042,9 @@
     // 1. Marken
     for (ty = 0; ty < RAD; ty++) for (tx = 0; tx < KOL; tx++) {
       ch = S.karta[ty][tx]; v = variant(tx, ty);
-      var bas = MARKBAS[ch] || ch;
-      g.drawImage(Grafik.ruta(bas, v, VATTEN[bas] ? fr : 0, rutOppen(ch)), tx * RUTA, ty * RUTA);
+      var golv = S.rum.golv || S.varld.golv;
+      var bas = MARKBAS[ch] === "." && golv ? golv : (MARKBAS[ch] || ch);
+      g.drawImage(Grafik.ruta(bas, v, VATTEN[bas] || bas === "F" ? fr : 0, rutOppen(ch)), tx * RUTA, ty * RUTA);
     }
     // 2. Mjuka kanter: gräs över stigar, strandkant i vatten
     var DIR = [[0, -1], [1, 0], [0, 1], [-1, 0]];
@@ -1676,7 +2090,7 @@
     for (var ty = 0; ty < RAD; ty++) {
       for (var tx = 0; tx < KOL; tx++) {
         var ch = S.karta[ty][tx];
-        g.drawImage(Grafik.ruta(ch, variant(tx, ty), VATTEN[ch] ? fr : 0, rutOppen(ch)), ox + tx * RUTA, oy + ty * RUTA);
+        g.drawImage(Grafik.ruta(ch, variant(tx, ty), VATTEN[ch] || ch === "F" ? fr : 0, rutOppen(ch)), ox + tx * RUTA, oy + ty * RUTA);
       }
     }
   }
@@ -1762,6 +2176,7 @@
       case "portal": {
         var vaken = d.vaken || (S.varld.flugFlagga && har(S.varld.flugFlagga));
         var inre = vaken ? (["p", "c", "C"][Math.floor(S.tid / 12) % 3]) : "v";
+        if (d.figur) { g.drawImage(F(d.figur), x, y); break; }
         markSkugga(g, x, y, 15);
         g.drawImage(F("portal", false, { X: inre, W: vaken ? "w" : "v" }), x, y);
         break;
@@ -1777,6 +2192,36 @@
         var lyser = e.traffad || (S.rum.malen && har(S.rum.malen.flagga));
         if (lyser && e.kvar > 0 && e.kvar < 90 && (S.tid >> 3) % 2) lyser = false;
         g.drawImage(F("mal", false, lyser ? { r: "g", w: "l" } : null), x, y);
+        break;
+      }
+      case "utmaning": case "rusning": {
+        markSkugga(g, x, y, 13);
+        var ledig = !S.utmaning && !S.revansch;
+        var gl = e.typ === "utmaning" ? ["y", "o", "y", "w"] : ["r", "o", "R", "r"];
+        g.globalAlpha = ledig ? 1 : 0.5;
+        g.drawImage(F("ekosten", false, { X: ledig ? gl[Math.floor(S.tid / 15) % 4] : "E", G: e.typ === "utmaning" ? "Y" : "R" }), x, y);
+        g.globalAlpha = 1;
+        break;
+      }
+      case "slutboss": {
+        if (e.fas === "traffad" && (S.tid >> 2) % 2) break;
+        g.globalAlpha = e.alfa;
+        skugga(g, x + 6, d.y * RUTA + oy + 32, 22);
+        if (e.fas === "sten") g.drawImage(F("morkerhjarta_sten"), x, y, 32, 32);
+        else {
+          var oppet = e.fas === "oga" || e.fas === "traffad";
+          var puls = (Math.sin(S.tid / 10) + 1) / 2;
+          g.drawImage(F("morkerhjarta", false, oppet ? { X: "r", w: "y" } : { X: "p", w: "p", k: "v" }), x, y, 32, 32);
+          if (e.fas === "skold") {
+            g.save();
+            g.globalCompositeOperation = "lighter";
+            g.strokeStyle = "rgba(170,120,255," + (0.35 + puls * 0.3).toFixed(2) + ")";
+            g.lineWidth = 1.5;
+            g.beginPath(); g.arc(x + 16, y + 16, 18 + puls * 2, 0, 6.29); g.stroke();
+            g.restore();
+          }
+        }
+        g.globalAlpha = 1;
         break;
       }
       case "ekosten": {
@@ -1807,16 +2252,20 @@
       }
       case "krabba":
         skugga(g, x + 2, y + 14, 12);
-        g.drawImage(F((e.gang >> 3) % 2 || (e.t % 90 > 70 && (S.tid >> 3) % 2) ? "krabba_2" : "krabba_1", false, d.byt), x, y);
+        g.drawImage(F((e.gang >> 3) % 2 || (e.t % 90 > 70 && (S.tid >> 3) % 2) ? "krabba_2" : "krabba_1", false, e.frusen ? FRUSEN : d.byt), x, y);
+        if (e.stel > 0 && !e.frusen) ritaStjarnor(g, x, y);
         break;
       case "bagge":
         skugga(g, x + 2, y + 14, 12);
-        g.drawImage(F((e.gang >> 3) % 2 ? "bagge_2" : "bagge_1", false, d.byt), x, y);
+        g.drawImage(F((e.gang >> 3) % 2 ? "bagge_2" : "bagge_1", false, e.frusen ? FRUSEN : d.byt), x, y);
+        if (e.stel > 0 && !e.frusen) ritaStjarnor(g, x, y);
         break;
       case "fladdermus": {
         skugga(g, x + 3, y + 17, 10);
         var vinge = Math.floor(S.tid / 7) % 2;
-        g.drawImage(F(vinge ? "fladdermus_2" : "fladdermus_1", false, d.byt), x, y + (vinge ? 1 : 0));
+        if (e.stel > 0) vinge = 0;
+        g.drawImage(F(vinge ? "fladdermus_2" : "fladdermus_1", false, e.frusen ? FRUSEN : d.byt), x, y + (vinge ? 1 : 0));
+        if (e.stel > 0 && !e.frusen) ritaStjarnor(g, x, y);
         break;
       }
       case "troll": {
@@ -1850,6 +2299,14 @@
     }
   }
 
+  var FRUSEN = { p: "C", P: "w", r: "C", R: "c", v: "c", E: "b", o: "C" };
+  function ritaStjarnor(g, x, y) {
+    for (var i = 0; i < 2; i++) {
+      var v = S.tid / 9 + i * 3.14;
+      g.drawImage(Grafik.figur("stjarna"), R(x + 6 + Math.cos(v) * 6), R(y + Math.sin(v) * 2));
+    }
+  }
+
   function ritaKapp(g, ox, oy) {
     var p = S.sp, x = R(p.x + ox), y = R(p.y + oy);
     var L = p.slag > 12 ? 6 : p.slag > 4 ? 13 : 7;
@@ -1861,8 +2318,8 @@
       default: r = [x + 10, y + 12, 2, L];
     }
     g.fillStyle = MODERN ? Grafik.blanda("n", "k", 0.6) : Grafik.farg("k"); g.fillRect(r[0] - 1, r[1] - 1, r[2] + 2, r[3] + 2);
-    g.fillStyle = Grafik.farg("n"); g.fillRect(r[0], r[1], r[2], r[3]);
-    g.fillStyle = Grafik.farg("T");
+    g.fillStyle = Grafik.farg(S.saker.guldkapp ? "Y" : "n"); g.fillRect(r[0], r[1], r[2], r[3]);
+    g.fillStyle = Grafik.farg(S.saker.guldkapp ? "w" : "T");
     if (p.riktning === "hoger") g.fillRect(r[0] + r[2] - 2, r[1], 2, 2);
     else if (p.riktning === "vanster") g.fillRect(r[0], r[1], 2, 2);
     else if (p.riktning === "upp") g.fillRect(r[0], r[1], 2, 2);
@@ -1928,7 +2385,7 @@
       if (!synlig(e)) return;
       var b = ruta(e);
       // Flygande saker ritas ovanpå det mesta
-      var djup = e.typ === "fladdermus" || e.typ === "skugga" || e.typ === "orn" ? e.y + 70 : b.y + b.h;
+      var djup = e.typ === "fladdermus" || e.typ === "skugga" || e.typ === "orn" || e.typ === "slutboss" ? e.y + 70 : b.y + b.h;
       lista.push({ y: djup, f: function () { ritaEntitet(g, e, ox, oy); } });
     });
     if (medSpelare && S.sp) lista.push({ y: S.sp.y + 15, f: function () { ritaSpelare(g, ox, oy); } });
@@ -1989,6 +2446,11 @@
       }
     });
     (S.ljusRutor || []).forEach(function (l) { L.push(l); });
+    S.skott.forEach(function (q) { if (q.typ === "eld") lagg(q.x, q.y, 22, "255,150,60", 0.9, 0.4); });
+    S.smallar.forEach(function (q) { lagg(q.x, q.y, 50, "255,180,80", 1, 0.5); });
+    S.ent.forEach(function (e) {
+      if (e.typ === "slutboss" && synlig(e) && e.fas !== "sten") lagg(e.x + 16, e.y + 16, e.fas === "oga" ? 40 : 26, e.fas === "oga" ? "255,90,90" : "170,110,255", 0.7, 0.4);
+    });
     if (morker > 0.15) {
       S.flugor.forEach(function (f) {
         var ljus = (Math.sin(f.fas * 4) + 1) / 2;
@@ -2032,8 +2494,16 @@
       ctx.drawImage(Grafik.figur(v >= 2 ? "hjarta" : v === 1 ? "hjarta_halv" : "hjarta_tom"), 4 + kol * 8, tva ? 2 + rad * 7 : 5);
     }
     // Poäng i mitten
-    var pt = S.revansch ? tidText(S.revansch.start == null ? 0 : S.tid - S.revansch.start) : String(S.poang || 0);
-    ritaText(ctx, pt, Math.round(BRED / 2 - pt.length * 2), 6, S.revansch ? "y" : "w");
+    var pt = S.utmaning ? tidText(Math.max(0, S.utmaning.slut - S.tid) + 59) :
+      S.revansch ? tidText(S.revansch.start == null ? 0 : S.tid - S.revansch.start) : String(S.poang || 0);
+    ritaText(ctx, pt, Math.round(BRED / 2 - pt.length * 2), 6, S.utmaning ? "o" : S.revansch ? "y" : "w");
+    // Vald sak på B-knappen
+    if (!harB(S.bSak)) S.bSak = BSAKER.filter(harB)[0] || null;
+    if (S.bSak) {
+      var bx2 = Math.round(BRED / 2 - 30);
+      ctx.fillStyle = Grafik.blanda("k", "w", 0.15); ctx.fillRect(bx2 - 1, 3, 11, 10);
+      ctx.drawImage(Grafik.figur({ slangbella: "ikon_slangbella", eldsten: "ikon_eldsten", issten: "ikon_issten", bumerang: "ikon_bumerang", bomber: "ikon_bomb" }[S.bSak]), bx2 + 1, 5);
+    }
     var x = BRED - 12;
     if (S.saker.kapp) { ctx.drawImage(Grafik.figur("ikon_kapp"), x, 4); x -= 11; }
     for (var n = 0; n < (S.saker.nycklar || 0); n++) { ctx.drawImage(Grafik.figur("ikon_nyckel"), x, 5); x -= 10; }
@@ -2182,8 +2652,28 @@
     ritaFigurer(ctx, ox, oy, true);
     S.skott.forEach(function (q) {
       skugga(ctx, q.x + ox - 2, q.y + oy + 5, 4);
-      ctx.fillStyle = Grafik.farg("e"); ctx.fillRect(R(q.x + ox) - 1, R(q.y + oy) - 1, 2, 2);
-      ctx.fillStyle = Grafik.farg("L"); ctx.fillRect(R(q.x + ox) - 1, R(q.y + oy) - 1, 1, 1);
+      var fg = q.typ === "eld" ? ["r", "y"] : q.typ === "is" ? ["c", "w"] : ["e", "L"];
+      ctx.fillStyle = Grafik.farg(fg[0]); ctx.fillRect(R(q.x + ox) - 1, R(q.y + oy) - 1, 2, 2);
+      ctx.fillStyle = Grafik.farg(fg[1]); ctx.fillRect(R(q.x + ox) - 1, R(q.y + oy) - 1, 1, 1);
+      if (q.typ === "eld" && S.tid % 3 === 0) poff(q.x, q.y, ["o", "y"], 1);
+    });
+    if (S.bomb) {
+      var bx = S.bomb.x + ox - 8, by = S.bomb.y + oy - 10, blink = S.bomb.t < 40 && (S.tid >> 2) % 2;
+      skugga(ctx, bx + 3, by + 13, 10);
+      ctx.drawImage(Grafik.figur("bomb", false, blink ? { E: "r", e: "o" } : null), R(bx), R(by));
+    }
+    if (S.bum) {
+      skugga(ctx, S.bum.x + ox - 5, S.bum.y + oy + 8, 10);
+      ctx.drawImage(Grafik.figur(Math.floor(S.tid / 4) % 2 ? "bumerang_2" : "bumerang_1"), R(S.bum.x + ox - 8), R(S.bum.y + oy - 8));
+    }
+    S.fskott.forEach(function (q) { ctx.drawImage(Grafik.figur("morkerkula"), R(q.x + ox - 2.5), R(q.y + oy - 2.5)); });
+    S.smallar.forEach(function (q) {
+      var f = 1 - q.t / 24;
+      ctx.save();
+      ctx.globalCompositeOperation = "lighter";
+      ctx.fillStyle = "rgba(255," + Math.round(200 - f * 120) + ",60," + (0.7 * (1 - f)).toFixed(2) + ")";
+      ctx.beginPath(); ctx.arc(q.x + ox, q.y + oy, 6 + f * 22, 0, 6.29); ctx.fill();
+      ctx.restore();
     });
     ritaPartiklar(ctx, ox, oy);
     ritaFlugor(ctx, ox, oy);
@@ -2251,15 +2741,16 @@
     if (b(12) || ay < -0.5) r = "upp"; else if (b(13) || ay > 0.5) r = "ner";
     if (b(14) || ax < -0.5) r = "vanster"; else if (b(15) || ax > 0.5) r = "hoger";
     var nytt = function (n) { var nu = b(n), fore = padForra[n]; padForra[n] = nu; return nu && !fore; };
-    var a = nytt(0) | nytt(2), bk = nytt(1), start = nytt(9), sel = nytt(8) | nytt(3);
+    var a = nytt(0) | nytt(2), bk = nytt(1), start = nytt(9), sel = nytt(8), ybyt = nytt(3);
+    if (ybyt && S.lage === "spel") bytB();
     if (bk && S.lage === "spel") { K.b = true; bk = false; }
     var fokusNer = r === "ner" && padForra.r !== "ner", fokusUpp = r === "upp" && padForra.r !== "upp";
     padForra.r = r;
-    if (S.lage === "titel" || S.lage === "meny" || S.lage === "saker") {
+    if (S.lage === "titel" || S.lage === "meny" || S.lage === "saker" || S.lage === "resa") {
       K.pad = null;
       if (fokusNer || fokusUpp) flyttaFokus(fokusNer ? 1 : -1);
       if (a && document.activeElement && document.activeElement.click) { Ljud.starta(); document.activeElement.click(); }
-      if (bk || start) { if (S.lage === "meny") stangMeny(); else if (S.lage === "saker") stangSaker(); }
+      if (bk || start) { if (S.lage === "meny") stangMeny(); else if (S.lage === "saker") stangSaker(); else if (S.lage === "resa") stangResa(); }
       if (sel && S.lage === "saker") stangSaker();
       return;
     }
@@ -2269,7 +2760,7 @@
     if (sel) vaxlaSaker();
   }
   function flyttaFokus(steg) {
-    var ruta = S.lage === "titel" ? titel : S.lage === "meny" ? meny : sakSkarm;
+    var ruta = S.lage === "titel" ? titel : S.lage === "meny" ? meny : S.lage === "resa" ? resaRuta : sakSkarm;
     var knappar = Array.prototype.slice.call(ruta.querySelectorAll("button")).filter(function (k) { return k.offsetParent; });
     if (!knappar.length) return;
     var i = knappar.indexOf(document.activeElement);
@@ -2292,7 +2783,7 @@
     lasHandkontroll();
     var steg = 0;
     while (ackum >= 1000 / 60 && steg < 5) {
-      if (S.lage !== "titel" && S.lage !== "meny" && S.lage !== "saker") uppdatera();
+      if (S.lage !== "titel" && S.lage !== "meny" && S.lage !== "saker" && S.lage !== "resa") uppdatera();
       else S.tid++;
       ackum -= 1000 / 60;
       steg++;
@@ -2306,18 +2797,23 @@
   var plats = inst.plats || 1;
   function sparNyckel(n) { n = n || plats; return n === 1 ? SPARNYCKEL : SPARNYCKEL + "-" + n; }
   function spara() {
-    if (!S.varld || !S.ingang) return;
+    if (!S.varld || !S.ingang || S.lage === "titel") return; // startskärmens bakgrund får aldrig sparas över ett äventyr
     try {
       localStorage.setItem(sparNyckel(), JSON.stringify({
         v: 1, varld: S.varldId, rum: S.ingang.rum, x: S.ingang.x, y: S.ingang.y, riktning: S.ingang.riktning,
         hjartan: Math.max(2, S.hjartan), max: S.max, saker: S.saker, flaggor: S.flaggor,
-        poang: S.poang || 0, dodade: S.dodade || 0, besokt: S.besokt || {}, rekord: S.rekord || {}
+        poang: S.poang || 0, dodade: S.dodade || 0, besokt: S.besokt || {}, rekord: S.rekord || {}, ngPlus: S.ngPlus || 0, bSak: S.bSak
       }));
     } catch (e) { /* tomt */ }
   }
   function lasSparning(n) {
     try {
       var d = JSON.parse(localStorage.getItem(sparNyckel(n)) || "null");
+      if (d && VARLDAR[d.varld] && !VARLDAR[d.varld].rum[d.rum]) {
+        // Rummet finns inte längre (t.ex. ändrad värld): börja vid världens startplats
+        var st = VARLDAR[d.varld].start;
+        d.rum = st.rum; d.x = st.x * RUTA; d.y = st.y * RUTA; d.riktning = st.riktning;
+      }
       if (d && VARLDAR[d.varld] && VARLDAR[d.varld].rum[d.rum]) return d;
     } catch (e) { /* tomt */ }
     return null;
@@ -2325,9 +2821,15 @@
 
   function forstaVarld() { return VARLDAR.mossmarken ? "mossmarken" : Object.keys(VARLDAR)[0]; }
 
-  function nyttSpel() {
+  // behall = data från ett klarat äventyr (Nytt spel+): hjärtan, poäng och rekord följer med
+  function nyttSpel(behall) {
     try { localStorage.removeItem(sparNyckel()); } catch (e) { /* tomt */ }
     S.flaggor = {}; S.saker = { nycklar: 0 }; S.max = 6; S.hjartan = 6; S.sett = {}; S.poang = 0; S.dodade = 0; S.besokt = {}; S.rekord = {};
+    S.ngPlus = 0; S.bSak = null;
+    if (behall) {
+      S.max = behall.max || 6; S.hjartan = S.max; S.poang = behall.poang || 0; S.dodade = behall.dodade || 0;
+      S.rekord = behall.rekord || {}; S.ngPlus = (behall.ngPlus || 0) + 1;
+    }
     valjVarld(forstaVarld());
     var st = S.varld.start;
     S.lage = "spel";
@@ -2346,6 +2848,7 @@
     S.flaggor = d.flaggor || {}; S.saker = d.saker || { nycklar: 0 }; S.max = d.max || 6;
     S.hjartan = Math.min(S.max, d.hjartan || S.max); S.sett = {};
     S.poang = d.poang || 0; S.dodade = d.dodade || 0; S.besokt = d.besokt || {}; S.rekord = d.rekord || {};
+    S.ngPlus = d.ngPlus || 0; S.bSak = d.bSak || null;
     valjVarld(d.varld);
     S.lage = "spel";
     laddaRum(d.rum);
@@ -2364,7 +2867,7 @@
   function sammanfattning(d) {
     var v = VARLDAR[d.varld], r = v && v.rum[d.rum];
     return (v ? v.namn : "") + (r && r.namn && r.namn !== v.namn ? " · " + r.namn : "") +
-      " · ♥ " + Math.round((d.max || 6) / 2) + " · " + (d.poang || 0) + " p";
+      " · ♥ " + Math.round((d.max || 6) / 2) + " · " + (d.poang || 0) + " p" + (d.ngPlus ? " · NG+" + d.ngPlus : "");
   }
 
   function byggPlatser() {
@@ -2388,6 +2891,20 @@
           if (lasSparning(n)) fortsattSpel(); else nyttSpel();
         });
         rad.appendChild(k);
+        if (d && d.flaggor && d.flaggor.slutBesegrad) {
+          var plus = document.createElement("button");
+          plus.className = "radera";
+          plus.textContent = "Nytt spel+";
+          plus.setAttribute("aria-label", "Nytt spel plus på äventyr " + n);
+          plus.addEventListener("click", function () {
+            Ljud.starta();
+            plats = n; inst.plats = n; sparaInst();
+            titel.hidden = true;
+            nyttSpel(d);
+            visaOmrade("Nytt spel+ " + S.ngPlus + " – monstren är starkare!", 3500);
+          });
+          rad.appendChild(plus);
+        }
         if (d) {
           var bort = document.createElement("button");
           bort.className = "radera";
@@ -2470,6 +2987,12 @@
     { sak: "solsten", namn: "Solstenen", text: "Glöder som en liten sol. Den ska lysa i fyren på Solkusten." },
     { sak: "slangbella", namn: "Slangbella", text: "Skjut med B (X på tangentbordet). Träffar monster, måltavlor, spakar och sångstenar på avstånd – och spräcker sprickiga klippor." },
     { sak: "mantel", namn: "Ylvas mantel", text: "Sydd med en pärla från havet. Halverar skadan du tar." },
+    { sak: "eldsten", namn: "Eldstenar", text: "Till slangbellan. Tänder lyktor på avstånd och bränner buskar." },
+    { sak: "issten", namn: "Isstenar", text: "Till slangbellan. Fryser vatten till is och får lava att stelna. Fryser monster en stund." },
+    { sak: "bumerang", namn: "Bumerang", text: "Flyger iväg och kommer tillbaka. Hämtar saker utom räckhåll och lamslår monster." },
+    { sak: "bomber", namn: "Bomber", text: "Spränger stenblock och sprickiga klippor. Håll avstånd!" },
+    { sak: "djupnyckel", namn: "Djupnyckeln", text: "Öppnar porten till Hjärtkammaren, längst ner i Underjorden.", figur: "nyckel" },
+    { sak: "guldkapp", namn: "Guldkäppen", text: "Sångstenarnas gåva. Käppen slår dubbelt så hårt på bossar." },
     { sak: "knapp", namn: "Glänsande knapp", text: "Kväk hittade den i dammen. Någon som gillar glittriga saker vill kanske ha den?" },
     { sak: "fjader", namn: "Uggelfjäder", text: "En mjuk fjäder från Ruva. Den skulle bli en fin penna." },
     { sak: "notblad", namn: "Notblad", text: "Toves nya visa. Någon som tycker om sång blir säkert glad." },
@@ -2532,11 +3055,19 @@
       rad.className = "sakRad";
       rad.appendChild(ikon(s.figur || (SAKER[s.sak] && SAKER[s.sak].figur) || s.sak));
       var t = document.createElement("div");
+      if (BSAKER.indexOf(s.sak) >= 0 && harB(s.sak)) {
+        var valj = document.createElement("button");
+        valj.className = "val valjB";
+        valj.textContent = S.bSak === s.sak ? "På B ✓" : "Lägg på B";
+        valj.setAttribute("aria-pressed", S.bSak === s.sak);
+        valj.addEventListener("click", function () { S.bSak = s.sak; Ljud.klick(); byggSaker(); });
+        rad.appendChild(t);
+        rad.appendChild(valj);
+      } else rad.appendChild(t);
       var b = document.createElement("b");
       b.textContent = s.namn + (s.sak === "nycklar" && S.saker.nycklar > 1 ? " × " + S.saker.nycklar : "") + (s.sak === "skarvor" ? " (" + S.saker.skarvor + " av 3)" : "");
       var p = document.createElement("span"); p.textContent = s.text;
       t.appendChild(b); t.appendChild(p);
-      rad.appendChild(t);
       lista.appendChild(rad);
     });
     if (!antal) { var tom = document.createElement("p"); tom.className = "hjalp"; tom.textContent = "Du bär inte på något än. Prata med Ylva i Gläntan!"; lista.appendChild(tom); }

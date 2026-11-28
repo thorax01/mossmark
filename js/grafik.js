@@ -382,6 +382,56 @@ var Grafik = (function () {
       ".kRrrrrr", ".kRrrrrr", "kRrrrrrr", "kRrrrrrr", "kRRrrrrr", "kRRRRRRR", ".kkkkkkk", "........"
     ]),
 
+    bumerang_1: [
+      "................", "................", "................", "....kkkk........",
+      "...kyyyyk.......", "...kyYkkk.......", "...kyYk..........".slice(0, 16), "...kyYk.........",
+      "...kyYk.........", "...kyYkkkkk.....", "...kyyyyyyyk....", "....kYYYYYk.....",
+      ".....kkkkk......", "................", "................", "................"
+    ],
+    bumerang_2: [
+      "................", "................", "................", "........kkkk....",
+      ".......kyyyyk...", ".......kkkYyk...", "..........kYyk..", "..........kYyk..",
+      "..........kYyk..", ".....kkkkkYyk...", "....kyyyyyyyk...", ".....kYYYYYk....",
+      "......kkkkk.....", "................", "................", "................"
+    ],
+    bomb: sym([
+      "........", "........", ".......y", "......kn", ".....kkk", "....kEEE", "...kEeeE", "..kEeLeE",
+      "..kEeeeE", "..kEEeeE", "..kEEEEE", "...kEEEE", "....kkkk", "........", "........", "........"
+    ]),
+    eldsten: sym([
+      "........", "........", "........", "........", ".......y", "......ko", ".....kro", "....kroy",
+      "....kroy", "....krRo", ".....kRr", "......kk", "........", "........", "........", "........"
+    ]),
+    issten: sym([
+      "........", "........", "........", "........", "......kk", ".....kCw", "....kcCw", "....kcCC",
+      "....kbcC", "....kbcc", ".....kbc", "......kk", "........", "........", "........", "........"
+    ]),
+    guldkapp: [
+      "................", "................", "............kk..", "...........kwyk.",
+      "..........kYyk..", ".........kYk....", "........kYk.....", ".......kYk......",
+      "......kYk.......", ".....kYk........", "....kYk.........", "...kYk..........",
+      "...kk..........."
+    ],
+    trappa: [
+      "kkkkkkkkkkkkkkkk", "kEEEEEEEEEEEEEEk", "kEkkkkkkkkkkkkEk", "kEkeeeeeeeeeekEk",
+      "kEkkkkkkkkkkkkEk", "kEkkEEEEEEEEkkEk", "kEkkkkkkkkkkkkEk", "kEkkkeeeeeekkkEk",
+      "kEkkkkkkkkkkkkEk", "kEkkkkEEEEkkkkEk", "kEkkkkkkkkkkkkEk", "kEkkkkkeekkkkkEk",
+      "kEkkkkkkkkkkkkEk", "kEkkkkkkkkkkkkEk", "kEEEEEEEEEEEEEEk", "kkkkkkkkkkkkkkkk"
+    ],
+    mullvad: sym([
+      "........", "........", "....kkkk", "...kNNNN", "..kNNNNN", "..kNkNNN", "..kNNNNP", ".kNNNNPP",
+      ".kNNNNNk", "kSkNNNNN", "kSkNNNNN", ".kNNNNNN", ".kNNNNNN", "..kNNkNN", "..kSSkkS", "...kk.kk"
+    ]),
+    morkerhjarta: sym([
+      "........", ".....kkk", "...kkvvv", "..kvvpvv", ".kvvppvv", ".kvpppvv", "kvvpppvv", "kvvpXXXX",
+      "kvvpXwww", "kvvpXwkk", ".kvvpXww", ".kvvvpXX", "..kvvvpp", "...kkvvv", ".....kkk", "........"
+    ]),
+    morkerhjarta_sten: sym([
+      "........", ".....kkk", "...kkEEE", "..kEEeEE", ".kEEeeEE", ".kEeeeEE", "kEEeeeEE", "kEEeLLee",
+      "kEEeLeee", "kEEeLeEE", ".kEEeLee", ".kEEEeLL", "..kEEEee", "...kkEEE", ".....kkk", "........"
+    ]),
+    morkerkula: [".kkk.", "kvpvk", "kpwpk", "kvpvk", ".kkk."],
+
     // Små figurer för listen överst (8x8)
     hjarta: [".kk.kk.", "krrkrrk", "krrrrrk", ".krrrk.", "..krk..", "...k..."],
     hjarta_halv: [".kk.kk.", "krrkEEk", "krrrEEk", ".krrEk.", "..krk..", "...k..."],
@@ -399,6 +449,10 @@ var Grafik = (function () {
     ikon_blomma: [".P.P.", "PPyPP", ".PPP.", "..G..", ".GG.."],
     ikon_brod: [".kkkk.", "koyyok", "kooook", ".knnk."],
     ikon_slangbella: ["k...k", "Nk.kN", ".kNk.", "..n..", "..n..", "..N.."],
+    ikon_bumerang: ["kkkk..", "kyyyk.", "kyk...", "kyk...", "kyyyyk", ".kkkk."],
+    ikon_bomb: ["....y.", "...kn.", ".kkkk.", "kEeeEk", "kEeLEk", "kEEEEk", ".kkkk."],
+    ikon_eldsten: ["..y..", ".koy.", "kroyk", "kRrok", ".kkk."],
+    ikon_issten: [".kk..", "kCwk.", "kcCCk", "kbcCk", ".kkk."],
     ikon_mantel: ["..kRk..", ".kRrRk.", ".kRrrRk", "kRrrrRk", "kkkkkkk"],
     ikon_solros: [".y.y.", "yyNyy", ".yyy.", "..G..", ".GG.."],
     ikon_solsten: ["..k..", ".kyk.", "kywyk", ".kok.", "..k.."],
@@ -767,7 +821,32 @@ var Grafik = (function () {
       p("G", 5, 9, 1, 1); p("G", 10, 7, 1, 1); p("G", 8, 12, 1, 1);
       if (v & 1) { p("r", 6, 6, 1, 1); p("r", 10, 11, 1, 1); }
     },
-    "q": function (v) { RITA_RUTA.b(v); }, // ser ut som en vanlig buske – men döljer en grotta
+    "q": function (v) { RITA_RUTA.b(v); },
+    "Z": function (v) { // stenblock – kan sprängas med en bomb
+      grasRuta(v);
+      if (modern) klumpM(8, 8.5, 7.8, 7.2, [blanda("E", "k", 0.45), "E", "e", blanda("e", "L", 0.5), "L"], v + 61, 0.08);
+      else klump(8, 8.5, 7.8, 7.2, "k", "e", "L", "E");
+      var spr = modern ? blanda("E", "k", 0.5) : "k";
+      p(spr, 4, 7, 4, 1); p(spr, 8, 6, 1, 4); p(spr, 9, 10, 3, 1); p(spr, 5, 11, 2, 1);
+    },
+    "F": function (v, f) { // lava – stelnar till sten av isstenar
+      if (hoppaMark) return;
+      p("R", 0, 0, 16, 16);
+      var r = slump(v + 101);
+      for (var i = 0; i < 7; i++) p(i % 2 ? "r" : blanda("R", "k", 0.3), (r() * 15) | 0, (r() * 15) | 0, 2 + (i % 2), 1);
+      for (var j = 0; j < 3; j++) {
+        var y = j * 5 + 2 + (v & 1), x = (j * 6 + f + v * 3) % 16;
+        p("o", x, y, 3, 1); p("y", (x + 1) % 16, y, 1, 1);
+      }
+      if ((f + v) % 3 === 0) { p("y", 4 + v * 2, 9, 2, 2); p("w", 5 + v * 2, 9, 1, 1); }
+    },
+    "C": function (v) { // glödande kristall
+      grottGolv(v);
+      var c1 = modern ? blanda("c", "k", 0.3) : "b";
+      [[5, 4, 3, 11], [9, 2, 3, 13], [2, 8, 2, 7], [12, 7, 2, 8]].forEach(function (k, i) {
+        p(c1, k[0], k[1], k[2], k[3]); p(i % 2 ? "C" : "c", k[0], k[1], 1, k[3] - 1); p("w", k[0], k[1], 1, 1);
+      });
+    }, // ser ut som en vanlig buske – men döljer en grotta
     "K": function (v) { // sprickig klippa – kan skjutas sönder
       RITA_RUTA["#"](v);
       var spr = modern ? blanda("E", "k", 0.55) : "k";
