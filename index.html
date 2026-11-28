@@ -56,10 +56,12 @@
   }
   header { display: flex; align-items: center; justify-content: space-between; padding: 6px 12px; flex: 0 0 auto; }
   header h1 { font-size: 1.05rem; margin: 0; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); }
-  #menyKnapp {
+  .huvudKnappar { display: flex; gap: 8px; }
+  #menyKnapp, #sakKnapp {
     background: var(--knapp); color: var(--text); border: 0; border-radius: 10px;
     width: 42px; height: 36px; font-size: 1.25rem; cursor: pointer;
   }
+  #sakKnapp { font-size: 1.1rem; }
 
   #scen { flex: 0 0 auto; display: flex; justify-content: center; padding: 0 6px; }
   #ram {
@@ -184,12 +186,38 @@
   .hjalp { font-size: .88rem; color: var(--dov); line-height: 1.45; }
   .hjalp p { margin: 6px 0; }
   button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+
+  /* Sparplatser på startskärmen */
+  .plats { display: flex; gap: 6px; align-items: stretch; }
+  .plats .stor { flex: 1 1 auto; text-align: left; display: flex; flex-direction: column; gap: 2px; margin: 5px 0; }
+  .plats .stor small { font-weight: 400; opacity: .8; font-size: .82rem; }
+  .plats .radera {
+    margin: 5px 0; border: 0; border-radius: 10px; padding: 0 12px; cursor: pointer;
+    background: var(--knapp); color: var(--dov); font: 500 .8rem system-ui, sans-serif;
+  }
+
+  /* Sakskärm och karta */
+  .kort.bred { width: min(460px, 100%); }
+  .flikar { margin-bottom: 10px; }
+  .sakTopp { margin: 4px 0 10px; color: var(--dov); font-size: .9rem; }
+  .sakLista { display: flex; flex-direction: column; gap: 8px; }
+  .sakRad { display: flex; gap: 12px; align-items: center; background: var(--knapp); border-radius: 10px; padding: 6px 10px 6px 6px; }
+  .sakRad canvas { flex: 0 0 auto; image-rendering: pixelated; background: rgba(0,0,0,.12); border-radius: 8px; }
+  .sakRad div { display: flex; flex-direction: column; gap: 2px; font-size: .88rem; line-height: 1.35; }
+  .sakRad span { color: var(--dov); }
+  .blomRad { display: flex; align-items: center; gap: 2px; flex-wrap: wrap; margin: 4px 0; }
+  .blomRad span { width: 9.5em; font-size: .85rem; color: var(--dov); }
+  .blomRad canvas { image-rendering: pixelated; }
+  canvas.karta { display: block; margin: 12px auto 4px; }
 </style>
 </head>
 <body>
 <header>
   <h1>Mossmark</h1>
-  <button id="menyKnapp" aria-label="Meny">☰</button>
+  <div class="huvudKnappar">
+    <button id="sakKnapp" aria-label="Saker och karta">🎒</button>
+    <button id="menyKnapp" aria-label="Meny">☰</button>
+  </div>
 </header>
 
 <main id="scen">
@@ -224,8 +252,7 @@
   <div class="kort">
     <h2>MOSSMARK</h2>
     <p>Ett lugnt litet äventyr</p>
-    <button id="knappFortsatt" class="stor huvud">Fortsätt</button>
-    <button id="knappNytt" class="stor">Börja äventyret</button>
+    <div id="platser"></div>
   </div>
 </div>
 
@@ -257,6 +284,7 @@
     <div class="rad">
       <button class="val" id="valMusik">Musik: på</button>
       <button class="val" id="valLjud">Ljudeffekter: på</button>
+      <button class="val" id="valVibration" hidden>Vibration: på</button>
     </div>
 
     <h3>Framsteg</h3>
@@ -274,6 +302,17 @@
   </div>
 </div>
 
+<div id="saker" class="tacke" hidden>
+  <div class="kort bred">
+    <div class="rad flikar">
+      <button class="val" data-flik="saker">Saker</button>
+      <button class="val" data-flik="karta">Karta</button>
+    </div>
+    <div id="sakerInne"></div>
+    <button id="sakerStang" class="stor huvud">Tillbaka till spelet</button>
+  </div>
+</div>
+
 <script src="js/grafik.js"></script>
 <script src="js/effekter.js"></script>
 <script src="js/ljud.js"></script>
@@ -281,6 +320,7 @@
 <script src="varldar/mossmarken.js"></script>
 <script src="varldar/skymningsskogen.js"></script>
 <script src="varldar/frostfjallet.js"></script>
+<script src="varldar/solkusten.js"></script>
 <script src="js/motor.js"></script>
 <script>
   if ("serviceWorker" in navigator) {

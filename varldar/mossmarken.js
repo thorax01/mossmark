@@ -94,6 +94,10 @@ VARLDAR.mossmarken = {
             "När jag var ung försvann min syster Vide genom den portalen. Ingen vet vart hon tog vägen.",
             "Om du någonsin hittar henne – ge henne det här."
           ], satt: "brevGivet", ger: "brev", gerText: ["Du fick Ylvas brev!", "Det är förseglat med röd vax och luktar kanel."] },
+          { om: "frosseVillBrod", inte: "brodGivet", rader: [
+            "En jätte som aldrig har smakat bröd? Det kan vi inte ha!",
+            "Här, ta en limpa. Den kom ur ugnen alldeles nyss."
+          ], satt: "brodGivet", ger: "brod", gerText: ["Du fick en limpa nybakat bröd!", "Den är varm och doftar kardemumma."] },
           { om: "ylvaTack", rader: ["Vide och jag skriver brev till varandra nu. Portalen är en fin brevlåda!"] },
           { om: "kristallTand", rader: [
             "Det här kommer Mossmarken att minnas länge.",

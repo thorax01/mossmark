@@ -84,6 +84,28 @@ var Effekter = (function () {
       }
     }
 
+    // Ljusstrålar som faller snett in mellan träden och sakta vandrar
+    if (dag || (info.ute && info.stralar)) {
+      g.save();
+      g.globalCompositeOperation = "lighter";
+      g.beginPath(); g.rect(ox, oy, B, H); g.clip();
+      for (var s = 0; s < 4; s++) {
+        var bas = ((s * 83 + t * 0.04) % (B + 120)) - 60 + ox, bredd = 14 + (s % 3) * 8;
+        var styrka = (0.05 + 0.03 * Math.sin(t / 90 + s * 1.9)) * (dag ? 1 : 0.6);
+        var gr = g.createLinearGradient(bas, oy, bas - 60, oy + H);
+        var farg = dag ? "255,240,190" : "190,210,255";
+        gr.addColorStop(0, rgba(farg, styrka));
+        gr.addColorStop(0.7, rgba(farg, styrka * 0.5));
+        gr.addColorStop(1, rgba(farg, 0));
+        g.fillStyle = gr;
+        g.beginPath();
+        g.moveTo(bas, oy); g.lineTo(bas + bredd, oy);
+        g.lineTo(bas + bredd - 70, oy + H); g.lineTo(bas - 70, oy + H);
+        g.closePath(); g.fill();
+      }
+      g.restore();
+    }
+
     // Blek värld: dra ur en del av färgen
     if (info.blek > 0) {
       g.globalCompositeOperation = "saturation";

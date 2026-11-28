@@ -17,8 +17,12 @@ klipporna – och tänd kristallen i templet igen.
   hjärtbehållare, lyktor som måste tändas innan de slocknar. Figurerna ger ledtrådar.
 - Poäng för monster, kistor och gåtor. Var tionde besegrat monster ger ett hjärta
   till (upp till 16), och fler hjärtan ligger gömda under buskar, i gräs och under stenar.
-- Sidouppdrag mellan världarna (Ylvas brev, Bos fiskespö), vadarstövlar som
-  öppnar nya ställen, och 12 stjärnblommor att samla.
+- En fjärde värld, **Solkusten**, bakom en portal på Klocktoppen: palmer och hav,
+  spakar som växlar mellan röda och blå bommar, krabbor, Kung Klo och en fyr att tända.
+- Sidouppdrag mellan världarna (Ylvas brev, Bos fiskespö, en solros till Sölve,
+  bröd till Frosse), vadarstövlar som öppnar nya ställen, och 16 stjärnblommor att samla.
+- Sakskärm (🎒, I eller Tab) med alla saker, stjärnblommor och en karta över
+  besökta rum. Tre sparplatser, stöd för handkontroll och vibration på mobilen.
 - Högt gräs som vajar och böjer sig, buskar som skakar och vatten som krusar sig.
 - Lite strid: skalbaggar, fladdermöss, ett troll som blir yrt om det rusar in i
   något och en skugga som bara går att träffa i lyktsken. Svimmar man vaknar man
@@ -38,6 +42,9 @@ klipporna – och tänd kristallen i templet igen.
 | Prata / läsa / öppna / slå med käppen | A | mellanslag (eller Enter, J, Z) |
 | Knuffa sten | gå in i stenen och håll kvar | samma |
 | Meny | ☰ | Esc |
+| Saker och karta | 🎒 | I eller Tab |
+
+Med handkontroll: styrkors/spak = gå, A = handling, B = stäng, Start = meny, Select/Y = saker.
 
 ## Filer
 
@@ -49,6 +56,7 @@ klipporna – och tänd kristallen i templet igen.
 - `varldar/mossmarken.js` – den första världen: kartor, figurer, texter
 - `varldar/skymningsskogen.js` – den andra världen (förklarar också de nya tecknen och sakerna)
 - `varldar/frostfjallet.js` – den tredje världen (is, snö och färger som byts när våren kommer)
+- `varldar/solkusten.js` – den fjärde världen (spakar och bommar, krabbor)
 - `scripts/ikoner.py` – ritar ikonerna (`python scripts/ikoner.py`)
 
 ## Bygga ut världen

@@ -182,7 +182,17 @@ VARLDAR.skymningsskogen = {
         { typ: "kista", x: 8, y: 5, om: "svampFacklor", flagga: "kistaSvamp", innehall: "skarva",
           text: ["Du hittade en månskärva!", "Den är sval och lyser som frost i månsken."] },
         { typ: "npc", namn: "Sölve", figur: "snigel", x: 11, y: 7, prat: [
-          { om: "svampFacklor", rader: ["Sååå... fint... ljus...", "Jag... ska... sola... mig... lite."] },
+          { om: "solveTack", rader: ["Solrosen... lyser... varje... dag.", "Den... är... min... bästa... vän.", "Tack... vän."] },
+          { om: "solros", rader: [
+            "Är... det... en... SOLROS?!",
+            "Den... ser... ju... ut... som... en... liten... sol...",
+            "Jag... har... burit... på... den... här... i... hundra... år.", "Långsamt.", "Nu... är... den... din."
+          ], tar: "solros", satt: "solveTack", poang: 150, ger: "hjarta", gerText: ["Du fick en hjärtbehållare av Sölve!", "Den är lite slemmig, men fin."] },
+          { om: "svampFacklor", rader: [
+            "Sååå... fint... ljus...",
+            "Men... riktigt... solsken... har... jag... aldrig... sett.",
+            "Det... sägs... att... det... finns... blommor... som... ser... ut... som... solen.", "Solrosor.", "Tänk... att... få... se... en..."
+          ] },
           { inte: "lykta", rader: ["Hej... jag... heter... Sölve.", "Lyktorna... här... är... släckta.", "Mor... Vide... i... byn... har... eld."] },
           { rader: [
             "Lyktorna... här... slocknar... fort.",

@@ -54,7 +54,8 @@ VARLDAR.frostfjallet = {
         { typ: "npc", namn: "Snöfrid", figur: "igelkott", byt: { N: "L", n: "w", s: "P" }, x: 5, y: 3, prat: [
           { om: "varTand", rader: [
             "Hör du? Bäckarna porlar och fåglarna har kommit tillbaka!",
-            "Våren är här, tack vare dig. Jag ska ta min första promenad utan halsduk på hundra år."
+            "Våren är här, tack vare dig. Jag ska ta min första promenad utan halsduk på hundra år.",
+            "Uppe vid klockan har den första solrosen slagit ut, och bredvid den glittrar en portal som luktar salt och sol..."
           ] },
           { om: "klapp", rader: ["Du har kläppen! Skynda dig upp till Klocktoppen, norrut, och ring i Vårklockan!"] },
           { rader: [
@@ -145,13 +146,24 @@ VARLDAR.frostfjallet = {
       ],
       dorrText: ["Frosses stuga. Det hörs en snarkning därinne... nej, det var visst Frosse själv, utanför."],
       saker: [
-        { typ: "npc", namn: "Frosse", figur: "troll_1", stor: true, byt: { G: "L", g: "w", l: "w", m: "w", M: "L", S: "C", y: "b" }, x: 9.5, y: 4.5, prat: [
-          { om: "varTand", rader: ["Våren! Jag har aldrig sett gräs förut. Det kittlas under fötterna!"] },
-          { rader: [
+        { typ: "npc", namn: "Frosse", figur: "troll_1", stor: true, anim: ["troll_1", "troll_3"], animFart: 45, byt: { G: "L", g: "w", l: "w", m: "w", M: "L", S: "C", y: "b" }, x: 9.5, y: 4.5, prat: [
+          { om: "frosseTack", rader: ["Brödet var det godaste jag har ätit! Jag ska lära mig baka själv. Hur svårt kan det vara?"] },
+          { om: "brod", rader: [
+            "Vad luktar så gott?! Är det... är det BRÖD?",
+            "Mmm... MMMM! Det är varmt och mjukt och... jag gråter lite. Av glädje.",
+            "Tack, lilla vän. Ta den här – jag hittade den i en snödriva för länge sedan."
+          ], tar: "brod", satt: "frosseTack", poang: 150, ger: "hjarta", gerText: ["Du fick en hjärtbehållare av Frosse!", "Den är kall, men den värmer inombords."] },
+          { om: "frosseVillBrod", rader: [
+            "Har du hittat något bröd? Snöfrid säger att det är varmt och mjukt och luktar som ett hem.",
+            "Kanske bakar någon bröd i en annan värld?"
+          ] },
+          { om: "varTand", rader: ["Våren! Jag har aldrig sett gräs förut. Det kittlas under fötterna!"], satt: "frosseVillBrod" },
+          { satt: "frosseVillBrod", rader: [
             "HOHO! En liten gäst! Var inte rädd, jag är Frosse. Jag är stor, men jag är snäll.",
             "Jag har bott här i snön i hela mitt liv. Snöfrid säger att det finns något som heter vår. Det låter konstigt.",
             "Psst... jag gömde en hjärtbehållare i en snöig buske här för länge sedan. Men jag har glömt vilken.",
-            "Och i det höga gräset uppe i nordost blänker det ibland till."
+            "Och i det höga gräset uppe i nordost blänker det ibland till.",
+            "Förresten... Snöfrid har berättat om något som heter bröd. Varmt och mjukt. Jag skulle så gärna vilja smaka..."
           ] }
         ] },
         { typ: "sak", sak: "hjarta", x: 11, y: 9, gomd: true, inte: "hjartaFrosse", flagga: "hjartaFrosse",
@@ -180,6 +192,10 @@ VARLDAR.frostfjallet = {
       ],
       saker: [
         { typ: "blomma", x: 2, y: 2, flagga: "blomma_klocktoppen" },
+        { typ: "sak", sak: "solros", x: 12, y: 4, om: "varTand", inte: "solrosHittad", flagga: "solrosHittad",
+          text: ["Du hittade en solros!", "Den första blomman på Frostfjället efter vintern. Den vänder sig mot ljuset."] },
+        { typ: "portal", x: 11, y: 1, om: "varTand", vaken: true,
+          till: { varld: "solkusten", rum: "strandkanten", x: 2, y: 2.3, riktning: "ner" } },
         { typ: "piedestal", x: 7.5, y: 1.6, figur: "klocka", figurFore: { Y: "c", y: "C" }, sten: false,
           kraver: "klapp", flagga: "varTand", glodFarg: "y", ljusFarg: "255,230,150", ljud: "klocka",
           fore: ["Vårklockan. Den är täckt av rimfrost och saknar kläpp.", "Utan kläpp blir det bara ett dovt klonk när vinden tar i den."],
@@ -188,10 +204,10 @@ VARLDAR.frostfjallet = {
             "DONG... DONG... Klangen rullar ut över hela fjället.",
             "Snön börjar glittra och smälta. Bäckar porlar fram, och gräset tittar upp ur drivorna.",
             "Du har ringt in våren på Frostfjället!",
-            "Tack för att du har spelat Mossmark hela vägen hit. Fortsätt gärna leta efter stjärnblommor och gömda hjärtan!"
+            "En solros slår ut bredvid klockan, och en gammal portal börjar glittra. Det doftar salt hav ur den..."
           ],
           klar: ["Vårklockan glänser i solen. Den ringer lite av sig själv när vinden blåser."],
-          slutBanner: "Slut – tack för att du spelade!" }
+          slutBanner: "En ny portal har vaknat!" }
       ]
     }
   }

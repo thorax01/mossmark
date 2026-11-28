@@ -1,0 +1,214 @@
+// Solkusten – den fjärde världen, bakom portalen på Klocktoppen
+// (vaknar när Vårklockan har ringt på Frostfjället).
+//
+// Fyren på udden har slocknat: krabbkungen Kung Klo har tagit Solstenen som
+// brukar brinna i fyrlampan. Vägen till hans vik spärras av en bom som bara
+// går upp när man har dragit huvudspaken längst in på Klippstigen.
+//
+// Nya tecken:
+//   Y  palm
+//   A  röd bom – uppe när växeln är av      B  blå bom – uppe när växeln är på
+// Nya saker:
+//   spak     slå på den (eller tryck A) för att växla mellan röda och blå bommar.
+//            Med "flagga" är det huvudspaken: då sätts flaggan, och om rummet har
+//            "vaxelKlar" med samma flagga ligger alla bommar nere för gott.
+//   krabba   går bara i sidled och stannar ibland för att knipsa
+//   troll    med "figur" kan trollets beteende användas av en annan figur (Kung Klo)
+
+window.VARLDAR = window.VARLDAR || {};
+
+VARLDAR.solkusten = {
+  namn: "Solkusten",
+  start: { rum: "strandkanten", x: 2, y: 2.3, riktning: "ner" },
+  vakna: { rum: "strandkanten", x: 5, y: 4.6, riktning: "ner" },
+  vaknaText: ["Du vaknar i den varma sanden.", "Moster Tång: \"Lite för mycket sol, kanske? Drick lite vatten och försök igen.\""],
+  intro: [
+    "Portalen sköljer ut dig som en våg – och du landar i varm sand.",
+    "Det doftar salt och tång. Solen glittrar i vågorna och måsarna skriker.",
+    "Längst ut på udden står en fyr. Den lyser inte."
+  ],
+  farger: { g: "#7fb34f", G: "#3d6e36", l: "#c3e46e", t: "#dcc08a", T: "#f4e2b0" },
+  morker: 0, morkerTand: 0.4, morkerFarg: "20,20,60", // när fyren är tänd faller en stjärnklar natt
+  blekTill: "fyrTand", blekStyrka: 0.15, // bommarnas färger måste synas
+  flugFlagga: "fyrTand",
+  musik: "sol",
+
+  rum: {
+    strandkanten: {
+      namn: "Strandkanten",
+      plats: [1, 1],
+      karta: [
+        "YYYYYYY::YYYYYYY",
+        "Y.::..SS::..,..Y",
+        "Y.::..SS::.....Y",
+        "Y......::...h..Y",
+        "Y,.....::..hhh.Y",
+        ":::::::::::::::G",
+        "Y...h..::....,.Y",
+        "Y..hhs.::......Y",
+        "Y......::...b..Y",
+        "Y,..SS.::......Y",
+        "YYYYYYY::YYYYYYY"
+      ],
+      grind: "bommarUppe",
+      skyltar: { "5,7": ["STRANDKANTEN", "Norrut: Fyrudden. Västerut: Klippstigen.\nÖsterut: Krabbviken. Söderut: Fiskeläget."] },
+      saker: [
+        { typ: "portal", x: 2, y: 1, vaken: true, till: { varld: "frostfjallet", rum: "klocktoppen", x: 11, y: 2.4, riktning: "ner" } },
+        { typ: "blomma", x: 12, y: 8, gomd: true, flagga: "blomma_strand" },
+        { typ: "krabba", x: 10, y: 9 },
+        { typ: "npc", namn: "Måsen Stig", figur: "hager", byt: { L: "w", e: "L", Y: "o", y: "o" }, x: 10, y: 2, prat: [
+          { om: "fyrTand", rader: ["Kliii! Fyren lyser! Nu hittar alla båtar hem, och jag hittar fiskmåsarna."] },
+          { om: "bommarUppe", rader: ["Kliii! Bommen till Krabbviken är uppe. Kung Klo väntar därborta. Han är stor, men inte så smart."] },
+          { rader: [
+            "Kliii! Jag heter Stig. Jag är mås. Det är det bästa man kan vara.",
+            "Bommen österut går till Krabbviken. Den öppnas av en spak längst in på Klippstigen, västerut.",
+            "Men vägen dit är full av röda och blå bommar. När en går ner går en annan upp. Kliii, vad krångligt!"
+          ] }
+        ] }
+      ]
+    },
+
+    klippstigen: {
+      namn: "Klippstigen",
+      plats: [0, 1],
+      vaxelKlar: "bommarUppe",
+      karta: [
+        "~~~~~~~~~~~~~~~~",
+        "~~~~~~~~~~~~~~~~",
+        "~~~~~~~~~~~~~~~~",
+        "################",
+        "#########.###.##",
+        "#.SASSSBSSSASSS:",
+        "#####.##########",
+        "SSYSSYSSSYSSYSSY",
+        "SSSSSSSSSSSSSSSY",
+        "~~~~~~~~~~~~~~~~",
+        "~~~~~~~~~~~~~~~~"
+      ],
+      saker: [
+        { typ: "spak", x: 13, y: 4 },
+        { typ: "spak", x: 9, y: 4 },
+        { typ: "spak", x: 5, y: 6 },
+        { typ: "spak", x: 1, y: 5, flagga: "bommarUppe",
+          text: ["Du drar i den stora spaken. Alla bommar sjunker ner i sanden...", "...och långt borta hörs en tung bom gå upp. Vägen till Krabbviken är öppen!"] }
+      ]
+    },
+
+    krabbviken: {
+      namn: "Krabbviken",
+      plats: [2, 1],
+      karta: [
+        "YYYYYYYYYYYYYYYY",
+        "Y#....SSSS...~~~",
+        "Y.....SSSS...~~~",
+        "Y..#..SSSS..~~~~",
+        "Y.....SSSS..~~~~",
+        ":.....SSSS..~~~~",
+        "Y.....SSSS..~~~~",
+        "Y..#..SSSS...~~~",
+        "Y.....SSSS...~~~",
+        "Y#....SSSS....~~",
+        "YYYYYYYYYYYYYYYY"
+      ],
+      saker: [
+        { typ: "troll", figur: "krabba_stor", namn: "Kung Klo", x: 7, y: 4, hp: 3, flagga: "kloBesegrad", inte: "kloBesegrad",
+          halsning: [
+            "KLICK KLACK! Vem vågar kliva in i MIN vik?",
+            "Den glänsande stenen? Den är min nu! Den värmer så skönt i mitt skal.",
+            "Försvinn, landkrabba! ...Nähä? Då ska du få känna på mina klor!"
+          ],
+          slut: [
+            "Kung Klo snurrar runt, tappar Solstenen och lägger sig på rygg med benen i luften.",
+            "\"Klick... okej, okej. Ta den. Det var faktiskt lite för varmt i skalet ändå.\"",
+            "Krabbkungen kravlar sidledes ner i vattnet och försvinner med en liten plask."
+          ] },
+        { typ: "sak", sak: "solsten", x: 7.5, y: 5, om: "kloBesegrad", inte: "tagitSolsten", flagga: "tagitSolsten",
+          text: ["Du fick Solstenen!", "Den glöder som en liten sol. Den hör hemma i fyren på udden, norr om Strandkanten."] },
+        { typ: "blomma", x: 2, y: 9, flagga: "blomma_krabbviken" },
+        { typ: "npc", namn: "Sköldpaddan Tor", figur: "groda", byt: { g: "o", l: "y", w: "L" }, x: 1, y: 2, prat: [
+          { om: "kloBesegrad", rader: ["Bra jobbat. Kung Klo är inte elak, bara lite för förtjust i glittriga saker."] },
+          { rader: [
+            "Hej. Jag... är... nej förlåt, det var snigeln jag tänkte på. Jag heter Tor och jag är sköldpadda.",
+            "Kung Klo är stark, men han ser inte vart han springer.",
+            "Om han rusar in i en klippa eller i vattnet blir han yr. Det är då du ska knacka till honom."
+          ] }
+        ] }
+      ]
+    },
+
+    fiskelaget: {
+      namn: "Fiskeläget",
+      plats: [1, 2],
+      karta: [
+        "YYYYYYY::YYYYYYY",
+        "Y.RRR..::..RRR.Y",
+        "Y.HdH..::..HdH.Y",
+        "Y......::......Y",
+        "Y..hh..::....b.Y",
+        "Y......::......Y",
+        "SSSSSSS::SSSSSSS",
+        "SSSSSSSSSSSSSSSS",
+        "~~~~vvvSSvvv~~~~",
+        "~~~~~~vvvv~~~~~~",
+        "~~~~~~~~~~~~~~~~"
+      ],
+      dorrText: ["Det luktar nyrökt fisk härinne. Dörren är stängd."],
+      saker: [
+        { typ: "sak", sak: "hjarta", x: 13, y: 4, gomd: true, inte: "hjartaFiske", flagga: "hjartaFiske",
+          text: ["Under busken låg en hjärtbehållare!", "Du orkar lite mer nu."] },
+        { typ: "blomma", x: 7, y: 9, flagga: "blomma_fiske" },
+        { typ: "krabba", x: 3, y: 7 },
+        { typ: "krabba", x: 12, y: 7 },
+        { typ: "npc", namn: "Moster Tång", figur: "gumma", byt: { p: "g", P: "l" }, x: 5, y: 5, prat: [
+          { om: "fyrTand", rader: [
+            "Fyren lyser! Båtarna kommer hem med fulla nät ikväll.",
+            "Du är en riktig hjälte, du. Kom tillbaka när du vill – det finns alltid fiskbullar."
+          ] },
+          { rader: [
+            "Välkommen till Fiskeläget, lilla vän! Jag är Moster Tång.",
+            "Fyren på udden har slocknat. Kung Klo, den stora krabban, knyckte Solstenen ur fyrlampan.",
+            "Utan fyren hittar inte båtarna hem i skymningen. Våra fiskare ligger kvar ute på havet och väntar.",
+            "Om du kunde få tillbaka Solstenen och lägga den i fyrlampan... Fyrudden ligger norr om Strandkanten."
+          ] }
+        ] },
+        { typ: "npc", namn: "Lilla Våg", figur: "fiskare", byt: { y: "c", w: "P" }, x: 10, y: 5, prat: [
+          { om: "fyrTand", rader: ["Pappa kommer hem ikväll! Han har lovat att visa mig hur man knyter en riktig sjömansknut."] },
+          { rader: ["Min pappa är fiskare. Han är ute på havet och kan inte hitta hem utan fyren.", "Jag har vadat ut i det grunda vattnet och tittat efter honom. Där ute glittrar det ibland..."] }
+        ] }
+      ]
+    },
+
+    fyrudden: {
+      namn: "Fyrudden",
+      plats: [1, 0],
+      karta: [
+        "~~~~~~~~~~~~~~~~",
+        "~~~##......##~~~",
+        "~~#..........#~~",
+        "~~#..I....I..#~~",
+        "~~#..........#~~",
+        "~~~#...::...#~~~",
+        "~~~#...::...#~~~",
+        "~~~~#..::..#~~~~",
+        "~~~~#..::..#~~~~",
+        "~~~~~#.::.#~~~~~",
+        "~~~~~~~::~~~~~~~"
+      ],
+      saker: [
+        { typ: "blomma", x: 12, y: 2, flagga: "blomma_fyrudden" },
+        { typ: "piedestal", x: 7.5, y: 2.4, kraver: "solsten", flagga: "fyrTand", sten: "solsten", glodFarg: "y", ljusFarg: "255,210,120",
+          fore: ["Fyrlampan. Glaset är putsat och blankt, men det är tomt där ljuset ska brinna.", "Här borde Solstenen ligga."],
+          efter: [
+            "Du lägger Solstenen i fyrlampan...",
+            "...och en varm stråle sveper ut över havet. Solen går ner, natten kommer – och långt ute svarar en mistlur, och en till, och en till.",
+            "Båtarna kommer hem! Nere i Fiskeläget tänds lyktorna en efter en.",
+            "Du har tänt fyren på Solkusten!",
+            "Mossmarken, Skymningsskogen, Frostfjället och Solkusten – alla fyra världarna lyser igen tack vare dig.",
+            "Tack för att du har spelat Mossmark! Leta gärna vidare efter stjärnblommor och gömda hjärtan."
+          ],
+          klar: ["Fyren lyser stadigt ut över havet. Långt borta guppar en liten båt på väg hem."],
+          slutBanner: "Slut – tack för att du spelade!" }
+      ]
+    }
+  }
+};

@@ -110,6 +110,7 @@ var Grafik = (function () {
     "..kbbbbb", "..ksbbbb", "..ksbbbb", "...kbbnn", "...kbbbb", "....kNNk", "....kNNk", "....kkk."
   ]);
   var BEN_2 = ["....kNNkkNNk....", "....kkk.kNNk....", "........kkk....."];
+  var BEN_3 = ["....kNNkkNNk....", "....kNNk.kkk....", ".....kkk........"];
   var SP_SIDA = [
     "......kkkk......", ".....kbbbbkk....", "....kbbbbbbbk...", "....kbbbnnnnk...",
     "....kbbsskssk...", "....kbbsssssk...", ".....kbossok....", "....koooooook...",
@@ -117,6 +118,7 @@ var Grafik = (function () {
     "....kbbbbbbk....", ".....kNNkNNk....", ".....kNNkNNk....", ".....kkk.kkk...."
   ];
   var SIDA_BEN_2 = [".....kNNNNk.....", "......kNNk......", "......kkkk......"];
+  var SIDA_BEN_3 = ["....kNNk.kNNk...", "....kkk...kkk...", "................"];
 
   var UGGLA = sym([
     "........", "...kk...", "...knk..", "...knnkk", "..knnnnn", "..knwwkn", "..knwkwn", "..knwwwn",
@@ -134,6 +136,14 @@ var Grafik = (function () {
     "........", "........", "........", "..kkk...", ".kwwwk..", ".kwkwkkk", ".kgggggg", "kggglggg",
     "kgggllll", "kgkkkkkk", "kgggglll", ".kgggggg", "kgkkgggg", "kgk.kggg", "kk...kkk", "........"
   ]);
+  var KRABBA = sym([
+    "........", "........", "........", ".kk.....", "krrk....", "krk.....", ".krk..kk", "..krkkwk",
+    "...krrrr", "..krrrrr", ".krRrrrr", "..kRRRRR", ".k.k.k.k", "k.k.k...", "........", "........"
+  ]);
+  var KRABBA_STOR = sym([
+    "........", "......ky", ".kk...ky", "krrk..kk", "krk....k", ".krk.kkr", "..krkrkw", "...krrrr",
+    "..krrrrr", ".krRrrrr", "krrRrrrr", ".kRRRRRR", "..kRRRRR", ".k.k.k.k", "k.k.k...", "........"
+  ]);
   var SKUGGA = sym([
     "......kk", "....kkvv", "...kvvvv", "..kvvvvv", "..kvvvvv", ".kvvvyyv", ".kvvvyvv", "kvvvvvvv",
     "kvvpvvvv", "kvvvvvvp", ".kvvvvvv", "kvvvvpvv", "kvvkvvvv", "kvk.kvvk", "kk...kvk", "......k."
@@ -146,6 +156,9 @@ var Grafik = (function () {
     sp_upp_2: med(SP_UPP, 13, BEN_2),
     sp_sida_1: SP_SIDA,
     sp_sida_2: med(SP_SIDA, 13, SIDA_BEN_2),
+    sp_ner_3: med(SP_NER, 13, BEN_3),
+    sp_upp_3: med(SP_UPP, 13, BEN_3),
+    sp_sida_3: med(SP_SIDA, 13, SIDA_BEN_3),
 
     gumma: sym([
       "......kk", ".....kLL", "....kLLL", "...kLLLL", "...kLLss", "...kssks", "...kssss", "....kssr",
@@ -186,10 +199,39 @@ var Grafik = (function () {
       ".kvvvprp", "kvvvvppp", "kvvkvkpp", "kvk.k.kk", "kk......", "........", "........", "........"
     ]),
     troll_1: TROLL,
-    troll_2: med(TROLL, 14, sym(["..kMMk..", "..kkkk.."])),
+    troll_2: med(TROLL, 14, ["..kMMk....kMMk..", "..kkkk....kkkk.."]),
+    troll_3: med(TROLL, 14, ["....kMMkkMMk....", "....kkkkkkkk...."]),
+    troll_arg: med(TROLL, 4, sym([".kGmmkkm"])),
     troll_yr: med(TROLL, 4, sym([".kGmmwkm"])),
     skugga_1: SKUGGA,
     skugga_2: med(SKUGGA, 12, sym(["kvvvkvvv", ".kvk.kvk", "..k...k."])),
+    skugga_3: med(SKUGGA, 12, sym(["kvvvvkvv", "kvk.kvvk", ".k...kk."])),
+    krabba_1: KRABBA,
+    krabba_2: med(KRABBA, 3, sym(["kk......", "krk.....", "krrk....", ".krk..kk"])),
+    krabba_stor_1: KRABBA_STOR,
+    krabba_stor_2: med(KRABBA_STOR, 13, sym(["k.k.k.k.", ".k.k.k.."])),
+    krabba_stor_yr: med(KRABBA_STOR, 6, sym(["..krkrkk"])),
+    krabba_stor_arg: med(KRABBA_STOR, 2, sym(["krr...ky", "krrk..kk"])),
+    spak: [
+      "................", "................", "...kk...........", "...kyk..........",
+      "....kyk.........", ".....kyk........", "......kyk.......", ".......knk......",
+      "........knk.....", ".....kkkkkkk....", "....kEEEEEEEk...", "....keeeeeeek...",
+      "....keeLeeeek...", "....keeeeeeek...", "....kkkkkkkkk...", "................"
+    ],
+    brod: [
+      "................", "................", "................", "................",
+      "......kkkk......", "....kkoyyokk....", "...koyoyyoyok...", "..koyyoyyoyyok..",
+      "..kooooooooook..", "..kooooooooook..", "...knnnnnnnnk...", "....kkkkkkkk....",
+      "................", "................", "................", "................"
+    ],
+    solros: sym([
+      "........", "......kk", "...kk.ky", "..kyykyy", "..kyoyyy", "...kyyNN", "..kyyNnN", ".kyyyNNn",
+      "..kyyNnN", "...kyyNN", "..kyoyyy", "...kk.kG", "......kG", "...kk.kG", "..kGGkkG", "...kkkkk"
+    ]),
+    solsten: sym([
+      "........", "........", ".......k", "......ky", ".....kyw", "....kyyy", "...koyyw", "...koyyy",
+      "...kooyy", "....koyy", ".....koy", "......ko", ".......k", "........", "........", "........"
+    ]),
 
     sten: sym([
       "........", "........", "....kkkk", "...kLLLL", "..kLLeee", "..kLeeee", "..kLeeee", "..keeeee",
@@ -299,6 +341,9 @@ var Grafik = (function () {
     ikon_spo: ["......N", ".....N.", "....N..", "...N...", "..n....", ".n.....", "Y......"],
     ikon_klapp: ["..kk..", ".kLLk.", "..ek..", "..ek..", ".kYYk.", ".kyyk.", "..kk.."],
     ikon_blomma: [".P.P.", "PPyPP", ".PPP.", "..G..", ".GG.."],
+    ikon_brod: [".kkkk.", "koyyok", "kooook", ".knnk."],
+    ikon_solros: [".y.y.", "yyNyy", ".yyy.", "..G..", ".GG.."],
+    ikon_solsten: ["..k..", ".kyk.", "kywyk", ".kok.", "..k.."],
     stjarna: [".y.", "yyy", ".y."],
 
     // Siffror för poängen (3x5). Färgen byts med byt {w: ...}
@@ -489,6 +534,18 @@ var Grafik = (function () {
       p("C", x, y, 1, 1);
     }
   }
+  function bom(v, nere, fyll, mork, ljus) {
+    RITA_RUTA.S(v);
+    var kant = modern ? blanda(mork, "k", 0.45) : "k";
+    if (nere) {
+      p(kant, 2, 7, 12, 8); p(blanda(fyll, "T", 0.45), 3, 8, 10, 6); p(blanda(fyll, "T", 0.25), 3, 8, 10, 1);
+      return;
+    }
+    p("k", 2, 13, 12, 3);
+    p(kant, 2, 1, 12, 14); p(fyll, 3, 2, 10, 11); p(ljus, 3, 2, 10, 2); p(ljus, 3, 2, 2, 9);
+    p(mork, 3, 12, 10, 2); p(mork, 11, 4, 2, 8);
+    p("w", 4, 3, 2, 1);
+  }
   function lov() { return modern ? [blanda("G", "k", 0.35), "G", "g", "l", blanda("l", "y", 0.35)] : null; }
 
   var RITA_RUTA = {
@@ -552,6 +609,16 @@ var Grafik = (function () {
     },
     "m": function (v) { grasRuta(v); svampar(v); },
     "z": function (v) { grottGolv(v); svampar(v + 2); },
+    "Y": function (v) { // palm
+      grasRuta(v);
+      var stam = modern ? blanda("n", "t", 0.25) : "n";
+      for (var y = 7; y < 16; y++) { var x = 7 + Math.round(Math.sin((y - 7) / 3.5 + v) * 1); p(stam, x, y, 2, 1); if (y % 2) p("N", x + 1, y, 1, 1); }
+      if (modern) klumpM(8, 5, 7.8, 5, lov(), v + 41, 0.6);
+      else klump(8, 5, 7.6, 4.6, "G", "g", "l", "G");
+      p("N", 6, 7, 2, 2); p("n", 6, 7, 1, 1); p("N", 9, 7, 2, 2); p("n", 9, 7, 1, 1);
+    },
+    "A": function (v, f, nere) { bom(v, nere, "r", "R", "o"); }, // röd bom: uppe när växeln är av
+    "B": function (v, f, nere) { bom(v, nere, "b", "B", "c"); }, // blå bom: uppe när växeln är på
     "h": function (v) { // högt gräs – strånas toppar ritas av motorn så att de kan röra sig
       grasRuta(v);
       var r = slump(v + 71), mork = blanda("g", "G", 0.5), mitt = blanda("g", "G", 0.3);
