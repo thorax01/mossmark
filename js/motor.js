@@ -11,7 +11,7 @@
   var INSTNYCKEL = "mossmark-installningar";
 
   // Rutor man inte kan gå igenom. "G" (grind) och "L" (låst dörr) avgörs av flaggor.
-  var FAST = { "T": 1, "#": 1, "I": 1, "~": 1, "n": 1, "b": 1, "s": 1, "H": 1, "R": 1, "d": 1, "W": 1, "X": 1, "D": 1, "M": 1, "V": 1, "Y": 1, "q": 1, "K": 1, "Z": 1, "F": 1, "C": 1 };
+  var FAST = { "T": 1, "#": 1, "I": 1, "~": 1, "n": 1, "b": 1, "s": 1, "H": 1, "R": 1, "d": 1, "W": 1, "X": 1, "D": 1, "M": 1, "V": 1, "Y": 1, "q": 1, "K": 1, "Z": 1, "F": 1, "C": 1, "j": 1 };
 
   // Saker man kan få. figur = hur den ser ut när man håller upp den.
   var SAKER = {
@@ -41,10 +41,12 @@
     issten: { namn: "isstenar", figur: "issten" },
     bumerang: { namn: "en bumerang", figur: "bumerang_1" },
     djupnyckel: { namn: "Djupnyckeln", figur: "nyckel" },
-    guldkapp: { namn: "Guldkäppen", figur: "guldkapp" }
+    guldkapp: { namn: "Guldkäppen", figur: "guldkapp" },
+    fackla: { namn: "en fackla", figur: "handfackla" },
+    skatt: { namn: "en skatt", figur: "skatt" }
   };
   // Saker som kan läggas på B-knappen, i den ordning man bläddrar
-  var BSAKER = ["slangbella", "eldsten", "issten", "bumerang", "bomber"];
+  var BSAKER = ["slangbella", "fackla", "eldsten", "issten", "bumerang", "bomber"];
   var MAXHJ = 40;          // högst 20 hjärtan
   var MONSTER_PER_HJ = 10; // var tionde besegrat monster ger ett hjärta till
   var KLANGFARG = { bla: "c", gron: "l", guld: "y" };
@@ -67,7 +69,7 @@
     flaggor: {}, saker: { nycklar: 0 }, hjartan: 6, max: 6,
     sp: null, skak: 0, byte: null, dialog: null, klangFoljd: [],
     ingang: null, sett: {}, tonaIn: 0, fest: null, foreMeny: null,
-    poang: 0, dodade: 0, texter: [], ringar: [], prassel: {}, besokt: {}, vaxel: false, skott: [], revansch: null, rekord: {},
+    poang: 0, dodade: 0, texter: [], ringar: [], prassel: {}, besokt: {}, vaxel: false, skott: [], revansch: null, rekord: {}, hskott: [], nyHemlis: null,
     bum: null, bomb: null, fskott: [], smallar: [], utmaning: null, rusning: null, bSak: null, ngPlus: 0
   };
 
@@ -216,13 +218,17 @@
     S.vaxel = false;
     S.skott = [];
     S.revansch = null;
-    S.bum = null; S.bomb = null; S.fskott = []; S.smallar = []; S.utmaning = null; S.rusning = null;
+    S.bum = null; S.bomb = null; S.fskott = []; S.smallar = []; S.utmaning = null; S.rusning = null; S.hskott = [];
     for (var hy = 0; hy < RAD; hy++) for (var hx = 0; hx < KOL; hx++) {
       var hc = S.karta[hy][hx];
-      if ((hc === "q" || hc === "K") && har(hemlisFlagga(hx, hy))) S.karta[hy][hx] = "Q";
+      if ((hc === "q" || hc === "K" || hc === "j") && har(hemlisFlagga(hx, hy))) S.karta[hy][hx] = "Q";
       if (hc === "Z" && har(hemlisFlagga(hx, hy))) S.karta[hy][hx] = r.golv || S.varld.golv || ".";
     }
-    if (S.lage !== "titel") { S.besokt = S.besokt || {}; S.besokt[S.varldId + "|" + id] = 1; }
+    if (S.lage !== "titel") {
+      S.besokt = S.besokt || {};
+      if (!S.besokt[S.varldId + "|" + id] && (S.varld.hemligheter || []).some(function (h) { return h.rum === id; })) S.nyHemlis = id;
+      S.besokt[S.varldId + "|" + id] = 1;
+    }
     S.harVatten = r.karta.some(function (rad) { return /[~nvF]/.test(rad); });
     S.ljusRutor = [];
     S.vattenRutor = [];
@@ -437,6 +443,7 @@
     }
     if (p.glid) { glidPaIs(p); return; }
     if (p.slag > 0) { p.slag--; slagTraff(); return; }
+    if (p.facklaT > 0) { p.facklaT--; facklaLagor(); return; }
 
     if (handling()) {
       if (!forsokInteragera() && S.saker.kapp) borjaSlag();
@@ -713,6 +720,7 @@
   function fa(sak, text) {
     var visa = sak;
     if (sak === "nyckel") S.saker.nycklar = (S.saker.nycklar || 0) + 1;
+    else if (sak === "skatt") { poang(500); }
     else if (sak === "hjarta") {
       if (S.max < MAXHJ) S.max += 2; else poang(200);
       S.hjartan = S.max;
@@ -886,6 +894,10 @@
       for (var tx = x0; tx <= x1; tx++) {
         if (tx < 0 || ty < 0 || tx >= KOL || ty >= RAD) continue;
         var vad = S.karta[ty][tx];
+        if (vad === "j") {
+          if (!S.sett.taggTips) { S.sett.taggTips = true; efter(5, function () { visaDialog(["Taggarna är för sega för käppen.", "Kanske brinner de?"]); }); }
+          Ljud.klonk(); continue;
+        }
         if (vad === "q") { Ljud.buske(); poff(tx * RUTA + 8, ty * RUTA + 8, ["g", "l", "G"], 10); oppnaHemlis(tx, ty); continue; }
         if (vad !== "b" && vad !== "h") continue;
         var hemlis = gomdVid(tx, ty);
@@ -955,6 +967,11 @@
     if (S.saker.mantel) halvor = Math.max(1, Math.ceil(halvor / 2));
     S.hjartan -= halvor;
     p.osarbar = 70;
+    // Ont om hjärtan mitt i en bosstrid? Hjälparen kommer tillbaka en gång.
+    if (S.hjartan > 0 && S.hjartan <= S.max / 3) {
+      var bossen = S.ent.find(function (e) { return e.def.hjalpare && synlig(e) && !e.def.revansch && e.hjalpGanger === 1; });
+      if (bossen) planeraHjalp(bossen);
+    }
     vibrera(halvor > 1 ? 120 : 70);
     p.slag = 0;
     Ljud.skada();
@@ -1020,7 +1037,7 @@
           var forsta = !S.sett[S.rumId];
           S.sett[S.rumId] = true;
           halsa(e, forsta ? e.def.halsning : ["GRRUMF! Du igen!"], e.def.namn || "Trollet", function () {
-            e.tillstand = "gar"; e.t = 0; Ljud.musik("troll");
+            e.tillstand = "gar"; e.t = 0; Ljud.musik("troll"); planeraHjalp(e);
             if (S.revansch && S.revansch.start == null) S.revansch.start = S.tid;
           });
         }
@@ -1163,16 +1180,7 @@
           return false;
         }
         // Eldstenar bränner buskar och gräs
-        if (q.typ === "eld" && (ch === "b" || ch === "h" || ch === "q")) {
-          if (ch === "q") { oppnaHemlis(tx, ty); return false; }
-          var hem = gomdVid(tx, ty);
-          S.karta[ty][tx] = ".";
-          S.kartVer++;
-          Ljud.tand();
-          poff(tx * RUTA + 8, ty * RUTA + 8, ["o", "y", "r"], 12);
-          if (hem) Ljud.hemlis();
-          return false;
-        }
+        if (q.typ === "eld" && BRANNBAR[ch]) { brannaRuta(tx, ty); return false; }
         if (arFast(ch) && !SKOTT_GENOM[ch]) { poff(q.x, q.y, ["e", "L"], 4); Ljud.klonk(); return false; }
       }
       return --q.liv > 0;
@@ -1248,7 +1256,7 @@
           var forsta = !S.sett[S.rumId];
           S.sett[S.rumId] = true;
           halsa(e, forsta ? d.halsning : ["KRIIIEH! Tillbaka i mitt näste?"], d.namn || "Örnen", function () {
-            e.tillstand = "cirkla"; e.t = 0; Ljud.musik("natt");
+            e.tillstand = "cirkla"; e.t = 0; Ljud.musik("natt"); planeraHjalp(e);
             if (S.revansch && S.revansch.start == null) S.revansch.start = S.tid;
           });
         }
@@ -1367,6 +1375,154 @@
     ], null, function () { Ljud.musik(S.rum.musik || S.varld.musik || "lugn"); });
   }
 
+  // ---------- Facklan ----------
+  // Bränner buskar, högt gräs och taggsnår framför dig, tänder lyktor och skrämmer små monster.
+  var BRANNBAR = { b: 1, h: 1, q: 1, j: 1 };
+  function brannaRuta(tx, ty) {
+    var ch = S.karta[ty][tx];
+    if (ch === "q") { oppnaHemlis(tx, ty); return; }
+    if (ch === "j" && arDorr(tx, ty)) { Ljud.tand(); oppnaHemlis(tx, ty); return; }
+    var hem = gomdVid(tx, ty);
+    S.karta[ty][tx] = ch === "j" ? (S.rum.golv || S.varld.golv || ".") : ".";
+    S.kartVer++;
+    Ljud.tand();
+    poff(tx * RUTA + 8, ty * RUTA + 8, ["o", "y", "r", "e"], 14);
+    poang(1);
+    if (hem) Ljud.hemlis();
+    else if (ch !== "j" && Math.random() < 0.08) poang(25, tx * RUTA + 8, ty * RUTA);
+  }
+  function arDorr(tx, ty) {
+    return (S.rum.dorrar || []).some(function (d) { return (Array.isArray(d.x) ? d.x.indexOf(tx) >= 0 : d.x === tx) && d.y === ty; });
+  }
+  function svingaFackla() {
+    var p = S.sp;
+    if (p.facklaT > 0) return;
+    p.facklaT = 18;
+    Ljud.tand();
+  }
+  function facklaLagor() {
+    var p = S.sp, pt = framfor(12);
+    if (S.tid % 2 === 0) poff(pt.x + Math.random() * 6 - 3, pt.y + Math.random() * 6 - 3, ["o", "y", "r"], 2);
+    if (p.facklaT !== 9) return;
+    var b = { x: pt.x - 7, y: pt.y - 7, w: 14, h: 14 };
+    for (var ty = Math.floor(b.y / RUTA); ty <= Math.floor((b.y + b.h) / RUTA); ty++) {
+      for (var tx = Math.floor(b.x / RUTA); tx <= Math.floor((b.x + b.w) / RUTA); tx++) {
+        if (tx < 0 || ty < 0 || tx >= KOL || ty >= RAD) continue;
+        if (BRANNBAR[S.karta[ty][tx]]) brannaRuta(tx, ty);
+      }
+    }
+    S.ent.forEach(function (e) {
+      if (!synlig(e) || !overlapp(b, traffRuta(e))) return;
+      if (e.typ === "fackla" && !e.tand) tandFackla(e);
+      else if (e.typ === "bagge" || e.typ === "fladdermus" || e.typ === "krabba") {
+        e.borta = true; poff(e.x + 8, e.y + 8, ["o", "y", "w"], 10); Ljud.traff(); monsterBesegrat(e, 10);
+      }
+    });
+  }
+
+  // ---------- Hemligheter ----------
+  // Varje värld listar sina hemliga rum i "hemligheter" med en ledtråd. Ett rum
+  // räknas som hittat när man har varit där. Nära en dold ingång glimmar det.
+  function allaHemligheter() {
+    var ut = [];
+    Object.keys(VARLDAR).forEach(function (vid) { (VARLDAR[vid].hemligheter || []).forEach(function (h) { ut.push({ varld: vid, rum: h.rum, namn: h.namn, ledtrad: h.ledtrad }); }); });
+    return ut;
+  }
+  function hemlisHittad2(h) { return !!(S.besokt && S.besokt[h.varld + "|" + h.rum]); }
+  function hemlisHittad() {
+    var alla = allaHemligheter(), n = alla.filter(hemlisHittad2).length;
+    poang(300, S.sp.x + 8, S.sp.y - 4);
+    Ljud.hemlis();
+    visaOmrade("Hemlighet hittad! " + n + " av " + alla.length, 2800);
+    if (n >= alla.length && !har("allaHemligheter")) {
+      satt("allaHemligheter");
+      efter(80, function () {
+        Ljud.seger();
+        visaDialog(["Du har hittat alla hemligheter i alla världar!", "Du är en riktig hemlighetsjägare."], null, function () {
+          fa("hjarta", ["Du fick en hjärtbehållare!", "Belöningen för den som letar överallt."]);
+        });
+      });
+    }
+  }
+  function glimmerHemlis() {
+    var pcx = S.sp.x + 8, pcy = S.sp.y + 10;
+    for (var ty = 0; ty < RAD; ty++) for (var tx = 0; tx < KOL; tx++) {
+      var ch = S.karta[ty][tx];
+      if (!(ch === "Z" || ((ch === "q" || ch === "K" || ch === "j") && arDorr(tx, ty)))) continue;
+      if (Math.hypot(tx * RUTA + 8 - pcx, ty * RUTA + 8 - pcy) > 60) continue;
+      S.partiklar.push({ x: tx * RUTA + 3 + Math.random() * 10, y: ty * RUTA + 4 + Math.random() * 8, vx: 0, vy: -0.25, liv: 40, farg: Math.random() < 0.5 ? "y" : "w" });
+    }
+  }
+
+  // ---------- Medhjälpare vid bossar ----------
+  // Bossen kan ha "hjalpare": { namn, figur, byt, kast }. En stund in i striden kommer
+  // hjälparen och kastar saker som gör bossen sårbar (aldrig i revansch eller rusning).
+  function planeraHjalp(boss) {
+    var h = boss.def.hjalpare;
+    if (!h || boss.def.revansch || (boss.hjalpGanger || 0) >= 2) return;
+    boss.hjalpGanger = (boss.hjalpGanger || 0) + 1;
+    efter(boss.hjalpGanger === 1 ? 300 : 40, function () { kommHjalp(boss); });
+  }
+  function kommHjalp(boss) {
+    if (boss.borta || !synlig(boss) || S.ent.some(function (e) { return e.typ === "hjalpare" && !e.borta; })) return;
+    var h = boss.def.hjalpare;
+    S.ent.push({ def: { typ: "hjalpare", namn: h.namn, figur: h.figur, byt: h.byt, kast: h.kast }, typ: "hjalpare",
+      x: S.sp.x < BRED / 2 ? BRED - 16 : 0, y: 6, t: 0, liv: 1500, boss: boss, fast: false, borta: false, gang: 0, vx: 0 });
+    visaOmrade(h.namn + " kommer till undsättning!", 2400);
+    Ljud.hemlis();
+  }
+  function uppdateraHjalpare(e) {
+    e.t++; e.liv--;
+    var b = e.boss, slut = e.liv <= 0 || b.borta || !synlig(b) || b.tillstand === "besegrad" || b.fas === "besegrad" || b.fas === "sten";
+    if (slut) {
+      e.borta = true;
+      poff(e.x + 8, e.y + 8, ["w", "y"], 10);
+      if (!b.borta && b.tillstand !== "besegrad" && b.fas !== "besegrad") visaOmrade(e.def.namn + ": \"Lycka till, nu klarar du resten!\"", 2400);
+      return;
+    }
+    var malX = klamp(S.sp.x, 8, BRED - 24), dx = klamp(malX - e.x, -1.1, 1.1);
+    e.x += dx; e.vx = dx;
+    e.y = 6 + Math.sin(e.t / 14) * 2;
+    if (e.t % 75 === 40) kastaHjalp(e);
+  }
+  function kastaHjalp(e) {
+    var mal = e.boss;
+    if (mal.typ === "slutboss") {
+      if (mal.fas !== "skold") return;
+      var slackta = lyktorRunt().filter(function (f) { return !f.tand; });
+      if (!slackta.length) return;
+      slackta.sort(function (a, b) { return Math.hypot(a.x - e.x, a.y - e.y) - Math.hypot(b.x - e.x, b.y - e.y); });
+      mal = slackta[0];
+    }
+    var r = traffRuta(mal), tx = r.x + r.w / 2, ty = r.y + r.h / 2, sx = e.x + 8, sy = e.y + 10, d = Math.hypot(tx - sx, ty - sy) || 1;
+    S.hskott.push({ x: sx, y: sy, vx: (tx - sx) / d * 2.6, vy: (ty - sy) / d * 2.6, mal: mal, typ: e.def.kast, liv: 180 });
+    Ljud.skott();
+  }
+  function uppdateraHjalpskott() {
+    S.hskott = S.hskott.filter(function (q) {
+      q.x += q.vx; q.y += q.vy;
+      if (!q.mal.borta && overlapp({ x: q.x - 3, y: q.y - 3, w: 6, h: 6 }, traffRuta(q.mal))) {
+        hjalpTraff(q.mal);
+        poff(q.x, q.y, HJALPFARG[q.typ] || ["w"], 8);
+        return false;
+      }
+      return --q.liv > 0 && q.x > -10 && q.y > -10 && q.x < BRED + 10 && q.y < SPELH + 10;
+    });
+  }
+  function hjalpTraff(m) {
+    switch (m.typ) {
+      case "troll":
+        if (m.tillstand === "gar" || m.tillstand === "laddar" || m.tillstand === "rusar") { m.tillstand = "yr"; m.t = 0; S.skak = 8; Ljud.krasch(); }
+        else Ljud.klonk();
+        break;
+      case "skugga": m.lyst = 220; Ljud.ding(); break;
+      case "orn": if (m.tillstand === "cirkla" || m.tillstand === "dyk") { m.tillstand = "landa"; m.t = 0; Ljud.krasch(); } break;
+      case "fackla": tandFackla(m); break;
+      default: Ljud.klonk();
+    }
+  }
+  var HJALPFARG = { fisk: ["c", "b"], svamp: ["C", "c"], snacka: ["P", "w"], snoboll: ["w", "C"], glodsten: ["y", "o"] };
+
   // ---------- B-knappen: välj redskap ----------
   function harB(sak) { return sak === "eldsten" || sak === "issten" ? !!(S.saker[sak] && S.saker.slangbella) : !!S.saker[sak]; }
   function bytB() {
@@ -1385,6 +1541,7 @@
       case "issten": skjut("is"); break;
       case "bumerang": kastaBumerang(); break;
       case "bomber": laggBomb(); break;
+      case "fackla": svingaFackla(); break;
     }
   }
   function bossFart(e) { return (e.def.fart || 1) * (1 + 0.15 * (S.ngPlus || 0)); }
@@ -1472,6 +1629,7 @@
           poff(tx * RUTA + 8, ty * RUTA + 8, ["e", "L", "E"], 14);
           poang(20, tx * RUTA + 8, ty * RUTA);
         } else if (ch === "K" || ch === "q") oppnaHemlis(tx, ty);
+        else if (ch === "j") brannaRuta(tx, ty);
         else if (ch === "b" || ch === "h") { S.karta[ty][tx] = "."; S.kartVer++; if (gomdVid(tx, ty)) Ljud.hemlis(); }
       }
     }
@@ -1505,6 +1663,7 @@
   }
 
   function uppdateraRedskap() {
+    uppdateraHjalpskott();
     uppdateraBumerang();
     uppdateraBomb();
     uppdateraFiendeskott();
@@ -1523,7 +1682,7 @@
     switch (e.fas) {
       case "halsar":
         e.alfa = Math.min(1, e.t / 40);
-        if (e.t === 40) visaDialog(d.halsning || ["..."], d.namn, function () { e.fas = "skold"; e.t = 0; Ljud.musik("natt"); });
+        if (e.t === 40) visaDialog(d.halsning || ["..."], d.namn, function () { e.fas = "skold"; e.t = 0; Ljud.musik("natt"); planeraHjalp(e); });
         break;
       case "skold": {
         e.y = d.y * RUTA + Math.sin(S.tid / 25) * 3;
@@ -1752,6 +1911,7 @@
   // blåsa ut lyktorna en efter en, så man får tända dem igen och lura dit den.
   function skuggaMitt(e) { var b = ruta(e); return [b.x + b.w / 2, b.y + b.h / 2]; }
   function iLjus(e) {
+    if (e.lyst > 0) return true; // träffad av en lysande svamp
     var m = skuggaMitt(e);
     return S.ent.some(function (f) {
       return f.typ === "fackla" && f.tand && synlig(f) && Math.hypot(f.x + 8 - m[0], f.y + 6 - m[1]) < 40;
@@ -1773,6 +1933,7 @@
   }
 
   function uppdateraSkugga(e) {
+    if (e.lyst > 0) e.lyst--;
     var p = S.sp, tb = ruta(e), pb = spRuta(p);
     var m = skuggaMitt(e), pcx = pb.x + pb.w / 2, pcy = pb.y + pb.h / 2;
     e.t++;
@@ -1784,7 +1945,7 @@
           var forsta = !S.sett[S.rumId];
           S.sett[S.rumId] = true;
           halsa(e, forsta ? e.def.halsning : ["Sssss... Tillbaka igen, lilla ljus?"], e.def.namn || "Skuggan", function () {
-            e.tillstand = "svavar"; e.t = 0; Ljud.musik("natt");
+            e.tillstand = "svavar"; e.t = 0; Ljud.musik("natt"); planeraHjalp(e);
             if (S.revansch && S.revansch.start == null) S.revansch.start = S.tid;
           });
         }
@@ -1952,6 +2113,7 @@
         case "skugga": uppdateraSkugga(e); break;
         case "orn": uppdateraOrn(e); break;
         case "slutboss": uppdateraSlutboss(e); break;
+        case "hjalpare": uppdateraHjalpare(e); break;
         case "mal": if (e.traffad && e.kvar > 0 && --e.kvar === 0) { e.traffad = false; Ljud.slack(); } break;
         case "sten":
           if (e.rorelse) {
@@ -1991,6 +2153,8 @@
     if (S.tonaIn > 0) S.tonaIn--;
     switch (S.lage) {
       case "spel":
+        if (S.nyHemlis) { S.nyHemlis = null; hemlisHittad(); }
+        if (S.tid % 20 === 0) glimmerHemlis();
         for (var i = S.timers.length - 1; i >= 0; i--) {
           if (--S.timers[i].t <= 0) { var f = S.timers[i].f; S.timers.splice(i, 1); f(); }
         }
@@ -2194,6 +2358,13 @@
         g.drawImage(F("mal", false, lyser ? { r: "g", w: "l" } : null), x, y);
         break;
       }
+      case "hjalpare": {
+        var hb = Math.sin(S.tid / 6) > 0 ? 0 : -1;
+        g.globalAlpha = Math.min(1, e.t / 20, e.liv / 20);
+        g.drawImage(F(d.figur, e.vx < 0, d.byt), x, y + hb);
+        g.globalAlpha = 1;
+        break;
+      }
       case "utmaning": case "rusning": {
         markSkugga(g, x, y, 13);
         var ledig = !S.utmaning && !S.revansch;
@@ -2385,7 +2556,7 @@
       if (!synlig(e)) return;
       var b = ruta(e);
       // Flygande saker ritas ovanpå det mesta
-      var djup = e.typ === "fladdermus" || e.typ === "skugga" || e.typ === "orn" || e.typ === "slutboss" ? e.y + 70 : b.y + b.h;
+      var djup = e.typ === "hjalpare" ? 999 : e.typ === "fladdermus" || e.typ === "skugga" || e.typ === "orn" || e.typ === "slutboss" ? e.y + 70 : b.y + b.h;
       lista.push({ y: djup, f: function () { ritaEntitet(g, e, ox, oy); } });
     });
     if (medSpelare && S.sp) lista.push({ y: S.sp.y + 15, f: function () { ritaSpelare(g, ox, oy); } });
@@ -2409,6 +2580,9 @@
     var L = [], t = S.tid;
     function lagg(x, y, r, farg, styrka, glod) { L.push({ x: x, y: y, r: r, farg: farg, styrka: styrka, glod: glod }); }
     if (S.sp && S.saker.lykta && morker > 0.05) lagg(S.sp.x + 8, S.sp.y + 9, 54 + Math.sin(t / 7) * 1.5, "255,180,100", 1, 0.4);
+    else if (S.sp && S.saker.fackla && morker > 0.05) lagg(S.sp.x + 8, S.sp.y + 9, 38 + Math.sin(t / 5) * 2, "255,150,70", 1, 0.35);
+    if (S.sp && S.sp.facklaT > 0) { var fp2 = framfor(12); lagg(fp2.x, fp2.y, 34, "255,160,60", 1, 0.5); }
+    S.hskott.forEach(function (q) { if (q.typ === "svamp" || q.typ === "glodsten") lagg(q.x, q.y, 18, q.typ === "svamp" ? "120,230,220" : "255,200,90", 0.8, 0.4); });
     S.ent.forEach(function (e) {
       if (!synlig(e)) return;
       var d = e.def;
@@ -2502,7 +2676,7 @@
     if (S.bSak) {
       var bx2 = Math.round(BRED / 2 - 30);
       ctx.fillStyle = Grafik.blanda("k", "w", 0.15); ctx.fillRect(bx2 - 1, 3, 11, 10);
-      ctx.drawImage(Grafik.figur({ slangbella: "ikon_slangbella", eldsten: "ikon_eldsten", issten: "ikon_issten", bumerang: "ikon_bumerang", bomber: "ikon_bomb" }[S.bSak]), bx2 + 1, 5);
+      ctx.drawImage(Grafik.figur({ slangbella: "ikon_slangbella", fackla: "ikon_fackla", eldsten: "ikon_eldsten", issten: "ikon_issten", bumerang: "ikon_bumerang", bomber: "ikon_bomb" }[S.bSak]), bx2 + 1, 5);
     }
     var x = BRED - 12;
     if (S.saker.kapp) { ctx.drawImage(Grafik.figur("ikon_kapp"), x, 4); x -= 11; }
@@ -2667,6 +2841,18 @@
       ctx.drawImage(Grafik.figur(Math.floor(S.tid / 4) % 2 ? "bumerang_2" : "bumerang_1"), R(S.bum.x + ox - 8), R(S.bum.y + oy - 8));
     }
     S.fskott.forEach(function (q) { ctx.drawImage(Grafik.figur("morkerkula"), R(q.x + ox - 2.5), R(q.y + oy - 2.5)); });
+    S.hskott.forEach(function (q) {
+      var hf = HJALPFARG[q.typ] || ["w", "L"];
+      ctx.fillStyle = Grafik.farg(hf[1]); ctx.fillRect(R(q.x + ox) - 1.5, R(q.y + oy) - 1.5, 3, 3);
+      ctx.fillStyle = Grafik.farg(hf[0]); ctx.fillRect(R(q.x + ox) - 1, R(q.y + oy) - 1.5, 1.5, 1.5);
+    });
+    if (S.sp && S.sp.facklaT > 0) {
+      var fp = framfor(12);
+      ctx.save(); ctx.globalCompositeOperation = "lighter";
+      ctx.fillStyle = "rgba(255,160,60,0.5)"; ctx.beginPath(); ctx.arc(fp.x + ox, fp.y + oy, 5 + Math.sin(S.tid) * 1, 0, 6.29); ctx.fill();
+      ctx.fillStyle = "rgba(255,240,170,0.7)"; ctx.beginPath(); ctx.arc(fp.x + ox, fp.y + oy, 2.5, 0, 6.29); ctx.fill();
+      ctx.restore();
+    }
     S.smallar.forEach(function (q) {
       var f = 1 - q.t / 24;
       ctx.save();
@@ -2987,6 +3173,7 @@
     { sak: "solsten", namn: "Solstenen", text: "Glöder som en liten sol. Den ska lysa i fyren på Solkusten." },
     { sak: "slangbella", namn: "Slangbella", text: "Skjut med B (X på tangentbordet). Träffar monster, måltavlor, spakar och sångstenar på avstånd – och spräcker sprickiga klippor." },
     { sak: "mantel", namn: "Ylvas mantel", text: "Sydd med en pärla från havet. Halverar skadan du tar." },
+    { sak: "fackla", namn: "Fackla", text: "Lägg den på B. Bränner buskar, högt gräs och taggsnår – där kan det gömma sig saker och hemliga ingångar." },
     { sak: "eldsten", namn: "Eldstenar", text: "Till slangbellan. Tänder lyktor på avstånd och bränner buskar." },
     { sak: "issten", namn: "Isstenar", text: "Till slangbellan. Fryser vatten till is och får lava att stelna. Fryser monster en stund." },
     { sak: "bumerang", namn: "Bumerang", text: "Flyger iväg och kommer tillbaka. Hämtar saker utom räckhåll och lamslår monster." },
@@ -3072,6 +3259,28 @@
     });
     if (!antal) { var tom = document.createElement("p"); tom.className = "hjalp"; tom.textContent = "Du bär inte på något än. Prata med Ylva i Gläntan!"; lista.appendChild(tom); }
     inne.appendChild(lista);
+
+    // Hemligheter med ledtrådar
+    var hem = allaHemligheter();
+    if (hem.length) {
+      var hh = document.createElement("h3");
+      hh.textContent = "Hemligheter " + hem.filter(hemlisHittad2).length + " av " + hem.length;
+      inne.appendChild(hh);
+      Object.keys(VARLDAR).forEach(function (vid) {
+        var lista2 = hem.filter(function (h) { return h.varld === vid; });
+        if (!lista2.length) return;
+        var p3 = document.createElement("p"); p3.className = "hjalp";
+        if (!harBesokt(vid)) { p3.textContent = "???: " + lista2.length + " hemligheter väntar i en värld du inte har besökt än."; inne.appendChild(p3); return; }
+        var b3 = document.createElement("b"); b3.textContent = VARLDAR[vid].namn; p3.appendChild(b3);
+        lista2.forEach(function (h) {
+          var rad3 = document.createElement("span");
+          rad3.style.display = "block";
+          rad3.textContent = hemlisHittad2(h) ? "✓ " + h.namn : "? " + h.ledtrad;
+          p3.appendChild(rad3);
+        });
+        inne.appendChild(p3);
+      });
+    }
 
     // Revanschrekord
     var rek = Object.keys(S.rekord || {});

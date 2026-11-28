@@ -30,6 +30,10 @@ VARLDAR.frostfjallet = {
   blekTill: "varTand",
   flugFlagga: "varTand",
   resa: { rum: "portalkronet", x: 2, y: 2.3 },
+  hemligheter: [
+    { rum: "ornnastet", namn: "Örnnästet", ledtrad: "En sprucken klippa i Isdammens nordöstra hörn – där har en stor örn sitt näste." },
+    { rum: "skafferiet", namn: "Isskafferiet", ledtrad: "I Frostskogens sydvästra hörn växer ett frostigt snår som bara eld biter på." }
+  ],
   musik: "frost",
 
   rum: {
@@ -109,9 +113,10 @@ VARLDAR.frostfjallet = {
         "T..iiiii#iiii..T",
         "T..iiiiiiiiii..T",
         "T..iiiiiiiiii_.T",
-        "T......#.....,.T",
+        "Tj.....#.....,.T",
         "TTTTTTTTTTTTTTTT"
       ],
+      dorrar: [{ x: 1, y: 9, till: { rum: "skafferiet", x: 7.5, y: 8.4, riktning: "upp" } }],
       grind: "frostGrind",
       platta: "frostGrind",
       plattaText: ["Stenen glider upp på plattan med ett klonk. Mellan träden i norr gnisslar en grind upp!"],
@@ -202,6 +207,7 @@ VARLDAR.frostfjallet = {
       dorrar: [{ x: [7, 8], y: 10, till: { rum: "isdammen", x: 14, y: 2.3, riktning: "ner" } }],
       saker: [
         { typ: "orn", namn: "Frostörnen", x: 7, y: 2, hp: 4, flagga: "ornBesegrad", inte: "ornBesegrad", pinnar: [[3, 2], [12, 2], [7, 6]],
+          hjalpare: { namn: "Pälle", figur: "uggla", byt: { n: "L", t: "w", T: "C", N: "e" }, kast: "snoboll" },
           halsning: [
             "KRIIIEH! En liten varelse i mitt näste!",
             "Jag är Frostörnen. Ingen käpp i världen når upp till mig!",
@@ -217,6 +223,33 @@ VARLDAR.frostfjallet = {
         { typ: "ekosten", x: 2, y: 8, om: "ornBesegrad",
           boss: { typ: "orn", namn: "Frostörnen", x: 7, y: 2, hp: 6, fart: 1.3, revansch: "orn", pinnar: [[3, 2], [12, 2], [7, 6]],
             halsning: ["KRIIIEH! Du väckte mig igen!", "Nu flyger jag snabbare än vinden!"] } }
+      ]
+    },
+
+    skafferiet: {
+      namn: "Isskafferiet",
+      inne: true,
+      morker: 0.15,
+      karta: [
+        "################",
+        "#..............#",
+        "#.iiiiiiiiiiii.#",
+        "#.iiiiii#iiiii.#",
+        "#.iiiiiiiiiiii.#",
+        "#.i#iiiiiiii#i.#",
+        "#.iiiiiiiiiiii.#",
+        "#.iiiiiiiiiiii.#",
+        "#..............#",
+        "#..............#",
+        "#######QQ#######"
+      ],
+      dorrar: [{ x: [7, 8], y: 10, till: { rum: "frostskogen", x: 1, y: 7.9, riktning: "upp" } }],
+      saker: [
+        { typ: "kista", x: 7, y: 4, flagga: "kistaSkafferi", innehall: "skatt",
+          text: ["Du hittade en skatt!", "Frosses hemliga förråd av frusna guldbär. +500 poäng!"] },
+        { typ: "npc", namn: "Isharen Hopp", figur: "igelkott", byt: { N: "w", n: "L", s: "P" }, x: 13, y: 9, prat: [
+          { rader: ["Wiii! Isen här är perfekt för att åka kana.", "Har du varit på Solkusten? I Strandkantens sydöstra hörn, vid palmerna, växer taggiga snår..."] }
+        ] }
       ]
     },
 

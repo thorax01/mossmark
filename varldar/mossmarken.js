@@ -51,6 +51,12 @@ VARLDAR.mossmarken = {
   flugFlagga: "kristallTand",
   blekTill: "kristallTand", // i modern grafik är färgerna bleka tills ljuset är tillbaka
   resa: { rum: "templet", x: 7.5, y: 2.4 }, // dit snabbresor till Mossmarken går
+  // Hemliga rum med ledtrådar (visas på sakskärmen). Ett rum räknas när man har varit där.
+  hemligheter: [
+    { rum: "mossgrottan", namn: "Mossgrottan", ledtrad: "En av buskarna i Hagen låter ihålig när man knackar på den." },
+    { rum: "skalbaggsgropen", namn: "Skalbaggsgropen", ledtrad: "Ett stenblock i Bäckstrandens nordvästra hörn. Något som smäller behövs." },
+    { rum: "ravgrytet", namn: "Rävgrytet", ledtrad: "I Sånglundens nordöstra hörn växer ett taggsnår som ingen käpp biter på." }
+  ],
   musik: "lugn",
 
   rum: {
@@ -84,6 +90,11 @@ VARLDAR.mossmarken = {
             "Och templets dörr är låst. Nyckeln gömdes i lunden bortom Hagen för länge sedan, sägs det.",
             "Ta min gamla käpp. Den är bra att röja buskar med – och att knacka på saker som behöver knackas på."
           ], ger: "kapp", gerText: ["Du fick Ylvas käpp!", "Tryck A (eller mellanslag) för att svinga den."] },
+          { om: "trollBesegrat", inte: "facklaGiven", rader: [
+            "Du skrämde bort trollet! Då har du förtjänat den här.",
+            "Min gamla fackla. Med den kan du bränna bort buskar och taggsnår – de gömmer ofta saker.",
+            "Och det sägs att det finns hemliga rum i varje värld. Titta på dina saker (🎒), där kan du se ledtrådarna."
+          ], satt: "facklaGiven", ger: "fackla", gerText: ["Du fick Ylvas fackla!", "Lägg den på B (sakskärmen eller V). Den bränner buskar, gräs och taggsnår."] },
           { om: "brevLevererat", inte: "ylvaTack", rader: [
             "Du har träffat Vide?! Min syster lever!",
             "Och hon tänder lyktor i en by där det alltid är skymning... Det låter precis som henne.",
@@ -162,7 +173,7 @@ VARLDAR.mossmarken = {
       karta: [
         "TTTTTTTTTTTTTTTT",
         "T,,....TT....,,T",
-        "T..............T",
+        "T.............jT",
         "T...~~~...,....T",
         "T..~~~~~.......T",
         "T...~~~........T",
@@ -172,6 +183,7 @@ VARLDAR.mossmarken = {
         "TTT,...::...,TTT",
         "TTTTTTT..TTTTTTT"
       ],
+      dorrar: [{ x: 14, y: 2, till: { rum: "ravgrytet", x: 7.5, y: 8.4, riktning: "upp" } }],
       koder: [{ ordning: ["guld", "bla", "guld", "gron", "gron"], flagga: "guldkappKod",
         text: ["Stenarna sjunger en uråldrig melodi, långsam och vacker...", "Ur marken stiger ett gyllene sken som virvlar runt din käpp!"],
         ger: "guldkapp", gerText: ["Du fick Guldkäppen!", "Käppen slår nu dubbelt så hårt på bossar."] }],
@@ -326,6 +338,7 @@ VARLDAR.mossmarken = {
       ],
       saker: [
         { typ: "troll", namn: "Trollet", x: 7, y: 4, hp: 3, flagga: "trollBesegrat", inte: "trollBesegrat",
+          hjalpare: { namn: "Bo", figur: "fiskare", kast: "fisk" },
           halsning: [
             "GRRUMF! Vem trampar i MIN glänta?",
             "Den glittriga stenen är MIN nu! Den lyser så fint i min håla.",
@@ -342,6 +355,41 @@ VARLDAR.mossmarken = {
             halsning: ["GRRUMF! Du väckte mig! Och nu har jag skaffat HJÄLM!", "Din lilla käpp biter inte på den här gången!"] } },
         { typ: "sak", sak: "ljussten", x: 7.5, y: 5, om: "trollBesegrat", inte: "tagitLjussten", flagga: "tagitLjussten",
           text: ["Du fick Ljusstenen!", "Den är varm i handen och lyser svagt. Den hör hemma i templet i norr."] }
+      ]
+    },
+
+    ravgrytet: {
+      namn: "Rävgrytet",
+      inne: true,
+      golv: "u",
+      morker: 0.85,
+      musik: "grotta",
+      facklor: { flagga: "ravFacklor", text: ["Alla fyra facklorna brinner! Mitt i grytet glittrar en kista."] },
+      karta: [
+        "VVVVVVVVVVVVVVVV",
+        "VuuuuuuuuuuuuuuV",
+        "VuuVVVVuuVVVVuuV",
+        "VuuVuuuuuuuuVuuV",
+        "VuuVuuuuuuuuVuuV",
+        "VuuuuuuuuuuuuuuV",
+        "VuuVuuuuuuuuVuuV",
+        "VuuVuuuuuuuuVuuV",
+        "VuuVVVVuuVVVVuuV",
+        "VuuuuuuuuuuuuuuV",
+        "VVVVVVVQQVVVVVVV"
+      ],
+      dorrar: [{ x: [7, 8], y: 10, till: { rum: "lunden", x: 14, y: 3.2, riktning: "ner" } }],
+      saker: [
+        { typ: "fackla", x: 1, y: 1 },
+        { typ: "fackla", x: 14, y: 1 },
+        { typ: "fackla", x: 1, y: 9 },
+        { typ: "fackla", x: 14, y: 9 },
+        { typ: "kista", x: 7.5, y: 5, om: "ravFacklor", flagga: "kistaRav", innehall: "skatt",
+          text: ["Du hittade en skatt!", "Rävens gömda guldmynt glimmar i facklornas sken. +500 poäng!"] },
+        { typ: "npc", namn: "Räven Rask", figur: "igelkott", byt: { N: "o", n: "r", s: "w", S: "L" }, x: 5, y: 4, prat: [
+          { om: "ravFacklor", rader: ["Du hittade mitt gömställe! Ta guldet, jag har mer på andra ställen.", "Ett tips: i Lyktbyn, där lyktorna inte når, frodas ett taggsnår..."] },
+          { rader: ["Vem där? Ingen har hittat mitt gryt förut!", "Det är så mörkt här. Tänd mina fyra facklor i hörnen, så ska du få se något fint."] }
+        ] }
       ]
     },
 

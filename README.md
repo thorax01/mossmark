@@ -35,6 +35,12 @@ klipporna – och tänd kristallen i templet igen.
   världarna lyser): lava, kristaller och slutbossen **Mörkerhjärtat** med eftertexter.
 - Fler redskap på B-knappen (välj på sakskärmen eller med V/Y): **bomber**,
   **eldstenar**, **isstenar** och **bumerang**.
+- **Fackla** (från Ylva när trollet är besegrat): bränner buskar, gräs och
+  **taggsnår** som käppen inte biter på – där gömmer sig saker och ingångar.
+- **Hemliga rum** i alla världar, med **ledtrådar** på sakskärmen och ett svagt
+  glimmer nära dolda ingångar. Den som hittar alla får en belöning.
+- **Medhjälpare** vid bossarna: Bo, Tindra, måsen Stig, snöugglan Pälle och Mull
+  kommer en stund in i striden och kastar saker som gör bossen sårbar.
 - **Bossrusning** i Ekohallen, **utmaningsrum** (Skalbaggsgropen, Lyktjakten),
   **snabbresor** mellan portalerna, en **hemlig kod** som ger Guldkäppen och
   **Nytt spel+** när slutbossen är besegrad.

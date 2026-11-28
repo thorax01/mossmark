@@ -32,6 +32,11 @@ VARLDAR.solkusten = {
   blekTill: "fyrTand", blekStyrka: 0.15, // bommarnas färger måste synas
   flugFlagga: "fyrTand",
   resa: { rum: "strandkanten", x: 2, y: 2.3 },
+  hemligheter: [
+    { rum: "snackgrottan", namn: "Snäckgrottan", ledtrad: "En sprucken klippa i Krabbvikens nordvästra hörn. Havet viskar bakom den." },
+    { rum: "fyrgrottan", namn: "Fyrgrottan", ledtrad: "En grotta på en klippa ute i vattnet vid Fiskeläget. Hur tar man sig över vatten?" },
+    { rum: "smugglargrottan", namn: "Smugglargrottan", ledtrad: "I Strandkantens sydöstra hörn, vid palmerna, växer taggiga snår." }
+  ],
   musik: "sol",
 
   rum: {
@@ -48,10 +53,11 @@ VARLDAR.solkusten = {
         "Y...h..::....,.Y",
         "Y..hhs.::......Y",
         "Y......::...b..Y",
-        "Y,..SS.::......Y",
+        "Y,..SS.::.....jY",
         "YYYYYYY::YYYYYYY"
       ],
       grind: "bommarUppe",
+      dorrar: [{ x: 14, y: 9, till: { rum: "smugglargrottan", x: 3.5, y: 8.4, riktning: "upp" } }],
       skyltar: { "5,7": ["STRANDKANTEN", "Norrut: Fyrudden. Västerut: Klippstigen.\nÖsterut: Krabbviken. Söderut: Fiskeläget."] },
       saker: [
         { typ: "portal", x: 2, y: 1, vaken: true, till: { varld: "frostfjallet", rum: "klocktoppen", x: 11, y: 2.4, riktning: "ner" } },
@@ -117,6 +123,7 @@ VARLDAR.solkusten = {
           boss: { typ: "troll", figur: "krabba_stor", namn: "Kung Klo", x: 7, y: 4, hp: 5, fart: 1.3, skal: true, revansch: "klo",
             halsning: ["KLICK KLACK! Mitt skal är nypolerat och hårdare än sten!", "Den här gången klarar du dig inte!"] } },
         { typ: "troll", figur: "krabba_stor", namn: "Kung Klo", x: 7, y: 4, hp: 3, flagga: "kloBesegrad", inte: "kloBesegrad",
+          hjalpare: { namn: "Måsen Stig", figur: "hager", byt: { L: "w", e: "L", Y: "o", y: "o" }, kast: "snacka" },
           halsning: [
             "KLICK KLACK! Vem vågar kliva in i MIN vik?",
             "Den glänsande stenen? Den är min nu! Den värmer så skönt i mitt skal.",
@@ -172,6 +179,37 @@ VARLDAR.solkusten = {
             "Spaken där borta på ön sänker den röda bommen. Men ingen kan simma dit – vattnet är för djupt.",
             "Om man bara kunde nå den på avstånd..."
           ] }
+        ] }
+      ]
+    },
+
+    smugglargrottan: {
+      namn: "Smugglargrottan",
+      inne: true,
+      golv: "u",
+      morker: 0.5,
+      musik: "grotta",
+      karta: [
+        "VVVVVVVVVVVVVVVV",
+        "VuuuuuuAuuuBuuuV",
+        "VuuuuuuAuuuBuuuV",
+        "VuuuuuuAuuuBuuuV",
+        "VuuuuuuAuuuBuuuV",
+        "VuuuuuuAuuuBuuuV",
+        "VuuuuuuAuuuBuuuV",
+        "VuuuuuuAuuuBuuuV",
+        "VuuuuuuAuuuBuuuV",
+        "VuuuuuuAuuuBuuuV",
+        "VVVQQVVVVVVVVVVV"
+      ],
+      dorrar: [{ x: [3, 4], y: 10, till: { rum: "strandkanten", x: 14, y: 8.2, riktning: "ner" } }],
+      saker: [
+        { typ: "spak", x: 3, y: 3 },
+        { typ: "spak", x: 9, y: 5 },
+        { typ: "kista", x: 13, y: 5, flagga: "kistaSmugglare", innehall: "skatt",
+          text: ["Du hittade en skatt!", "Smugglarnas glömda guldkista. +500 poäng!"] },
+        { typ: "npc", namn: "Papegojan Polly", figur: "hager", byt: { L: "g", e: "G", Y: "r", y: "y" }, x: 1, y: 8, prat: [
+          { rader: ["Krraa! Röd bom, blå bom! Krraa!", "Krraa! Under jorden, i Lavasjöns sydöstra hörn, har ett förkolnat snår överlevt lavan! Krraa!"] }
         ] }
       ]
     },

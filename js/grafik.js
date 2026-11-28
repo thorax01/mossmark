@@ -432,6 +432,17 @@ var Grafik = (function () {
     ]),
     morkerkula: [".kkk.", "kvpvk", "kpwpk", "kvpvk", ".kkk."],
 
+    handfackla: [
+      "................", "........k.......", ".......kyk......", "......kyoyk.....",
+      "......kowok.....", "......koyok.....", ".......krk......", "......kNNNk.....",
+      ".......knk......", ".......knk......", ".......knk......", ".......knk......",
+      ".......knk......", ".......kNk......", "........k.......", "................"
+    ],
+    skatt: sym([
+      "........", "........", "........", "........", "........", ".....kkk", "...kkyyy", "..kyyYyy",
+      ".kyYyywy", ".kyyYyyy", "kyYyyYyy", "kyyyyyYy", "kYyYyyyy", ".kkkkkkk", "........", "........"
+    ]),
+
     // Små figurer för listen överst (8x8)
     hjarta: [".kk.kk.", "krrkrrk", "krrrrrk", ".krrrk.", "..krk..", "...k..."],
     hjarta_halv: [".kk.kk.", "krrkEEk", "krrrEEk", ".krrEk.", "..krk..", "...k..."],
@@ -453,6 +464,7 @@ var Grafik = (function () {
     ikon_bomb: ["....y.", "...kn.", ".kkkk.", "kEeeEk", "kEeLEk", "kEEEEk", ".kkkk."],
     ikon_eldsten: ["..y..", ".koy.", "kroyk", "kRrok", ".kkk."],
     ikon_issten: [".kk..", "kCwk.", "kcCCk", "kbcCk", ".kkk."],
+    ikon_fackla: ["..y..", ".yoy.", ".kok.", "..n..", "..n..", "..N.."],
     ikon_mantel: ["..kRk..", ".kRrRk.", ".kRrrRk", "kRrrrRk", "kkkkkkk"],
     ikon_solros: [".y.y.", "yyNyy", ".yyy.", "..G..", ".GG.."],
     ikon_solsten: ["..k..", ".kyk.", "kywyk", ".kok.", "..k.."],
@@ -822,6 +834,18 @@ var Grafik = (function () {
       if (v & 1) { p("r", 6, 6, 1, 1); p("r", 10, 11, 1, 1); }
     },
     "q": function (v) { RITA_RUTA.b(v); },
+    "j": function (v) { // taggsnår – bara eld biter på det
+      grasRuta(v);
+      var mork = modern ? blanda("N", "k", 0.4) : "N";
+      if (modern) klumpM(8, 9, 7.4, 6.6, [mork, "N", blanda("N", "G", 0.5), blanda("n", "G", 0.4), "n"], v + 111, 0.35);
+      else klump(8, 9, 7.4, 6.6, "k", "N", "n", null);
+      var r = slump(v + 113);
+      for (var i = 0; i < 9; i++) {
+        var x = 2 + ((r() * 12) | 0), y = 3 + ((r() * 11) | 0);
+        p(modern ? blanda("t", "w", 0.4) : "t", x, y, 1, 1); p(mork, x + 1, y + 1, 1, 1);
+      }
+      p("G", 4, 6, 2, 1); p("G", 10, 10, 2, 1);
+    },
     "Z": function (v) { // stenblock – kan sprängas med en bomb
       grasRuta(v);
       if (modern) klumpM(8, 8.5, 7.8, 7.2, [blanda("E", "k", 0.45), "E", "e", blanda("e", "L", 0.5), "L"], v + 61, 0.08);

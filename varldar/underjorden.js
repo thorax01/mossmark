@@ -21,6 +21,9 @@ VARLDAR.underjorden = {
   vakna: { rum: "trappsalen", x: 7.5, y: 3.6, riktning: "ner" },
   vaknaText: ["Du vaknar på det kalla stengolvet.", "Mull: \"Sakta i backarna, du. Här nere får man ta det lugnt.\""],
   resa: { rum: "trappsalen", x: 7.5, y: 3.6 },
+  hemligheter: [
+    { rum: "glodnastet", namn: "Glödnästet", ledtrad: "I Lavasjöns sydöstra hörn har ett förkolnat taggsnår överlevt lavan." }
+  ],
   intro: [
     "Trappan leder djupt, djupt ner i marken. Luften blir varm och det luktar svavel.",
     "Här nere glöder lava och kristaller. Och någonstans långt borta slår något – dunk... dunk... som ett enormt hjärta.",
@@ -151,17 +154,42 @@ VARLDAR.underjorden = {
         "VuFFFFuuuFFFFFuV",
         "VuFFFFFFFFFFFFuV",
         "VuuFFFFFFFFFFuuV",
-        "VzuuuuuuuuuuuuzV",
+        "VzuuuuuuuuuuuujV",
         "VVVVVVVVVVVVVVVV"
       ],
+      dorrar: [{ x: 14, y: 9, till: { rum: "glodnastet", x: 7.5, y: 8.4, riktning: "upp" } }],
       saker: [
         { typ: "kista", x: 7, y: 5, flagga: "kistaBumerang", innehall: "bumerang",
           text: ["Du hittade en bumerang!", "Lägg den på B. Den flyger över lava och kristaller, hämtar saker och kommer tillbaka."] },
         { typ: "blomma", x: 8, y: 6, flagga: "blomma_lava" },
-        { typ: "npc", namn: "Glödmasken Gnista", figur: "snigel", byt: { P: "o", p: "r", s: "y", S: "o" }, x: 13, y: 9, prat: [
+        { typ: "npc", namn: "Glödmasken Gnista", figur: "snigel", byt: { P: "o", p: "r", s: "y", S: "o" }, x: 11, y: 9, prat: [
           { om: "kistaBumerang", rader: ["Fsss! Du gick på lavan! Eller... på stelnad lava. Lika imponerande."] },
           { rader: ["Fsss... Jag är Gnista. Jag simmar i lavan, men du skulle nog bränna fötterna.", "Om lavan bara kunde stelna lite..."] }
         ] }
+      ]
+    },
+
+    glodnastet: {
+      namn: "Glödnästet",
+      inne: true,
+      morker: 0.7,
+      karta: [
+        "VVVVVVVVVVVVVVVV",
+        "VuuuuuuuuuuuuuuV",
+        "VuFFFFFFFFFFFFuV",
+        "VuFFFFFFFFFFFFuV",
+        "VuFFFFFuuFFFFFuV",
+        "VuFFFFFuuFFFFFuV",
+        "VuFFFFFFFFFFFFuV",
+        "VuFFFFFFFFFFFFuV",
+        "VuuuuuuuuuuuuuuV",
+        "VuzuuuuuuuuuuzuV",
+        "VVVVVVVQQVVVVVVV"
+      ],
+      dorrar: [{ x: [7, 8], y: 10, till: { rum: "lavasjon", x: 14, y: 7.9, riktning: "ner" } }],
+      saker: [
+        { typ: "kista", x: 7.5, y: 4.5, flagga: "kistaGlodnast", innehall: "skatt",
+          text: ["Du hittade en skatt!", "Glödande ädelstenar, varma som kol. +500 poäng!"] }
       ]
     },
 
@@ -224,6 +252,7 @@ VARLDAR.underjorden = {
         { typ: "fackla", x: 2, y: 8 },
         { typ: "fackla", x: 13, y: 8 },
         { typ: "slutboss", namn: "Mörkerhjärtat", x: 7, y: 4, hp: 6, flagga: "slutBesegrad", inte: "slutBesegrad",
+          hjalpare: { namn: "Mull", figur: "mullvad", kast: "glodsten" },
           halsning: [
             "DUNK... DUNK... Så du är den som har tänt alla ljusen.",
             "Kristallen. Månen. Våren. Fyren. Allt det jag åt upp, har du gett tillbaka.",

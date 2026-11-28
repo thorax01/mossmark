@@ -38,6 +38,10 @@ VARLDAR.skymningsskogen = {
   morker: 0.42, morkerTand: 0.12, morkerFarg: "12,10,40",
   flugFlagga: "manTand",
   resa: { rum: "portalglantan", x: 2, y: 2.3 },
+  hemligheter: [
+    { rum: "glodgrottan", namn: "Glödgrottan", ledtrad: "En sprucken klippa i Svampdungens nordvästra hörn. Den går inte att slå sönder med en käpp." },
+    { rum: "glimmerkallaren", namn: "Glimmerkällaren", ledtrad: "I Lyktbyns sydvästra hörn, där lyktorna inte når, frodas ett taggsnår." }
+  ],
   musik: "skymning",
 
   rum: {
@@ -104,10 +108,11 @@ VARLDAR.skymningsskogen = {
         "D..:.......s:..D",
         "D..::::::::::..D",
         "D.,..........bbD",
-        "D.....m......b,D",
+        "Dj....m......b,D",
         "DDDDDDDDDDDDDDDD"
       ],
       dorrText: ["Det lyser varmt i fönstret, men dörren är stängd."],
+      dorrar: [{ x: 1, y: 9, till: { rum: "glimmerkallaren", x: 7.5, y: 8.4, riktning: "upp" } }],
       skyltar: { "11,6": ["LYKTBYN", "Här lyser det alltid.\nTorka fötterna och var välkommen."] },
       saker: [
         { typ: "sak", sak: "hjarta", x: 14, y: 8, gomd: true, inte: "hjartaLyktbyn", flagga: "hjartaLyktbyn",
@@ -278,6 +283,38 @@ VARLDAR.skymningsskogen = {
       ]
     },
 
+    glimmerkallaren: {
+      namn: "Glimmerkällaren",
+      inne: true,
+      golv: "u",
+      morker: 0.9,
+      morkerFarg: "4,4,14",
+      musik: "grotta",
+      karta: [
+        "VVVVVVVVVVVVVVVV",
+        "VuuzuuuuuuuuzuuV",
+        "VuuuuuuuuuuuuuuV",
+        "VVVVVVVjVVVVVVVV",
+        "VuuuuuuuuuuuuuuV",
+        "VuzuuuuuuuuuuzuV",
+        "VuuuuuuuuuuuuuuV",
+        "VuuuuuuuuuuuuuuV",
+        "VuuuuuuuuuuuuuuV",
+        "VuuuuuuuuuuuuuuV",
+        "VVVVVVVQQVVVVVVV"
+      ],
+      dorrar: [{ x: [7, 8], y: 10, till: { rum: "lyktbyn", x: 2, y: 8.8, riktning: "ner" } }],
+      saker: [
+        { typ: "kista", x: 7.5, y: 1.4, flagga: "kistaGlimmer", innehall: "skatt",
+          text: ["Du hittade en skatt!", "En kista full av glimmersten. +500 poäng!"] },
+        { typ: "fladdermus", x: 4, y: 6 },
+        { typ: "fladdermus", x: 11, y: 7 },
+        { typ: "npc", namn: "Källarspindeln Vilma", figur: "bagge_1", byt: { p: "E", P: "e", E: "k" }, x: 12, y: 8, prat: [
+          { rader: ["Sss... ännu ett taggsnår blockerar vägen längre in.", "Och har du hört? På Frostfjället, i Frostskogens sydvästra hörn, växer ett frostigt snår..."] }
+        ] }
+      ]
+    },
+
     dimtrasket: {
       namn: "Dimträsket",
       plats: [2, 1],
@@ -362,6 +399,7 @@ VARLDAR.skymningsskogen = {
           klar: ["Månljuset strålar lugnt ut över skogen."],
           slutBanner: "En ny portal har vaknat!" },
         { typ: "skugga", namn: "Nattskuggan", x: 7, y: 3.5, hp: 3, flagga: "skuggaBesegrad", inte: "skuggaBesegrad",
+          hjalpare: { namn: "Tindra", figur: "igelkott", kast: "svamp" },
           halsning: [
             "Sssss... Ett litet ljussken. Hur... irriterande.",
             "Det var jag som slog sönder månen. Mörkret är så mycket skönare.",
