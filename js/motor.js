@@ -109,7 +109,7 @@
   function handling() { if (K.a) { K.a = false; return true; } return false; }
 
   document.addEventListener("keydown", function (e) {
-    if (e.target && e.target.tagName === "BUTTON" && (e.key === " " || e.key === "Enter") && (S.lage === "meny" || S.lage === "titel" || S.lage === "saker" || S.lage === "resa" || S.lage === "kemi" || S.lage === "matte")) return;
+    if (e.target && e.target.tagName === "BUTTON" && (e.key === " " || e.key === "Enter") && (S.lage === "meny" || S.lage === "titel" || S.lage === "saker" || S.lage === "resa" || S.lage === "kemi" || S.lage === "matte" || S.lage === "monster")) return;
     var r = TANGENT[e.key];
     if (r) {
       e.preventDefault();
@@ -134,6 +134,7 @@
     if (e.key === "Escape" && S.lage === "resa") { stangResa(); }
     if (e.key === "Escape" && S.lage === "kemi") { Kemi.stang(); }
     if (e.key === "Escape" && S.lage === "matte") { Matte.stang(); }
+    if (e.key === "Escape" && S.lage === "monster") { Monster.stang(); }
   });
   document.addEventListener("keyup", function (e) {
     var r = TANGENT[e.key];
@@ -680,7 +681,7 @@
       if (e.typ === "npc" || e.typ === "portal") { prata(e); return true; }
       if (e.typ === "kista" && !har(e.def.flagga)) { oppnaKista(e); return true; }
       if (e.typ === "piedestal") { piedestal(e); return true; }
-      if (e.typ === "tavla") { if (e.def.slag === "matte") oppnaMatte(); else oppnaKemi(); return true; }
+      if (e.typ === "tavla") { if (e.def.slag === "matte") oppnaMatte(); else if (e.def.slag === "monster") oppnaMonster(); else oppnaKemi(); return true; }
       if (e.typ === "brunn") { visaDialog(e.def.text || ["En stege leder ner i mörkret..."], null, function () { gaGenomDorr(e.def.till); }); return true; }
       if (e.typ === "spak") { vaxla(e); return true; }
       if ((e.typ === "utmaning" || e.typ === "rusning") && !S.utmaning && !S.revansch) {
@@ -1731,6 +1732,34 @@
     });
   }
 
+  // ---------- Mönsterkammaren (js/monster.js) ----------
+  function oppnaMonster() {
+    S.lage = "monster";
+    Monster.oppna({
+      poang: function (n) { poang(n); },
+      ljud: function (ok) { if (ok) Ljud.ding(); else Ljud.fel(); },
+      stang: function (r) {
+        S.lage = "spel";
+        K.a = false;
+        if (!r) return;
+        if (r.ratt > (S.flaggor.monsterBast || 0)) { S.flaggor.monsterBast = r.ratt; spara(); }
+        if (r.ratt >= 5 && !har("monsterKlar")) {
+          satt("monsterKlar");
+          poang(1000);
+          Ljud.seger();
+          visaDialog(["Flinga studsar av glädje: \"Wiii! Du ser mönster som en riktig iskristall!\"", "+1000 poäng!"], null, function () {
+            fa("hjarta", ["Du fick en hjärtbehållare av Flinga!", "Du orkar mer nu."]);
+          });
+        }
+        if (r.ratt === r.totalt && !har("monsterPerfekt")) {
+          satt("monsterPerfekt");
+          poang(1500);
+          visaOmrade("Alla rätt! +1500 poäng", 3500);
+        }
+      }
+    });
+  }
+
   function kemiResultat(r) {
     if (r.ratt > (S.flaggor.kemiBast || 0)) { S.flaggor.kemiBast = r.ratt; spara(); }
     if (r.ratt >= 6 && !har("kemiKlar")) {
@@ -2626,6 +2655,18 @@
       }
       case "brunn": markSkugga(g, x, y, 15); g.drawImage(F(d.figur || "brunn"), x, y); break;
       case "tavla": {
+        if (d.slag === "monster") {
+          // Isvägg med mönster av kristaller i ett rutnät 3 × 3
+          g.fillStyle = Grafik.blanda("c", "k", 0.5); g.fillRect(x - 8, y, 32, 18);
+          g.fillStyle = Grafik.blanda("C", "c", 0.5); g.fillRect(x - 7, y + 1, 30, 16);
+          var mf = ["r", "b", "l"];
+          for (var my = 0; my < 3; my++) for (var mx = 0; mx < 3; mx++) {
+            g.fillStyle = Grafik.blanda("w", "C", 0.4); g.fillRect(x - 3 + mx * 8, y + 2 + my * 5, 6, 4);
+            if (my === 2 && mx === 2) { g.fillStyle = Grafik.farg("E"); g.fillRect(x + 15, y + 13, 2, 2); continue; }
+            g.fillStyle = Grafik.farg(mf[(mx + my) % 3]); g.fillRect(x - 1 + mx * 8, y + 3 + my * 5, 2, 2);
+          }
+          break;
+        }
         if (d.slag === "matte") {
           // Griffeltavla med krita
           g.fillStyle = Grafik.blanda("N", "k", 0.3); g.fillRect(x - 8, y, 32, 18);
@@ -3281,11 +3322,11 @@
     if (bk && S.lage === "spel") { K.b = true; bk = false; }
     var fokusNer = r === "ner" && padForra.r !== "ner", fokusUpp = r === "upp" && padForra.r !== "upp";
     padForra.r = r;
-    if (S.lage === "titel" || S.lage === "meny" || S.lage === "saker" || S.lage === "resa" || S.lage === "kemi" || S.lage === "matte") {
+    if (S.lage === "titel" || S.lage === "meny" || S.lage === "saker" || S.lage === "resa" || S.lage === "kemi" || S.lage === "matte" || S.lage === "monster") {
       K.pad = null;
       if (fokusNer || fokusUpp) flyttaFokus(fokusNer ? 1 : -1);
       if (a && document.activeElement && document.activeElement.click) { Ljud.starta(); document.activeElement.click(); }
-      if (bk || start) { if (S.lage === "meny") stangMeny(); else if (S.lage === "saker") stangSaker(); else if (S.lage === "resa") stangResa(); else if (S.lage === "kemi") Kemi.stang(); else if (S.lage === "matte") Matte.stang(); }
+      if (bk || start) { if (S.lage === "meny") stangMeny(); else if (S.lage === "saker") stangSaker(); else if (S.lage === "resa") stangResa(); else if (S.lage === "kemi") Kemi.stang(); else if (S.lage === "matte") Matte.stang(); else if (S.lage === "monster") Monster.stang(); }
       if (sel && S.lage === "saker") stangSaker();
       return;
     }
@@ -3295,7 +3336,7 @@
     if (sel) vaxlaSaker();
   }
   function flyttaFokus(steg) {
-    var ruta = S.lage === "titel" ? titel : S.lage === "meny" ? meny : S.lage === "resa" ? resaRuta : S.lage === "kemi" ? document.getElementById("kemi") : S.lage === "matte" ? document.getElementById("matte") : sakSkarm;
+    var ruta = S.lage === "titel" ? titel : S.lage === "meny" ? meny : S.lage === "resa" ? resaRuta : S.lage === "kemi" ? document.getElementById("kemi") : S.lage === "matte" ? document.getElementById("matte") : S.lage === "monster" ? document.getElementById("monster") : sakSkarm;
     var knappar = Array.prototype.slice.call(ruta.querySelectorAll("button")).filter(function (k) { return k.offsetParent; });
     if (!knappar.length) return;
     var i = knappar.indexOf(document.activeElement);
@@ -3318,7 +3359,7 @@
     lasHandkontroll();
     var steg = 0;
     while (ackum >= 1000 / 60 && steg < 5) {
-      if (S.lage !== "titel" && S.lage !== "meny" && S.lage !== "saker" && S.lage !== "resa" && S.lage !== "kemi" && S.lage !== "matte") uppdatera();
+      if (S.lage !== "titel" && S.lage !== "meny" && S.lage !== "saker" && S.lage !== "resa" && S.lage !== "kemi" && S.lage !== "matte" && S.lage !== "monster") uppdatera();
       else S.tid++;
       ackum -= 1000 / 60;
       steg++;
@@ -3923,7 +3964,8 @@
         "Hjärtan: " + S.max / 2 + " av " + MAXHJ / 2,
         "Stjärnblommor: " + blommorHittade() + " av " + allaBlommor().length,
         "Alkemistens frågesport: " + (S.flaggor.kemiBast ? "bäst " + S.flaggor.kemiBast + " av 8" : "inte provad än"),
-        "Räknemästarens formler: " + (S.flaggor.matteBast ? "bäst " + S.flaggor.matteBast + " av 6" : "inte provade än")
+        "Räknemästarens formler: " + (S.flaggor.matteBast ? "bäst " + S.flaggor.matteBast + " av 6" : "inte provade än"),
+        "Mönsterkammaren: " + (S.flaggor.monsterBast ? "bäst " + S.flaggor.monsterBast + " av 6" : "inte provad än")
       ].forEach(function (t) { var p = document.createElement("p"); p.textContent = t; fs.appendChild(p); });
     }
     document.getElementById("valMusik").setAttribute("aria-pressed", inst.musik);

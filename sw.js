@@ -3,10 +3,10 @@
 // utan uppkoppling används den sparade kopian.
 // Framstegen sparas lokalt i webbläsaren (localStorage).
 
-var CACHE = "mossmark-v12";
+var CACHE = "mossmark-v13";
 var FILES = [
   "./", "index.html", "manifest.webmanifest", "icon-192.png", "icon-512.png",
-  "js/grafik.js", "js/effekter.js", "js/kemi.js", "js/matte.js", "js/ljud.js", "js/motor.js",
+  "js/grafik.js", "js/effekter.js", "js/kemi.js", "js/matte.js", "js/monster.js", "js/ljud.js", "js/motor.js",
   "varldar/mossmarken.js", "varldar/skymningsskogen.js", "varldar/frostfjallet.js", "varldar/solkusten.js", "varldar/underjorden.js", "varldar/djupgruvan.js", "varldar/slottet.js"
 ];
 

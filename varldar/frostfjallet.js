@@ -165,6 +165,7 @@ VARLDAR.frostfjallet = {
         "DDDDDDDDDDDDDDDD"
       ],
       dorrText: ["Frosses stuga. Det hörs en snarkning därinne... nej, det var visst Frosse själv, utanför."],
+      dorrar: [{ x: 3, y: 2, till: { rum: "monsterkammaren", x: 7.5, y: 8.4, riktning: "upp" } }],
       saker: [
         { typ: "npc", namn: "Frosse", figur: "troll_1", stor: true, anim: ["troll_1", "troll_3"], animFart: 45, byt: { G: "L", g: "w", l: "w", m: "w", M: "L", S: "C", y: "b" }, x: 9.5, y: 4.5, prat: [
           { om: "frosseTack", rader: ["Brödet var det godaste jag har ätit! Jag ska lära mig baka själv. Hur svårt kan det vara?"] },
@@ -256,6 +257,42 @@ VARLDAR.frostfjallet = {
           text: ["Du hittade en skatt!", "Frosses hemliga förråd av frusna guldbär. +500 poäng!"] },
         { typ: "npc", namn: "Isharen Hopp", figur: "igelkott", byt: { N: "w", n: "L", s: "P" }, x: 13, y: 9, prat: [
           { rader: ["Wiii! Isen här är perfekt för att åka kana.", "Har du varit på Solkusten? I Strandkantens sydöstra hörn, vid palmerna, växer taggiga snår..."] }
+        ] }
+      ]
+    },
+
+    monsterkammaren: {
+      namn: "Mönsterkammaren",
+      inne: true,
+      morker: 0.1,
+      musik: "tempel",
+      karta: [
+        "WWWWWWWWWWWWWWWW",
+        "WHHHHHHHHHHHHHHW",
+        "WPPPPPPPPPPPPPPW",
+        "WPPPPPPPPPPPPPPW",
+        "WPPXPPPPPPPPXPPW",
+        "WPPPPPaaaaPPPPPW",
+        "WPPPPPaaaaPPPPPW",
+        "WPPPPPaaaaPPPPPW",
+        "WPPXPPPPPPPPXPPW",
+        "WPPPPPPPPPPPPPPW",
+        "WWWWWWWOOWWWWWWW"
+      ],
+      dorrar: [{ x: [7, 8], y: 10, till: { rum: "frossesglanta", x: 3, y: 3.3, riktning: "ner" } }],
+      saker: [
+        { typ: "fackla", x: 4, y: 2, tand: true },
+        { typ: "fackla", x: 11, y: 2, tand: true },
+        { typ: "tavla", slag: "monster", x: 7.5, y: 2 },
+        { typ: "npc", namn: "Snöigelkotten Flinga", figur: "igelkott", byt: { N: "C", n: "w", s: "P" }, x: 4, y: 6, prat: [
+          { om: "monsterPerfekt", rader: ["Wiii! Alla rätt! Du ser mönster bättre än en iskristall."] },
+          { om: "monsterKlar", rader: ["Bra! Mönstren blir nya varje gång – klarar du alla sex rätt får du en extra belöning."] },
+          { rader: [
+            "Wiii, en gäst! Jag heter Flinga. Frosse låter mig bo här och lägga mönster av iskristaller.",
+            "På isväggen finns ett rutnät med 3 × 3 rutor. Figurerna följer regler genom raderna – form, antal, färg och fyllning.",
+            "Den sista rutan saknas. Kan du se vilken figur som ska vara där?",
+            "Fem rätt av sex ger en belöning! Och mönstren blir nya varje gång du spelar."
+          ] }
         ] }
       ]
     },
