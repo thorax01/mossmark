@@ -124,8 +124,9 @@ VARLDAR.skymningsskogen = {
         "DDDDDDDDDDDDDDDD"
       ],
       dorrText: ["Det lyser varmt i fönstret, men dörren är stängd."],
-      dorrar: [{ x: 1, y: 9, till: { rum: "glimmerkallaren", x: 7.5, y: 8.4, riktning: "upp" } }],
-      skyltar: { "11,6": ["LYKTBYN", "Här lyser det alltid.\nTorka fötterna och var välkommen."] },
+      dorrar: [{ x: 1, y: 9, till: { rum: "glimmerkallaren", x: 7.5, y: 8.4, riktning: "upp" } },
+               { x: 12, y: 2, till: { rum: "observatoriet", x: 7.5, y: 8.4, riktning: "upp" } }],
+      skyltar: { "11,6": ["LYKTBYN", "Här lyser det alltid.\nI huset till höger bor Räknemästaren – knacka på!"] },
       saker: [
         { typ: "sak", sak: "hjarta", x: 14, y: 8, gomd: true, inte: "hjartaLyktbyn", flagga: "hjartaLyktbyn",
           text: ["Bakom busken låg en hjärtbehållare!", "Du orkar lite mer nu."] },
@@ -323,6 +324,42 @@ VARLDAR.skymningsskogen = {
         { typ: "fladdermus", x: 11, y: 7 },
         { typ: "npc", namn: "Källarspindeln Vilma", figur: "bagge_1", byt: { p: "E", P: "e", E: "k" }, x: 12, y: 8, prat: [
           { rader: ["Sss... ännu ett taggsnår blockerar vägen längre in.", "Och har du hört? På Frostfjället, i Frostskogens sydvästra hörn, växer ett frostigt snår..."] }
+        ] }
+      ]
+    },
+
+    observatoriet: {
+      namn: "Räknemästarens observatorium",
+      inne: true,
+      morker: 0.2,
+      musik: "tempel",
+      karta: [
+        "WWWWWWWWWWWWWWWW",
+        "WHHHHHHHHHHHHHHW",
+        "WPPPPPPPPPPPPPPW",
+        "WPPPPPPPPPPPPPPW",
+        "WPPPPPPPPPPPPPPW",
+        "WPPPPPaaaaPPPPPW",
+        "WPPPPPaaaaPPPPPW",
+        "WPPPPPaaaaPPPPPW",
+        "WPPPPPPPPPPPPPPW",
+        "WPPPPPPPPPPPPPPW",
+        "WWWWWWWOOWWWWWWW"
+      ],
+      dorrar: [{ x: [7, 8], y: 10, till: { rum: "lyktbyn", x: 12, y: 3.3, riktning: "ner" } }],
+      saker: [
+        { typ: "fackla", x: 4, y: 2, tand: true },
+        { typ: "fackla", x: 11, y: 2, tand: true },
+        { typ: "tavla", slag: "matte", x: 7.5, y: 2 },
+        { typ: "npc", namn: "Räknemästaren Ugo", figur: "uggla", byt: { n: "E", t: "L", T: "w" }, x: 4, y: 5, prat: [
+          { om: "mattePerfekt", rader: ["Hoo! Alla rätt! Du skulle kunna räkna ut stjärnornas banor."] },
+          { om: "matteKlar", rader: ["Hoo, bra räknat! Klarar du alla sex rätt får du en extra belöning."] },
+          { rader: [
+            "Hoo... en besökare! Jag är Ugo, Räknemästaren. Härifrån räknar jag ut hur stjärnorna rör sig.",
+            "På griffeltavlan har jag skrivit mina favoritformler.",
+            "Gå fram till tavlan och tryck A. Jag förklarar varje formel, och du väljer rätt svar bland fyra.",
+            "Fem rätt av sex ger en belöning. Hoo!"
+          ] }
         ] }
       ]
     },

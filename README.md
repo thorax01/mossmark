@@ -47,6 +47,8 @@ klipporna – och tänd kristallen i templet igen.
   prinsessan Linnea – belöningen är rejäl, och skattkammaren står öppen efteråt.
 - **Alkemistens kammare** i slottet (trappan i Bibliotekets norra vägg): hela det
   periodiska systemet med frågesport – svara rätt genom att trycka på grundämnena.
+- **Räknemästarens observatorium** i Lyktbyn (huset till höger): matematiska formler som
+  förklaras kort, och sedan väljer man rätt svar bland fyra alternativ.
 - **Kartan** på sakskärmen visar hur mycket som är klart i varje värld (och i hela spelet),
   och hur många kistor, gåtor, blommor och bossar som är kvar i varje rum.
 - **Medhjälpare** vid bossarna: Bo, Tindra, måsen Stig, snöugglan Pälle och Mull
@@ -89,6 +91,7 @@ Med handkontroll: styrkors/spak = gå, A = handling, B = använd sak (stäng i m
 - `js/motor.js` – spelmotorn: rörelse, rum, dialoger, gåtor, strid, sparning
 - `js/grafik.js` – palett, teman, grafikstil, alla figurer och marktyper
 - `js/effekter.js` – ljus, mörker, glöd, färgton och vinjett ovanpå spelet
+- `js/matte.js` – Räknemästarens formler och frågor (lägg gärna till fler i `UPPGIFTER`)
 - `js/kemi.js` – det periodiska systemet och frågorna till alkemistens tavla (lägg gärna till fler frågor i `FRAGOR`)
 - `js/ljud.js` – musik (noterna står i `LATAR`) och ljudeffekter
 - `varldar/mossmarken.js` – den första världen: kartor, figurer, texter

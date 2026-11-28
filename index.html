@@ -241,6 +241,19 @@
   .k-lantanid { background: #c7e8a0; } .k-aktinid { background: #a9dcc0; } .k-metall { background: #bcd0e0; }
   .k-halvmetall { background: #b8e0e6; } .k-ickemetall { background: #d9c8f0; } .k-halogen { background: #f2bde0; }
   .k-adelgas { background: #a8c8f5; }
+
+  /* Räknemästarens tavla */
+  .kort.matteRuta { width: min(460px, 100%); }
+  .formelKort { background: #23382c; color: #eef3e6; border-radius: 10px; padding: 10px 12px; margin: 4px 0 10px; box-shadow: inset 0 0 0 3px #6b4a2a; }
+  .formelKort b { font-size: .85rem; letter-spacing: .04em; color: #f2d15f; }
+  .formelKort p { margin: 4px 0 0; font-size: .9rem; color: #cfdac8; }
+  .formel { font: 700 1.35rem/1.4 "Cambria Math", Georgia, serif; text-align: center; padding: 6px 0; }
+  .matteFraga { font-weight: 600; margin: 4px 0 8px; }
+  .matteSvar { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+  .matteSvar .stor { margin: 0; }
+  .matteAlt.ratt { background: #2e9e44; color: #fff; }
+  .matteAlt.fel { background: #d0342c; color: #fff; }
+  .matteAlt:disabled { opacity: 1; }
   .framsteg { background: var(--knapp); border-radius: 10px; padding: 8px 10px; margin: 10px 0 4px; font-size: .88rem; }
   .framsteg .stapel { height: 8px; border-radius: 4px; background: var(--linje); overflow: hidden; margin: 6px 0; }
   .framsteg .stapel span { display: block; height: 100%; background: var(--accent); }
@@ -375,6 +388,25 @@
   </div>
 </div>
 
+<div id="matte" class="tacke" hidden>
+  <div class="kort matteRuta">
+    <p id="matteRubrik" class="kemiFraga"></p>
+    <div id="matteKort" class="formelKort" hidden>
+      <b id="matteFormelNamn"></b>
+      <div id="matteFormel" class="formel"></div>
+      <p id="matteForklaring"></p>
+    </div>
+    <p id="matteFraga" class="matteFraga"></p>
+    <div id="matteSvar" class="matteSvar"></div>
+    <p id="matteInfo" class="kemiInfo"></p>
+    <div class="rad">
+      <button id="matteStart" class="val">Börja</button>
+      <button id="matteNasta" class="val" hidden>Nästa uppgift</button>
+      <button id="matteStang" class="val">Stäng</button>
+    </div>
+  </div>
+</div>
+
 <div id="resa" class="tacke" hidden>
   <div class="kort">
     <h3 id="resaRubrik">Vart vill du resa?</h3>
@@ -397,6 +429,7 @@
 <script src="js/grafik.js"></script>
 <script src="js/effekter.js"></script>
 <script src="js/kemi.js"></script>
+<script src="js/matte.js"></script>
 <script src="js/ljud.js"></script>
 <!-- Världar: lägg till nya världsfiler här (och i sw.js) -->
 <script src="varldar/mossmarken.js"></script>
