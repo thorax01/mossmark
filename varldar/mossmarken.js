@@ -29,6 +29,7 @@
 //   piedestal  kraver, flagga, fore, efter, klar
 //   portal     prat, och "till": {varld, rum, x, y} + "kraver" (flagga) för att resa vidare
 // Alla saker kan ha "om" och "inte" för att bara synas ibland.
+// Fler tecken och saker (lyktor, grottor, fladdermöss ...) beskrivs i skymningsskogen.js.
 
 window.VARLDAR = window.VARLDAR || {};
 
@@ -43,6 +44,7 @@ VARLDAR.mossmarken = {
     "Kanske vet gamla Ylva vad som har hänt. Hon brukar stå vid sin stuga."
   ],
   flugFlagga: "kristallTand",
+  blekTill: "kristallTand", // i modern grafik är färgerna bleka tills ljuset är tillbaka
   musik: "lugn",
 
   rum: {
@@ -75,7 +77,10 @@ VARLDAR.mossmarken = {
             "Och templets dörr är låst. Nyckeln gömdes i lunden bortom Hagen för länge sedan, sägs det.",
             "Ta min gamla käpp. Den är bra att röja buskar med – och att knacka på saker som behöver knackas på."
           ], ger: "kapp", gerText: ["Du fick Ylvas käpp!", "Tryck A (eller mellanslag) för att svinga den."] },
-          { om: "kristallTand", rader: ["Känner du? Luften glittrar igen.", "Tack, lilla vandrare. Det här kommer Mossmarken att minnas länge."] },
+          { om: "kristallTand", rader: [
+            "Känner du? Luften glittrar igen.", "Tack, lilla vandrare. Det här kommer Mossmarken att minnas länge.",
+            "Och den gamla portalen i templet surrar, säger de. Vem vet vart den leder? Ta med dig käppen."
+          ] },
           { om: "ljussten", rader: ["Är det... Ljusstenen? Skynda dig till templet i Stenringen, norrut!"] },
           { rader: [
             "Västerut ligger Hagen och bortom den lunden där ugglan Ruva bor. Österut rinner bäcken.",
@@ -196,17 +201,17 @@ VARLDAR.mossmarken = {
       ],
       dorrar: [{ x: [7, 8], y: 10, till: { rum: "stenringen", x: 7.5, y: 3.6, riktning: "ner" } }],
       saker: [
-        { typ: "portal", x: 7.5, y: 1, prat: [
-          { om: "kristallTand", rader: ["Portalen surrar svagt, som en katt som snart vaknar.", "En dag kommer den att bära dig vidare till nya platser."] },
-          { rader: ["En gammal stenport. Inuti är det mörkt och stilla.", "Den verkar sova."] }
-        ] },
+        // När kristallen är tänd tar portalen en till Skymningsskogen (varldar/skymningsskogen.js)
+        { typ: "portal", x: 7.5, y: 1, kraver: "kristallTand",
+          till: { varld: "skymningsskogen", rum: "portalglantan", x: 2, y: 2.3, riktning: "ner" },
+          prat: [{ rader: ["En gammal stenport. Inuti är det mörkt och stilla.", "Den verkar sova."] }] },
         { typ: "piedestal", x: 7.5, y: 4, kraver: "ljussten", flagga: "kristallTand",
           fore: ["En tom piedestal. Här borde Ljusstenen vila.", "Utan den sover kristallen."],
           efter: [
             "Ljusstenen flammar upp! Ett varmt sken sprider sig genom templet och ut över hela Mossmarken.",
             "Fåglarna börjar sjunga igen. Små ljusflugor dansar i luften.",
             "Du har väckt ljuset i Mossmarken!",
-            "(Här slutar den första världen – men portalen bakom piedestalen verkar ha börjat vakna...)"
+            "Bakom piedestalen börjar den gamla portalen surra och skimra. Ställ dig framför den och tryck A om du vågar..."
           ],
           klar: ["Ljusstenen glöder lugnt och varmt."] }
       ]

@@ -9,11 +9,16 @@ få sångstenar att sjunga, hitta nyckeln, lura trollet att springa in i
 klipporna – och tänd kristallen i templet igen.
 
 - En första värld, **Mossmarken**, med sju områden utomhus och ett tempel.
+- En andra värld, **Skymningsskogen**, bakom portalen i templet: lyktor att
+  tända, en kolsvart grotta, sex områden och Nattskuggan som har slagit sönder månen.
 - Gåtor: sten på tryckplatta, sångstenar i rätt ordning, låst dörr, gömd
-  hjärtbehållare. Figurerna ger ledtrådar.
-- Lite strid: små skalbaggar och ett troll som blir yrt om det rusar in i något.
-  Svimmar man vaknar man bara i Gläntan igen.
+  hjärtbehållare, lyktor som måste tändas innan de slocknar. Figurerna ger ledtrådar.
+- Lite strid: skalbaggar, fladdermöss, ett troll som blir yrt om det rusar in i
+  något och en skugga som bara går att träffa i lyktsken. Svimmar man vaknar man
+  bara upp igen vid världens början.
 - All grafik är pixelkonst som ritas med kod, och musiken spelas med Web Audio.
+- Två grafikstilar: **Modern** (mjukt ljus och mörker, skuggor, färgade
+  konturer, glöd) och **Klassisk 8-bit**.
 - Tre färgteman (Dag, Skymning, Mossgrön) och ljust/mörkt läge runt spelet.
 - Framstegen sparas automatiskt i telefonen (localStorage) varje gång man
   kommer till ett nytt område.
@@ -31,9 +36,11 @@ klipporna – och tänd kristallen i templet igen.
 
 - `index.html` – sidan, kontrollerna och menyerna (CSS för ljust/mörkt läge överst)
 - `js/motor.js` – spelmotorn: rörelse, rum, dialoger, gåtor, strid, sparning
-- `js/grafik.js` – palett, teman, alla figurer och marktyper
+- `js/grafik.js` – palett, teman, grafikstil, alla figurer och marktyper
+- `js/effekter.js` – ljus, mörker, glöd, färgton och vinjett ovanpå spelet
 - `js/ljud.js` – musik (noterna står i `LATAR`) och ljudeffekter
 - `varldar/mossmarken.js` – den första världen: kartor, figurer, texter
+- `varldar/skymningsskogen.js` – den andra världen (förklarar också de nya tecknen och sakerna)
 - `scripts/ikoner.py` – ritar ikonerna (`python scripts/ikoner.py`)
 
 ## Bygga ut världen
@@ -46,10 +53,14 @@ förklaring av alla tecken och alla sorters saker.
 - **Inomhus:** ett rum utan `plats` som nås via `dorrar` (se templet).
 - **Ny gåta:** använd flaggor. Allt kan ha `om`/`inte` för att bara synas
   ibland, och figurer kan säga olika saker beroende på vad man gjort.
+- **Ljus och mörker:** ge ett rum `morker: 0.7` (0 = dagsljus, 1 = kolsvart) och
+  gärna `morkerTand` för hur mörkt det är när världens ljus är tillbaka. Lyktor
+  (`fackla`), lysande svampar, kristaller och spelarens lykta lyser upp.
 - **Ny värld:** skapa `varldar/ny-varld.js` som lägger till
   `VARLDAR.nyVarld = {...}`, lägg till den i `index.html` och i `FILES` i
-  `sw.js`. Ge sedan portalen i templet `till: { varld: "nyVarld", rum: "...", x: 7, y: 5 }`
-  och `kraver: "kristallTand"` – då reser man dit när man trycker A vid portalen.
+  `sw.js`. Ge sedan en portal `till: { varld: "nyVarld", rum: "...", x: 7, y: 5 }`
+  (och gärna `kraver: "någonFlagga"`) – då reser man dit när man trycker A vid portalen.
+  Se `skymningsskogen.js` som exempel; en värld kan också byta färger med `farger`.
 - **Ny figur eller marktyp:** rita den i `FIGURER` eller `RITA_RUTA` i `js/grafik.js`.
 
 Kör lokalt: `python -m http.server 8768` i mappen och öppna

@@ -11,21 +11,30 @@
   var INSTNYCKEL = "mossmark-installningar";
 
   // Rutor man inte kan gå igenom. "G" (grind) och "L" (låst dörr) avgörs av flaggor.
-  var FAST = { "T": 1, "#": 1, "I": 1, "~": 1, "n": 1, "b": 1, "s": 1, "H": 1, "R": 1, "d": 1, "W": 1, "X": 1 };
+  var FAST = { "T": 1, "#": 1, "I": 1, "~": 1, "n": 1, "b": 1, "s": 1, "H": 1, "R": 1, "d": 1, "W": 1, "X": 1, "D": 1, "M": 1, "V": 1 };
 
   // Saker man kan få. figur = hur den ser ut när man håller upp den.
   var SAKER = {
     kapp: { namn: "Ylvas käpp", figur: "kapp" },
     nyckel: { namn: "en nyckel", figur: "nyckel" },
     ljussten: { namn: "Ljusstenen", figur: "ljussten" },
-    hjarta: { namn: "en hjärtbehållare", figur: "hjarta_stor" }
+    hjarta: { namn: "en hjärtbehållare", figur: "hjarta_stor" },
+    lykta: { namn: "en lykta", figur: "lykta" },
+    skarva: { namn: "en månskärva", figur: "manskarva" },
+    manljus: { namn: "Månljuset", figur: "manljus" }
   };
   var KLANGFARG = { bla: "c", gron: "l", guld: "y" };
+  var KLANGLJUS = { bla: "120,200,255", gron: "150,230,120", guld: "255,220,110" };
 
   var duk = document.getElementById("duk");
   var ctx = duk.getContext("2d");
   function nyDuk(b, h) { var c = document.createElement("canvas"); c.width = b; c.height = h; return c; }
   var bildGammal = nyDuk(BRED, SPELH), bildNy = nyDuk(BRED, SPELH);
+
+  // Upplösning: i modern stil ritas allt med SK skärmpixlar per spelpixel, så
+  // att ljus och rörelser blir mjuka medan pixelkonsten förblir skarp.
+  var SK = 1, MODERN = true;
+  function R(v) { return Math.round(v * SK) / SK; }
 
   var S = {
     lage: "titel", tid: 0,
@@ -36,7 +45,7 @@
     ingang: null, sett: {}, tonaIn: 0, fest: null, foreMeny: null
   };
 
-  var inst = { tema: "dag", lage: "auto", musik: true, ljud: true };
+  var inst = { tema: "dag", lage: "auto", musik: true, ljud: true, stil: "modern" };
   try { Object.assign(inst, JSON.parse(localStorage.getItem(INSTNYCKEL) || "{}")); } catch (e) { /* tomt */ }
   function sparaInst() { try { localStorage.setItem(INSTNYCKEL, JSON.stringify(inst)); } catch (e) { /* tomt */ } }
 
@@ -126,6 +135,7 @@
   function valjVarld(id) {
     S.varldId = id;
     S.varld = VARLDAR[id];
+    Grafik.satVarldsfarger(S.varld.farger);
     if (!S.varld._plats) {
       S.varld._plats = {};
       Object.keys(S.varld.rum).forEach(function (rid) {
@@ -146,8 +156,19 @@
     });
     S.ent = (r.saker || []).map(skapaEntitet);
     if (r.platta && har(r.platta)) {
-      var pl = hittaRuta("_"), st = S.ent.filter(function (e) { return e.typ === "sten"; })[0];
-      if (pl && st) { st.tx = pl[0]; st.ty = pl[1]; st.x = pl[0] * RUTA; st.y = pl[1] * RUTA; }
+      // Gåtan är redan löst: lägg stenarna på plattorna
+      var pl = allaRutor("_"), st = S.ent.filter(function (e) { return e.typ === "sten"; });
+      pl.forEach(function (q, i) { var s = st[i]; if (s) { s.tx = q[0]; s.ty = q[1]; s.x = q[0] * RUTA; s.y = q[1] * RUTA; } });
+    }
+    S.kartVer = 0;
+    S.harVatten = r.karta.some(function (rad) { return /[~n]/.test(rad); });
+    S.ljusRutor = [];
+    for (var ty = 0; ty < RAD; ty++) {
+      for (var tx = 0; tx < KOL; tx++) {
+        var ch = S.karta[ty][tx];
+        if (ch === "m" || ch === "z") S.ljusRutor.push({ x: tx * RUTA + 8, y: ty * RUTA + 9, r: 24, farg: "110,230,220", styrka: 0.75, glod: 0.3 });
+        else if (r.inne && (ch === "Q" || ch === "O")) S.ljusRutor.push({ x: tx * RUTA + 8, y: ty * RUTA + 14, r: 30, farg: "190,200,255", styrka: 0.55, glod: 0.12 });
+      }
     }
     S.klangFoljd = [];
     S.partiklar = [];
@@ -156,9 +177,10 @@
     Ljud.musik(r.musik || S.varld.musik || "lugn");
   }
 
-  function hittaRuta(ch) {
-    for (var y = 0; y < RAD; y++) for (var x = 0; x < KOL; x++) if (S.karta[y][x] === ch) return [x, y];
-    return null;
+  function allaRutor(ch) {
+    var ut = [];
+    for (var y = 0; y < RAD; y++) for (var x = 0; x < KOL; x++) if (S.karta[y][x] === ch) ut.push([x, y]);
+    return ut;
   }
 
   function granne(r) {
@@ -186,6 +208,12 @@
       case "klangsten": e.fast = true; e.glod = 0; break;
       case "bagge": e.rikt = slumpRikt(); e.t = (Math.random() * 80) | 0; break;
       case "troll": e.hp = def.hp || 3; e.tillstand = "halsar"; e.rx = 0; e.ry = 0; break;
+      case "fackla":
+        e.fast = true; e.kvar = 0;
+        e.tand = !!def.tand || !!(def.tandOm && har(def.tandOm)) || !!(S.rum.facklor && S.rum.facklor.flagga && har(S.rum.facklor.flagga));
+        break;
+      case "fladdermus": e.t = (Math.random() * 170) | 0; e.fas = Math.random() * 6.28; e.vx = 0; break;
+      case "skugga": e.hp = def.hp || 3; e.tillstand = "halsar"; e.alfa = 0; e.vx = 0; break;
     }
     return e;
   }
@@ -194,6 +222,9 @@
       case "sten": return { x: e.x + 1, y: e.y + 1, w: 14, h: 14 };
       case "troll": return { x: e.x + 4, y: e.y + 12, w: 24, h: 19 };
       case "bagge": return { x: e.x + 3, y: e.y + 5, w: 10, h: 9 };
+      case "fackla": return { x: e.x + 4, y: e.y + 8, w: 8, h: 8 };
+      case "fladdermus": return { x: e.x + 3, y: e.y + 4, w: 10, h: 8 };
+      case "skugga": return { x: e.x + 7, y: e.y + 6, w: 18, h: 22 };
       case "sak": case "hjartdroppe": return { x: e.x + 3, y: e.y + 3, w: 10, h: 10 };
       default: return { x: e.x + 1, y: e.y + 3, w: 14, h: 13 };
     }
@@ -317,9 +348,18 @@
     Ljud.putt();
   }
 
+  // Alla tryckplattor i rummet har en sten på sig
+  function plattorKlara() {
+    var stenar = S.ent.filter(function (e) { return e.typ === "sten" && synlig(e) && !e.rorelse; });
+    var pl = allaRutor("_");
+    return pl.length > 0 && pl.every(function (q) { return stenar.some(function (s) { return s.tx === q[0] && s.ty === q[1]; }); });
+  }
+
   function stenStannat(e) {
     var r = S.rum;
-    if (S.karta[e.ty][e.tx] === "_" && r.platta && !har(r.platta)) {
+    if (S.karta[e.ty][e.tx] !== "_" || !r.platta || har(r.platta)) return;
+    if (!plattorKlara()) { Ljud.klick(); return; }
+    {
       satt(r.platta);
       Ljud.platta();
       S.skak = 8;
@@ -354,12 +394,22 @@
   function kollaDorr() {
     var p = S.sp, tx = Math.floor((p.x + 8) / RUTA), ty = Math.floor((p.y + 12) / RUTA);
     var ch = rutaVid(tx, ty);
-    if (ch !== "O" && !(ch === "L" && lasOppet())) return;
+    if (ch !== "O" && ch !== "Q" && !(ch === "L" && lasOppet())) return;
     var dorrar = S.rum.dorrar || [];
     for (var i = 0; i < dorrar.length; i++) {
       var d = dorrar[i];
       var xok = Array.isArray(d.x) ? d.x.indexOf(tx) >= 0 : d.x === tx;
-      if (xok && d.y === ty) { gaGenomDorr(d.till); return; }
+      if (!xok || d.y !== ty) continue;
+      if (d.kraver && !har(d.kraver)) {
+        // Man kommer inte in än: backa ut och förklara varför
+        var rd = RIKT[p.riktning];
+        p.x -= rd[0] * 7; p.y -= rd[1] * 7;
+        K.tangenter = []; K.dpad = null; visaDpad();
+        visaDialog(d.nejText || ["Du kommer inte in här än."]);
+        return;
+      }
+      gaGenomDorr(d.till);
+      return;
     }
   }
 
@@ -373,14 +423,18 @@
     var b = S.byte;
     b.t++;
     if (b.typ === "tona" && b.t === 20) {
-      var till = b.till, p = S.sp;
-      if (till.varld && till.varld !== S.varldId) valjVarld(till.varld);
+      var till = b.till, p = S.sp, nyVarld = false;
+      if (till.varld && till.varld !== S.varldId) { valjVarld(till.varld); nyVarld = true; }
       laddaRum(till.rum);
       p.x = till.x * RUTA; p.y = till.y * RUTA;
       if (till.riktning) p.riktning = till.riktning;
       S.ingang = { rum: till.rum, x: p.x, y: p.y, riktning: p.riktning };
       spara();
-      visaOmrade(S.rum.namn);
+      visaOmrade(nyVarld ? S.varld.namn : S.rum.namn);
+      if (nyVarld && S.varld.intro && !S.flaggor["besokt_" + S.varldId]) {
+        satt("besokt_" + S.varldId);
+        efter(50, function () { visaDialog(S.varld.intro); });
+      }
     }
     if (b.t >= b.langd) { S.byte = null; S.lage = "spel"; }
   }
@@ -396,6 +450,11 @@
       if (e.typ === "npc" || e.typ === "portal") { prata(e); return true; }
       if (e.typ === "kista" && !har(e.def.flagga)) { oppnaKista(e); return true; }
       if (e.typ === "piedestal") { piedestal(e); return true; }
+      if (e.typ === "fackla" && !e.tand) {
+        if (S.saker.lykta) tandFackla(e);
+        else visaDialog(e.def.text || ["En släckt lykta på en stolpe.", "Med lite eld skulle den kunna lysa igen."]);
+        return true;
+      }
     }
     var tx = Math.floor(pt.x / RUTA), ty = Math.floor(pt.y / RUTA), ch = rutaVid(tx, ty);
     if (ch === "s") {
@@ -423,11 +482,25 @@
   }
 
   function fa(sak, text) {
+    var visa = sak;
     if (sak === "nyckel") S.saker.nycklar = (S.saker.nycklar || 0) + 1;
     else if (sak === "hjarta") { S.max += 2; S.hjartan = S.max; }
+    else if (sak === "skarva") {
+      S.saker.skarvor = (S.saker.skarvor || 0) + 1;
+      if (S.saker.skarvor >= 3 && !S.flaggor.skarvorKlara) {
+        // Tre skärvor blir till Månljuset
+        S.saker.manljus = true;
+        S.flaggor.skarvorKlara = true;
+        visa = "manljus";
+        text = (text || ["Du fick en månskärva!"]).concat([
+          "De tre månskärvorna klingar mot varandra... och smälter samman till en lysande sten: Månljuset!",
+          "Grinden till Månhöjden borde öppna sig för dig nu."
+        ]);
+      }
+    }
     else S.saker[sak] = true;
     spara();
-    S.sp.haller = sak;
+    S.sp.haller = visa;
     Ljud.plock();
     var info = SAKER[sak] || { namn: sak };
     visaDialog(text || ["Du fick " + info.namn + "!"], null, function () { S.sp.haller = null; });
@@ -456,6 +529,7 @@
   function piedestal(e) {
     var d = e.def;
     if (har(d.flagga)) { visaDialog(d.klar || ["..."]); return; }
+    if (d.sparr && !har(d.sparr)) { visaDialog(d.sparrText || ["Inte än."]); return; }
     if (S.saker[d.kraver]) {
       S.saker[d.kraver] = false;
       S.lage = "fest";
@@ -484,7 +558,10 @@
       S.lage = "spel";
       skapaFlugor();
       Ljud.musik(S.rum.musik || S.varld.musik || "lugn");
-      visaDialog(f.e.def.efter || ["Ljuset är tillbaka!"]);
+      var d = f.e.def;
+      visaDialog(d.efter || ["Ljuset är tillbaka!"], null, function () {
+        if (d.slutBanner) visaOmrade(d.slutBanner, 6000);
+      });
     }
   }
 
@@ -538,12 +615,12 @@
   }
 
   var omrade = document.getElementById("omrade"), omradeTimer = null;
-  function visaOmrade(namn) {
+  function visaOmrade(namn, ms) {
     if (!namn) return;
     omrade.textContent = namn;
     omrade.classList.add("visa");
     clearTimeout(omradeTimer);
-    omradeTimer = setTimeout(function () { omrade.classList.remove("visa"); }, 2200);
+    omradeTimer = setTimeout(function () { omrade.classList.remove("visa"); }, ms || 2200);
   }
 
   // ---------- Strid ----------
@@ -573,6 +650,7 @@
       for (var tx = x0; tx <= x1; tx++) {
         if (tx < 0 || ty < 0 || tx >= KOL || ty >= RAD || S.karta[ty][tx] !== "b") continue;
         S.karta[ty][tx] = ".";
+        S.kartVer++;
         Ljud.buske();
         poff(tx * RUTA + 8, ty * RUTA + 8, ["g", "l", "G"], 10);
         if (Math.random() < hjartChans(0.3, 0.1)) slappHjarta(tx * RUTA, ty * RUTA);
@@ -583,15 +661,19 @@
       var e = S.ent[i];
       if (!synlig(e) || p.traffade.indexOf(e) >= 0 || !overlapp(b, ruta(e))) continue;
       p.traffade.push(e);
-      if (e.typ === "bagge") {
+      if (e.typ === "bagge" || e.typ === "fladdermus") {
         e.borta = true;
         Ljud.traff();
-        poff(e.x + 8, e.y + 9, ["w", "L", "p"], 10);
+        poff(e.x + 8, e.y + 9, e.typ === "bagge" ? ["w", "L", "p"] : ["w", "p", "v"], 10);
         if (Math.random() < hjartChans(0.75, 0.2)) slappHjarta(e.x, e.y);
       } else if (e.typ === "troll") {
         trollTraff(e);
+      } else if (e.typ === "skugga") {
+        skuggaTraff(e);
       } else if (e.typ === "klangsten") {
         klinga(e);
+      } else if (e.typ === "fackla") {
+        if (S.saker.lykta && !e.tand) tandFackla(e); else Ljud.klonk();
       } else if (e.typ === "sten" || e.typ === "kista" || e.typ === "piedestal" || e.typ === "portal") {
         Ljud.klonk();
       }
@@ -743,6 +825,168 @@
     }
   }
 
+  // ---------- Lyktor ----------
+  function tandFackla(e) {
+    if (e.tand) return;
+    var fk = S.rum.facklor;
+    e.tand = true;
+    e.kvar = fk && fk.tid && !har(fk.flagga) ? fk.tid : 0;
+    Ljud.tand();
+    poff(e.x + 8, e.y + 6, ["y", "o", "w"], 8);
+    if (!fk || !fk.flagga || har(fk.flagga)) return;
+    var alla = S.ent.filter(function (f) { return f.typ === "fackla" && synlig(f); });
+    if (!alla.every(function (f) { return f.tand; })) return;
+    satt(fk.flagga);
+    alla.forEach(function (f) { f.kvar = 0; });
+    efter(30, function () {
+      Ljud.losning();
+      S.ent.forEach(function (x) { if (x.typ === "kista" && synlig(x)) poff(x.x + 8, x.y + 8, ["y", "w", "c"], 16); });
+    });
+    if (fk.text) efter(70, function () { visaDialog(fk.text); });
+  }
+
+  function uppdateraFackla(e) {
+    if (!e.tand || e.kvar <= 0) return;
+    if (--e.kvar === 0) {
+      e.tand = false;
+      Ljud.slack();
+      poff(e.x + 8, e.y + 5, ["e", "L"], 6);
+    }
+  }
+
+  // ---------- Fladdermöss ----------
+  function uppdateraFladdermus(e) {
+    e.t++;
+    e.fas += 0.035;
+    var pb = spRuta(S.sp), b = ruta(e), vx, vy;
+    if (e.t % 170 > 125) {
+      // Dyker mot spelaren en kort stund
+      var dx = pb.x + 5 - (b.x + 5), dy = pb.y + 3 - (b.y + 4), d = Math.hypot(dx, dy) || 1;
+      vx = dx / d * 1.05; vy = dy / d * 1.05;
+    } else {
+      vx = Math.cos(e.fas) * 0.6; vy = Math.sin(e.fas * 1.7) * 0.45;
+    }
+    e.x = klamp(e.x + vx, 0, BRED - 16);
+    e.y = klamp(e.y + vy, 0, SPELH - 16);
+    e.vx = vx;
+    e.gang++;
+    if (overlapp(ruta(e), spRuta(S.sp))) skada(1, ruta(e));
+  }
+
+  // ---------- Nattskuggan ----------
+  // Skuggan går bara att träffa när den är nära en tänd lykta. Den försöker
+  // blåsa ut lyktorna en efter en, så man får tända dem igen och lura dit den.
+  function skuggaMitt(e) { var b = ruta(e); return [b.x + b.w / 2, b.y + b.h / 2]; }
+  function iLjus(e) {
+    var m = skuggaMitt(e);
+    return S.ent.some(function (f) {
+      return f.typ === "fackla" && f.tand && synlig(f) && Math.hypot(f.x + 8 - m[0], f.y + 6 - m[1]) < 40;
+    });
+  }
+  function narmasteFackla(e) {
+    var m = skuggaMitt(e), bast = null, bd = 1e9;
+    S.ent.forEach(function (f) {
+      if (f.typ !== "fackla" || !f.tand || !synlig(f)) return;
+      var d = Math.hypot(f.x + 8 - m[0], f.y + 6 - m[1]);
+      if (d < bd) { bd = d; bast = f; }
+    });
+    return bast;
+  }
+  function flyttaSkugga(e, dx, dy) {
+    e.x = klamp(e.x + dx, -4, BRED - 28);
+    e.y = klamp(e.y + dy, -4, SPELH - 30);
+    if (Math.abs(dx) > 0.05) e.vx = dx;
+  }
+
+  function uppdateraSkugga(e) {
+    var p = S.sp, tb = ruta(e), pb = spRuta(p);
+    var m = skuggaMitt(e), pcx = pb.x + pb.w / 2, pcy = pb.y + pb.h / 2;
+    e.t++;
+    e.sarbar = iLjus(e);
+    switch (e.tillstand) {
+      case "halsar":
+        e.alfa = Math.min(1, e.t / 25);
+        if (e.t === 25) {
+          var forsta = !S.sett[S.rumId];
+          S.sett[S.rumId] = true;
+          visaDialog(forsta ? e.def.halsning : ["Sssss... Tillbaka igen, lilla ljus?"], e.def.namn || "Skuggan", function () {
+            e.tillstand = "svavar"; e.t = 0; Ljud.musik("natt");
+          });
+        }
+        break;
+      case "svavar": {
+        var dx = pcx - m[0], dy = pcy - m[1], d = Math.hypot(dx, dy) || 1;
+        flyttaSkugga(e, dx / d * 0.42 + Math.cos(S.tid / 30) * 0.25, dy / d * 0.42 + Math.sin(S.tid / 23) * 0.25);
+        if (e.t > 150) {
+          var mal = narmasteFackla(e);
+          if (mal) { e.mal = mal; e.tillstand = "blaser"; e.t = 0; Ljud.morr(); } else e.t = 90;
+        }
+        break;
+      }
+      case "blaser": {
+        var f = e.mal;
+        if (!f || !f.tand) { e.tillstand = "svavar"; e.t = 0; break; }
+        var mx = f.x + 8 - m[0], my = f.y + 2 - m[1], md = Math.hypot(mx, my) || 1;
+        if (md < 6) {
+          f.tand = false;
+          Ljud.slack();
+          poff(f.x + 8, f.y + 6, ["e", "L", "v"], 12);
+          e.tillstand = "svavar"; e.t = 0;
+          break;
+        }
+        if (e.t > 400) { e.tillstand = "svavar"; e.t = 0; break; }
+        flyttaSkugga(e, mx / md * 0.8, my / md * 0.8);
+        break;
+      }
+      case "traffad":
+        if (e.t > 36) {
+          if (e.hp <= 0) { e.tillstand = "besegrad"; e.t = 0; Ljud.musik(null); }
+          else { e.tillstand = "flyr"; e.t = 0; }
+        }
+        break;
+      case "flyr":
+        if (e.t <= 20) e.alfa = 1 - e.t / 20;
+        if (e.t === 20) {
+          // Dyker upp igen i det hörn som är längst från spelaren
+          var horn = [[1, 1], [12, 1], [1, 6.5], [12, 6.5]], bast = horn[0], bd = -1;
+          horn.forEach(function (h) { var d2 = Math.hypot(h[0] * RUTA + 16 - pcx, h[1] * RUTA + 16 - pcy); if (d2 > bd) { bd = d2; bast = h; } });
+          e.x = bast[0] * RUTA; e.y = bast[1] * RUTA;
+        }
+        if (e.t > 20) e.alfa = Math.min(1, (e.t - 20) / 20);
+        if (e.t >= 40) { e.tillstand = "svavar"; e.t = 60; }
+        break;
+      case "besegrad":
+        e.alfa = Math.max(0, 1 - e.t / 70);
+        if (e.t % 4 === 0) poff(m[0] + Math.random() * 16 - 8, m[1] + Math.random() * 16 - 8, ["v", "p", "w"], 3);
+        if (e.t === 70) {
+          Ljud.seger();
+          visaDialog(e.def.slut || ["Skuggan försvinner."], null, function () {
+            satt(e.def.flagga);
+            e.borta = true;
+            S.ent.forEach(function (x) { if (x.typ === "fackla" && !x.tand) { x.tand = true; x.kvar = 0; poff(x.x + 8, x.y + 6, ["y", "o"], 6); } });
+            Ljud.musik(S.rum.musik || S.varld.musik || "lugn");
+          });
+        }
+        break;
+    }
+    if ((e.tillstand === "svavar" || e.tillstand === "blaser") && overlapp(tb, pb)) skada(1, tb);
+  }
+
+  function skuggaTraff(e) {
+    if (e.tillstand !== "svavar" && e.tillstand !== "blaser") return;
+    if (e.sarbar) {
+      e.hp--;
+      e.tillstand = "traffad"; e.t = 0;
+      S.skak = 6;
+      Ljud.traff();
+      var m = skuggaMitt(e);
+      poff(m[0], m[1], ["y", "w", "p"], 10);
+    } else if (!S.sett.skuggTips) {
+      S.sett.skuggTips = true;
+      visaDialog(["Käppen susar rakt igenom skuggan!", "Den verkar bara gå att träffa där ljuset är starkt."]);
+    }
+  }
+
   function klinga(e) {
     e.glod = 40;
     Ljud.klang(e.def.farg);
@@ -789,6 +1033,9 @@
       switch (e.typ) {
         case "bagge": uppdateraBagge(e); break;
         case "troll": uppdateraTroll(e); break;
+        case "fackla": uppdateraFackla(e); break;
+        case "fladdermus": uppdateraFladdermus(e); break;
+        case "skugga": uppdateraSkugga(e); break;
         case "sten":
           if (e.rorelse) {
             e.x += e.rorelse.dx; e.y += e.rorelse.dy;
@@ -834,38 +1081,112 @@
   }
 
   // ---------- Ritning ----------
+  // Modern stil: marken ritas i lager till en sparad bild (mark, mjuka kanter,
+  // skuggor, sedan träd/stenar ovanpå) och ritas om bara när något ändras.
+  var MARKBAS = { T: ".", "#": ".", I: ".", b: ".", s: ".", D: ".", M: ".", X: "P", n: "~" };
+  var KASTAR = { T: 1, H: 1, d: 1, W: 1, D: 1, V: 1, L: 1, R: 1 };
+  var SKUGGSAK = { T: [7, 2.8], D: [6, 2.4], M: [7, 2.6], "#": [7.5, 2.4], I: [5.5, 2], b: [6.5, 2.2], s: [4, 1.6], X: [6, 2] };
+  var STIGLIK = { ":": 1, S: 1, _: 1 };
+  var GRASLIK = { ".": 1, ",": 1, T: 1, b: 1, s: 1, "#": 1, I: 1, D: 1, M: 1, m: 1 };
+  var VATTEN = { "~": 1, n: 1 };
+  var kartBild = { duk: null, nyckel: "" };
+
+  function vattenBild() { return MODERN ? Math.floor(S.tid / 12) % 6 : Math.floor(S.tid / 28) % 3; }
+  function rutOppen(ch) { return ch === "G" ? har(S.rum.grind) : ch === "L" ? lasOppet() : false; }
+  function variant(tx, ty) { return (tx * 7 + ty * 13 + S.hash) & 3; }
+
+  function byggKarta(fr) {
+    var c = kartBild.duk, bw = BRED * SK, bh = SPELH * SK;
+    if (!c) c = kartBild.duk = nyDuk(bw, bh);
+    if (c.width !== bw || c.height !== bh) { c.width = bw; c.height = bh; }
+    var g = c.getContext("2d");
+    g.setTransform(1, 0, 0, 1, 0, 0);
+    g.clearRect(0, 0, bw, bh);
+    g.setTransform(SK, 0, 0, SK, 0, 0);
+    g.imageSmoothingEnabled = false;
+    var tx, ty, ch, v;
+    // 1. Marken
+    for (ty = 0; ty < RAD; ty++) for (tx = 0; tx < KOL; tx++) {
+      ch = S.karta[ty][tx]; v = variant(tx, ty);
+      var bas = MARKBAS[ch] || ch;
+      g.drawImage(Grafik.ruta(bas, v, VATTEN[bas] ? fr : 0, rutOppen(ch)), tx * RUTA, ty * RUTA);
+    }
+    // 2. Mjuka kanter: gräs över stigar, strandkant i vatten
+    var DIR = [[0, -1], [1, 0], [0, 1], [-1, 0]];
+    for (ty = 0; ty < RAD; ty++) for (tx = 0; tx < KOL; tx++) {
+      ch = S.karta[ty][tx];
+      var ar = STIGLIK[ch] ? "gras" : VATTEN[ch] ? "strand" : null;
+      if (!ar) continue;
+      for (var r = 0; r < 4; r++) {
+        var nx = tx + DIR[r][0], ny = ty + DIR[r][1];
+        if (nx < 0 || ny < 0 || nx >= KOL || ny >= RAD) continue;
+        var n = S.karta[ny][nx];
+        if (ar === "gras" ? GRASLIK[n] : (!VATTEN[n] && n !== "=")) g.drawImage(Grafik.kant(ar, r, variant(tx, ty)), tx * RUTA, ty * RUTA);
+      }
+    }
+    // 3. Skuggor: mjuka fläckar under träd och stenar, och skugga under väggar
+    for (ty = 0; ty < RAD; ty++) for (tx = 0; tx < KOL; tx++) {
+      ch = S.karta[ty][tx];
+      var sk = SKUGGSAK[ch];
+      if (sk) Effekter.skugga(g, tx * RUTA + 9.5, ty * RUTA + 14.5, sk[0] * 2, 0.36);
+      if (KASTAR[ch] && ty + 1 < RAD && !KASTAR[S.karta[ty + 1][tx]] && !(ch === "L" && lasOppet())) {
+        var lin = g.createLinearGradient(0, (ty + 1) * RUTA, 0, (ty + 1) * RUTA + 7);
+        lin.addColorStop(0, "rgba(10,12,30,0.28)");
+        lin.addColorStop(1, "rgba(10,12,30,0)");
+        g.fillStyle = lin;
+        g.fillRect(tx * RUTA, (ty + 1) * RUTA, RUTA, 7);
+      }
+    }
+    // 4. Sakerna på marken (träd, stenar, buskar ...)
+    for (ty = 0; ty < RAD; ty++) for (tx = 0; tx < KOL; tx++) {
+      ch = S.karta[ty][tx];
+      if (MARKBAS[ch]) g.drawImage(Grafik.ruta(ch, variant(tx, ty), VATTEN[ch] ? fr : 0, false, true), tx * RUTA, ty * RUTA);
+    }
+  }
+
   function ritaKarta(g, ox, oy) {
-    var fr = Math.floor(S.tid / 28) % 3;
+    var fr = vattenBild();
+    if (MODERN) {
+      var nyckel = [S.varldId, S.rumId, S.kartVer, S.harVatten ? fr : 0, rutOppen("G") ? 1 : 0, rutOppen("L") ? 1 : 0, SK, Grafik.tema()].join("|");
+      if (kartBild.nyckel !== nyckel) { byggKarta(fr); kartBild.nyckel = nyckel; }
+      g.drawImage(kartBild.duk, 0, 0, kartBild.duk.width, kartBild.duk.height, ox, oy, BRED, SPELH);
+      return;
+    }
     for (var ty = 0; ty < RAD; ty++) {
       for (var tx = 0; tx < KOL; tx++) {
         var ch = S.karta[ty][tx];
-        var v = (tx * 7 + ty * 13 + S.hash) & 3;
-        var oppen = ch === "G" ? har(S.rum.grind) : ch === "L" ? lasOppet() : false;
-        g.drawImage(Grafik.ruta(ch, v, (ch === "~" || ch === "n") ? fr : 0, oppen), ox + tx * RUTA, oy + ty * RUTA);
+        g.drawImage(Grafik.ruta(ch, variant(tx, ty), VATTEN[ch] ? fr : 0, rutOppen(ch)), ox + tx * RUTA, oy + ty * RUTA);
       }
     }
   }
 
   function skugga(g, x, y, b) {
+    if (MODERN) { Effekter.skugga(g, x + b / 2, y, b); return; }
     g.globalAlpha = 0.25;
     g.fillStyle = Grafik.farg("k");
     g.fillRect(Math.round(x + 2), Math.round(y), b - 4, 2);
     g.fillRect(Math.round(x + 1), Math.round(y - 1), b - 2, 1);
     g.globalAlpha = 1;
   }
+  // Skugga under saker som står still – bara i modern stil (de hade ingen förut)
+  function markSkugga(g, x, y, b) { if (MODERN) Effekter.skugga(g, x + 8, y + 15, b || 13, 0.34); }
 
   function ritaEntitet(g, e, ox, oy) {
-    var x = Math.round(e.x + ox), y = Math.round(e.y + oy), d = e.def, F = Grafik.figur;
+    var x = R(e.x + ox), y = R(e.y + oy), d = e.def, F = Grafik.figur;
     switch (e.typ) {
       case "npc": {
         var namn = d.figur;
         if (namn === "uggla" && (S.tid % 200) < 10) namn = "uggla_blink";
         if (namn === "groda" && (S.tid % 160) < 20) namn = "groda_2";
-        g.drawImage(F(namn), x, y);
+        markSkugga(g, x, y);
+        // Lite andning i modern stil
+        var andas = MODERN && (S.tid + (d.x | 0) * 37) % 120 < 60 ? 0.25 : 0;
+        g.drawImage(F(namn, false, d.byt), x, y + andas);
         break;
       }
-      case "sten": g.drawImage(F("sten"), x, y); break;
+      case "sten": markSkugga(g, x, y, 14); g.drawImage(F("sten"), x, y); break;
       case "klangsten":
+        markSkugga(g, x, y - 2, 12);
         g.drawImage(F("klangsten", false, { X: KLANGFARG[d.farg] }), x, y);
         if (e.glod > 0) {
           g.globalAlpha = e.glod / 60;
@@ -874,46 +1195,63 @@
           g.globalAlpha = 1;
         }
         break;
-      case "kista": g.drawImage(F(har(d.flagga) ? "kista_oppen" : "kista"), x, y); break;
+      case "kista": markSkugga(g, x, y - 2, 13); g.drawImage(F(har(d.flagga) ? "kista_oppen" : "kista"), x, y); break;
       case "sak": {
         var info = SAKER[d.sak] || {};
-        var gung = Math.round(Math.sin(S.tid / 12) * 1.5);
+        var gung = MODERN ? Math.sin(S.tid / 12) * 1.5 : Math.round(Math.sin(S.tid / 12) * 1.5);
         skugga(g, x + 2, y + 14, 12);
-        g.drawImage(F(info.figur || d.sak), x, y - 2 + gung);
-        if (S.tid % 40 < 6) { g.fillStyle = Grafik.farg("w"); g.fillRect(x + 11, y + 1 + gung, 1, 1); }
+        g.drawImage(F(info.figur || d.sak), x, R(y - 2 + gung));
+        if (S.tid % 40 < 6) { g.fillStyle = Grafik.farg("w"); g.fillRect(x + 11, R(y + 1 + gung), 1, 1); }
         break;
       }
       case "hjartdroppe":
         if (e.liv > 120 || (e.liv >> 3) % 2) {
           // Hjärtat hoppar upp när det dyker upp och gungar sedan sakta
           var alder = 600 - e.liv;
-          var hopp = alder < 24 ? Math.round(Math.sin(alder / 24 * Math.PI) * 8) : Math.round(Math.sin(S.tid / 10));
+          var hopp = alder < 24 ? Math.sin(alder / 24 * Math.PI) * 8 : Math.sin(S.tid / 10);
+          if (!MODERN) hopp = Math.round(hopp);
           skugga(g, x + 3, y + 13, 10);
-          g.drawImage(F("hjarta"), x + 4, y + 5 - hopp);
-          if (S.tid % 30 < 5) { g.fillStyle = Grafik.farg("w"); g.fillRect(x + 6, y + 6 - hopp, 1, 1); }
+          g.drawImage(F("hjarta"), x + 4, R(y + 5 - hopp));
+          if (S.tid % 30 < 5) { g.fillStyle = Grafik.farg("w"); g.fillRect(x + 6, R(y + 6 - hopp), 1, 1); }
         }
         break;
       case "piedestal":
+        markSkugga(g, x, y, 14);
         g.drawImage(F("piedestal"), x, y);
         if (har(d.flagga) || (S.fest && S.fest.e === e)) {
           var puls = 0.25 + Math.sin(S.tid / 15) * 0.1;
           g.globalAlpha = puls;
-          g.fillStyle = Grafik.farg("C");
+          g.fillStyle = Grafik.farg(d.glodFarg || "C");
           g.beginPath(); g.arc(x + 8, y + 1, 12, 0, 6.29); g.fill();
           g.globalAlpha = 1;
-          g.drawImage(F("ljussten"), x, y - 8 + Math.round(Math.sin(S.tid / 20)));
+          var sv = Math.sin(S.tid / 20);
+          g.drawImage(F(d.sten || "ljussten"), x, R(y - 8 + (MODERN ? sv * 1.5 : Math.round(sv))));
         }
         break;
       case "portal": {
-        var vaken = S.varld.flugFlagga && har(S.varld.flugFlagga);
+        var vaken = d.vaken || (S.varld.flugFlagga && har(S.varld.flugFlagga));
         var inre = vaken ? (["p", "c", "C"][Math.floor(S.tid / 12) % 3]) : "v";
+        markSkugga(g, x, y, 15);
         g.drawImage(F("portal", false, { X: inre, W: vaken ? "w" : "v" }), x, y);
+        break;
+      }
+      case "fackla": {
+        var lyser = e.tand && !(e.kvar > 0 && e.kvar < 120 && (S.tid >> 3) % 2);
+        var fl = Math.floor(S.tid / 6) % 3;
+        markSkugga(g, x, y, 9);
+        g.drawImage(F("fackla", false, lyser ? (fl === 0 ? { X: "o", W: "y" } : { X: "y", W: "w" }) : { X: "v", W: "E" }), x, y);
         break;
       }
       case "bagge":
         skugga(g, x + 2, y + 14, 12);
         g.drawImage(F((e.gang >> 3) % 2 ? "bagge_2" : "bagge_1"), x, y);
         break;
+      case "fladdermus": {
+        skugga(g, x + 3, y + 17, 10);
+        var vinge = Math.floor(S.tid / 7) % 2;
+        g.drawImage(F(vinge ? "fladdermus_2" : "fladdermus_1"), x, y + (vinge ? 1 : 0));
+        break;
+      }
       case "troll": {
         if (e.tillstand === "traffad" && (S.tid >> 2) % 2) break;
         var tx = x, ty = y;
@@ -924,16 +1262,26 @@
         if (e.tillstand === "yr" || e.tillstand === "besegrad") {
           for (var i = 0; i < 3; i++) {
             var v = S.tid / 10 + i * 2.09;
-            g.drawImage(F("stjarna"), Math.round(tx + 15 + Math.cos(v) * 10), Math.round(ty + 2 + Math.sin(v) * 3));
+            g.drawImage(F("stjarna"), R(tx + 15 + Math.cos(v) * 10), R(ty + 2 + Math.sin(v) * 3));
           }
         }
+        break;
+      }
+      case "skugga": {
+        if (e.tillstand === "traffad" && (S.tid >> 2) % 2) break;
+        var sy = R(y + Math.sin(S.tid / 18) * 2);
+        g.globalAlpha = e.alfa * 0.5;
+        skugga(g, x + 6, y + 31, 20);
+        g.globalAlpha = e.alfa * (e.sarbar || e.tillstand === "besegrad" ? 1 : 0.42);
+        g.drawImage(F(Math.floor(S.tid / 14) % 2 ? "skugga_2" : "skugga_1", e.vx < 0), x, sy, 32, 32);
+        g.globalAlpha = 1;
         break;
       }
     }
   }
 
   function ritaKapp(g, ox, oy) {
-    var p = S.sp, x = Math.round(p.x + ox), y = Math.round(p.y + oy);
+    var p = S.sp, x = R(p.x + ox), y = R(p.y + oy);
     var L = p.slag > 12 ? 6 : p.slag > 4 ? 13 : 7;
     var r;
     switch (p.riktning) {
@@ -942,7 +1290,7 @@
       case "upp": r = [x + 4, y + 4 - L, 2, L]; break;
       default: r = [x + 10, y + 12, 2, L];
     }
-    g.fillStyle = Grafik.farg("k"); g.fillRect(r[0] - 1, r[1] - 1, r[2] + 2, r[3] + 2);
+    g.fillStyle = MODERN ? Grafik.blanda("n", "k", 0.6) : Grafik.farg("k"); g.fillRect(r[0] - 1, r[1] - 1, r[2] + 2, r[3] + 2);
     g.fillStyle = Grafik.farg("n"); g.fillRect(r[0], r[1], r[2], r[3]);
     g.fillStyle = Grafik.farg("T");
     if (p.riktning === "hoger") g.fillRect(r[0] + r[2] - 2, r[1], 2, 2);
@@ -950,19 +1298,32 @@
     else if (p.riktning === "upp") g.fillRect(r[0], r[1], 2, 2);
     else g.fillRect(r[0], r[1] + r[3] - 2, 2, 2);
     if (p.slag <= 12 && p.slag > 4) {
-      g.fillStyle = Grafik.farg("w");
       var b = slagRuta();
-      g.globalAlpha = 0.5;
-      if (p.riktning === "hoger" || p.riktning === "vanster") g.fillRect(Math.round(b.x + ox) + 2, Math.round(b.y + oy) - 1, b.w - 4, 1);
-      else g.fillRect(Math.round(b.x + ox) - 1, Math.round(b.y + oy) + 2, 1, b.h - 4);
-      g.globalAlpha = 1;
+      if (MODERN) {
+        // Mjuk båge där käppen sveper
+        g.save();
+        g.globalCompositeOperation = "lighter";
+        g.strokeStyle = "rgba(255,250,230," + ((p.slag - 4) / 8 * 0.45).toFixed(2) + ")";
+        g.lineWidth = 1.5;
+        g.beginPath();
+        var cx = x + 8, cy = y + 10, a0 = { hoger: -1.1, vanster: 2.0, upp: -2.6, ner: 0.5 }[p.riktning];
+        g.arc(cx, cy, 12, a0, a0 + 1.6);
+        g.stroke();
+        g.restore();
+      } else {
+        g.fillStyle = Grafik.farg("w");
+        g.globalAlpha = 0.5;
+        if (p.riktning === "hoger" || p.riktning === "vanster") g.fillRect(Math.round(b.x + ox) + 2, Math.round(b.y + oy) - 1, b.w - 4, 1);
+        else g.fillRect(Math.round(b.x + ox) - 1, Math.round(b.y + oy) + 2, 1, b.h - 4);
+        g.globalAlpha = 1;
+      }
     }
   }
 
   function ritaSpelare(g, ox, oy) {
     var p = S.sp;
     if (!p) return;
-    var x = Math.round(p.x + ox), y = Math.round(p.y + oy);
+    var x = R(p.x + ox), y = R(p.y + oy);
     skugga(g, x + 2, y + 15, 12);
     if (p.osarbar > 0 && (S.tid >> 2) % 2) return;
     var namn = p.haller ? "sp_ner" : { ner: "sp_ner", upp: "sp_upp", hoger: "sp_sida", vanster: "sp_sida" }[p.riktning];
@@ -982,23 +1343,90 @@
     S.ent.forEach(function (e) {
       if (!synlig(e)) return;
       var b = ruta(e);
-      lista.push({ y: b.y + b.h, f: function () { ritaEntitet(g, e, ox, oy); } });
+      // Flygande saker ritas ovanpå det mesta
+      var djup = e.typ === "fladdermus" || e.typ === "skugga" ? b.y + b.h + 40 : b.y + b.h;
+      lista.push({ y: djup, f: function () { ritaEntitet(g, e, ox, oy); } });
     });
     if (medSpelare && S.sp) lista.push({ y: S.sp.y + 15, f: function () { ritaSpelare(g, ox, oy); } });
     lista.sort(function (a, b) { return a.y - b.y; });
     lista.forEach(function (o) { o.f(); });
   }
 
+  // ---------- Ljus och mörker ----------
+  function morkerNu() {
+    var r = S.rum, v = S.varld, tand = v.flugFlagga && har(v.flugFlagga);
+    if (r.morker != null) return tand && r.morkerTand != null ? r.morkerTand : r.morker;
+    if (v.morker != null) return tand && v.morkerTand != null ? v.morkerTand : v.morker;
+    return 0;
+  }
+
+  function ljuskallor(morker) {
+    var L = [], t = S.tid;
+    function lagg(x, y, r, farg, styrka, glod) { L.push({ x: x, y: y, r: r, farg: farg, styrka: styrka, glod: glod }); }
+    if (S.sp && S.saker.lykta && morker > 0.05) lagg(S.sp.x + 8, S.sp.y + 9, 54 + Math.sin(t / 7) * 1.5, "255,180,100", 1, 0.4);
+    S.ent.forEach(function (e) {
+      if (!synlig(e)) return;
+      var d = e.def;
+      switch (e.typ) {
+        case "fackla":
+          if (e.tand) lagg(e.x + 8, e.y + 6, 44 + Math.sin(t / 5 + e.x) * 2, "255,150,60", 1, 0.45);
+          break;
+        case "piedestal":
+          if (har(d.flagga) || (S.fest && S.fest.e === e)) lagg(e.x + 8, e.y, 62, d.ljusFarg || "180,230,255", 1, 0.3);
+          break;
+        case "portal":
+          if (d.vaken || (S.varld.flugFlagga && har(S.varld.flugFlagga))) lagg(e.x + 8, e.y + 8, 36, "190,150,255", 0.8, 0.3);
+          break;
+        case "klangsten":
+          if (e.glod > 0) lagg(e.x + 8, e.y + 7, 14 + e.glod * 0.5, KLANGLJUS[d.farg], 0.8, 0.4);
+          break;
+        case "sak":
+          lagg(e.x + 8, e.y + 6, 22, "255,240,200", 0.6, 0.18);
+          break;
+        case "hjartdroppe":
+          lagg(e.x + 8, e.y + 8, 12, "255,120,150", 0.5, 0.25);
+          break;
+        case "skugga":
+          if (e.alfa > 0.5) lagg(e.x + 16, e.y + 12, 10, "255,220,120", 0.25, 0.15);
+          break;
+      }
+    });
+    (S.ljusRutor || []).forEach(function (l) { L.push(l); });
+    if (morker > 0.15) {
+      S.flugor.forEach(function (f) {
+        var ljus = (Math.sin(f.fas * 4) + 1) / 2;
+        if (ljus > 0.3) lagg(f.x, f.y, 10, "255,240,150", ljus * 0.7, 0.25);
+      });
+    }
+    return L;
+  }
+
+  function effektInfo() {
+    var m = morkerNu();
+    return {
+      sk: SK, bred: BRED, hojd: SPELH, modern: MODERN, tid: S.tid, morker: m,
+      ljus: ljuskallor(m), ute: !S.rum.inne, morkerFarg: S.rum.morkerFarg || S.varld.morkerFarg,
+      blek: S.varld.blekTill && !har(S.varld.blekTill) ? 0.4 : 0
+    };
+  }
+
   function ritaRumTill(c) {
     var g = c.getContext("2d");
+    g.setTransform(SK, 0, 0, SK, 0, 0);
     g.imageSmoothingEnabled = false;
+    g.clearRect(0, 0, BRED, SPELH);
     ritaKarta(g, 0, 0);
     ritaFigurer(g, 0, 0, false);
+    Effekter.rita(g, 0, 0, effektInfo());
   }
 
   function ritaHud() {
     ctx.fillStyle = Grafik.farg("k");
     ctx.fillRect(0, 0, BRED, HUD);
+    if (MODERN) {
+      ctx.fillStyle = Grafik.blanda("k", "w", 0.08);
+      ctx.fillRect(0, HUD - 1, BRED, 1);
+    }
     for (var i = 0; i < S.max / 2; i++) {
       var v = S.hjartan - i * 2;
       ctx.drawImage(Grafik.figur(v >= 2 ? "hjarta" : v === 1 ? "hjarta_halv" : "hjarta_tom"), 4 + i * 9, 5);
@@ -1007,6 +1435,9 @@
     if (S.saker.kapp) { ctx.drawImage(Grafik.figur("ikon_kapp"), x, 4); x -= 11; }
     for (var n = 0; n < (S.saker.nycklar || 0); n++) { ctx.drawImage(Grafik.figur("ikon_nyckel"), x, 5); x -= 10; }
     if (S.saker.ljussten) { ctx.drawImage(Grafik.figur("ikon_ljussten"), x, 5); x -= 10; }
+    if (S.saker.lykta) { ctx.drawImage(Grafik.figur("ikon_lykta"), x + 1, 5); x -= 9; }
+    if (S.saker.manljus) { ctx.drawImage(Grafik.figur("ikon_manljus"), x + 1, 5); x -= 8; }
+    else if (!S.flaggor.skarvorKlara) for (var s = 0; s < (S.saker.skarvor || 0); s++) { ctx.drawImage(Grafik.figur("ikon_skarva"), x + 2, 5); x -= 7; }
   }
 
   function ritaFlugor(g, ox, oy) {
@@ -1015,6 +1446,16 @@
       f.x += Math.cos(f.fas * 1.3) * f.fart; f.y += Math.sin(f.fas) * f.fart * 0.6;
       if (f.x < 0) f.x += BRED; if (f.x > BRED) f.x -= BRED; if (f.y < 0) f.y += SPELH; if (f.y > SPELH) f.y -= SPELH;
       var ljus = (Math.sin(f.fas * 4) + 1) / 2;
+      if (MODERN) {
+        g.globalCompositeOperation = "lighter";
+        g.globalAlpha = 0.25 + ljus * 0.75;
+        g.fillStyle = "rgba(255,240,150,0.35)";
+        g.beginPath(); g.arc(f.x + ox, f.y + oy, 2.2, 0, 6.29); g.fill();
+        g.fillStyle = Grafik.farg("y");
+        g.beginPath(); g.arc(f.x + ox, f.y + oy, 0.7, 0, 6.29); g.fill();
+        g.globalCompositeOperation = "source-over";
+        return;
+      }
       g.globalAlpha = 0.3 + ljus * 0.7;
       g.fillStyle = Grafik.farg(ljus > 0.6 ? "y" : "l");
       g.fillRect(Math.round(f.x + ox), Math.round(f.y + oy), 1, 1);
@@ -1023,16 +1464,31 @@
     g.globalAlpha = 1;
   }
 
+  var GLODER = { y: 1, w: 1, C: 1, c: 1, P: 1, o: 1 };
+  function ritaPartiklar(g, ox, oy) {
+    S.partiklar.forEach(function (q) {
+      var a = Math.min(1, q.liv / 15);
+      g.fillStyle = Grafik.farg(q.farg);
+      g.globalAlpha = a;
+      if (MODERN) {
+        g.fillRect(R(q.x + ox), R(q.y + oy), 1, 1);
+        if (GLODER[q.farg]) {
+          g.globalCompositeOperation = "lighter";
+          g.globalAlpha = a * 0.3;
+          g.beginPath(); g.arc(q.x + ox + 0.5, q.y + oy + 0.5, 2, 0, 6.29); g.fill();
+          g.globalCompositeOperation = "source-over";
+        }
+      } else g.fillRect(Math.round(q.x + ox), Math.round(q.y + oy), 1, 1);
+    });
+    g.globalAlpha = 1;
+  }
+
   function ritaScen(ox, oy) {
     ritaKarta(ctx, ox, oy);
     ritaFigurer(ctx, ox, oy, true);
-    S.partiklar.forEach(function (q) {
-      ctx.fillStyle = Grafik.farg(q.farg);
-      ctx.globalAlpha = Math.min(1, q.liv / 15);
-      ctx.fillRect(Math.round(q.x + ox), Math.round(q.y + oy), 1, 1);
-    });
-    ctx.globalAlpha = 1;
+    ritaPartiklar(ctx, ox, oy);
     ritaFlugor(ctx, ox, oy);
+    Effekter.rita(ctx, ox, oy, effektInfo());
   }
 
   function svart(alfa) {
@@ -1044,6 +1500,7 @@
   }
 
   function rita() {
+    ctx.setTransform(SK, 0, 0, SK, 0, 0);
     ctx.imageSmoothingEnabled = false;
     ctx.fillStyle = Grafik.farg("k");
     ctx.fillRect(0, 0, BRED, HUD + SPELH);
@@ -1054,9 +1511,9 @@
     if (S.lage === "byte" && S.byte.typ === "glid") {
       var f = S.byte.t / S.byte.langd, d = RIKT[S.byte.r];
       f = f * f * (3 - 2 * f);
-      var ox = Math.round(-d[0] * BRED * f), oy = Math.round(-d[1] * SPELH * f);
-      ctx.drawImage(bildGammal, ox, HUD + oy);
-      ctx.drawImage(bildNy, ox + d[0] * BRED, HUD + oy + d[1] * SPELH);
+      var ox = R(-d[0] * BRED * f), oy = R(-d[1] * SPELH * f);
+      ctx.drawImage(bildGammal, 0, 0, bildGammal.width, bildGammal.height, ox, HUD + oy, BRED, SPELH);
+      ctx.drawImage(bildNy, 0, 0, bildNy.width, bildNy.height, ox + d[0] * BRED, HUD + oy + d[1] * SPELH, BRED, SPELH);
       ritaSpelare(ctx, ox + d[0] * BRED, HUD + oy + d[1] * SPELH);
     } else {
       var sx = 0, sy = 0;
@@ -1209,6 +1666,7 @@
   function uppdateraMenyKnappar() {
     document.querySelectorAll("[data-valtema]").forEach(function (b) { b.setAttribute("aria-pressed", b.dataset.valtema === inst.tema); });
     document.querySelectorAll("[data-vallage]").forEach(function (b) { b.setAttribute("aria-pressed", b.dataset.vallage === inst.lage); });
+    document.querySelectorAll("[data-valstil]").forEach(function (b) { b.setAttribute("aria-pressed", b.dataset.valstil === inst.stil); });
     document.getElementById("valMusik").setAttribute("aria-pressed", inst.musik);
     document.getElementById("valLjud").setAttribute("aria-pressed", inst.ljud);
     document.getElementById("valMusik").textContent = inst.musik ? "Musik: på" : "Musik: av";
@@ -1217,6 +1675,9 @@
   document.querySelectorAll("[data-valtema]").forEach(function (b) {
     b.addEventListener("click", function () { inst.tema = b.dataset.valtema; tillampaInst(); sparaInst(); uppdateraMenyKnappar(); });
   });
+  document.querySelectorAll("[data-valstil]").forEach(function (b) {
+    b.addEventListener("click", function () { inst.stil = b.dataset.valstil; tillampaInst(); sparaInst(); uppdateraMenyKnappar(); });
+  });
   document.querySelectorAll("[data-vallage]").forEach(function (b) {
     b.addEventListener("click", function () { inst.lage = b.dataset.vallage; tillampaInst(); sparaInst(); uppdateraMenyKnappar(); });
   });
@@ -1224,6 +1685,11 @@
   document.getElementById("valLjud").addEventListener("click", function () { inst.ljud = !inst.ljud; tillampaInst(); sparaInst(); uppdateraMenyKnappar(); });
 
   function tillampaInst() {
+    MODERN = inst.stil !== "klassisk";
+    Grafik.satStil(inst.stil);
+    document.body.classList.toggle("modern", MODERN);
+    kartBild.nyckel = "";
+    anpassa();
     Grafik.satTema(inst.tema);
     document.documentElement.dataset.speltema = inst.tema;
     var lage = inst.lage;
@@ -1258,6 +1724,14 @@
     ram.style.width = Math.round(BRED * skala) + "px";
     ram.style.height = Math.round((HUD + SPELH) * skala) + "px";
     ram.style.fontSize = Math.max(12, Math.round(skala * 6.5)) + "px";
+    // Rita med ungefär lika många pixlar som skärmen har (max 5 per spelpixel)
+    var nySK = MODERN ? klamp(Math.round(skala * (window.devicePixelRatio || 1)), 2, 5) : 1;
+    if (nySK !== SK || duk.width !== BRED * nySK) {
+      SK = nySK;
+      duk.width = BRED * SK; duk.height = (HUD + SPELH) * SK;
+      [bildGammal, bildNy].forEach(function (c) { c.width = BRED * SK; c.height = SPELH * SK; });
+      kartBild.nyckel = "";
+    }
   }
   window.addEventListener("resize", anpassa);
   window.addEventListener("orientationchange", function () { setTimeout(anpassa, 200); });

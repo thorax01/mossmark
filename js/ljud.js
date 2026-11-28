@@ -27,6 +27,35 @@ var Ljud = (function () {
               "F4 - - - C5 - - - | A4 - - - - - - - | E4 - - - B4 - - - | G#4 - - - - - - -",
       bas:    "A2 - - - - - - - | E2 - - - - - - - | G2 - - - - - - - | D2 - - - - - - - |" +
               "F2 - - - - - - - | C3 - - - - - - - | E2 - - - - - - - | E2 - - - - - - -"
+    },
+    // Skymningsskogen
+    skymning: {
+      tempo: 72, melodiTyp: "triangle",
+      melodi: "A4 - - - C5 - E5 - | D5 - - - C5 - B4 - | A4 - - - E4 - - - | G4 - A4 - B4 - - - |" +
+              "C5 - - - B4 - A4 - | G4 - - - E4 - - - | F4 - G4 - A4 - B4 - | A4 - - - - - - -",
+      bas:    "A2 - - - E3 - - - | F2 - - - C3 - - - | A2 - - - E3 - - - | G2 - - - D3 - - - |" +
+              "F2 - - - C3 - - - | C3 - - - G2 - - - | D3 - - - E3 - - - | A2 - - - E2 - - -"
+    },
+    lykta: {
+      tempo: 92, melodiTyp: "triangle",
+      melodi: "G4 - B4 - D5 - B4 - | C5 - - - A4 - - - | G4 - E4 - D4 - E4 - | G4 - - - - - - - |" +
+              "A4 - B4 - C5 - D5 - | E5 - D5 - B4 - - - | C5 - A4 - B4 - G4 - | G4 - - - - - - -",
+      bas:    "G2 - - - D3 - - - | C3 - - - G2 - - - | E2 - - - B2 - - - | G2 - - - D3 - - - |" +
+              "F2 - - - C3 - - - | G2 - - - D3 - - - | C3 - - - D3 - - - | G2 - - - D3 - - -"
+    },
+    grotta: {
+      tempo: 60, melodiTyp: "sine",
+      melodi: "E4 - - - . . G4 - | . . . . F#4 - - - | E4 - - - . . B3 - | . . . . . . . . |" +
+              "C4 - - - . . E4 - | . . . . D4 - - - | B3 - - - . . . . | . . . . . . . .",
+      bas:    "E2 - - - - - - - | E2 - - - - - - - | C2 - - - - - - - | B1 - - - - - - - |" +
+              "A1 - - - - - - - | C2 - - - - - - - | B1 - - - - - - - | E2 - - - - - - -"
+    },
+    natt: {
+      tempo: 104, melodiTyp: "triangle",
+      melodi: "E4 - G4 - B4 - A4 G4 | F#4 - - - E4 - - - | E4 - G4 - B4 - C5 B4 | A4 - - - - - - - |" +
+              "C5 - B4 - A4 - G4 - | F#4 - G4 - A4 - - - | G4 - F#4 - E4 - D#4 - | E4 - - - - - - -",
+      bas:    "E2 - E3 - E2 - E3 - | D2 - D3 - D2 - D3 - | C2 - C3 - C2 - C3 - | B1 - B2 - B1 - B2 - |" +
+              "A1 - A2 - A1 - A2 - | B1 - B2 - B1 - B2 - | C2 - C3 - B1 - B2 - | E2 - E3 - E2 - E3 -"
     }
   };
 
@@ -148,6 +177,9 @@ var Ljud = (function () {
     fel: function () { var t = nu(); ton(220, t, 0.25, "sine", 0.18); ton(185, t + 0.2, 0.35, "sine", 0.18); },
     losning: function () { arpeggio(["C5", "E5", "G5", "C6", "E6"], 0.12, "sine", 0.2, 0.9); },
     seger: function () { arpeggio(["C4", "G4", "C5", "E5", "G5", "C6", "E6", "G6"], 0.16, "sine", 0.18, 1.6); },
+    tand: function () { var t = nu(); brusStot(t, 0.25, 0.14, "bandpass", 1600); ton(300, t, 0.3, "sine", 0.12, null, 720); },
+    slack: function () { var t = nu(); brusStot(t, 0.35, 0.1, "lowpass", 700); ton(420, t, 0.3, "sine", 0.08, null, 140); },
+    klick: function () { var t = nu(); ton(700, t, 0.04, "square", 0.06); ton(350, t + 0.05, 0.08, "sine", 0.1); },
     svimma: function () { arpeggio(["G4", "E4", "C4", "G3"], 0.18, "triangle", 0.15, 0.4); },
     klang: function (farg) {
       var t = nu(), f = frek(KLANG[farg] || "C5");

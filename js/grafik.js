@@ -1,12 +1,15 @@
 // grafik.js – all pixelgrafik i Mossmark ritas här med kod (inga bildfiler).
 //
-// Färger anges med ett tecken (se BAS nedan). Figurer ("sprites") är listor
-// med strängar där varje tecken är en pixel och "." är genomskinligt.
-// Symmetriska figurer skrivs bara som vänstra halvan (8 tecken) och speglas.
-// Marken ("rutor") ritas av små funktioner längre ner.
+// Färger anges med ett tecken (se BAS nedan) eller som "#rrggbb". Figurer
+// ("sprites") är listor med strängar där varje tecken är en pixel och "." är
+// genomskinligt. Symmetriska figurer skrivs bara som vänstra halvan (8 tecken)
+// och speglas. Marken ("rutor") ritas av små funktioner längre ner.
 //
 // Teman byter färgerna i efterhand, så allt (även nya figurer) får rätt tema
-// automatiskt.
+// automatiskt. En värld kan också byta några färger (t.ex. blågrönt gräs).
+//
+// Två stilar: "modern" (mjuka former, färgade konturer, fler toner – ljus och
+// skuggor läggs på i js/effekter.js) och "klassisk" (ren 8-bitarsstil).
 
 var Grafik = (function () {
   "use strict";
@@ -63,17 +66,36 @@ var Grafik = (function () {
   };
 
   var tema = "dag";
+  var modern = true;
+  var varldFarger = null;
   var farger = {};
   var cache = {};
 
-  function satTema(namn) {
-    if (!TEMAN[namn]) namn = "dag";
-    tema = namn;
+  function berakna() {
     farger = {};
     cache = {};
-    Object.keys(BAS).forEach(function (k) { farger[k] = tillHex(TEMAN[namn].gor(tillRgb(BAS[k]))); });
+    Object.keys(BAS).forEach(function (k) {
+      var hex = (varldFarger && varldFarger[k]) || BAS[k];
+      farger[k] = tillHex(TEMAN[tema].gor(tillRgb(hex)));
+    });
   }
-  function farg(ch) { return farger[ch] || farger.k; }
+  function satTema(namn) { if (!TEMAN[namn]) namn = "dag"; tema = namn; berakna(); }
+  function satStil(namn) { modern = namn !== "klassisk"; berakna(); }
+  function satVarldsfarger(f) { varldFarger = f || null; berakna(); }
+
+  function farg(ch) {
+    if (ch && ch.charAt(0) === "#") return ch;
+    return farger[ch] || farger.k;
+  }
+  // Blandar två färger (tecken eller hex). t = 0 ger a, t = 1 ger b.
+  function blanda(a, b, t) {
+    var nyckel = "~" + a + b + t;
+    if (farger[nyckel]) return farger[nyckel];
+    var x = tillRgb(farg(a)), y = tillRgb(farg(b));
+    var ut = tillHex([x[0] + (y[0] - x[0]) * t, x[1] + (y[1] - x[1]) * t, x[2] + (y[2] - x[2]) * t]);
+    farger[nyckel] = ut;
+    return ut;
+  }
 
   // ---------- Figurer ----------
   function sym(rader) { return rader.map(function (r) { return r + r.split("").reverse().join(""); }); }
@@ -112,6 +134,10 @@ var Grafik = (function () {
     "........", "........", "........", "..kkk...", ".kwwwk..", ".kwkwkkk", ".kgggggg", "kggglggg",
     "kgggllll", "kgkkkkkk", "kgggglll", ".kgggggg", "kgkkgggg", "kgk.kggg", "kk...kkk", "........"
   ]);
+  var SKUGGA = sym([
+    "......kk", "....kkvv", "...kvvvv", "..kvvvvv", "..kvvvvv", ".kvvvyyv", ".kvvvyvv", "kvvvvvvv",
+    "kvvpvvvv", "kvvvvvvp", ".kvvvvvv", "kvvvvpvv", "kvvkvvvv", "kvk.kvvk", "kk...kvk", "......k."
+  ]);
 
   var FIGURER = {
     sp_ner_1: SP_NER,
@@ -133,11 +159,37 @@ var Grafik = (function () {
     uggla_blink: med(UGGLA, 5, sym(["..knnnnn", "..knkkkn", "..knnnnn"])),
     groda: GRODA,
     groda_2: ["................"].concat(GRODA.slice(0, 13), GRODA.slice(14)),
+    igelkott: sym([
+      "........", "........", "......k.", "....k.kN", "...kNkNN", "..kNNNnN", ".kNnNNNN", ".kNNNNnN",
+      "kNNnNNss", "kNNNNsks", "kNNNNsss", ".kNNsssS", ".kNNNssk", "..kNNsSS", "...kkkkk", "........"
+    ]),
+    snigel: [
+      "................", "................", "................", "................",
+      ".....kkkkk......", "....kPPPPPk.....", "...kPpppppPk....", "...kPpkkkpPk..k.",
+      "...kPpkPPpPk.kwk", "...kPppppPPk.kkk", "....kPPPPPk...sk", "..kkkkkkkkkkkssk",
+      ".kssssssssssssk.", "kSSSSSSSSSSSSk..", ".kkkkkkkkkkkk...", "................"
+    ],
+    hager: [
+      "................", "........kk......", ".......kLLk.....", ".......kLkLkkk..",
+      ".......kLLLyyyk.", "........kLkkkk..", "........kLk.....", ".......kLLk.....",
+      "......kLLLLk....", ".....kLLeLLk....", "....kLLeeLLk....", "....kLeeLLk.....",
+      ".....kkLLk......", ".......kYk......", ".......kYk......", "......kkYkk....."
+    ],
     bagge_1: BAGGE,
     bagge_2: med(BAGGE, 5, sym(["...kkppp", "..k.pppp", "...kpPpp", "..k.pPpp", "...kpppp", "..k.pppp"])),
+    fladdermus_1: sym([
+      "........", "........", "........", "k.......", "kk......", "kvk...k.", "kvvk..kp", ".kvvk.kp",
+      ".kvvvkpp", "..kvvprp", "...kkppp", ".....kpp", "......kk", "........", "........", "........"
+    ]),
+    fladdermus_2: sym([
+      "........", "........", "........", "........", "......k.", "......kp", ".....kpp", "..kkkkpp",
+      ".kvvvprp", "kvvvvppp", "kvvkvkpp", "kvk.k.kk", "kk......", "........", "........", "........"
+    ]),
     troll_1: TROLL,
     troll_2: med(TROLL, 14, sym(["..kMMk..", "..kkkk.."])),
     troll_yr: med(TROLL, 4, sym([".kGmmwkm"])),
+    skugga_1: SKUGGA,
+    skugga_2: med(SKUGGA, 12, sym(["kvvvkvvv", ".kvk.kvk", "..k...k."])),
 
     sten: sym([
       "........", "........", "....kkkk", "...kLLLL", "..kLLeee", "..kLeeee", "..kLeeee", "..keeeee",
@@ -163,6 +215,24 @@ var Grafik = (function () {
     ljussten: sym([
       "........", "........", ".......k", "......kC", ".....kCw", "....kcCC", "...kccCw", "...kbccC",
       "...kbccc", "....kbcc", ".....kbc", "......kb", ".......k", "........", "........", "........"
+    ]),
+    manljus: sym([
+      "........", "........", "........", ".....kkk", "....kCCw", "...kCCww", "...kCwww", "..kcCCww",
+      "..kcCCCw", "..kccCCC", "...kccCC", "...kbccc", "....kbcc", ".....kkk", "........", "........"
+    ]),
+    manskarva: [
+      "................", "................", "................", "......kkk.......",
+      ".....kCwCk......", "....kCwCck......", "....kCCck.......", "...kCCck........",
+      "...kCCck........", "...kCCCck.......", "....kCCCckk.....", "....kcCCCCck....",
+      ".....kkcccck....", ".......kkkk.....", "................", "................"
+    ],
+    lykta: sym([
+      "........", "........", "......kk", ".....k..", "......kk", ".....kYY", "....kYyy", "....kYyw",
+      "....kYyw", "....kYyy", ".....kYY", "......kk", "........", "........", "........", "........"
+    ]),
+    fackla: sym([
+      "........", "......kk", ".....kYY", "....kYYY", "....kkkk", "....kEXX", "....kEXW", "....kEXX",
+      "....kkkk", ".....kYY", "......kn", "......kn", "......kn", "......kn", ".....knn", "....kkkk"
     ]),
     hjarta_stor: sym([
       "........", "........", "..kkk...", ".krrrk..", "krPrrrk.", "krPrrrrk", "krrrrrrr", ".krrrrrr",
@@ -190,11 +260,16 @@ var Grafik = (function () {
     ikon_kapp: ["......kk", ".....kTk", "....knk.", "...knk..", "..knk...", ".knk....", "knk.....", "kk......"],
     ikon_nyckel: [".kkk....", "kyyyk...", "ky.yk...", "kyyykkkk", ".kkyyyyk", "...kykyk", "...kkkkk"],
     ikon_ljussten: ["...kk...", "..kCwk..", ".kcCCwk.", ".kbcCCk.", "..kbck..", "...kk..."],
+    ikon_lykta: ["..kk..", ".k..k.", "kkkkkk", "kYwyYk", "kYyyYk", "kkkkkk"],
+    ikon_skarva: ["..kk.", ".kCwk", "kCCk.", "kCCk.", ".kCCk", "..kk."],
+    ikon_manljus: [".kkk.", "kCwwk", "kcCwk", "kccCk", ".kkk."],
     stjarna: [".y.", "yyy", ".y."]
   };
 
   // Ritar en figur till en egen liten canvas (sparas i cache).
   // spegel = vänd vänster/höger, byt = byt färgtecken, t.ex. {X: "c"}.
+  // I modern stil får ytterkonturen en mörkare ton av färgen bredvid
+  // i stället för svart, vilket gör figurerna mjukare.
   function figur(namn, spegel, byt) {
     var nyckel = namn + (spegel ? "|s" : "") + (byt ? "|" + JSON.stringify(byt) : "");
     if (cache[nyckel]) return cache[nyckel];
@@ -207,17 +282,38 @@ var Grafik = (function () {
     var c = document.createElement("canvas");
     c.width = bred; c.height = hojd;
     var g = c.getContext("2d");
+    function tecken(x, y) {
+      if (y < 0 || y >= rader.length || x < 0) return null;
+      var ch = rader[y][x];
+      if (!ch || ch === "." || ch === " ") return null;
+      return (byt && byt[ch]) || ch;
+    }
     for (var y = 0; y < rader.length; y++) {
       for (var x = 0; x < bred; x++) {
-        var ch = rader[y][x];
-        if (!ch || ch === "." || ch === " ") continue;
-        if (byt && byt[ch]) ch = byt[ch];
-        g.fillStyle = farg(ch);
+        var ch = tecken(x, y);
+        if (!ch) continue;
+        var f = farg(ch);
+        if (modern && ch === "k" && hojd > 7) f = konturFarg(tecken, x, y) || f;
+        g.fillStyle = f;
         g.fillRect(spegel ? bred - 1 - x : x, y, 1, 1);
       }
     }
     cache[nyckel] = c;
     return c;
+  }
+  function konturFarg(tecken, x, y) {
+    var yttre = !tecken(x + 1, y) || !tecken(x - 1, y) || !tecken(x, y + 1) || !tecken(x, y - 1);
+    if (!yttre) return null;
+    var antal = {}, bast = null;
+    for (var dy = -1; dy <= 1; dy++) {
+      for (var dx = -1; dx <= 1; dx++) {
+        var n = tecken(x + dx, y + dy);
+        if (!n || n === "k") continue;
+        antal[n] = (antal[n] || 0) + (dx === 0 || dy === 0 ? 2 : 1);
+        if (!bast || antal[n] > antal[bast]) bast = n;
+      }
+    }
+    return bast ? blanda(bast, "k", 0.62) : null;
   }
 
   // ---------- Marken ----------
@@ -227,6 +323,7 @@ var Grafik = (function () {
   }
 
   var g; // aktuell rit-yta för rutorna
+  var hoppaMark = false; // true = rita bara saken på rutan (t.ex. trädet), inte marken under
   function p(ch, x, y, b, h) { g.fillStyle = farg(ch); g.fillRect(x, y, b || 1, h || 1); }
 
   // Fyller en "klump" (ellips) pixel för pixel. kant/ljus/skugga ger rundad 3D-känsla.
@@ -244,8 +341,42 @@ var Grafik = (function () {
       }
     }
   }
+  // Modern klump: ojämn kant och fem toner, ljuset kommer uppifrån vänster.
+  // f = [kant, skugga, fyll, ljus, glans]
+  function klumpM(cx, cy, rx, ry, f, fro, ojamn) {
+    var r = slump(fro), buckla = [];
+    for (var i = 0; i < 12; i++) buckla.push(r());
+    for (var y = 0; y < 16; y++) {
+      for (var x = 0; x < 16; x++) {
+        var dx = (x + 0.5 - cx) / rx, dy = (y + 0.5 - cy) / ry;
+        var vinkel = Math.floor((Math.atan2(dy, dx) + Math.PI) / (2 * Math.PI) * 12) % 12;
+        var grans = 1 - ojamn * buckla[vinkel];
+        var d = dx * dx + dy * dy;
+        if (d > grans) continue;
+        var ljus = -(dx * 0.62 + dy * 0.78) + (r() - 0.5) * 0.3;
+        var ch;
+        if (d > grans * 0.74 && ljus < 0.15) ch = f[0];
+        else if (ljus < -0.3) ch = f[1];
+        else if (ljus < 0.28) ch = f[2];
+        else if (ljus < 0.62) ch = f[3];
+        else ch = f[4];
+        p(ch, x, y);
+      }
+    }
+  }
 
   function grasRuta(v) {
+    if (hoppaMark) return;
+    if (modern) {
+      p("g", 0, 0, 16, 16);
+      var rm = slump(v + 3), mork = blanda("g", "G", 0.4), ljus = blanda("g", "l", 0.45);
+      for (var j = 0; j < 14; j++) p(j % 2 ? mork : ljus, (rm() * 16) | 0, (rm() * 16) | 0, 1, 1);
+      for (var t = 0; t < 2; t++) {
+        var tx = 1 + ((rm() * 12) | 0), ty = 3 + ((rm() * 11) | 0);
+        p(mork, tx, ty + 1, 3, 1); p(ljus, tx, ty, 1, 1); p("l", tx + 1, ty - 1, 1, 2); p(ljus, tx + 2, ty, 1, 1);
+      }
+      return;
+    }
     p("g", 0, 0, 16, 16);
     var r = slump(v + 3);
     for (var i = 0; i < 9; i++) {
@@ -254,14 +385,33 @@ var Grafik = (function () {
     }
   }
   function stigRuta(v) {
+    if (hoppaMark) return;
     p("t", 0, 0, 16, 16);
     var r = slump(v + 11);
+    if (modern) {
+      var ljus = blanda("t", "T", 0.5), mork = blanda("t", "n", 0.28);
+      for (var j = 0; j < 12; j++) p(j % 3 ? ljus : mork, (r() * 16) | 0, (r() * 16) | 0, 1 + (j % 2), 1);
+      for (var s = 0; s < 2; s++) { var sx = (r() * 14) | 0, sy = (r() * 14) | 0; p("L", sx, sy, 2, 1); p(blanda("t", "n", 0.5), sx, sy + 1, 2, 1); }
+      return;
+    }
     for (var i = 0; i < 7; i++) {
       var x = (r() * 15) | 0, y = (r() * 15) | 0;
       p(i % 3 ? "T" : "n", x, y, i % 2 + 1, 1);
     }
   }
   function vattenRuta(v, f) {
+    if (hoppaMark) return;
+    if (modern) {
+      p("b", 0, 0, 16, 16);
+      var rm = slump(v + 5), djup = blanda("b", "B", 0.45), kam = blanda("b", "c", 0.55);
+      for (var j = 0; j < 6; j++) p(djup, (rm() * 15) | 0, (rm() * 15) | 0, 2 + (j % 2), 1);
+      for (var i2 = 0; i2 < 3; i2++) {
+        var y2 = i2 * 5 + 2 + (v & 1), x2 = (i2 * 6 + f + v * 5 + (y2 >> 2)) % 16;
+        p(kam, x2, y2, 4, 1); p(kam, (x2 + 4) % 16, y2 - 1, 2, 1);
+        if ((f + i2 + v) % 6 === 0) p("w", (x2 + 1) % 16, y2, 1, 1);
+      }
+      return;
+    }
     p("b", 0, 0, 16, 16);
     for (var i = 0; i < 4; i++) {
       var x = (i * 5 + f * 2 + v * 3) % 16, y = i * 4 + 1 + (v & 1);
@@ -269,8 +419,27 @@ var Grafik = (function () {
       p("C", (x + 1) % 16, y, 1, 1);
     }
     var r = slump(v + 5);
-    for (var j = 0; j < 4; j++) p("B", (r() * 15) | 0, (r() * 15) | 0, 2, 1);
+    for (var k = 0; k < 4; k++) p("B", (r() * 15) | 0, (r() * 15) | 0, 2, 1);
   }
+  function grottGolv(v) {
+    if (hoppaMark) return;
+    p(blanda("e", "N", 0.5), 0, 0, 16, 16);
+    var r = slump(v + 41);
+    for (var i = 0; i < 12; i++) p(i % 3 ? blanda("e", "N", 0.3) : blanda("E", "N", 0.5), (r() * 15) | 0, (r() * 15) | 0, 1 + (i % 2), 1);
+    if (v & 1) { p("L", 4, 10, 2, 1); p(blanda("E", "N", 0.6), 4, 11, 2, 1); }
+    else { p("e", 11, 4, 1, 1); p(blanda("E", "N", 0.6), 11, 5, 1, 1); }
+  }
+  function svampar(v) {
+    var r = slump(v + 21);
+    for (var i = 0; i < 3; i++) {
+      var x = 1 + ((r() * 11) | 0), y = 3 + ((r() * 9) | 0);
+      p("w", x + 1, y + 2, 1, 2);
+      p("c", x, y, 3, 2);
+      p(modern ? blanda("c", "b", 0.45) : "b", x, y + 1, 3, 1);
+      p("C", x, y, 1, 1);
+    }
+  }
+  function lov() { return modern ? [blanda("G", "k", 0.35), "G", "g", "l", blanda("l", "y", 0.35)] : null; }
 
   var RITA_RUTA = {
     ".": function (v) { grasRuta(v); },
@@ -279,40 +448,104 @@ var Grafik = (function () {
       var r = slump(v + 7), farger2 = ["P", "w", "y"];
       for (var i = 0; i < 3; i++) {
         var x = 2 + ((r() * 11) | 0), y = 2 + ((r() * 11) | 0), f = farger2[(i + v) % 3];
+        if (modern) p("G", x, y + 2, 1, 2);
         p(f, x - 1, y, 1, 1); p(f, x + 1, y, 1, 1); p(f, x, y - 1, 1, 1); p(f, x, y + 1, 1, 1);
         p(f === "y" ? "o" : "y", x, y, 1, 1);
       }
     },
     ":": function (v) { stigRuta(v); },
     "S": function (v) {
+      if (hoppaMark) return;
       p("T", 0, 0, 16, 16);
       var r = slump(v + 2);
+      if (modern) {
+        for (var j = 0; j < 12; j++) p(j % 3 ? blanda("T", "t", 0.45) : "w", (r() * 16) | 0, (r() * 16) | 0, 1, 1);
+        return;
+      }
       for (var i = 0; i < 8; i++) p(i % 2 ? "t" : "w", (r() * 15) | 0, (r() * 15) | 0, 1, 1);
     },
     "T": function (v) {
       grasRuta(v);
+      if (modern) {
+        p(blanda("N", "k", 0.3), 6, 11, 4, 5); p("n", 7, 11, 1, 4); p("N", 8, 11, 1, 4);
+        klumpM(8, 7, 7.6, 7, lov(), v + 9, 0.16);
+        return;
+      }
       p("N", 6, 11, 4, 5); p("n", 7, 11, 2, 4);
       klump(8, 7, 7.6, 7, "G", "g", "l", "G");
       var r = slump(v + 9);
       for (var i = 0; i < 4; i++) p("l", 4 + ((r() * 7) | 0), 3 + ((r() * 6) | 0), 1, 1);
     },
+    "D": function (v) { // gran
+      grasRuta(v);
+      p(modern ? blanda("N", "k", 0.3) : "N", 7, 12, 2, 4);
+      var vaningar = [[0, 5, 3.5], [3, 9, 5.5], [7, 13, 7.5]];
+      var mork = modern ? blanda("G", "k", 0.35) : "G", skugga = modern ? blanda("g", "G", 0.5) : "g";
+      vaningar.forEach(function (t) {
+        for (var y = t[0]; y <= t[1]; y++) {
+          var hw = Math.max(1, Math.round((y - t[0] + 1) / (t[1] - t[0] + 1) * t[2]));
+          for (var x = 8 - hw; x < 8 + hw; x++) {
+            var kant = x === 8 - hw || x === 8 + hw - 1 || y === t[1];
+            p(kant ? mork : x < 8 ? (modern && x < 8 - hw / 2 ? "l" : "g") : skugga, x, y);
+          }
+        }
+      });
+      p("l", 7, 1); p("l", 6, 5); p("l", 4, 10);
+      if (v & 1) p("w", 9, 7);
+    },
+    "M": function (v) { // jättesvamp
+      grasRuta(v);
+      p(modern ? blanda("L", "k", 0.5) : "k", 6, 9, 4, 7); p("w", 7, 9, 2, 6); p("L", 8, 9, 1, 6);
+      if (modern) klumpM(8, 6, 7.5, 5, [blanda("p", "k", 0.45), "p", blanda("p", "P", 0.4), "P", blanda("P", "w", 0.5)], v + 31, 0.08);
+      else klump(8, 6, 7.5, 5, "k", "p", "P", null);
+      p("w", 4, 4, 2, 1); p("w", 10, 3, 1, 1); p("w", 8, 7, 2, 1);
+    },
+    "m": function (v) { grasRuta(v); svampar(v); },
+    "z": function (v) { grottGolv(v); svampar(v + 2); },
+    "u": function (v) { grottGolv(v); },
+    "V": function (v) { // grottvägg
+      p(blanda("v", "k", 0.35), 0, 0, 16, 16);
+      var r = slump(v + 51);
+      for (var i = 0; i < 5; i++) {
+        var cx = (r() * 16) | 0, cy = (r() * 15) | 0, w = 3 + ((r() * 4) | 0);
+        p(blanda("E", "v", 0.5), cx, cy, w, 2); p("E", cx, cy, w - 1, 1);
+      }
+      p("k", 0, 15, 16, 1);
+    },
+    "Q": function (v) { // grottöppning – två bredvid varandra blir en bred öppning
+      RITA_RUTA.V(v);
+      for (var y = 3; y < 16; y++) {
+        for (var x = 0; x < 16; x++) {
+          var dx = (x + 0.5 - 8) / 9, dy = (y + 0.5 - 16) / 13, d = dx * dx + dy * dy;
+          if (d < 1) p(d > 0.8 ? "E" : "k", x, y);
+        }
+      }
+    },
     "#": function (v) {
       grasRuta(v);
+      if (modern) {
+        klumpM(8, 9, 7.6, 6.6, [blanda("E", "k", 0.35), "E", "e", "L", blanda("L", "w", 0.5)], v + 17, 0.12);
+        p(blanda("E", "k", 0.3), 6, 9, 3, 1); p(blanda("E", "k", 0.3), 8, 10, 1, 2);
+        if (v & 1) { p("G", 3, 6, 2, 1); p("g", 4, 5, 1, 1); }
+        return;
+      }
       klump(8, 9, 7.6, 6.6, "E", "e", "L", "E");
       p("k", 2, 15, 12, 1);
       if (v & 1) { p("G", 3, 6, 2, 1); p("g", 4, 5, 1, 1); }
     },
     "I": function (v) {
       grasRuta(v);
-      p("k", 3, 2, 10, 14); p("e", 4, 2, 8, 13); p("L", 4, 3, 2, 11); p("E", 10, 3, 2, 12);
-      p("k", 4, 1, 8, 1); p("e", 5, 2, 6, 1);
+      var kant = modern ? blanda("E", "k", 0.4) : "k";
+      p(kant, 3, 2, 10, 14); p("e", 4, 2, 8, 13); p("L", 4, 3, 2, 11); p("E", 10, 3, 2, 12);
+      p(kant, 4, 1, 8, 1); p("e", 5, 2, 6, 1);
       p("E", 6, 6, 3, 1); p("E", 7, 6, 1, 4);
       p("G", 4, 12, 3, 2); p("g", 5, 11, 2, 1);
     },
     "~": function (v, f) { vattenRuta(v, f); },
     "n": function (v, f) {
       vattenRuta(v, f);
-      klump(8, 9, 6, 4.5, "G", "g", "l", null);
+      if (modern) klumpM(8, 9, 6, 4.5, [blanda("G", "k", 0.3), "G", "g", "l", "l"], v + 13, 0.05);
+      else klump(8, 9, 6, 4.5, "G", "g", "l", null);
       p("b", 8, 6, 1, 4);
       if (v & 1) { p("P", 5, 7, 3, 2); p("w", 6, 7, 1, 1); p("y", 6, 8, 1, 1); }
     },
@@ -325,7 +558,8 @@ var Grafik = (function () {
     },
     "b": function (v) {
       grasRuta(v);
-      klump(8, 9, 7, 6.5, "G", "g", "l", "G");
+      if (modern) klumpM(8, 9, 7, 6.5, lov(), v + 23, 0.2);
+      else klump(8, 9, 7, 6.5, "G", "g", "l", "G");
       p("G", 5, 9, 1, 1); p("G", 10, 7, 1, 1); p("G", 8, 12, 1, 1);
       if (v & 1) { p("r", 6, 6, 1, 1); p("r", 10, 11, 1, 1); }
     },
@@ -345,8 +579,9 @@ var Grafik = (function () {
     },
     "s": function (v) {
       grasRuta(v);
-      p("k", 6, 9, 4, 7); p("n", 7, 9, 2, 6);
-      p("k", 1, 2, 14, 9); p("t", 2, 3, 12, 7); p("T", 2, 3, 12, 1);
+      var kant = modern ? blanda("N", "k", 0.4) : "k";
+      p(kant, 6, 9, 4, 7); p("n", 7, 9, 2, 6);
+      p(kant, 1, 2, 14, 9); p("t", 2, 3, 12, 7); p("T", 2, 3, 12, 1);
       p("n", 4, 5, 8, 1); p("n", 4, 7, 6, 1);
     },
     "H": function () {
@@ -376,6 +611,7 @@ var Grafik = (function () {
       if (v === 2) { p("G", 2, 14, 3, 1); p("g", 3, 13, 1, 1); }
     },
     "P": function (v) {
+      if (hoppaMark) return;
       p("E", 0, 0, 16, 16);
       p("e", 1, 1, 6, 6); p("e", 9, 9, 6, 6);
       p("v", 9, 1, 6, 6); p("v", 1, 9, 6, 6);
@@ -383,8 +619,9 @@ var Grafik = (function () {
     },
     "X": function (v) {
       RITA_RUTA.P(v);
-      p("k", 3, 0, 10, 16); p("L", 4, 0, 8, 15); p("e", 7, 0, 3, 15); p("E", 10, 0, 2, 15);
-      p("w", 5, 0, 1, 15); p("k", 2, 13, 12, 3); p("e", 3, 13, 10, 2);
+      var kant = modern ? blanda("E", "k", 0.4) : "k";
+      p(kant, 3, 0, 10, 16); p("L", 4, 0, 8, 15); p("e", 7, 0, 3, 15); p("E", 10, 0, 2, 15);
+      p("w", 5, 0, 1, 15); p(kant, 2, 13, 12, 3); p("e", 3, 13, 10, 2);
     },
     "L": function (v, f, oppen) {
       RITA_RUTA.W(v);
@@ -403,14 +640,46 @@ var Grafik = (function () {
     }
   };
 
-  // Ger en färdig 16x16-ruta. v = variant (0–3), f = animationsbild, oppen = för grind/dörr.
-  function ruta(ch, v, f, oppen) {
-    var nyckel = "ruta|" + ch + v + (f || 0) + (oppen ? "o" : "");
+  // Ger en färdig 16x16-ruta. v = variant (0–3), f = animationsbild, oppen = för grind/dörr,
+  // baraSak = rita bara saken (trädet, stenen ...) utan marken under.
+  function ruta(ch, v, f, oppen, baraSak) {
+    var nyckel = "ruta|" + ch + v + (f || 0) + (oppen ? "o" : "") + (baraSak ? "s" : "");
     if (cache[nyckel]) return cache[nyckel];
     var c = document.createElement("canvas");
     c.width = 16; c.height = 16;
     g = c.getContext("2d");
+    hoppaMark = !!baraSak;
     (RITA_RUTA[ch] || RITA_RUTA["."])(v, f || 0, oppen);
+    hoppaMark = false;
+    cache[nyckel] = c;
+    return c;
+  }
+
+  // Mjuka övergångar (modern stil): gräs som växer in över en stig, eller
+  // strandkant i vattnet. r = sida: 0 upp, 1 höger, 2 ner, 3 vänster.
+  function kant(typ, r, v) {
+    var nyckel = "kant|" + typ + r + v;
+    if (cache[nyckel]) return cache[nyckel];
+    var c = document.createElement("canvas");
+    c.width = 16; c.height = 16;
+    g = c.getContext("2d");
+    var rnd = slump(v * 7 + r * 3 + 61);
+    for (var i = 0; i < 16; i++) {
+      var djup = typ === "gras" ? 1 + (rnd() < 0.55 ? 1 : 0) + (rnd() < 0.2 ? 1 : 0) : 2;
+      for (var j = 0; j < djup; j++) {
+        var ch;
+        if (typ === "gras") ch = j === djup - 1 ? blanda("g", "G", 0.35) : "g";
+        else { if (j === 0 && rnd() < 0.35) continue; ch = j === 0 ? blanda("c", "w", 0.4) : blanda("b", "B", 0.5); }
+        var x = r === 0 ? i : r === 1 ? 15 - j : r === 2 ? i : j;
+        var y = r === 0 ? j : r === 1 ? i : r === 2 ? 15 - j : i;
+        p(ch, x, y);
+      }
+      if (typ === "gras" && rnd() < 0.18) {
+        var bx = r === 0 || r === 2 ? i : r === 1 ? 15 - djup : djup;
+        var by = r === 1 || r === 3 ? i : r === 0 ? djup : 15 - djup;
+        p("l", bx, by);
+      }
+    }
     cache[nyckel] = c;
     return c;
   }
@@ -422,9 +691,14 @@ var Grafik = (function () {
     FIGURER: FIGURER,
     RITA_RUTA: RITA_RUTA,
     satTema: satTema,
+    satStil: satStil,
+    satVarldsfarger: satVarldsfarger,
     tema: function () { return tema; },
+    modern: function () { return modern; },
     farg: farg,
+    blanda: blanda,
     figur: figur,
-    ruta: ruta
+    ruta: ruta,
+    kant: kant
   };
 })();
