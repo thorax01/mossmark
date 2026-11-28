@@ -39,6 +39,10 @@ klipporna – och tänd kristallen i templet igen.
   **taggsnår** som käppen inte biter på – där gömmer sig saker och ingångar.
 - **Hemliga rum** i alla världar, med **ledtrådar** på sakskärmen och ett svagt
   glimmer nära dolda ingångar. Den som hittar alla får en belöning.
+- **Vindflöjten**, gömd i Vindgrottan: spela den för att resa till alla världar du har besökt.
+- **Brunnen** i Gläntan leder ner i **Djupgruvan** – följ rälsen genom gruvgångarna till
+  **Pärlstranden**, där sjöstjärnan Stella låter dig välja: en resa till **månen** (guld och
+  Månstenen), Havets hjärta, guldregn eller vindsandaler.
 - **Medhjälpare** vid bossarna: Bo, Tindra, måsen Stig, snöugglan Pälle och Mull
   kommer en stund in i striden och kastar saker som gör bossen sårbar.
 - **Bossrusning** i Ekohallen, **utmaningsrum** (Skalbaggsgropen, Lyktjakten),
@@ -80,6 +84,7 @@ Med handkontroll: styrkors/spak = gå, A = handling, B = använd sak (stäng i m
 - `varldar/frostfjallet.js` – den tredje världen (is, snö och färger som byts när våren kommer)
 - `varldar/solkusten.js` – den fjärde världen (spakar och bommar, krabbor)
 - `varldar/underjorden.js` – den femte världen (lava, kristaller, slutbossen, bossrusning)
+- `varldar/djupgruvan.js` – gruvan under brunnen, Pärlstranden och månen
 - `scripts/ikoner.py` – ritar ikonerna (`python scripts/ikoner.py`)
 
 ## Bygga ut världen

@@ -443,6 +443,42 @@ var Grafik = (function () {
       ".kyYyywy", ".kyyYyyy", "kyYyyYyy", "kyyyyyYy", "kYyYyyyy", ".kkkkkkk", "........", "........"
     ]),
 
+    brunn: [
+      "..kkkkkkkkkkkk..", ".kRRRRRRRRRRRRk.", "kRrrrrrrrrrrrrRk", ".kkkkkkkkkkkkkk.",
+      "...kn......nk...", "...kn..kk..nk...", "...kn..kN..nk...", "...kn..kk..nk...",
+      ".kkkkkkkkkkkkkk.", "kLeLeLeLeLeLeLek", "keEeEeEeEeEeEeEk", "kLeLekkkkkkLeLek",
+      "keEekbbbbbbkeEek", "kLeLekbcbbbkeLek", "keEeEkkkkkkeEeEk", ".kkkkkkkkkkkkkk."
+    ],
+    stege: [
+      "..kk........kk..", "..kNk......kNk..", "..knkkkkkkkknk..", "..knNNNNNNNNnk..",
+      "..knkkkkkkkknk..", "..knk......knk..", "..knkkkkkkkknk..", "..knNNNNNNNNnk..",
+      "..knkkkkkkkknk..", "..knk......knk..", "..knkkkkkkkknk..", "..knNNNNNNNNnk..",
+      "..knkkkkkkkknk..", "..knk......knk..", "..kNk......kNk..", "..kk........kk.."
+    ],
+    flojt: [
+      "................", "................", "................", ".............kk.",
+      "............kwCk", "...........kCck.", "..........kckk..", ".........kcCk...",
+      "........kCkk....", ".......kcCk.....", "......kCkk......", ".....kcCk.......",
+      "....kCck........", "...kwck.........", "...kkk..........", "................"
+    ],
+    sjostjarna: sym([
+      "........", ".......k", "......ko", "......ko", "......ko", "kkkk.koo", "koooookw", ".kooooko",
+      "..koooow", "...kooko", "..kookoo", "..kokkko", ".kok..ko", ".kk....k", "........", "........"
+    ]),
+    raket: sym([
+      ".......k", "......kr", ".....krr", ".....kww", ".....kwC", ".....kwC", ".....kww", ".....kwL",
+      "....kwwL", "...krwwL", "..krrwwL", "..krkwwL", "..kk.kkk", "......ko", ".....koy", "......y."
+    ]),
+    guldklimp: sym([
+      "........", "........", "........", "........", "........", "......kk", ".....kyy", "....kyYw",
+      "....kyYy", "...kyYyy", "...kYYyY", "....kkkk", "........", "........", "........", "........"
+    ]),
+    mansten: sym([
+      "........", "........", "......kk", ".....kCw", "....kCww", "...kcCCw", "...kcCwC", "..kbcCCC",
+      "..kbccCw", "..kbbcCC", "...kbccC", "....kbbc", ".....kkk", "........", "........", "........"
+    ]),
+    stjarndamm: [".....", "..w..", ".wyw.", "..w..", "....."],
+
     // Små figurer för listen överst (8x8)
     hjarta: [".kk.kk.", "krrkrrk", "krrrrrk", ".krrrk.", "..krk..", "...k..."],
     hjarta_halv: [".kk.kk.", "krrkEEk", "krrrEEk", ".krrEk.", "..krk..", "...k..."],
@@ -465,6 +501,8 @@ var Grafik = (function () {
     ikon_eldsten: ["..y..", ".koy.", "kroyk", "kRrok", ".kkk."],
     ikon_issten: [".kk..", "kCwk.", "kcCCk", "kbcCk", ".kkk."],
     ikon_fackla: ["..y..", ".yoy.", ".kok.", "..n..", "..n..", "..N.."],
+    ikon_flojt: ["....kk", "...kCk", "..kck.", ".kck..", "kck...", "kk...."],
+    ikon_sandaler: ["kk..kk.", "kyk.kyk", "kyk.kyk", "kyyk.ky", "kkk.kkk"],
     ikon_mantel: ["..kRk..", ".kRrRk.", ".kRrrRk", "kRrrrRk", "kkkkkkk"],
     ikon_solros: [".y.y.", "yyNyy", ".yyy.", "..G..", ".GG.."],
     ikon_solsten: ["..k..", ".kyk.", "kywyk", ".kok.", "..k.."],
@@ -659,6 +697,12 @@ var Grafik = (function () {
       p("C", x, y, 1, 1);
     }
   }
+  function rals(v, lodrat, utanGrund) {
+    if (!utanGrund) grottGolv(v);
+    var sliper = modern ? blanda("N", "k", 0.2) : "N", jarn = modern ? blanda("L", "e", 0.3) : "L";
+    for (var i = 1; i < 16; i += 4) { if (lodrat) p(sliper, 3, i, 10, 2); else p(sliper, i, 3, 2, 10); }
+    if (lodrat) { p(jarn, 4, 0, 1, 16); p(jarn, 11, 0, 1, 16); } else { p(jarn, 0, 4, 16, 1); p(jarn, 0, 11, 16, 1); }
+  }
   function bom(v, nere, fyll, mork, ljus) {
     RITA_RUTA.S(v);
     var kant = modern ? blanda(mork, "k", 0.45) : "k";
@@ -834,6 +878,29 @@ var Grafik = (function () {
       if (v & 1) { p("r", 6, 6, 1, 1); p("r", 10, 11, 1, 1); }
     },
     "q": function (v) { RITA_RUTA.b(v); },
+    "-": function (v) { rals(v, false); }, // räls vågrät
+    "|": function (v) { rals(v, true); },  // räls lodrät
+    "+": function (v) { rals(v, false); rals(v, true, true); }, // korsning / kurva
+    "o": function (v) { // månens yta
+      if (hoppaMark) return;
+      p(blanda("L", "e", 0.35), 0, 0, 16, 16);
+      var r = slump(v + 131);
+      for (var i = 0; i < 10; i++) p(i % 3 ? blanda("L", "e", 0.6) : "w", (r() * 15) | 0, (r() * 15) | 0, 1 + (i % 2), 1);
+      if (v & 1) { p("e", 3, 9, 3, 2); p(blanda("L", "w", 0.5), 3, 8, 3, 1); }
+    },
+    "c": function (v) { // krater
+      RITA_RUTA.o(v);
+      for (var y = 1; y < 15; y++) for (var x = 1; x < 15; x++) {
+        var dx = (x + 0.5 - 8) / 7, dy = (y + 0.5 - 8) / 6.2, d = dx * dx + dy * dy;
+        if (d > 1) continue;
+        p(d > 0.7 ? (dy < 0 ? "e" : "w") : d > 0.45 ? "E" : blanda("E", "k", 0.3), x, y);
+      }
+    },
+    "k": function (v) { // rymd
+      p(blanda("k", "v", 0.4), 0, 0, 16, 16);
+      var r = slump(v + 141);
+      for (var i = 0; i < 4; i++) p(i ? blanda("w", "c", 0.3) : "y", (r() * 15) | 0, (r() * 15) | 0, 1, 1);
+    },
     "j": function (v) { // taggsnår – bara eld biter på det
       grasRuta(v);
       var mork = modern ? blanda("N", "k", 0.4) : "N";

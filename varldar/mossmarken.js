@@ -55,7 +55,8 @@ VARLDAR.mossmarken = {
   hemligheter: [
     { rum: "mossgrottan", namn: "Mossgrottan", ledtrad: "En av buskarna i Hagen låter ihålig när man knackar på den." },
     { rum: "skalbaggsgropen", namn: "Skalbaggsgropen", ledtrad: "Ett stenblock i Bäckstrandens nordvästra hörn. Något som smäller behövs." },
-    { rum: "ravgrytet", namn: "Rävgrytet", ledtrad: "I Sånglundens nordöstra hörn växer ett taggsnår som ingen käpp biter på." }
+    { rum: "ravgrytet", namn: "Rävgrytet", ledtrad: "I Sånglundens nordöstra hörn växer ett taggsnår som ingen käpp biter på." },
+    { rum: "vindgrottan", namn: "Vindgrottan", ledtrad: "I Trollets glänta, längst åt öster, viskar vinden bakom ett taggsnår. Där ligger något som kan bära dig mellan världarna." }
   ],
   musik: "lugn",
 
@@ -82,6 +83,8 @@ VARLDAR.mossmarken = {
       dorrText: ["Ylvas stuga. Det luktar nybakat bröd härinne."],
       saker: [
         { typ: "blomma", x: 12, y: 4, gomd: true, flagga: "blomma_glantan" },
+        { typ: "brunn", x: 10, y: 2, till: { varld: "djupgruvan", rum: "gruvingangen", x: 7.5, y: 6.4, riktning: "ner" },
+          text: ["En gammal brunn. Den är torr – och längst ner skymtar gamla gruvgångar.", "Du klättrar ner för den rangliga stegen..."] },
         { typ: "npc", namn: "Ylva", figur: "gumma", x: 6, y: 3, prat: [
           { inte: "kapp", rader: [
             "Nej men se, du är vaken! Bra.",
@@ -323,12 +326,13 @@ VARLDAR.mossmarken = {
     trollgantan: {
       namn: "Trollets glänta",
       plats: [3, 1],
+      dorrar: [{ x: 14, y: 4, till: { rum: "vindgrottan", x: 7.5, y: 8.4, riktning: "upp" } }],
       karta: [
         "TTTTTTTTTTTTTTTT",
         "T##....,.....##T",
         "T#............#T",
         "T..............T",
-        "T....,.........T",
+        "T....,........jT",
         ":..............T",
         "T.hh......,.hh.T",
         "T..............T",
@@ -390,6 +394,38 @@ VARLDAR.mossmarken = {
           { om: "ravFacklor", rader: ["Du hittade mitt gömställe! Ta guldet, jag har mer på andra ställen.", "Ett tips: i Lyktbyn, där lyktorna inte når, frodas ett taggsnår..."] },
           { rader: ["Vem där? Ingen har hittat mitt gryt förut!", "Det är så mörkt här. Tänd mina fyra facklor i hörnen, så ska du få se något fint."] }
         ] }
+      ]
+    },
+
+    vindgrottan: {
+      namn: "Vindgrottan",
+      inne: true,
+      golv: "u",
+      morker: 0.5,
+      musik: "tempel",
+      drag: "upp",
+      karta: [
+        "VVVVVVVVVVVVVVVV",
+        "VuuuuuuzuuuuuuuV",
+        "VuuuuuuuuuuuuuuV",
+        "VuuuuuuuuuuuuuuV",
+        "VuuuuuuuuuuuuuuV",
+        "VuuuuuuuuuuuuusV",
+        "VuuuuuuuuuuuuuuV",
+        "VuuuuuuuuuuuuuuV",
+        "VzuuuuuuuuuuuuzV",
+        "VuuuuuuuuuuuuuuV",
+        "VVVVVVVQQVVVVVVV"
+      ],
+      skyltar: { "14,5": ["Inristat i stenen:", "\"Vinden sjunger sin sång:\nmossa, sol, sjö – och sol igen.\""] },
+      klang: { ordning: ["gron", "guld", "bla", "guld"], flagga: "vindKlang", text: ["Stenarna sjunger vindens sång. En virvel av luft lyfter fram en kista!"] },
+      dorrar: [{ x: [7, 8], y: 10, till: { rum: "trollgantan", x: 13, y: 4.4, riktning: "ner" } }],
+      saker: [
+        { typ: "klangsten", farg: "bla", x: 3, y: 3 },
+        { typ: "klangsten", farg: "gron", x: 12, y: 3 },
+        { typ: "klangsten", farg: "guld", x: 7, y: 6 },
+        { typ: "kista", x: 7.5, y: 1.4, om: "vindKlang", flagga: "kistaFlojt", innehall: "flojt",
+          text: ["Du hittade Vindflöjten!", "Spela den (lägg den på B, eller tryck Spela på sakskärmen) så bär vinden dig till vilken värld du vill av dem du har besökt."] }
       ]
     },
 
