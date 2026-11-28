@@ -11,8 +11,15 @@ klipporna – och tänd kristallen i templet igen.
 - En första värld, **Mossmarken**, med sju områden utomhus och ett tempel.
 - En andra värld, **Skymningsskogen**, bakom portalen i templet: lyktor att
   tända, en kolsvart grotta, sex områden och Nattskuggan som har slagit sönder månen.
+- En tredje värld, **Frostfjället**, bakom en portal på Månhöjden: snöfall, is
+  man glider på, stenar som glider över isen och en Vårklocka som ska ringa in våren.
 - Gåtor: sten på tryckplatta, sångstenar i rätt ordning, låst dörr, gömd
   hjärtbehållare, lyktor som måste tändas innan de slocknar. Figurerna ger ledtrådar.
+- Poäng för monster, kistor och gåtor. Var tionde besegrat monster ger ett hjärta
+  till (upp till 16), och fler hjärtan ligger gömda under buskar, i gräs och under stenar.
+- Sidouppdrag mellan världarna (Ylvas brev, Bos fiskespö), vadarstövlar som
+  öppnar nya ställen, och 12 stjärnblommor att samla.
+- Högt gräs som vajar och böjer sig, buskar som skakar och vatten som krusar sig.
 - Lite strid: skalbaggar, fladdermöss, ett troll som blir yrt om det rusar in i
   något och en skugga som bara går att träffa i lyktsken. Svimmar man vaknar man
   bara upp igen vid världens början.
@@ -41,6 +48,7 @@ klipporna – och tänd kristallen i templet igen.
 - `js/ljud.js` – musik (noterna står i `LATAR`) och ljudeffekter
 - `varldar/mossmarken.js` – den första världen: kartor, figurer, texter
 - `varldar/skymningsskogen.js` – den andra världen (förklarar också de nya tecknen och sakerna)
+- `varldar/frostfjallet.js` – den tredje världen (is, snö och färger som byts när våren kommer)
 - `scripts/ikoner.py` – ritar ikonerna (`python scripts/ikoner.py`)
 
 ## Bygga ut världen

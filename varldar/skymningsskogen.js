@@ -50,9 +50,9 @@ VARLDAR.skymningsskogen = {
         "D......::...m..D",
         "D,.....::......D",
         "::::::::::::::::",
-        "D....m.::......D",
-        "D..s...::...,..D",
-        "D......::..m...D",
+        "D.hhm..::......D",
+        "D..s...::..hh,.D",
+        "D......::..mhh.D",
         "Dm.....::.....,D",
         "DDDDDDD::DDDDDDD"
       ],
@@ -66,7 +66,8 @@ VARLDAR.skymningsskogen = {
         { typ: "npc", namn: "Tindra", figur: "igelkott", x: 5, y: 3, prat: [
           { om: "manTand", rader: [
             "Titta upp! Månen lyser igen.",
-            "Tack, vandrare. Nu hittar alla hem i Skymningsskogen. Portalen tar dig tillbaka till Mossmarken när du vill."
+            "Tack, vandrare. Nu hittar alla hem i Skymningsskogen. Portalen här tar dig tillbaka till Mossmarken när du vill.",
+            "Och har du sett? Uppe på Månhöjden har en ny portal vaknat. Det blåser kallt ur den..."
           ] },
           { om: "skarvorKlara", rader: [
             "Du har Månljuset! Grinden till Månhöjden står öppen nu.",
@@ -108,6 +109,9 @@ VARLDAR.skymningsskogen = {
       dorrText: ["Det lyser varmt i fönstret, men dörren är stängd."],
       skyltar: { "11,6": ["LYKTBYN", "Här lyser det alltid.\nTorka fötterna och var välkommen."] },
       saker: [
+        { typ: "sak", sak: "hjarta", x: 14, y: 8, gomd: true, inte: "hjartaLyktbyn", flagga: "hjartaLyktbyn",
+          text: ["Bakom busken låg en hjärtbehållare!", "Du orkar lite mer nu."] },
+        { typ: "blomma", x: 13, y: 9, gomd: true, flagga: "blomma_lyktbyn" },
         { typ: "fackla", x: 6, y: 3, tand: true },
         { typ: "fackla", x: 9, y: 3, tand: true },
         { typ: "fackla", x: 3, y: 8, tand: true },
@@ -119,6 +123,14 @@ VARLDAR.skymningsskogen = {
             "Här, ta den här. Den slocknar aldrig, och med den kan du tända andra lyktor.",
             "Knacka bara på dem med käppen."
           ], ger: "lykta", gerText: ["Du fick en lykta!", "Den lyser upp runt dig. Svinga käppen mot en släckt lykta för att tända den."] },
+          { om: "brev", rader: [
+            "Vad är det där? Ett brev... Den här handstilen känner jag igen!",
+            "Ylva! Min lillasyster Ylva! Hon lever, och hon minns mig!",
+            "Jag gick genom portalen när jag var ung och hittade aldrig tillbaka. Här blev jag kvar och tände lyktor.",
+            "Tack, kära du. Ta mina gamla vadarstövlar – med dem kan du gå i grunt vatten. Jag vadar inte så mycket nuförtiden.",
+            "Och hälsa Ylva att jag har det bra."
+          ], tar: "brev", satt: "brevLevererat", poang: 150, ger: "stovlar",
+            gerText: ["Du fick vadarstövlar!", "Nu kan du vada genom grunt, ljusare vatten. Kanske finns det platser du inte kunnat nå förut?"] },
           { om: "manTand", rader: ["Jag behöver knappt tända lyktorna längre. Vilken härlig natt!"] },
           { rader: [
             "Grottan i Svampdungen är kolsvart. Utan lyktan hade du inte vågat dig in där.",
@@ -153,8 +165,8 @@ VARLDAR.skymningsskogen = {
         "D.m.........m..D",
         "DM......m......D",
         "D.....m........:",
-        "D..m.........M.D",
-        "DM......m......D",
+        "D..m......hh.M.D",
+        "DM......m.hh...D",
         "D...m......m...D",
         "DMM.......m..MMD",
         "DDDDDDDDDDDDDDDD"
@@ -163,6 +175,7 @@ VARLDAR.skymningsskogen = {
       dorrar: [{ x: 3, y: 1, kraver: "lykta", nejText: ["Grottan är kolsvart.", "Utan något som lyser vågar du inte gå in."],
                  till: { rum: "grottan", x: 7.5, y: 8.4, riktning: "upp" } }],
       saker: [
+        { typ: "blomma", x: 14, y: 8, flagga: "blomma_svamp" },
         { typ: "fackla", x: 2, y: 2 },
         { typ: "fackla", x: 13, y: 2 },
         { typ: "fackla", x: 4, y: 9 },
@@ -204,6 +217,7 @@ VARLDAR.skymningsskogen = {
       plattaText: ["Båda stenarna ligger på plats. Längre in i grottan gnisslar en grind upp!"],
       dorrar: [{ x: [7, 8], y: 10, till: { rum: "svampdungen", x: 3, y: 2.3, riktning: "ner" } }],
       saker: [
+        { typ: "blomma", x: 9, y: 2, flagga: "blomma_grotta" },
         { typ: "sten", x: 2, y: 7 },
         { typ: "sten", x: 13, y: 8 },
         { typ: "fladdermus", x: 4, y: 8 },
@@ -226,8 +240,8 @@ VARLDAR.skymningsskogen = {
         "D..~~~~~~~n~...D",
         ":::=========:::D",
         "D..~~~~~~~~~...D",
-        "D...~~n~~~~....D",
-        "D....~~~~~..,..D",
+        "D...~~n~S~~....D",
+        "D....~~vv~..,..D",
         "D,..........m..D",
         "DDDDDDDDDDDDDDDD"
       ],
@@ -248,7 +262,10 @@ VARLDAR.skymningsskogen = {
         ] },
         { typ: "sak", sak: "hjarta", x: 1, y: 1, inte: "hjartaTrask", flagga: "hjartaTrask",
           text: ["Du hittade en hjärtbehållare!", "Du orkar lite mer nu."] },
-        { typ: "fladdermus", x: 7, y: 8 },
+        { typ: "sak", sak: "spo", x: 8, y: 7, inte: "spoHittat", flagga: "spoHittat",
+          text: ["Du hittade ett fiskespö!", "Det har \"BO\" inristat i handtaget. Har du träffat någon som heter Bo?"] },
+        { typ: "blomma", x: 7, y: 8, flagga: "blomma_trask" },
+        { typ: "fladdermus", x: 4, y: 9 },
         { typ: "bagge", x: 1, y: 6 }
       ]
     },
@@ -271,6 +288,8 @@ VARLDAR.skymningsskogen = {
         "DDDDDDD::DDDDDDD"
       ],
       saker: [
+        { typ: "portal", x: 10, y: 1, om: "manTand", vaken: true,
+          till: { varld: "frostfjallet", rum: "portalkronet", x: 2, y: 2.3, riktning: "ner" } },
         { typ: "fackla", x: 2, y: 4, tand: true },
         { typ: "fackla", x: 13, y: 4, tand: true },
         { typ: "fackla", x: 2, y: 8, tand: true },
@@ -283,10 +302,11 @@ VARLDAR.skymningsskogen = {
             "...och sedan stiger ett silvrigt sken mot himlen. Där uppe tänds månen igen, rund och vit.",
             "Ljusflugor väller fram ur mossan. Långt nere i Lyktbyn hörs någon jubla.",
             "Du har fört tillbaka månen till Skymningsskogen!",
+            "Bredvid Månlyktan börjar en gammal portal att glittra som frost. En kall vind blåser ut ur den...",
             "(Portalen i Portalgläntan tar dig hem till Mossmarken när du vill.)"
           ],
           klar: ["Månljuset strålar lugnt ut över skogen."],
-          slutBanner: "Slut – tack för att du spelade!" },
+          slutBanner: "En ny portal har vaknat!" },
         { typ: "skugga", namn: "Nattskuggan", x: 7, y: 3.5, hp: 3, flagga: "skuggaBesegrad", inte: "skuggaBesegrad",
           halsning: [
             "Sssss... Ett litet ljussken. Hur... irriterande.",

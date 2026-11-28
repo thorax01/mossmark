@@ -50,6 +50,14 @@ var Ljud = (function () {
       bas:    "E2 - - - - - - - | E2 - - - - - - - | C2 - - - - - - - | B1 - - - - - - - |" +
               "A1 - - - - - - - | C2 - - - - - - - | B1 - - - - - - - | E2 - - - - - - -"
     },
+    // Frostfjället
+    frost: {
+      tempo: 88, melodiTyp: "triangle",
+      melodi: "E5 - D5 - B4 - G4 - | A4 - B4 - D5 - - - | E5 - G5 - E5 - D5 - | B4 - - - - - - - |" +
+              "C5 - B4 - A4 - G4 - | A4 - - - E4 - - - | G4 - A4 - B4 - D5 - | E5 - - - - - - -",
+      bas:    "E3 - - - B2 - - - | D3 - - - A2 - - - | C3 - - - G2 - - - | G2 - - - D3 - - - |" +
+              "A2 - - - E3 - - - | F#2 - - - C#3 - - - | G2 - - - D3 - - - | E3 - - - B2 - - -"
+    },
     natt: {
       tempo: 104, melodiTyp: "triangle",
       melodi: "E4 - G4 - B4 - A4 G4 | F#4 - - - E4 - - - | E4 - G4 - B4 - C5 B4 | A4 - - - - - - - |" +
@@ -179,6 +187,16 @@ var Ljud = (function () {
     seger: function () { arpeggio(["C4", "G4", "C5", "E5", "G5", "C6", "E6", "G6"], 0.16, "sine", 0.18, 1.6); },
     tand: function () { var t = nu(); brusStot(t, 0.25, 0.14, "bandpass", 1600); ton(300, t, 0.3, "sine", 0.12, null, 720); },
     slack: function () { var t = nu(); brusStot(t, 0.35, 0.1, "lowpass", 700); ton(420, t, 0.3, "sine", 0.08, null, 140); },
+    prassel: function () { brusStot(nu(), 0.09, 0.05, "bandpass", 3200); },
+    plask: function () { var t = nu(); brusStot(t, 0.14, 0.06, "bandpass", 1400); ton(600, t, 0.08, "sine", 0.03, null, 900); },
+    glid: function () { brusStot(nu(), 0.35, 0.05, "highpass", 4500); },
+    hemlis: function () { arpeggio(["G5", "B5", "D6", "G6"], 0.08, "triangle", 0.15, 0.3); },
+    klocka: function () {
+      var t = nu();
+      [0, 1.2].forEach(function (d) {
+        ton(196, t + d, 3, "sine", 0.3); ton(196 * 2.76, t + d, 1.6, "sine", 0.07); ton(196 * 5.4, t + d, 0.8, "sine", 0.03);
+      });
+    },
     klick: function () { var t = nu(); ton(700, t, 0.04, "square", 0.06); ton(350, t + 0.05, 0.08, "sine", 0.1); },
     svimma: function () { arpeggio(["G4", "E4", "C4", "G3"], 0.18, "triangle", 0.15, 0.4); },
     klang: function (farg) {

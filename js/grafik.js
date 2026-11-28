@@ -253,6 +253,37 @@ var Grafik = (function () {
       "kLekXXXX", "kLekXWXX", "kLekXXXX", "kLekXXXX", "kLekXXXX", "kLekXXXX", "keeekXXX", "kkkkkkkk"
     ]),
 
+    blomma: sym([
+      "........", "........", "......kk", ".....kPP", "..kk.kPw", ".kPPkkPP", ".kPwPPyy", "..kPPyyy",
+      "...kPPyy", "..kPPkkP", "..kPk.kG", "...k..kG", ".....kgG", "......kG", "......kk", "........"
+    ]),
+    klapp: sym([
+      "........", "........", "......kk", ".....kLL", ".....kLe", "......ke", "......ke", "......ke",
+      "......ke", ".....kYY", "....kYyy", "....kYyw", "....kYYy", ".....kYY", "......kk", "........"
+    ]),
+    klocka: sym([
+      ".kkkkkkk", ".knnnnnn", ".kNkkkkk", ".kNk...k", ".kNk..kY", ".kNk.kYY", ".kNk.kYy", ".kNkkYYy",
+      ".kNkkYyy", ".kNkYYyw", ".kNkYyyw", ".kNkYYYY", ".kNkkkkk", ".kNk....", "kNNNk...", "kkkkk..."
+    ]),
+    brev: [
+      "................", "................", "................", "................",
+      "..kkkkkkkkkkkk..", "..kwwwwwwwwwwk..", "..kwkwwwwwwkwk..", "..kwwkwwwwkwwk..",
+      "..kwwwkwwkwwwk..", "..kwwwwkkwwwwk..", "..kwwwwrrwwwwk..", "..kwwwwwwwwwwk..",
+      "..kkkkkkkkkkkk..", "................", "................", "................"
+    ],
+    stovlar: [
+      "................", "................", "................", "...kkkk..kkkk...",
+      "...kBBk..kBBk...", "...kbbk..kbbk...", "...kbbk..kbbk...", "...kbbk..kbbk...",
+      "...kbbk..kbbk...", "...kbbk..kbbk...", "...kbbbk.kbbbk..", "...kbbbbkkbbbbk.",
+      "...kBBBBkkBBBBk.", "....kkkk..kkkk..", "................", "................"
+    ],
+    spo: [
+      "................", "..............kk", ".............kNk", "............kNk.",
+      "...........kNk..", "..........kNk...", ".........kNk..w.", "........kNk..w..",
+      ".......kNk...w..", "......kNk....w..", ".....knk.....w..", "....knk.....kyk.",
+      "...knnk.....krk.", "...kYk.......k..", "...kk...........", "................"
+    ],
+
     // Små figurer för listen överst (8x8)
     hjarta: [".kk.kk.", "krrkrrk", "krrrrrk", ".krrrk.", "..krk..", "...k..."],
     hjarta_halv: [".kk.kk.", "krrkEEk", "krrrEEk", ".krrEk.", "..krk..", "...k..."],
@@ -263,7 +294,26 @@ var Grafik = (function () {
     ikon_lykta: ["..kk..", ".k..k.", "kkkkkk", "kYwyYk", "kYyyYk", "kkkkkk"],
     ikon_skarva: ["..kk.", ".kCwk", "kCCk.", "kCCk.", ".kCCk", "..kk."],
     ikon_manljus: [".kkk.", "kCwwk", "kcCwk", "kccCk", ".kkk."],
-    stjarna: [".y.", "yyy", ".y."]
+    ikon_stovlar: ["kk.kk.", "kb.kb.", "kb.kb.", "kbbkbb", "kkkkkk"],
+    ikon_brev: ["kkkkkkk", "kkwwwkk", "kwkwkwk", "kwwkwwk", "kkkkkkk"],
+    ikon_spo: ["......N", ".....N.", "....N..", "...N...", "..n....", ".n.....", "Y......"],
+    ikon_klapp: ["..kk..", ".kLLk.", "..ek..", "..ek..", ".kYYk.", ".kyyk.", "..kk.."],
+    ikon_blomma: [".P.P.", "PPyPP", ".PPP.", "..G..", ".GG.."],
+    stjarna: [".y.", "yyy", ".y."],
+
+    // Siffror för poängen (3x5). Färgen byts med byt {w: ...}
+    siffra_0: ["www", "w.w", "w.w", "w.w", "www"],
+    siffra_1: [".w.", "ww.", ".w.", ".w.", "www"],
+    siffra_2: ["ww.", "..w", ".w.", "w..", "www"],
+    siffra_3: ["ww.", "..w", ".w.", "..w", "ww."],
+    siffra_4: ["w.w", "w.w", "www", "..w", "..w"],
+    siffra_5: ["www", "w..", "ww.", "..w", "ww."],
+    siffra_6: [".ww", "w..", "www", "w.w", "www"],
+    siffra_7: ["www", "..w", ".w.", ".w.", ".w."],
+    siffra_8: ["www", "w.w", "www", "w.w", "www"],
+    siffra_9: ["www", "w.w", "www", "..w", "ww."],
+    "siffra_+": ["...", ".w.", "www", ".w.", "..."],
+    "siffra_/": ["..w", "..w", ".w.", "w..", "w.."]
   };
 
   // Ritar en figur till en egen liten canvas (sparas i cache).
@@ -502,6 +552,34 @@ var Grafik = (function () {
     },
     "m": function (v) { grasRuta(v); svampar(v); },
     "z": function (v) { grottGolv(v); svampar(v + 2); },
+    "h": function (v) { // högt gräs – strånas toppar ritas av motorn så att de kan röra sig
+      grasRuta(v);
+      var r = slump(v + 71), mork = blanda("g", "G", 0.5), mitt = blanda("g", "G", 0.3);
+      for (var i = 0; i < 12; i++) p(i % 2 ? mork : mitt, (r() * 15) | 0, 8 + ((r() * 8) | 0), 2, 1);
+    },
+    "v": function (v, f) { // grunt vatten – går att vada i med stövlar
+      if (hoppaMark) return;
+      p(blanda("b", "c", 0.5), 0, 0, 16, 16);
+      var r = slump(v + 81);
+      for (var i = 0; i < 6; i++) p(blanda("c", "T", 0.4), (r() * 15) | 0, (r() * 15) | 0, 2, 1);
+      for (var k = 0; k < 3; k++) p(blanda("b", "c", 0.3), (r() * 15) | 0, (r() * 15) | 0, 3, 1);
+      for (var j = 0; j < 3; j++) {
+        var y = j * 5 + 2 + (v & 1), x = (j * 6 + f + v * 4) % 16;
+        p(blanda("b", "C", 0.55), x, y, 3, 1);
+        if ((f + j) % 6 === 1) p("w", (x + 1) % 16, y, 1, 1);
+      }
+    },
+    "i": function (v) { // is – man glider tills man stöter i något
+      if (hoppaMark) return;
+      p(blanda("C", "c", 0.25), 0, 0, 16, 16);
+      var r = slump(v + 91);
+      for (var i = 0; i < 3; i++) {
+        var x = (r() * 12) | 0, y = 2 + ((r() * 12) | 0);
+        for (var k = 0; k < 4; k++) p("w", x + k, y - k, 1, 1);
+      }
+      for (var j = 0; j < 4; j++) p(blanda("c", "b", 0.3), (r() * 15) | 0, (r() * 15) | 0, 1 + (j % 2), 1);
+      if (v & 1) { p(blanda("c", "C", 0.5), 3, 11, 5, 1); p(blanda("c", "C", 0.5), 7, 12, 3, 1); }
+    },
     "u": function (v) { grottGolv(v); },
     "V": function (v) { // grottvägg
       p(blanda("v", "k", 0.35), 0, 0, 16, 16);

@@ -29,7 +29,12 @@
 //   piedestal  kraver, flagga, fore, efter, klar
 //   portal     prat, och "till": {varld, rum, x, y} + "kraver" (flagga) för att resa vidare
 // Alla saker kan ha "om" och "inte" för att bara synas ibland.
-// Fler tecken och saker (lyktor, grottor, fladdermöss ...) beskrivs i skymningsskogen.js.
+// Fler tecken och saker (lyktor, grottor, fladdermöss ...) beskrivs i skymningsskogen.js
+// och frostfjallet.js. Några som används här:
+//   h  högt gräs (går att gå igenom och slå av)   v  grunt vatten (kräver stövlar)
+//   blomma   stjärnblomma att samla, flagga = unikt namn
+//   gomd: true   saken syns först när busken/gräset under den är borta eller stenen flyttad
+// I "prat" kan en rad också ha tar: sak (figuren tar saken) och poang: antal.
 
 window.VARLDAR = window.VARLDAR || {};
 
@@ -59,9 +64,9 @@ VARLDAR.mossmarken = {
         "T.....:::...b..T",
         "::::::::::::::::",
         "T..,....:...b..T",
-        "T.......:.,....T",
-        "T.s.....:......T",
-        "T,......:.....,T",
+        "T.......:.,.hh.T",
+        "T.s.....:...hhhT",
+        "T,hh....:.....,T",
         "TTTTTTT::TTTTTTT"
       ],
       skyltar: {
@@ -69,6 +74,7 @@ VARLDAR.mossmarken = {
       },
       dorrText: ["Ylvas stuga. Det luktar nybakat bröd härinne."],
       saker: [
+        { typ: "blomma", x: 12, y: 4, gomd: true, flagga: "blomma_glantan" },
         { typ: "npc", namn: "Ylva", figur: "gumma", x: 6, y: 3, prat: [
           { inte: "kapp", rader: [
             "Nej men se, du är vaken! Bra.",
@@ -77,9 +83,21 @@ VARLDAR.mossmarken = {
             "Och templets dörr är låst. Nyckeln gömdes i lunden bortom Hagen för länge sedan, sägs det.",
             "Ta min gamla käpp. Den är bra att röja buskar med – och att knacka på saker som behöver knackas på."
           ], ger: "kapp", gerText: ["Du fick Ylvas käpp!", "Tryck A (eller mellanslag) för att svinga den."] },
+          { om: "brevLevererat", inte: "ylvaTack", rader: [
+            "Du har träffat Vide?! Min syster lever!",
+            "Och hon tänder lyktor i en by där det alltid är skymning... Det låter precis som henne.",
+            "Tack, lilla vandrare. Ta det här – du behöver det mer än jag."
+          ], satt: "ylvaTack", poang: 150, ger: "hjarta", gerText: ["Du fick en hjärtbehållare av Ylva!", "Du orkar lite mer nu."] },
+          { om: "kristallTand", inte: "brevGivet", rader: [
+            "Känner du? Luften glittrar igen. Tack, lilla vandrare.",
+            "Och den gamla portalen i templet surrar, säger de...",
+            "När jag var ung försvann min syster Vide genom den portalen. Ingen vet vart hon tog vägen.",
+            "Om du någonsin hittar henne – ge henne det här."
+          ], satt: "brevGivet", ger: "brev", gerText: ["Du fick Ylvas brev!", "Det är förseglat med röd vax och luktar kanel."] },
+          { om: "ylvaTack", rader: ["Vide och jag skriver brev till varandra nu. Portalen är en fin brevlåda!"] },
           { om: "kristallTand", rader: [
-            "Känner du? Luften glittrar igen.", "Tack, lilla vandrare. Det här kommer Mossmarken att minnas länge.",
-            "Och den gamla portalen i templet surrar, säger de. Vem vet vart den leder? Ta med dig käppen."
+            "Det här kommer Mossmarken att minnas länge.",
+            "Har du hittat min syster Vide på andra sidan portalen? Ge henne brevet om du gör det."
           ] },
           { om: "ljussten", rader: ["Är det... Ljusstenen? Skynda dig till templet i Stenringen, norrut!"] },
           { rader: [
@@ -97,13 +115,13 @@ VARLDAR.mossmarken = {
         "TTTTTTTGGTTTTTTT",
         "T,....T..T....,T",
         "T..b..T..T..b..T",
-        "T.....T..T.....T",
+        "T.....T..T.hhh.T",
         "T...s..........T",
         "T.............::",
-        "T..............T",
+        "T....hhh.......T",
         "T..#_#.........T",
         "T..###...b.....T",
-        "T,.......,....,T",
+        "T,.hhh...,..hh,T",
         "TTTTTTTTTTTTTTTT"
       ],
       grind: "hagGrind",
@@ -114,6 +132,9 @@ VARLDAR.mossmarken = {
       },
       saker: [
         { typ: "sten", x: 10, y: 6 },
+        // Gömd under stenen – syns när man har knuffat bort den
+        { typ: "sak", sak: "hjarta", x: 10, y: 6, gomd: true, inte: "hjartaHagen", flagga: "hjartaHagen",
+          text: ["Under stenen låg en hjärtbehållare!", "Du orkar lite mer nu."] },
         { typ: "bagge", x: 12, y: 3 },
         { typ: "bagge", x: 3, y: 2 }
       ]
@@ -130,8 +151,8 @@ VARLDAR.mossmarken = {
         "T...~~~...,....T",
         "T..~~~~~.......T",
         "T...~~~........T",
-        "T,.............T",
-        "T......,.......T",
+        "T,hh...........T",
+        "T.hh...,.......T",
         "TT............TT",
         "TTT,...::...,TTT",
         "TTTTTTT..TTTTTTT"
@@ -148,6 +169,7 @@ VARLDAR.mossmarken = {
             "Knacka på dem med käppen, så får du höra."
           ] }
         ] },
+        { typ: "blomma", x: 14, y: 1, flagga: "blomma_lunden" },
         { typ: "klangsten", farg: "bla", x: 11, y: 3 },
         { typ: "klangsten", farg: "gron", x: 9, y: 7 },
         { typ: "klangsten", farg: "guld", x: 5, y: 8 },
@@ -229,13 +251,23 @@ VARLDAR.mossmarken = {
         ":::::::::::==:::",
         "T.........S~~S.T",
         "T....b....S~~S.T",
-        "T,........S~~S.T",
+        "T,.hhh....S~~S.T",
         "T.....,...S~~S,T",
         "TTTTTTTTTTT~~TTT"
       ],
       saker: [
         { typ: "npc", namn: "Bo", figur: "fiskare", x: 9, y: 2, prat: [
-          { om: "trollBesegrat", rader: ["Trollet sprang förbi mig alldeles nyss, med svansen mellan benen! Bra gjort.", "Fisken nappar bättre nu, tror jag."] },
+          { om: "spoTillbaka", rader: ["Med mitt gamla spö nappar det som aldrig förr! Tack igen, vännen."] },
+          { om: "spo", rader: [
+            "Är det... mitt fiskespö?! Var i hela friden hittade du det?",
+            "I ett träsk i en annan värld? Bäcken måste vara mycket längre än jag trodde!",
+            "Här, ta den här. Den fastnade i mitt nät för länge sedan, och jag har aldrig vetat vad jag ska göra med den."
+          ], tar: "spo", satt: "spoTillbaka", poang: 150, ger: "hjarta", gerText: ["Du fick en hjärtbehållare av Bo!", "Du orkar lite mer nu."] },
+          { om: "trollBesegrat", rader: [
+            "Trollet sprang förbi mig alldeles nyss, med svansen mellan benen! Bra gjort.",
+            "Fast nu har jag inget att fiska med. Mitt spö drev iväg med strömmen igår.",
+            "Bäcken rinner ner i marken bortom trollets glänta. Vem vet vart den tar vägen..."
+          ] },
           { rader: [
             "Hej på dig. Jag heter Bo. Jag metar, fast inget nappar idag.",
             "Det bor ett troll i gläntan bortom bron. Det har varit på dåligt humör i flera dagar.",
@@ -244,7 +276,9 @@ VARLDAR.mossmarken = {
           ] }
         ] },
         { typ: "bagge", x: 6, y: 8 },
-        { typ: "bagge", x: 3, y: 2 }
+        { typ: "bagge", x: 3, y: 2 },
+        { typ: "sak", sak: "hjarta", x: 3, y: 3, gomd: true, inte: "hjartaBacken", flagga: "hjartaBacken",
+          text: ["Busken gömde en hjärtbehållare!", "Du orkar lite mer nu."] }
       ]
     },
 
@@ -258,7 +292,7 @@ VARLDAR.mossmarken = {
         "T..............T",
         "T....,.........T",
         ":..............T",
-        "T.........,....T",
+        "T.hh......,.hh.T",
         "T..............T",
         "T#....,.......#T",
         "T##..........##T",
@@ -276,6 +310,7 @@ VARLDAR.mossmarken = {
             "\"Aj då... Okej, okej. Du får ta den. Jag ville bara ha något fint att titta på.\"",
             "Trollet lufsar sakta iväg in i skogen."
           ] },
+        { typ: "blomma", x: 12, y: 2, flagga: "blomma_troll" },
         { typ: "sak", sak: "ljussten", x: 7.5, y: 5, om: "trollBesegrat", inte: "tagitLjussten", flagga: "tagitLjussten",
           text: ["Du fick Ljusstenen!", "Den är varm i handen och lyser svagt. Den hör hemma i templet i norr."] }
       ]
@@ -287,11 +322,11 @@ VARLDAR.mossmarken = {
       karta: [
         "TTTTTTT..TTTTTTT",
         "T,.....::.....,T",
-        "T......::......T",
+        "T.hhh..::..hh..T",
         "T..~~~~~~~~~...T",
-        "T.~~n~~~~~n~~..T",
-        "T.~~~~~n~~~~~..T",
-        "T..~~~~~~~n~...T",
+        "T.~~n~~S~~n~~..T",
+        "T.~~~~~v~~~~~..T",
+        "T..~~~~v~~n~...T",
         "T..............T",
         "T,..........bbbT",
         "T.....,.....b.bT",
@@ -306,6 +341,7 @@ VARLDAR.mossmarken = {
             "Och kom ihåg: ett troll som är yrt i huvudet är ett snällt troll. Kväk."
           ] }
         ] },
+        { typ: "blomma", x: 7, y: 4, flagga: "blomma_dammen" },
         { typ: "sak", sak: "hjarta", x: 13, y: 9, inte: "hjartaDammen", flagga: "hjartaDammen",
           text: ["Du hittade en hjärtbehållare!", "Du orkar lite mer nu."] }
       ]

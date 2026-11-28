@@ -1,0 +1,198 @@
+// Frostfjället – den tredje världen, bakom den nya portalen på Månhöjden
+// (vaknar när månen är tänd i Skymningsskogen).
+//
+// Vintern har fastnat. Vårklockan på Klocktoppen kan inte ringa eftersom
+// kläppen är borta – den ligger i en kista på andra sidan den isiga dammen.
+// Ring i klockan så smälter snön.
+//
+// Nya tecken:
+//   i  is – man glider tills man stöter i något (stenar glider också)
+//   h  högt gräs (här frostigt)   v  grunt vatten (kräver stövlar)
+// Världen kan ha "sno: true" (snöfall) och "snoTill" (flagga som får snön att sluta),
+// och "fargerTand" = färger när världens flagga (flugFlagga) är satt.
+
+window.VARLDAR = window.VARLDAR || {};
+
+VARLDAR.frostfjallet = {
+  namn: "Frostfjället",
+  start: { rum: "portalkronet", x: 2, y: 2.3, riktning: "ner" },
+  vakna: { rum: "portalkronet", x: 5, y: 4.6, riktning: "ner" },
+  vaknaText: ["Du vaknar i en mjuk snödriva.", "Snöfrid: \"Oj, där var du! Kom in i värmen en stund... ja, eller ut i kylan igen då.\""],
+  intro: [
+    "Portalen blåser ut dig i en virvel av snö.",
+    "Allt är vitt och tyst. Granarna bär tunga snötäcken, och luften glittrar av frost.",
+    "Någonstans långt borta hörs en klocka som försöker ringa – men det blir bara ett dovt klonk."
+  ],
+  // Snö på gräs och träd. När Vårklockan ringer tar sommarens färger över igen.
+  farger: { g: "#d6e2ec", G: "#9fb2c4", l: "#f4f9ff", t: "#b8a48c", T: "#e9dfcf" },
+  fargerTand: {},
+  sno: true, snoTill: "varTand",
+  blekTill: "varTand",
+  flugFlagga: "varTand",
+  musik: "frost",
+
+  rum: {
+    portalkronet: {
+      namn: "Portalkrönet",
+      plats: [1, 1],
+      karta: [
+        "DDDDDDD::DDDDDDD",
+        "D.::...::......D",
+        "D.::...::...h..D",
+        "D......::..hhh.D",
+        "D,.....::......D",
+        "::::::::::::::::",
+        "D...h..::....,.D",
+        "D..hhs.::......D",
+        "D......::...b..D",
+        "D,.....::......D",
+        "DDDDDDD::DDDDDDD"
+      ],
+      skyltar: { "5,7": ["PORTALKRÖNET", "Norrut: Klocktoppen. Västerut: Isdammen.\nÖsterut: Frostskogen. Söderut: Frosses glänta."] },
+      saker: [
+        { typ: "portal", x: 2, y: 1, vaken: true, till: { varld: "skymningsskogen", rum: "manhojden", x: 10, y: 2.4, riktning: "ner" } },
+        { typ: "npc", namn: "Snöfrid", figur: "igelkott", byt: { N: "L", n: "w", s: "P" }, x: 5, y: 3, prat: [
+          { om: "varTand", rader: [
+            "Hör du? Bäckarna porlar och fåglarna har kommit tillbaka!",
+            "Våren är här, tack vare dig. Jag ska ta min första promenad utan halsduk på hundra år."
+          ] },
+          { om: "klapp", rader: ["Du har kläppen! Skynda dig upp till Klocktoppen, norrut, och ring i Vårklockan!"] },
+          { rader: [
+            "Brrr! En besökare! Välkommen till Frostfjället. Jag heter Snöfrid.",
+            "Här har det varit vinter i flera år. Vårklockan på Klocktoppen ska ringa in våren – men någon har tagit kläppen.",
+            "Jag såg en kista glida iväg över isen i Isdammen, västerut. Kanske ligger kläppen i den?",
+            "Isen är hal. Den som kliver ut på den glider tills något står i vägen."
+          ] }
+        ] },
+        { typ: "bagge", x: 12, y: 8, byt: { p: "c", P: "C", E: "b" } }
+      ]
+    },
+
+    isdammen: {
+      namn: "Isdammen",
+      plats: [0, 1],
+      karta: [
+        "TTTTTTTTTTTTTTTT",
+        "T..TTTTTTTTT...T",
+        "T..Ti#iiiiii...T",
+        "T..Tiiiiiiii...T",
+        "T..Tiiiiiiii.s.T",
+        "T...iiiii#ii...:",
+        "T..Tii#iiiii...T",
+        "T..Tiiiiii~i...T",
+        "T..Tiiiiiiii...T",
+        "T..TTTTTTTTT...T",
+        "TTTTTTTTTTTTTTTT"
+      ],
+      skyltar: { "13,4": ["En frostig skylt:", "\"Den som glider stannar först när något står i vägen.\nTänk efter innan du kliver ut.\""] },
+      saker: [
+        { typ: "kista", x: 1, y: 3, flagga: "kistaIsdammen", innehall: "klapp",
+          text: ["Du hittade Vårklockans kläpp!", "Den är tung och kall. Nu behöver den bara komma upp till Klocktoppen."] },
+        { typ: "blomma", x: 2, y: 8, flagga: "blomma_isdammen" }
+      ]
+    },
+
+    frostskogen: {
+      namn: "Frostskogen",
+      plats: [2, 1],
+      karta: [
+        "TTTTTTTTTTTTTTTT",
+        "T,...TT..TT...,T",
+        "T....TTGGTT....T",
+        "T..............T",
+        "T..iiiiiiiiii..T",
+        ":..iiiiiiiiii..T",
+        "T..iiiii#iiii..T",
+        "T..iiiiiiiiii..T",
+        "T..iiiiiiiiii_.T",
+        "T......#.....,.T",
+        "TTTTTTTTTTTTTTTT"
+      ],
+      grind: "frostGrind",
+      platta: "frostGrind",
+      plattaText: ["Stenen glider upp på plattan med ett klonk. Mellan träden i norr gnisslar en grind upp!"],
+      saker: [
+        { typ: "sten", x: 2, y: 6 },
+        { typ: "kista", x: 7.5, y: 1, flagga: "kistaFrost", innehall: "hjarta",
+          text: ["Du hittade en hjärtbehållare!", "Den är varm, trots kylan. Du orkar lite mer nu."] },
+        { typ: "blomma", x: 13, y: 9, flagga: "blomma_frostskogen" },
+        { typ: "npc", namn: "Pälle", figur: "uggla", byt: { n: "L", t: "w", T: "C", N: "e" }, x: 13, y: 3, prat: [
+          { om: "frostGrind", rader: ["Hoo! Snyggt knuffat. Stenen gled precis dit den skulle."] },
+          { rader: [
+            "Hoo. Jag är Pälle, snöuggla. Den där grinden öppnas om stenen hamnar på plattan i sydost.",
+            "Men stenen glider ju på isen, hoo... och stannar bara när den stöter i något.",
+            "Om den fastnar fel kan du gå härifrån och komma tillbaka. Då ligger allt som förut."
+          ] }
+        ] }
+      ]
+    },
+
+    frossesglanta: {
+      namn: "Frosses glänta",
+      plats: [1, 2],
+      karta: [
+        "DDDDDDD::DDDDDDD",
+        "D.RRR..::...hhhD",
+        "D.HdH..::...hhhD",
+        "D......::....hhD",
+        "D.hh...::......D",
+        "D.hhh..::..b...D",
+        "D......::......D",
+        "D..b...::....b.D",
+        "D.,....::...hh,D",
+        "D......::..bhhhD",
+        "DDDDDDDDDDDDDDDD"
+      ],
+      dorrText: ["Frosses stuga. Det hörs en snarkning därinne... nej, det var visst Frosse själv, utanför."],
+      saker: [
+        { typ: "npc", namn: "Frosse", figur: "troll_1", stor: true, byt: { G: "L", g: "w", l: "w", m: "w", M: "L", S: "C", y: "b" }, x: 9.5, y: 4.5, prat: [
+          { om: "varTand", rader: ["Våren! Jag har aldrig sett gräs förut. Det kittlas under fötterna!"] },
+          { rader: [
+            "HOHO! En liten gäst! Var inte rädd, jag är Frosse. Jag är stor, men jag är snäll.",
+            "Jag har bott här i snön i hela mitt liv. Snöfrid säger att det finns något som heter vår. Det låter konstigt.",
+            "Psst... jag gömde en hjärtbehållare i en snöig buske här för länge sedan. Men jag har glömt vilken.",
+            "Och i det höga gräset uppe i nordost blänker det ibland till."
+          ] }
+        ] },
+        { typ: "sak", sak: "hjarta", x: 11, y: 9, gomd: true, inte: "hjartaFrosse", flagga: "hjartaFrosse",
+          text: ["I busken låg en hjärtbehållare!", "Frosse hade rätt. Du orkar lite mer nu."] },
+        { typ: "blomma", x: 13, y: 1, gomd: true, flagga: "blomma_frosse" },
+        { typ: "bagge", x: 4, y: 7, byt: { p: "c", P: "C", E: "b" } },
+        { typ: "bagge", x: 12, y: 6, byt: { p: "c", P: "C", E: "b" } }
+      ]
+    },
+
+    klocktoppen: {
+      namn: "Klocktoppen",
+      plats: [1, 0],
+      karta: [
+        "DDDDDDDDDDDDDDDD",
+        "DD#..........#DD",
+        "D#............#D",
+        "D....I....I....D",
+        "D..............D",
+        "D......::......D",
+        "D.....::::.....D",
+        "D..I..::::..I..D",
+        "D......::......D",
+        "D#.....::.....#D",
+        "DDDDDDD::DDDDDDD"
+      ],
+      saker: [
+        { typ: "blomma", x: 2, y: 2, flagga: "blomma_klocktoppen" },
+        { typ: "piedestal", x: 7.5, y: 1.6, figur: "klocka", figurFore: { Y: "c", y: "C" }, sten: false,
+          kraver: "klapp", flagga: "varTand", glodFarg: "y", ljusFarg: "255,230,150", ljud: "klocka",
+          fore: ["Vårklockan. Den är täckt av rimfrost och saknar kläpp.", "Utan kläpp blir det bara ett dovt klonk när vinden tar i den."],
+          efter: [
+            "Du hänger kläppen i Vårklockan och ger den en knuff...",
+            "DONG... DONG... Klangen rullar ut över hela fjället.",
+            "Snön börjar glittra och smälta. Bäckar porlar fram, och gräset tittar upp ur drivorna.",
+            "Du har ringt in våren på Frostfjället!",
+            "Tack för att du har spelat Mossmark hela vägen hit. Fortsätt gärna leta efter stjärnblommor och gömda hjärtan!"
+          ],
+          klar: ["Vårklockan glänser i solen. Den ringer lite av sig själv när vinden blåser."],
+          slutBanner: "Slut – tack för att du spelade!" }
+      ]
+    }
+  }
+};
