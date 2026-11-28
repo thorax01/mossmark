@@ -144,7 +144,13 @@
     background: var(--accent); color: var(--pa-accent); font: bold 1.7rem/1 system-ui, sans-serif;
     box-shadow: inset 0 -5px 0 rgba(0,0,0,.2);
   }
-  #knappA.tryckt { transform: translateY(2px); box-shadow: inset 0 -2px 0 rgba(0,0,0,.2); }
+  #knappA.tryckt, #knappB.tryckt { transform: translateY(2px); box-shadow: inset 0 -2px 0 rgba(0,0,0,.2); }
+  .knappRad { display: flex; align-items: flex-end; gap: 12px; }
+  #knappB {
+    width: 58px; height: 58px; border-radius: 50%; border: 0; touch-action: none; cursor: pointer; margin-bottom: 30px;
+    background: var(--knapp); color: var(--text); font: bold 1.3rem/1 system-ui, sans-serif;
+    box-shadow: inset 0 -4px 0 rgba(0,0,0,.2);
+  }
   #knappar small { color: var(--dov); font-size: .78rem; }
 
   body.liggande #kontroller {
@@ -239,13 +245,16 @@
     <div class="mitt"></div>
   </div>
   <div id="knappar">
-    <button id="knappA" aria-label="Handling">A</button>
-    <small>slå / prata</small>
+    <div class="knappRad">
+      <button id="knappB" aria-label="Skjut">B</button>
+      <button id="knappA" aria-label="Handling">A</button>
+    </div>
+    <small>B skjut · A slå / prata</small>
   </div>
 </div>
 
 <p id="tangenthjalp">
-  <kbd>←↑↓→</kbd> eller <kbd>WASD</kbd> gå &nbsp;·&nbsp; <kbd>Mellanslag</kbd> slå / prata / läs &nbsp;·&nbsp; <kbd>Esc</kbd> meny
+  <kbd>←↑↓→</kbd> eller <kbd>WASD</kbd> gå &nbsp;·&nbsp; <kbd>Mellanslag</kbd> slå / prata / läs &nbsp;·&nbsp; <kbd>X</kbd> skjut &nbsp;·&nbsp; <kbd>I</kbd> saker &nbsp;·&nbsp; <kbd>Esc</kbd> meny
 </p>
 
 <div id="titel" class="tacke" hidden>
@@ -294,6 +303,7 @@
     <div class="hjalp">
       <p>Gå med styrkorset (eller piltangenterna). Tryck <b>A</b> (mellanslag) för att prata, läsa skyltar, öppna kistor – och svinga käppen när du har fått den.</p>
       <p>Gå in i en sten och håll kvar för att knuffa den. Lyssna på det figurerna säger – de ger ledtrådar.</p>
+      <p>Har du hittat slangbellan skjuter du med <b>B</b> (X på tangentbordet). Vissa bossar går bara att träffa med den – och sprickiga klippor kan dölja hemligheter.</p>
       <p>Besegrade monster, kistor och lösta gåtor ger poäng. Var tionde monster ger dig ett hjärta till – och fler hjärtan ligger gömda under buskar, i högt gräs och under stenar.</p>
       <p>Spelet sparas automatiskt varje gång du kommer till ett nytt område.</p>
     </div>

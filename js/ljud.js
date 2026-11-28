@@ -195,6 +195,8 @@ var Ljud = (function () {
     seger: function () { arpeggio(["C4", "G4", "C5", "E5", "G5", "C6", "E6", "G6"], 0.16, "sine", 0.18, 1.6); },
     tand: function () { var t = nu(); brusStot(t, 0.25, 0.14, "bandpass", 1600); ton(300, t, 0.3, "sine", 0.12, null, 720); },
     slack: function () { var t = nu(); brusStot(t, 0.35, 0.1, "lowpass", 700); ton(420, t, 0.3, "sine", 0.08, null, 140); },
+    skott: function () { var t = nu(); ton(700, t, 0.09, "triangle", 0.1, null, 1400); brusStot(t, 0.05, 0.06, "highpass", 3000); },
+    ding: function () { var t = nu(); ton(1320, t, 0.4, "sine", 0.16); ton(1980, t, 0.2, "sine", 0.05); },
     prassel: function () { brusStot(nu(), 0.09, 0.05, "bandpass", 3200); },
     plask: function () { var t = nu(); brusStot(t, 0.14, 0.06, "bandpass", 1400); ton(600, t, 0.08, "sine", 0.03, null, 900); },
     glid: function () { brusStot(nu(), 0.35, 0.05, "highpass", 4500); },

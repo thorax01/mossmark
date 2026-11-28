@@ -144,6 +144,10 @@ var Grafik = (function () {
     "........", "......ky", ".kk...ky", "krrk..kk", "krk....k", ".krk.kkr", "..krkrkw", "...krrrr",
     "..krrrrr", ".krRrrrr", "krrRrrrr", ".kRRRRRR", "..kRRRRR", ".k.k.k.k", "k.k.k...", "........"
   ]);
+  var ORN = sym([
+    "........", "........", "........", "k.......", "kek.....", "kLek....", ".kLek..k", ".kLLek.k",
+    "..kLLekw", "...kLLek", "....kLLL", ".....kLy", "......kk", ".......k", "........", "........"
+  ]);
   var SKUGGA = sym([
     "......kk", "....kkvv", "...kvvvv", "..kvvvvv", "..kvvvvv", ".kvvvyyv", ".kvvvyvv", "kvvvvvvv",
     "kvvpvvvv", "kvvvvvvp", ".kvvvvvv", "kvvvvpvv", "kvvkvvvv", "kvk.kvvk", "kk...kvk", "......k."
@@ -206,6 +210,15 @@ var Grafik = (function () {
     skugga_1: SKUGGA,
     skugga_2: med(SKUGGA, 12, sym(["kvvvkvvv", ".kvk.kvk", "..k...k."])),
     skugga_3: med(SKUGGA, 12, sym(["kvvvvkvv", "kvk.kvvk", ".k...kk."])),
+    orn_1: ORN,
+    orn_2: sym([
+      "........", "........", "...kk...", "..kLek..", "..kLLek.", "...kLLek", "....kLLk", ".....kLk",
+      "......kw", "......kL", ".....kLL", ".....kLy", "......kk", ".......k", "........", "........"
+    ]),
+    orn_sitt: sym([
+      "........", "........", "........", "......kk", ".....kLw", ".....kLL", ".....kLy", "....kLLk",
+      "...kLLLe", "...kLLee", "...kLeee", "....kLee", ".....kkk", "......yk", ".....ky.", "........"
+    ]),
     krabba_1: KRABBA,
     krabba_2: med(KRABBA, 3, sym(["kk......", "krk.....", "krrk....", ".krk..kk"])),
     krabba_stor_1: KRABBA_STOR,
@@ -326,6 +339,49 @@ var Grafik = (function () {
       "...knnk.....krk.", "...kYk.......k..", "...kk...........", "................"
     ],
 
+    slangbella: [
+      "................", "................", "...kk.....kk....", "..kNNk...kNNk...",
+      "..kNk.....kNk...", "...kNk...kNk....", "....kNkkkNk.....", ".....kNNNk......",
+      "......knk.......", "......knk.......", "......knk.......", "......knk.......",
+      "......kNk.......", "......kkk.......", "................", "................"
+    ],
+    mal: sym([
+      "........", ".....kkk", "...kkrrr", "..krrwww", "..krwwrr", ".krwwrrr", ".krwrrww", ".krwrrwy",
+      ".krwrrwy", ".krwrrww", ".krwwrrr", "..krwwrr", "..krrwww", "...kkrrr", ".....kkk", "........"
+    ]),
+    ekosten: sym([
+      "........", "........", "....kkkk", "...kLLLL", "..kLeeee", "..kLeXXX", "..kLeXee", "..keeXeX",
+      "..keeXeX", "..keeXXe", "..keeeee", "..keeeee", "..kEEEEE", "..kGGGGG", "...kkkkk", "........"
+    ]),
+    knapp: sym([
+      "........", "........", "........", "........", ".....kkk", "....kyyy", "...kyYYy", "...kyYkY",
+      "...kyYYY", "...kyYkY", "....kyYY", ".....kkk", "........", "........", "........", "........"
+    ]),
+    fjader: [
+      "................", "............kk..", "...........kwwk.", "..........kwwCk.",
+      ".........kwwCk..", "........kwwCk...", ".......kwwCk....", "......kwwCk.....",
+      ".....kwwCk......", "....kwwCk.......", "....kwCk........", "...kLkk.........",
+      "..kLk...........", ".kk.............", "................", "................"
+    ],
+    notblad: [
+      "................", "................", "...kkkkkkkkkk...", "...kwwwwwwwwk...",
+      "...kkkkkkkkkk...", "...kwwwkwwwwk...", "...kwwwkkwwwk...", "...kkkkkkkkkk...",
+      "...kwwkkwwkwk...", "...kwkkkwkkwk...", "...kkkkkkkkkk...", "...kwwwwwwwwk...",
+      "...kkkkkkkkkk...", "................", "................", "................"
+    ],
+    iskristall: sym([
+      "........", ".......k", "......kC", ".....kCw", ".....kCw", "....kcCw", "....kcCC", "...kccCw",
+      "...kbcCC", "....kbcC", "....kbcc", ".....kbc", ".....kbc", "......kb", ".......k", "........"
+    ]),
+    parla: sym([
+      "........", "........", "........", "........", ".....kkk", "....kwww", "...kwwPw", "...kwPww",
+      "...kwwww", "...kLwww", "....kLLw", ".....kkk", "........", "........", "........", "........"
+    ]),
+    mantel: sym([
+      "........", "........", "....kkkk", "...kyRRR", "...kRrrr", "..kRrrrr", "..kRrrrr", ".kRrrrrr",
+      ".kRrrrrr", ".kRrrrrr", "kRrrrrrr", "kRrrrrrr", "kRRrrrrr", "kRRRRRRR", ".kkkkkkk", "........"
+    ]),
+
     // Små figurer för listen överst (8x8)
     hjarta: [".kk.kk.", "krrkrrk", "krrrrrk", ".krrrk.", "..krk..", "...k..."],
     hjarta_halv: [".kk.kk.", "krrkEEk", "krrrEEk", ".krrEk.", "..krk..", "...k..."],
@@ -342,6 +398,8 @@ var Grafik = (function () {
     ikon_klapp: ["..kk..", ".kLLk.", "..ek..", "..ek..", ".kYYk.", ".kyyk.", "..kk.."],
     ikon_blomma: [".P.P.", "PPyPP", ".PPP.", "..G..", ".GG.."],
     ikon_brod: [".kkkk.", "koyyok", "kooook", ".knnk."],
+    ikon_slangbella: ["k...k", "Nk.kN", ".kNk.", "..n..", "..n..", "..N.."],
+    ikon_mantel: ["..kRk..", ".kRrRk.", ".kRrrRk", "kRrrrRk", "kkkkkkk"],
     ikon_solros: [".y.y.", "yyNyy", ".yyy.", "..G..", ".GG.."],
     ikon_solsten: ["..k..", ".kyk.", "kywyk", ".kok.", "..k.."],
     stjarna: [".y.", "yyy", ".y."],
@@ -358,7 +416,8 @@ var Grafik = (function () {
     siffra_8: ["www", "w.w", "www", "w.w", "www"],
     siffra_9: ["www", "w.w", "www", "..w", "ww."],
     "siffra_+": ["...", ".w.", "www", ".w.", "..."],
-    "siffra_/": ["..w", "..w", ".w.", "w..", "w.."]
+    "siffra_/": ["..w", "..w", ".w.", "w..", "w.."],
+    "siffra_:": ["...", ".w.", "...", ".w.", "..."]
   };
 
   // Ritar en figur till en egen liten canvas (sparas i cache).
@@ -707,6 +766,13 @@ var Grafik = (function () {
       else klump(8, 9, 7, 6.5, "G", "g", "l", "G");
       p("G", 5, 9, 1, 1); p("G", 10, 7, 1, 1); p("G", 8, 12, 1, 1);
       if (v & 1) { p("r", 6, 6, 1, 1); p("r", 10, 11, 1, 1); }
+    },
+    "q": function (v) { RITA_RUTA.b(v); }, // ser ut som en vanlig buske – men döljer en grotta
+    "K": function (v) { // sprickig klippa – kan skjutas sönder
+      RITA_RUTA["#"](v);
+      var spr = modern ? blanda("E", "k", 0.55) : "k";
+      p(spr, 8, 4, 1, 3); p(spr, 7, 7, 1, 2); p(spr, 9, 7, 1, 3); p(spr, 6, 9, 1, 2); p(spr, 10, 10, 1, 2); p(spr, 5, 6, 2, 1);
+      p("L", 9, 4, 1, 1);
     },
     "_": function (v) {
       stigRuta(v);

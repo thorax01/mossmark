@@ -62,6 +62,7 @@ VARLDAR.frostfjallet = {
             "Brrr! En besökare! Välkommen till Frostfjället. Jag heter Snöfrid.",
             "Här har det varit vinter i flera år. Vårklockan på Klocktoppen ska ringa in våren – men någon har tagit kläppen.",
             "Jag såg en kista glida iväg över isen i Isdammen, västerut. Kanske ligger kläppen i den?",
+            "Och i hörnet vid Isdammen finns en sprucken klippa. Därinne har en stor örn sitt näste, säger de.",
             "Isen är hal. Den som kliver ut på den glider tills något står i vägen."
           ] }
         ] },
@@ -74,7 +75,7 @@ VARLDAR.frostfjallet = {
       plats: [0, 1],
       karta: [
         "TTTTTTTTTTTTTTTT",
-        "T..TTTTTTTTT...T",
+        "T..TTTTTTTTT..KT",
         "T..Ti#iiiiii...T",
         "T..Tiiiiiiii...T",
         "T..Tiiiiiiii.s.T",
@@ -85,6 +86,7 @@ VARLDAR.frostfjallet = {
         "T..TTTTTTTTT...T",
         "TTTTTTTTTTTTTTTT"
       ],
+      dorrar: [{ x: 14, y: 1, till: { rum: "ornnastet", x: 7.5, y: 8.4, riktning: "upp" } }],
       skyltar: { "13,4": ["En frostig skylt:", "\"Den som glider stannar först när något står i vägen.\nTänk efter innan du kliver ut.\""] },
       saker: [
         { typ: "kista", x: 1, y: 3, flagga: "kistaIsdammen", innehall: "klapp",
@@ -118,6 +120,11 @@ VARLDAR.frostfjallet = {
           text: ["Du hittade en hjärtbehållare!", "Den är varm, trots kylan. Du orkar lite mer nu."] },
         { typ: "blomma", x: 13, y: 9, flagga: "blomma_frostskogen" },
         { typ: "npc", namn: "Pälle", figur: "uggla", byt: { n: "L", t: "w", T: "C", N: "e" }, x: 13, y: 3, prat: [
+          { om: "notblad", rader: [
+            "Hoo... en visa? Till mig?",
+            "Hoo-hoo-hooo... hoo-hooo! Den är så vacker att jag nästan smälter.",
+            "Här, ta en iskristall. Den smälter aldrig – precis som minnet av den här visan."
+          ], tar: "notblad", satt: "notBytt", poang: 50, ger: "iskristall", gerText: ["Du fick en iskristall!", "Den är iskall men smälter aldrig. Bra för den som behöver hålla något kallt."] },
           { om: "frostGrind", rader: ["Hoo! Snyggt knuffat. Stenen gled precis dit den skulle."] },
           { rader: [
             "Hoo. Jag är Pälle, snöuggla. Den där grinden öppnas om stenen hamnar på plattan i sydost.",
@@ -171,6 +178,44 @@ VARLDAR.frostfjallet = {
         { typ: "blomma", x: 13, y: 1, gomd: true, flagga: "blomma_frosse" },
         { typ: "bagge", x: 4, y: 7, byt: { p: "c", P: "C", E: "b" } },
         { typ: "bagge", x: 12, y: 6, byt: { p: "c", P: "C", E: "b" } }
+      ]
+    },
+
+    ornnastet: {
+      namn: "Örnnästet",
+      inne: true,
+      morker: 0.12,
+      karta: [
+        "################",
+        "#.....,........#",
+        "#..#........#..#",
+        "#..............#",
+        "#.....,........#",
+        "#..............#",
+        "#......#.......#",
+        "#..............#",
+        "#.,..........,.#",
+        "#..............#",
+        "#######QQ#######"
+      ],
+      dorrar: [{ x: [7, 8], y: 10, till: { rum: "isdammen", x: 14, y: 2.3, riktning: "ner" } }],
+      saker: [
+        { typ: "orn", namn: "Frostörnen", x: 7, y: 2, hp: 4, flagga: "ornBesegrad", inte: "ornBesegrad", pinnar: [[3, 2], [12, 2], [7, 6]],
+          halsning: [
+            "KRIIIEH! En liten varelse i mitt näste!",
+            "Jag är Frostörnen. Ingen käpp i världen når upp till mig!",
+            "Försök du, så får vi se vem som fryser först!"
+          ],
+          slut: [
+            "Frostörnen skakar sina fjädrar och landar tungt på klippan.",
+            "\"Kriieh... Du är modig, och du siktar bra. Jag ger mig.\"",
+            "Örnen breder ut vingarna och svävar ut genom en spricka i taket. Kvar i nästet glittrar något."
+          ] },
+        { typ: "sak", sak: "hjarta", x: 7.5, y: 4, om: "ornBesegrad", inte: "hjartaOrn", flagga: "hjartaOrn",
+          text: ["Du hittade en hjärtbehållare i örnens näste!", "Du orkar lite mer nu."] },
+        { typ: "ekosten", x: 2, y: 8, om: "ornBesegrad",
+          boss: { typ: "orn", namn: "Frostörnen", x: 7, y: 2, hp: 6, fart: 1.3, revansch: "orn", pinnar: [[3, 2], [12, 2], [7, 6]],
+            halsning: ["KRIIIEH! Du väckte mig igen!", "Nu flyger jag snabbare än vinden!"] } }
       ]
     },
 

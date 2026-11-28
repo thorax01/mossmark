@@ -24,6 +24,13 @@ klipporna – och tänd kristallen i templet igen.
 - Sakskärm (🎒, I eller Tab) med alla saker, stjärnblommor och en karta över
   besökta rum. Tre sparplatser, stöd för handkontroll och vibration på mobilen.
 - Högt gräs som vajar och böjer sig, buskar som skakar och vatten som krusar sig.
+- **Slangbella** (B-knappen): skjut monster, måltavlor, spakar och sångstenar på
+  avstånd, och spräck sprickiga klippor. Frostörnen går bara att träffa med den.
+- **Hemliga grottor** i alla fyra världarna, gömda under en buske eller bakom
+  sprickiga klippor, med gåtor och skatter.
+- **Revansch**: när en boss är besegrad dyker en ekosten upp. Väck bossen igen –
+  starkare och med tidtagning. Rekordtiderna syns på sakskärmen.
+- **Byteshandel** genom alla fyra världarna, som slutar med Ylvas mantel.
 - Lite strid: skalbaggar, fladdermöss, ett troll som blir yrt om det rusar in i
   något och en skugga som bara går att träffa i lyktsken. Svimmar man vaknar man
   bara upp igen vid världens början.
@@ -40,11 +47,12 @@ klipporna – och tänd kristallen i templet igen.
 |---|---|---|
 | Gå | styrkorset | piltangenter eller WASD |
 | Prata / läsa / öppna / slå med käppen | A | mellanslag (eller Enter, J, Z) |
+| Skjuta med slangbellan | B | X (eller C, L) |
 | Knuffa sten | gå in i stenen och håll kvar | samma |
 | Meny | ☰ | Esc |
 | Saker och karta | 🎒 | I eller Tab |
 
-Med handkontroll: styrkors/spak = gå, A = handling, B = stäng, Start = meny, Select/Y = saker.
+Med handkontroll: styrkors/spak = gå, A = handling, B = skjut (stäng i menyer), Start = meny, Select/Y = saker.
 
 ## Filer
 

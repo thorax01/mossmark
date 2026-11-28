@@ -97,9 +97,10 @@ VARLDAR.solkusten = {
     krabbviken: {
       namn: "Krabbviken",
       plats: [2, 1],
+      dorrar: [{ x: 1, y: 1, till: { rum: "snackgrottan", x: 7.5, y: 8.2, riktning: "upp" } }],
       karta: [
         "YYYYYYYYYYYYYYYY",
-        "Y#....SSSS...~~~",
+        "YK....SSSS...~~~",
         "Y.....SSSS...~~~",
         "Y..#..SSSS..~~~~",
         "Y.....SSSS..~~~~",
@@ -111,6 +112,9 @@ VARLDAR.solkusten = {
         "YYYYYYYYYYYYYYYY"
       ],
       saker: [
+        { typ: "ekosten", x: 11, y: 8, om: "kloBesegrad",
+          boss: { typ: "troll", figur: "krabba_stor", namn: "Kung Klo", x: 7, y: 4, hp: 5, fart: 1.3, skal: true, revansch: "klo",
+            halsning: ["KLICK KLACK! Mitt skal är nypolerat och hårdare än sten!", "Den här gången klarar du dig inte!"] } },
         { typ: "troll", figur: "krabba_stor", namn: "Kung Klo", x: 7, y: 4, hp: 3, flagga: "kloBesegrad", inte: "kloBesegrad",
           halsning: [
             "KLICK KLACK! Vem vågar kliva in i MIN vik?",
@@ -125,12 +129,47 @@ VARLDAR.solkusten = {
         { typ: "sak", sak: "solsten", x: 7.5, y: 5, om: "kloBesegrad", inte: "tagitSolsten", flagga: "tagitSolsten",
           text: ["Du fick Solstenen!", "Den glöder som en liten sol. Den hör hemma i fyren på udden, norr om Strandkanten."] },
         { typ: "blomma", x: 2, y: 9, flagga: "blomma_krabbviken" },
-        { typ: "npc", namn: "Sköldpaddan Tor", figur: "groda", byt: { g: "o", l: "y", w: "L" }, x: 1, y: 2, prat: [
+        { typ: "npc", namn: "Sköldpaddan Tor", figur: "groda", byt: { g: "o", l: "y", w: "L" }, x: 3, y: 3, prat: [
           { om: "kloBesegrad", rader: ["Bra jobbat. Kung Klo är inte elak, bara lite för förtjust i glittriga saker."] },
           { rader: [
             "Hej. Jag... är... nej förlåt, det var snigeln jag tänkte på. Jag heter Tor och jag är sköldpadda.",
             "Kung Klo är stark, men han ser inte vart han springer.",
-            "Om han rusar in i en klippa eller i vattnet blir han yr. Det är då du ska knacka till honom."
+            "Om han rusar in i en klippa eller i vattnet blir han yr. Det är då du ska knacka till honom.",
+            "Och den spruckna klippan i hörnet? Bakom den viskar havet, säger de gamla."
+          ] }
+        ] }
+      ]
+    },
+
+    snackgrottan: {
+      namn: "Snäckgrottan",
+      inne: true,
+      morker: 0.5,
+      musik: "grotta",
+      karta: [
+        "VVVVVVVVVVVVVVVV",
+        "VVVVVVuuuuVVVVVV",
+        "VVVVVVuuuuVVVVVV",
+        "VVVVVVVAAVVVVVVV",
+        "Vuuuuuuuuuu~~~~V",
+        "Vuzuuuuuuuu~uu~V",
+        "Vuuuuuuuuuu~uu~V",
+        "Vuuuuuuuuuu~~~~V",
+        "VzuuuuuuuuuuuuzV",
+        "VuuuuuuBBuuuuuuV",
+        "VVVVVVVQQVVVVVVV"
+      ],
+      dorrar: [{ x: [7, 8], y: 10, till: { rum: "krabbviken", x: 1, y: 2.3, riktning: "ner" } }],
+      saker: [
+        { typ: "spak", x: 12.5, y: 5.5 },
+        { typ: "kista", x: 7.5, y: 1.2, flagga: "kistaSnackgrotta", innehall: "hjarta",
+          text: ["Du hittade en hjärtbehållare!", "Den är inbäddad i snäckskal och sand."] },
+        { typ: "npc", namn: "Eremitkrabban Elof", figur: "krabba_1", byt: { r: "o", R: "n" }, x: 3, y: 7, prat: [
+          { om: "kistaSnackgrotta", rader: ["Klick. Du listade ut det. Glöm inte att vägen ut också har en bom..."] },
+          { rader: [
+            "Klick! En besökare. Jag är Elof, och det här är min grotta.",
+            "Spaken där borta på ön sänker den röda bommen. Men ingen kan simma dit – vattnet är för djupt.",
+            "Om man bara kunde nå den på avstånd..."
           ] }
         ] }
       ]
@@ -160,6 +199,11 @@ VARLDAR.solkusten = {
         { typ: "krabba", x: 3, y: 7 },
         { typ: "krabba", x: 12, y: 7 },
         { typ: "npc", namn: "Moster Tång", figur: "gumma", byt: { p: "g", P: "l" }, x: 5, y: 5, prat: [
+          { om: "iskristall", rader: [
+            "En iskristall som aldrig smälter?! Då håller sig fisken färsk hela vägen till marknaden!",
+            "Tack, kära du. Ta den här pärlan – jag hittade den i ett ostron i morse.",
+            "Ylva i Mossmarken syr fina saker, har jag hört. Fråga henne vad man kan göra med en pärla."
+          ], tar: "iskristall", satt: "kristallBytt", poang: 50, ger: "parla", gerText: ["Du fick en pärla!", "Den skimrar i alla regnbågens färger."] },
           { om: "fyrTand", rader: [
             "Fyren lyser! Båtarna kommer hem med fulla nät ikväll.",
             "Du är en riktig hjälte, du. Kom tillbaka när du vill – det finns alltid fiskbullar."

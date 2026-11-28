@@ -94,6 +94,11 @@ VARLDAR.mossmarken = {
             "När jag var ung försvann min syster Vide genom den portalen. Ingen vet vart hon tog vägen.",
             "Om du någonsin hittar henne – ge henne det här."
           ], satt: "brevGivet", ger: "brev", gerText: ["Du fick Ylvas brev!", "Det är förseglat med röd vax och luktar kanel."] },
+          { om: "parla", rader: [
+            "Oj, en pärla från havet! Vet du vad... jag syr något åt dig.",
+            "*syr, syr, syr*",
+            "Varsågod: en mantel, med pärlan som spänne. Den skyddar dig mot hårda slag."
+          ], tar: "parla", satt: "mantelSydd", poang: 200, ger: "mantel", gerText: ["Du fick Ylvas mantel!", "Nu tar du bara halva skadan när något träffar dig."] },
           { om: "frosseVillBrod", inte: "brodGivet", rader: [
             "En jätte som aldrig har smakat bröd? Det kan vi inte ha!",
             "Här, ta en limpa. Den kom ur ugnen alldeles nyss."
@@ -118,7 +123,7 @@ VARLDAR.mossmarken = {
       karta: [
         "TTTTTTTGGTTTTTTT",
         "T,....T..T....,T",
-        "T..b..T..T..b..T",
+        "T..b..T..T..q..T",
         "T.....T..T.hhh.T",
         "T...s..........T",
         "T.............::",
@@ -130,6 +135,7 @@ VARLDAR.mossmarken = {
       ],
       grind: "hagGrind",
       platta: "hagGrind",
+      dorrar: [{ x: 12, y: 2, till: { rum: "mossgrottan", x: 7.5, y: 8.4, riktning: "upp" } }],
       plattaText: ["Det klickar under stenen. Uppe vid skogskanten gnisslar grinden upp!"],
       skyltar: {
         "4,4": ["En gammal inristad vers:", "\"Grinden vaknar av tyngd.\nStenen längtar hem till sin grop.\""]
@@ -164,13 +170,18 @@ VARLDAR.mossmarken = {
       klang: { ordning: ["bla", "gron", "guld"], flagga: "klangLost", text: ["Stenarna sjunger tillsammans. En kista stiger upp ur mossan!"] },
       saker: [
         { typ: "npc", namn: "Ruva", figur: "uggla", x: 3, y: 2, prat: [
+          { om: "knapp", rader: [
+            "Hoo! Vad är det som glimmar? En knapp! Den skulle passa perfekt i mitt bo.",
+            "Får jag byta? Du kan få en av mina finaste fjädrar."
+          ], tar: "knapp", satt: "knappBytt", poang: 50, ger: "fjader", gerText: ["Du bytte till dig en uggelfjäder!", "Den är mjuk som moln. Någon som skriver kanske behöver en penna?"] },
           { om: "klangLost", rader: ["Hoo. Vackert sjöng de. Det var länge sedan sist."] },
           { inte: "kapp", rader: ["Hoo... Utan något att knacka med blir det ingen sång.", "Har du pratat med Ylva i Gläntan?"] },
           { rader: [
             "Hoo... en besökare. Jag är Ruva.",
             "De tre sångstenarna vaktar något gammalt. De vill sjunga i rätt ordning:",
             "Först den som är blå som sjön,\nsedan den som är grön som mossan,\nsist den som glöder som solen.",
-            "Knacka på dem med käppen, så får du höra."
+            "Knacka på dem med käppen, så får du höra.",
+            "Hoo... och en av buskarna i Hagen låter ihålig när man knackar på den."
           ] }
         ] },
         { typ: "blomma", x: 14, y: 1, flagga: "blomma_lunden" },
@@ -315,8 +326,42 @@ VARLDAR.mossmarken = {
             "Trollet lufsar sakta iväg in i skogen."
           ] },
         { typ: "blomma", x: 12, y: 2, flagga: "blomma_troll" },
+        { typ: "ekosten", x: 7.5, y: 2, om: "trollBesegrat",
+          boss: { typ: "troll", namn: "Trollet", x: 7, y: 4, hp: 5, fart: 1.35, skal: true, revansch: "troll",
+            halsning: ["GRRUMF! Du väckte mig! Och nu har jag skaffat HJÄLM!", "Din lilla käpp biter inte på den här gången!"] } },
         { typ: "sak", sak: "ljussten", x: 7.5, y: 5, om: "trollBesegrat", inte: "tagitLjussten", flagga: "tagitLjussten",
           text: ["Du fick Ljusstenen!", "Den är varm i handen och lyser svagt. Den hör hemma i templet i norr."] }
+      ]
+    },
+
+    mossgrottan: {
+      namn: "Mossgrottan",
+      inne: true,
+      morker: 0.55,
+      musik: "grotta",
+      karta: [
+        "VVVVVVVVVVVVVVVV",
+        "VVVVVuuuuuuVVVVV",
+        "VVVVVuuzuuuVVVVV",
+        "VVVVVVVGGVVVVVVV",
+        "VuuuuuuuuuuuuuuV",
+        "VuzuuuuuuuuuuzuV",
+        "VuuuuuuuuuuuuuuV",
+        "VuuuuuuuuuuuuuuV",
+        "VzuuuuuuuuuuuuzV",
+        "VuuuuuuuuuuuuuuV",
+        "VVVVVVVQQVVVVVVV"
+      ],
+      grind: "mossMal",
+      malen: { flagga: "mossMal", text: ["Båda tavlorna lyser! Med ett skrapande ljud glider grinden upp."] },
+      dorrar: [{ x: [7, 8], y: 10, till: { rum: "hagen", x: 12, y: 3.2, riktning: "ner" } }],
+      saker: [
+        { typ: "kista", x: 7.5, y: 6, flagga: "kistaSlangbella", innehall: "slangbella",
+          text: ["Du hittade en slangbella!", "Skjut med B (X på tangentbordet). Pröva på tavlorna högst upp på väggen!"] },
+        { typ: "mal", x: 2, y: 3 },
+        { typ: "mal", x: 13, y: 3 },
+        { typ: "kista", x: 7.5, y: 1.2, flagga: "kistaMossgrotta", innehall: "hjarta",
+          text: ["Du hittade en hjärtbehållare!", "Grottan var visst inte så tom som den såg ut."] }
       ]
     },
 
@@ -338,6 +383,10 @@ VARLDAR.mossmarken = {
       ],
       saker: [
         { typ: "npc", namn: "Kväk", figur: "groda", x: 2, y: 7, prat: [
+          { inte: "knappGiven", rader: [
+            "Kväk! Titta vad jag hittade på botten av dammen: en glänsande knapp!",
+            "Jag har inga fickor, så du får den. Kanske vill någon som gillar glittriga saker byta till sig den?"
+          ], satt: "knappGiven", ger: "knapp", gerText: ["Du fick en glänsande knapp!", "Den blänker som guld."] },
           { om: "hjartaDammen", rader: ["Kväk! Nu glittrar det inte längre i buskarna. Bra!"] },
           { rader: [
             "Kväk. Jag heter Kväk. Det är inte så originellt, men det är mitt.",

@@ -134,10 +134,16 @@ VARLDAR.skymningsskogen = {
           { om: "manTand", rader: ["Jag behöver knappt tända lyktorna längre. Vilken härlig natt!"] },
           { rader: [
             "Grottan i Svampdungen är kolsvart. Utan lyktan hade du inte vågat dig in där.",
+            "Sölve säger att det ekar bakom den spruckna klippan i dungens hörn. Men den går nog inte att slå sönder med en käpp.",
             "Här i byn slocknar lyktorna aldrig – men ute i skogen är det annorlunda."
           ] }
         ] },
         { typ: "npc", namn: "Tove", figur: "fiskare", byt: { y: "r", w: "P" }, x: 10, y: 5, prat: [
+          { om: "fjader", rader: [
+            "En uggelfjäder! Den blir en perfekt penna.",
+            "Nu kan jag äntligen skriva ner min nya visa... skriv, skriv... Klart!",
+            "Ta notbladet, det är till dig. Sjung den för någon som behöver muntras upp."
+          ], tar: "fjader", satt: "fjaderBytt", poang: 50, ger: "notblad", gerText: ["Du fick Toves notblad!", "En visa om en snöuggla som längtar efter sång."] },
           { om: "klangTrask", rader: ["Hörde du hur stenarna sjöng? Min visa! De kom ihåg den!"] },
           { rader: [
             "Tralala... Jag är Tove. Jag brukar spela fiol, men idag sjunger jag bara.",
@@ -160,7 +166,7 @@ VARLDAR.skymningsskogen = {
       flugor: true,
       karta: [
         "DDDDDDDDDDDDDDDD",
-        "D##Q##MM...m.MMD",
+        "DK#Q##MM...m.MMD",
         "D.....M....m...D",
         "D.m.........m..D",
         "DM......m......D",
@@ -173,7 +179,8 @@ VARLDAR.skymningsskogen = {
       ],
       facklor: { flagga: "svampFacklor", tid: 540, text: ["Alla tre lyktorna brinner! Mitt i dungen glittrar något till."] },
       dorrar: [{ x: 3, y: 1, kraver: "lykta", nejText: ["Grottan är kolsvart.", "Utan något som lyser vågar du inte gå in."],
-                 till: { rum: "grottan", x: 7.5, y: 8.4, riktning: "upp" } }],
+                 till: { rum: "grottan", x: 7.5, y: 8.4, riktning: "upp" } },
+               { x: 1, y: 1, kraver: "lykta", nejText: ["Det är kolsvart därinne."], till: { rum: "glodgrottan", x: 7.5, y: 8.4, riktning: "upp" } }],
       saker: [
         { typ: "blomma", x: 14, y: 8, flagga: "blomma_svamp" },
         { typ: "fackla", x: 2, y: 2 },
@@ -234,6 +241,39 @@ VARLDAR.skymningsskogen = {
         { typ: "fladdermus", x: 11, y: 4 },
         { typ: "kista", x: 7.5, y: 1.2, flagga: "kistaGrotta", innehall: "skarva",
           text: ["Du hittade en månskärva!", "Den surrar svagt, som om den längtar efter de andra."] }
+      ]
+    },
+
+    glodgrottan: {
+      namn: "Glödgrottan",
+      inne: true,
+      morker: 0.92,
+      morkerFarg: "4,4,14",
+      musik: "grotta",
+      karta: [
+        "VVVVVVVVVVVVVVVV",
+        "VVVVVVuuuuVVVVVV",
+        "VVVVVVuuuuVVVVVV",
+        "VVVVVVVGGVVVVVVV",
+        "VuuuuuuuuuuuuuuV",
+        "VuuVVuuuuuuVVuuV",
+        "VuuVVuuzuuuVVuuV",
+        "VuuuuuuuuuuuuuuV",
+        "VzuuuuuuuuuuuuzV",
+        "VuuuuuuuuuuuuuuV",
+        "VVVVVVVQQVVVVVVV"
+      ],
+      grind: "glodMal",
+      malen: { flagga: "glodMal", tid: 300, text: ["Alla tre tavlorna glöder på en gång! Grinden längst in gnisslar upp."] },
+      dorrar: [{ x: [7, 8], y: 10, till: { rum: "svampdungen", x: 1, y: 2.3, riktning: "ner" } }],
+      saker: [
+        { typ: "mal", x: 1, y: 3 },
+        { typ: "mal", x: 14, y: 3 },
+        { typ: "mal", x: 3, y: 5 },
+        { typ: "fladdermus", x: 5, y: 8 },
+        { typ: "fladdermus", x: 10, y: 4 },
+        { typ: "kista", x: 7.5, y: 1.2, flagga: "kistaGlodgrotta", innehall: "hjarta",
+          text: ["Du hittade en hjärtbehållare!", "Den glöder svagt, som grottans svampar."] }
       ]
     },
 
@@ -298,6 +338,9 @@ VARLDAR.skymningsskogen = {
         "DDDDDDD::DDDDDDD"
       ],
       saker: [
+        { typ: "ekosten", x: 4, y: 2, om: "skuggaBesegrad",
+          boss: { typ: "skugga", namn: "Nattskuggan", x: 7, y: 3.5, hp: 5, fart: 1.45, revansch: "skugga",
+            halsning: ["Sssss... Du väckte mig ur min sköna sten.", "Den här gången blåser jag ut dina lyktor ännu snabbare..."] } },
         { typ: "portal", x: 10, y: 1, om: "manTand", vaken: true,
           till: { varld: "frostfjallet", rum: "portalkronet", x: 2, y: 2.3, riktning: "ner" } },
         { typ: "fackla", x: 2, y: 4, tand: true },
