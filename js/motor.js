@@ -109,7 +109,7 @@
   function handling() { if (K.a) { K.a = false; return true; } return false; }
 
   document.addEventListener("keydown", function (e) {
-    if (e.target && e.target.tagName === "BUTTON" && (e.key === " " || e.key === "Enter") && (S.lage === "meny" || S.lage === "titel" || S.lage === "saker")) return;
+    if (e.target && e.target.tagName === "BUTTON" && (e.key === " " || e.key === "Enter") && (S.lage === "meny" || S.lage === "titel" || S.lage === "saker" || S.lage === "resa" || S.lage === "kemi")) return;
     var r = TANGENT[e.key];
     if (r) {
       e.preventDefault();
@@ -132,6 +132,7 @@
     if (e.key === "i" || e.key === "I" || e.key === "Tab") { e.preventDefault(); vaxlaSaker(); }
     if ((e.key === "v" || e.key === "V") && S.lage === "spel") { e.preventDefault(); bytB(); }
     if (e.key === "Escape" && S.lage === "resa") { stangResa(); }
+    if (e.key === "Escape" && S.lage === "kemi") { Kemi.stang(); }
   });
   document.addEventListener("keyup", function (e) {
     var r = TANGENT[e.key];
@@ -300,7 +301,7 @@
       case "krabba": e.rikt = Math.random() < 0.5 ? "hoger" : "vanster"; e.t = (Math.random() * 80) | 0; break;
       case "spak": e.fast = true; break;
       case "mal": e.fast = true; e.traffad = !!(S.rum.malen && har(S.rum.malen.flagga)); e.kvar = 0; break;
-      case "ekosten": case "utmaning": case "rusning": case "brunn": e.fast = true; break;
+      case "ekosten": case "utmaning": case "rusning": case "brunn": case "tavla": e.fast = true; break;
       case "guld": if (def.flagga && har(def.flagga)) e.borta = true; break;
       case "slutboss": e.hp = def.hp || 6; e.fas = "halsar"; e.t = 0; e.alfa = 0; break;
       case "haxa": e.hp = def.hp || 5; e.tillstand = "halsar"; e.t = 0; e.alfa = 0; e.basY = e.y; e.plats = -1; break;
@@ -328,6 +329,7 @@
       case "mal": return { x: e.x, y: e.y, w: 16, h: 16 };
       case "slutboss": return { x: e.x + 6, y: e.y + 6, w: 20, h: 20 };
       case "haxa": return { x: e.x + 8, y: e.y + 6, w: 16, h: 22 };
+      case "tavla": return { x: e.x - 6, y: e.y + 2, w: 28, h: 14 };
       case "sak": case "hjartdroppe": case "blomma": case "guld": return { x: e.x + 3, y: e.y + 3, w: 10, h: 10 };
       case "npc": if (e.def.stor) return { x: e.x + 4, y: e.y + 14, w: 24, h: 17 }; return { x: e.x + 1, y: e.y + 3, w: 14, h: 13 };
       default: return { x: e.x + 1, y: e.y + 3, w: 14, h: 13 };
@@ -677,6 +679,7 @@
       if (e.typ === "npc" || e.typ === "portal") { prata(e); return true; }
       if (e.typ === "kista" && !har(e.def.flagga)) { oppnaKista(e); return true; }
       if (e.typ === "piedestal") { piedestal(e); return true; }
+      if (e.typ === "tavla") { oppnaKemi(); return true; }
       if (e.typ === "brunn") { visaDialog(e.def.text || ["En stege leder ner i mörkret..."], null, function () { gaGenomDorr(e.def.till); }); return true; }
       if (e.typ === "spak") { vaxla(e); return true; }
       if ((e.typ === "utmaning" || e.typ === "rusning") && !S.utmaning && !S.revansch) {
@@ -1680,6 +1683,37 @@
       case "flojt": spelaFlojt(); break;
     }
   }
+  // ---------- Alkemistens tavla (js/kemi.js) ----------
+  function oppnaKemi() {
+    S.foreKemi = S.lage;
+    S.lage = "kemi";
+    Kemi.oppna({
+      poang: function (n) { poang(n); },
+      ljud: function (ok) { if (ok) Ljud.ding(); else Ljud.fel(); },
+      stang: function (r) {
+        S.lage = "spel";
+        K.a = false;
+        if (r) kemiResultat(r);
+      }
+    });
+  }
+  function kemiResultat(r) {
+    if (r.ratt > (S.flaggor.kemiBast || 0)) { S.flaggor.kemiBast = r.ratt; spara(); }
+    if (r.ratt >= 6 && !har("kemiKlar")) {
+      satt("kemiKlar");
+      poang(1000);
+      Ljud.seger();
+      visaDialog(["Alkemisten Agnes klappar händerna: \"Strålande! Du kan dina grundämnen!\"", "+1000 poäng!"], null, function () {
+        fa("hjarta", ["Du fick en hjärtbehållare av alkemisten!", "Du orkar mer nu."]);
+      });
+    }
+    if (r.ratt === r.totalt && !har("kemiPerfekt")) {
+      satt("kemiPerfekt");
+      poang(1500);
+      visaOmrade("Alla rätt! +1500 poäng", 3500);
+    }
+  }
+
   function bossFart(e) { return (e.def.fart || 1) * (1 + 0.15 * (S.ngPlus || 0)); }
   // Bossarnas hälsning – hoppas över i bossrusningen
   function halsa(e, rader, namn, sedan) { if (e.def.tyst) sedan(); else visaDialog(rader, namn, sedan); }
@@ -2557,6 +2591,21 @@
         break;
       }
       case "brunn": markSkugga(g, x, y, 15); g.drawImage(F(d.figur || "brunn"), x, y); break;
+      case "tavla": {
+        // En liten periodisk tavla: ram och färgade rutor
+        g.fillStyle = Grafik.blanda("N", "k", 0.3); g.fillRect(x - 8, y, 32, 18);
+        g.fillStyle = Grafik.farg("n"); g.fillRect(x - 7, y + 1, 30, 16);
+        g.fillStyle = Grafik.blanda("k", "v", 0.5); g.fillRect(x - 6, y + 2, 28, 14);
+        var kf = ["r", "o", "y", "c", "l", "p", "b", "P"];
+        for (var ry = 0; ry < 5; ry++) for (var rx = 0; rx < 13; rx++) {
+          var finns = ry === 0 ? (rx === 0 || rx === 12) : ry < 2 ? (rx < 2 || rx > 7) : true;
+          if (!finns) continue;
+          g.fillStyle = Grafik.farg(kf[(rx < 2 ? 0 : rx > 9 ? 4 + (rx % 2) : 2 + (rx % 2)) + (ry === 4 ? 1 : 0)]);
+          g.fillRect(x - 5 + rx * 2, y + 3 + ry * 2.4, 1.5, 1.8);
+        }
+        if ((S.tid >> 5) % 2) { g.fillStyle = Grafik.farg("w"); g.fillRect(x + 18, y + 4, 1, 1); }
+        break;
+      }
       case "haxa": {
         if (e.tillstand === "traffad" && (S.tid >> 2) % 2) break;
         g.globalAlpha = e.alfa * 0.5; skugga(g, x + 8, e.basY + oy + 31, 16);
@@ -3188,11 +3237,11 @@
     if (bk && S.lage === "spel") { K.b = true; bk = false; }
     var fokusNer = r === "ner" && padForra.r !== "ner", fokusUpp = r === "upp" && padForra.r !== "upp";
     padForra.r = r;
-    if (S.lage === "titel" || S.lage === "meny" || S.lage === "saker" || S.lage === "resa") {
+    if (S.lage === "titel" || S.lage === "meny" || S.lage === "saker" || S.lage === "resa" || S.lage === "kemi") {
       K.pad = null;
       if (fokusNer || fokusUpp) flyttaFokus(fokusNer ? 1 : -1);
       if (a && document.activeElement && document.activeElement.click) { Ljud.starta(); document.activeElement.click(); }
-      if (bk || start) { if (S.lage === "meny") stangMeny(); else if (S.lage === "saker") stangSaker(); else if (S.lage === "resa") stangResa(); }
+      if (bk || start) { if (S.lage === "meny") stangMeny(); else if (S.lage === "saker") stangSaker(); else if (S.lage === "resa") stangResa(); else if (S.lage === "kemi") Kemi.stang(); }
       if (sel && S.lage === "saker") stangSaker();
       return;
     }
@@ -3202,7 +3251,7 @@
     if (sel) vaxlaSaker();
   }
   function flyttaFokus(steg) {
-    var ruta = S.lage === "titel" ? titel : S.lage === "meny" ? meny : S.lage === "resa" ? resaRuta : sakSkarm;
+    var ruta = S.lage === "titel" ? titel : S.lage === "meny" ? meny : S.lage === "resa" ? resaRuta : S.lage === "kemi" ? document.getElementById("kemi") : sakSkarm;
     var knappar = Array.prototype.slice.call(ruta.querySelectorAll("button")).filter(function (k) { return k.offsetParent; });
     if (!knappar.length) return;
     var i = knappar.indexOf(document.activeElement);
@@ -3225,7 +3274,7 @@
     lasHandkontroll();
     var steg = 0;
     while (ackum >= 1000 / 60 && steg < 5) {
-      if (S.lage !== "titel" && S.lage !== "meny" && S.lage !== "saker" && S.lage !== "resa") uppdatera();
+      if (S.lage !== "titel" && S.lage !== "meny" && S.lage !== "saker" && S.lage !== "resa" && S.lage !== "kemi") uppdatera();
       else S.tid++;
       ackum -= 1000 / 60;
       steg++;
@@ -3244,7 +3293,7 @@
       localStorage.setItem(sparNyckel(), JSON.stringify({
         v: 1, varld: S.varldId, rum: S.ingang.rum, x: S.ingang.x, y: S.ingang.y, riktning: S.ingang.riktning,
         hjartan: Math.max(2, S.hjartan), max: S.max, saker: S.saker, flaggor: S.flaggor,
-        poang: S.poang || 0, dodade: S.dodade || 0, besokt: S.besokt || {}, rekord: S.rekord || {}, ngPlus: S.ngPlus || 0, bSak: S.bSak
+        poang: S.poang || 0, dodade: S.dodade || 0, besokt: S.besokt || {}, rekord: S.rekord || {}, ngPlus: S.ngPlus || 0, bSak: S.bSak, namn: S.namn || ""
       }));
     } catch (e) { /* tomt */ }
   }
@@ -3267,8 +3316,9 @@
   function nyttSpel(behall) {
     try { localStorage.removeItem(sparNyckel()); } catch (e) { /* tomt */ }
     S.flaggor = {}; S.saker = { nycklar: 0 }; S.max = 6; S.hjartan = 6; S.sett = {}; S.poang = 0; S.dodade = 0; S.besokt = {}; S.rekord = {};
-    S.ngPlus = 0; S.bSak = null;
+    S.ngPlus = 0; S.bSak = null; S.namn = S.nyttNamn || "";
     if (behall) {
+      S.namn = behall.namn || "";
       S.max = behall.max || 6; S.hjartan = S.max; S.poang = behall.poang || 0; S.dodade = behall.dodade || 0;
       S.rekord = behall.rekord || {}; S.ngPlus = (behall.ngPlus || 0) + 1;
     }
@@ -3290,7 +3340,7 @@
     S.flaggor = d.flaggor || {}; S.saker = d.saker || { nycklar: 0 }; S.max = d.max || 6;
     S.hjartan = Math.min(S.max, d.hjartan || S.max); S.sett = {};
     S.poang = d.poang || 0; S.dodade = d.dodade || 0; S.besokt = d.besokt || {}; S.rekord = d.rekord || {};
-    S.ngPlus = d.ngPlus || 0; S.bSak = d.bSak || null;
+    S.ngPlus = d.ngPlus || 0; S.bSak = d.bSak || null; S.namn = d.namn || "";
     valjVarld(d.varld);
     S.lage = "spel";
     laddaRum(d.rum);
@@ -3323,16 +3373,38 @@
         var k = document.createElement("button");
         k.className = "stor" + (n === plats && d ? " huvud" : "");
         k.innerHTML = "";
-        var rubrik = document.createElement("b"); rubrik.textContent = "Äventyr " + n;
+        var rubrik = document.createElement("b"); rubrik.textContent = "Äventyr " + n + (d && d.namn ? " – " + d.namn : "");
         var info = document.createElement("small"); info.textContent = d ? sammanfattning(d) : "Tomt – börja ett nytt äventyr";
         k.appendChild(rubrik); k.appendChild(info);
         k.addEventListener("click", function () {
           Ljud.starta();
           plats = n; inst.plats = n; sparaInst();
           titel.hidden = true;
-          if (lasSparning(n)) fortsattSpel(); else nyttSpel();
+          if (lasSparning(n)) fortsattSpel();
+          else {
+            var namn = null;
+            try { namn = window.prompt("Vad heter spelaren? (kan lämnas tomt)", ""); } catch (e) { /* tomt */ }
+            S.nyttNamn = (namn || "").trim().slice(0, 16);
+            nyttSpel();
+            S.nyttNamn = "";
+          }
         });
         rad.appendChild(k);
+        if (d) {
+          var penna = document.createElement("button");
+          penna.className = "radera";
+          penna.textContent = "✎";
+          penna.setAttribute("aria-label", "Byt namn på äventyr " + n);
+          penna.addEventListener("click", function () {
+            var namn = null;
+            try { namn = window.prompt("Namn på äventyr " + n + ":", d.namn || ""); } catch (e) { /* tomt */ }
+            if (namn === null) return;
+            d.namn = namn.trim().slice(0, 16);
+            try { localStorage.setItem(sparNyckel(n), JSON.stringify(d)); } catch (e) { /* tomt */ }
+            byggPlatser();
+          });
+          rad.appendChild(penna);
+        }
         if (d && d.flaggor && d.flaggor.slutBesegrad) {
           var plus = document.createElement("button");
           plus.className = "radera";
@@ -3365,6 +3437,49 @@
       })(n);
     }
     if (forsta) forsta.focus();
+  }
+
+  // ---------- Sparkod: flytta ett äventyr mellan telefoner ----------
+  function tillKod(d) { return "MOSSMARK:" + btoa(unescape(encodeURIComponent(JSON.stringify(d)))); }
+  function franKod(text) {
+    try {
+      var t = (text || "").trim().replace(/\s+/g, "");
+      if (t.indexOf("MOSSMARK:") !== 0) return null;
+      var d = JSON.parse(decodeURIComponent(escape(atob(t.slice(9)))));
+      return d && VARLDAR[d.varld] ? d : null;
+    } catch (e) { return null; }
+  }
+  var lasInRuta = document.getElementById("lasInRuta"), lasInText = document.getElementById("lasInText"), lasInSvar = document.getElementById("lasInSvar");
+  var lasInVantar = 0;
+  document.getElementById("lasInKnapp").addEventListener("click", function () {
+    lasInRuta.hidden = !lasInRuta.hidden;
+    lasInSvar.textContent = "";
+    byggLasInKnappar();
+    if (!lasInRuta.hidden) lasInText.focus();
+  });
+  function byggLasInKnappar() {
+    var rad = document.getElementById("lasInPlatser");
+    rad.innerHTML = "";
+    for (var n = 1; n <= PLATSER; n++) {
+      (function (n) {
+        var finns = !!lasSparning(n);
+        var b = document.createElement("button");
+        b.className = "val";
+        b.textContent = lasInVantar === n ? "Skriv över " + n + "?" : "Till äventyr " + n + (finns ? " (finns)" : "");
+        b.addEventListener("click", function () {
+          var d = franKod(lasInText.value);
+          if (!d) { lasInSvar.textContent = "Koden fungerade inte. Kopiera hela koden och försök igen."; return; }
+          if (finns && lasInVantar !== n) { lasInVantar = n; byggLasInKnappar(); return; }
+          lasInVantar = 0;
+          try { localStorage.setItem(sparNyckel(n), JSON.stringify(d)); } catch (e) { /* tomt */ }
+          lasInSvar.textContent = "Klart! Äventyret ligger nu på plats " + n + ".";
+          lasInText.value = "";
+          byggPlatser();
+          byggLasInKnappar();
+        });
+        rad.appendChild(b);
+      })(n);
+    }
   }
 
   function visaTitel() {
@@ -3401,6 +3516,46 @@
   }
   document.getElementById("menyKnapp").addEventListener("click", function () { Ljud.starta(); vaxlaMeny(); });
   document.getElementById("menyStang").addEventListener("click", stangMeny);
+  // ---------- Ledtrådar ----------
+  function ledtrad() {
+    var rader = S.varld.ledtradar || [];
+    for (var i = 0; i < rader.length; i++) {
+      var r = rader[i];
+      if (!villkor(r)) continue;
+      if (r.inteRum && S.besokt && S.besokt[S.varldId + "|" + r.inteRum]) continue;
+      return r.text;
+    }
+    return "Utforska vidare! Se 🎒 → Karta för vad som är kvar i varje rum.";
+  }
+  document.getElementById("menyLedtrad").addEventListener("click", function () {
+    var text = ledtrad();
+    stangMeny();
+    visaDialog([text], "💡 Ledtråd");
+  });
+
+  document.getElementById("menySpara").addEventListener("click", function () {
+    var b = this;
+    if (S.sp && S.foreMeny === "spel") S.ingang = { rum: S.rumId, x: S.sp.x, y: S.sp.y, riktning: S.sp.riktning };
+    spara();
+    b.textContent = "Sparat ✓";
+    setTimeout(function () { b.textContent = "💾 Spara nu"; }, 1800);
+  });
+  document.getElementById("menyKod").addEventListener("click", function () {
+    var ruta = document.getElementById("kodRuta"), text = document.getElementById("kodText");
+    if (!ruta.hidden) { ruta.hidden = true; return; }
+    if (S.sp && S.foreMeny === "spel") S.ingang = { rum: S.rumId, x: S.sp.x, y: S.sp.y, riktning: S.sp.riktning };
+    spara();
+    text.value = tillKod(lasSparning() || {});
+    ruta.hidden = false;
+    document.getElementById("kodSvar").textContent = "";
+  });
+  document.getElementById("kodKopiera").addEventListener("click", function () {
+    var text = document.getElementById("kodText"), svar = document.getElementById("kodSvar");
+    text.select();
+    var klart = function () { svar.textContent = "Kopierad! Klistra in den på startskärmen i en annan telefon (\"Läs in sparkod\")."; };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text.value).then(klart, function () { try { document.execCommand("copy"); klart(); } catch (e) { svar.textContent = "Markera koden och kopiera den själv."; } });
+    else { try { document.execCommand("copy"); klart(); } catch (e) { svar.textContent = "Markera koden och kopiera den själv."; } }
+  });
   document.getElementById("menyTitel").addEventListener("click", function () {
     spara();
     meny.hidden = true;
@@ -3722,7 +3877,8 @@
         "Poäng: " + (S.poang || 0),
         "Besegrade monster: " + (S.dodade || 0) + (S.max < MAXHJ ? " (" + kvar + " till nästa hjärta)" : ""),
         "Hjärtan: " + S.max / 2 + " av " + MAXHJ / 2,
-        "Stjärnblommor: " + blommorHittade() + " av " + allaBlommor().length
+        "Stjärnblommor: " + blommorHittade() + " av " + allaBlommor().length,
+        "Alkemistens frågesport: " + (S.flaggor.kemiBast ? "bäst " + S.flaggor.kemiBast + " av 8" : "inte provad än")
       ].forEach(function (t) { var p = document.createElement("p"); p.textContent = t; fs.appendChild(p); });
     }
     document.getElementById("valMusik").setAttribute("aria-pressed", inst.musik);

@@ -17,6 +17,11 @@
 window.VARLDAR = window.VARLDAR || {};
 
 VARLDAR.djupgruvan = {
+  // Ledtrådar (💡 i menyn): den första vars villkor stämmer visas.
+  ledtradar: [
+    { inteRum: "parlstranden", text: "Följ rälsen i gruvgångarna: upp, höger, ner. Där rälsen tar slut – följ det svala draget åt vänster." },
+    { text: "Prata med Stella på Pärlstranden – hon har fantastiska gåvor, och en resa till månen." }
+  ],
   namn: "Djupgruvan",
   start: { rum: "gruvingangen", x: 7.5, y: 6.4, riktning: "ner" },
   vakna: { rum: "gruvingangen", x: 7.5, y: 6.4, riktning: "ner" },

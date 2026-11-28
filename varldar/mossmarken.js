@@ -39,6 +39,18 @@
 window.VARLDAR = window.VARLDAR || {};
 
 VARLDAR.mossmarken = {
+  // Ledtrådar (💡 i menyn): den första vars villkor stämmer visas.
+  ledtradar: [
+    { inte: "kapp", text: "Prata med Ylva vid stugan i Gläntan. Hon har något åt dig." },
+    { inte: "hagGrind", text: "I Hagen, västerut från Gläntan: knuffa stenen ner i gropen bland de grå stenarna. Då öppnas grinden i norr." },
+    { inte: "klangLost", text: "I Sånglunden, norr om Hagen: knacka på sångstenarna i ordningen blå, grön, guld." },
+    { om: "kistaLunden", inte: "tempelOppet", text: "Nyckeln passar templets dörr i Stenringen, norr om Gläntan. Gå in i dörren med nyckeln." },
+    { inte: "kistaLunden", text: "Kistan i Sånglunden dyker upp när sångstenarna har sjungit rätt." },
+    { inte: "trollBesegrat", text: "Trollet bor österut, bortom Bäckstranden. Kliv åt sidan när det rusar. När det krockar med något blir det yrt – slå då!" },
+    { inte: "kristallTand", text: "Ta Ljusstenen till piedestalen i templet i Stenringen." },
+    { inte: "besokt_skymningsskogen", text: "Portalen bakom piedestalen i templet är vaken. Gå fram till den och tryck A." },
+    { text: "Det viktigaste i Mossmarken är klart! Se 🎒 → Karta och Hemligheter för det som är kvar – till exempel en brunn i Gläntan och ett slott öster om Stenringen." }
+  ],
   namn: "Mossmarken",
   start: { rum: "glantan", x: 8, y: 6, riktning: "ner" },
   vakna: { rum: "glantan", x: 7.5, y: 4.5, riktning: "ner" },

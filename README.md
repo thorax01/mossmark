@@ -45,6 +45,8 @@ klipporna – och tänd kristallen i templet igen.
   Månstenen), Havets hjärta, guldregn eller vindsandaler.
 - **Silverslottet** öster om Stenringen: bryt två sigill, besegra häxan Grumla och befria
   prinsessan Linnea – belöningen är rejäl, och skattkammaren står öppen efteråt.
+- **Alkemistens kammare** i slottet (trappan i Bibliotekets norra vägg): hela det
+  periodiska systemet med frågesport – svara rätt genom att trycka på grundämnena.
 - **Kartan** på sakskärmen visar hur mycket som är klart i varje värld (och i hela spelet),
   och hur många kistor, gåtor, blommor och bossar som är kvar i varje rum.
 - **Medhjälpare** vid bossarna: Bo, Tindra, måsen Stig, snöugglan Pälle och Mull
@@ -60,7 +62,12 @@ klipporna – och tänd kristallen i templet igen.
   konturer, glöd) och **Klassisk 8-bit**.
 - Tre färgteman (Dag, Skymning, Mossgrön) och ljust/mörkt läge runt spelet.
 - Framstegen sparas automatiskt i telefonen (localStorage) varje gång man
-  kommer till ett nytt område.
+  kommer till ett nytt område, och med **💾 Spara nu** i menyn. Tre sparplatser
+  med namn (✎), så flera kan spela på samma telefon.
+- **Sparkod** i menyn: flytta ett äventyr till en annan telefon eller spara en
+  säkerhetskopia ("Läs in sparkod" på startskärmen).
+- **💡 Ledtråd** i menyn berättar vad nästa steg är i den värld du är i.
+  Varje värld har en lista `ledtradar` som går att bygga ut.
 
 ## Styrning
 
@@ -82,6 +89,7 @@ Med handkontroll: styrkors/spak = gå, A = handling, B = använd sak (stäng i m
 - `js/motor.js` – spelmotorn: rörelse, rum, dialoger, gåtor, strid, sparning
 - `js/grafik.js` – palett, teman, grafikstil, alla figurer och marktyper
 - `js/effekter.js` – ljus, mörker, glöd, färgton och vinjett ovanpå spelet
+- `js/kemi.js` – det periodiska systemet och frågorna till alkemistens tavla (lägg gärna till fler frågor i `FRAGOR`)
 - `js/ljud.js` – musik (noterna står i `LATAR`) och ljudeffekter
 - `varldar/mossmarken.js` – den första världen: kartor, figurer, texter
 - `varldar/skymningsskogen.js` – den andra världen (förklarar också de nya tecknen och sakerna)

@@ -24,6 +24,18 @@
 window.VARLDAR = window.VARLDAR || {};
 
 VARLDAR.skymningsskogen = {
+  // Ledtrådar (💡 i menyn): den första vars villkor stämmer visas.
+  ledtradar: [
+    { inte: "lykta", text: "Gå söderut till Lyktbyn och prata med Mor Vide. Hon har en lykta åt dig." },
+    { inte: "svampFacklor", text: "I Svampdungen (västerut): tänd alla tre lyktorna med käppen, snabbt efter varandra – de slocknar efter en stund." },
+    { inte: "grottGrind", text: "Glimmergrottan ligger i Svampdungens klippa. Knuffa båda stenarna till varsin platta." },
+    { inte: "klangTrask", text: "I Dimträsket (österut): Toves visa i Lyktbyn ger ordningen – guld, blå, grön, blå." },
+    { inte: "skarvorKlara", text: "Du behöver tre månskärvor: i Svampdungen, i Glimmergrottan och i Dimträsket." },
+    { inte: "skuggaBesegrad", text: "Gå norrut till Månhöjden. Nattskuggan går bara att träffa nära en tänd lykta – stå vid en lykta tills den kommer dit, och slå." },
+    { inte: "manTand", text: "Lägg Månljuset i Månlyktan på Månhöjden." },
+    { inte: "besokt_frostfjallet", text: "En ny portal har vaknat på Månhöjden." },
+    { text: "Det viktigaste i Skymningsskogen är klart! Se 🎒 → Karta och Hemligheter för det som är kvar." }
+  ],
   namn: "Skymningsskogen",
   start: { rum: "portalglantan", x: 2, y: 2.3, riktning: "ner" },
   vakna: { rum: "portalglantan", x: 5, y: 4.6, riktning: "ner" },

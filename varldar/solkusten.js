@@ -18,6 +18,13 @@
 window.VARLDAR = window.VARLDAR || {};
 
 VARLDAR.solkusten = {
+  // Ledtrådar (💡 i menyn): den första vars villkor stämmer visas.
+  ledtradar: [
+    { inte: "bommarUppe", text: "På Klippstigen (västerut): slå på spakarna en i taget längs stigen när en bom står i vägen, och dra den stora spaken längst in." },
+    { inte: "kloBesegrad", text: "Kung Klo i Krabbviken (österut): kliv undan när han rusar så att han krockar med klippor eller vatten – slå honom när han är yr." },
+    { inte: "fyrTand", text: "Lägg Solstenen i fyrlampan på Fyrudden, norrut." },
+    { text: "Alla fyra världar lyser! I Ljusets tempel i Mossmarken har en trappa öppnat sig ner i Underjorden." }
+  ],
   namn: "Solkusten",
   start: { rum: "strandkanten", x: 2, y: 2.3, riktning: "ner" },
   vakna: { rum: "strandkanten", x: 5, y: 4.6, riktning: "ner" },

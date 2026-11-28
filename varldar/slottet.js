@@ -12,6 +12,14 @@
 window.VARLDAR = window.VARLDAR || {};
 
 VARLDAR.slottet = {
+  // Ledtrådar (💡 i menyn): den första vars villkor stämmer visas.
+  ledtradar: [
+    { inte: "sigill1", text: "I Biblioteket (västerut): knuffa båda stenarna upp till tryckplattorna." },
+    { inte: "sigill2", text: "I Vapenkammaren (österut): skjut på de tre sköldarna högt upp med slangbellan innan de slocknar." },
+    { inte: "haxaBesegrad", text: "I Stora salen: häxan blir yr när hon har kastat sina tre kulor – slå henne då." },
+    { inte: "prinsessaFri", text: "Ta nyckeln, gå genom dörren i Stora salens norra vägg och prata med prinsessan." },
+    { text: "Skattkammaren väster om tornet står öppen – ta allt guld!" }
+  ],
   namn: "Silverslottet",
   start: { rum: "borggarden", x: 7.5, y: 8.4, riktning: "upp" },
   vakna: { rum: "borggarden", x: 7.5, y: 8.4, riktning: "upp" },
@@ -71,8 +79,8 @@ VARLDAR.slottet = {
       plats: [0, 2],
       inne: true,
       karta: [
-        "WWWWWWWWWWWWWWWW",
-        "WHHHHHHHHHHHHHHW",
+        "WWWWWWWPPWWWWWWW",
+        "WHHHHHHPPHHHHHHW",
         "WPPPPPPPPPPPPPPW",
         "WPP_PPPPPPPP_PPW",
         "WPPPPHHPPHHPPPPW",
@@ -90,7 +98,42 @@ VARLDAR.slottet = {
         { typ: "sten", x: 10, y: 7 },
         { typ: "npc", namn: "Bokmalen Berit", figur: "snigel", byt: { P: "b", p: "B", s: "T", S: "t" }, x: 7, y: 8, prat: [
           { om: "sigill1", rader: ["Bra! Ett sigill brutet. Det andra sitter i Vapenkammaren, på andra sidan borggården."] },
-          { rader: ["Sch! Det här är ett bibliotek.", "Sigillet bryts när båda tryckplattorna bär tyngd. Men stenarna är tunga, och hyllorna står i vägen...", "Om en sten fastnar fel kan du gå ut och komma tillbaka – då ligger allt som förut."] }
+          { om: "kemiKlar", rader: ["Alkemisten säger att du kan dina grundämnen. Imponerande!"] },
+          { rader: ["Sch! Det här är ett bibliotek.", "Trappan i norr leder upp till alkemistens kammare – där hänger en tavla med alla grundämnen.", "Sigillet bryts när båda tryckplattorna bär tyngd. Men stenarna är tunga, och hyllorna står i vägen...", "Om en sten fastnar fel kan du gå ut och komma tillbaka – då ligger allt som förut."] }
+        ] }
+      ]
+    },
+
+    alkemist: {
+      namn: "Alkemistens kammare",
+      plats: [0, 1],
+      inne: true,
+      karta: [
+        "WWWWWWWWWWWWWWWW",
+        "WHHHHHHHHHHHHHHW",
+        "WPPPPPPPPPPPPPPW",
+        "WPPPPPPPPPPPPPPW",
+        "WPPXPPPPPPPPXPPW",
+        "WPPPPPPPPPPPPPPW",
+        "WPPPPPaaaaPPPPPW",
+        "WPPPPPaaaaPPPPPW",
+        "WPPXPPaaaaPPXPPW",
+        "WPPPPPPPPPPPPPPW",
+        "WWWWWWWPPWWWWWWW"
+      ],
+      saker: [
+        { typ: "fackla", x: 4, y: 2, tand: true },
+        { typ: "fackla", x: 11, y: 2, tand: true },
+        { typ: "tavla", x: 7.5, y: 2 },
+        { typ: "npc", namn: "Alkemisten Agnes", figur: "gumma", byt: { p: "G", P: "g", L: "w" }, x: 4, y: 6, prat: [
+          { om: "kemiPerfekt", rader: ["Alla rätt! Du är en riktig alkemist. Kom gärna tillbaka och öva på tavlan."] },
+          { om: "kemiKlar", rader: ["Bra jobbat med grundämnena! Klarar du alla åtta rätt får du en extra belöning."] },
+          { rader: [
+            "Välkommen till min kammare! Jag är Agnes, slottets alkemist.",
+            "På väggen hänger det periodiska systemet – alla grundämnen som världen är byggd av.",
+            "Gå fram till tavlan och tryck A. Svarar du rätt på minst sex av åtta frågor får du en belöning!",
+            "Du kan också bara utforska tavlan och se vad grundämnena heter."
+          ] }
         ] }
       ]
     },

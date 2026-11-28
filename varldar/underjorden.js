@@ -16,6 +16,16 @@
 window.VARLDAR = window.VARLDAR || {};
 
 VARLDAR.underjorden = {
+  // Ledtrådar (💡 i menyn): den första vars villkor stämmer visas.
+  ledtradar: [
+    { inte: "bomber", text: "I Eldgången (västerut) står en kista med bomber." },
+    { inte: "eldsten", text: "Spräng stenblocket i Trappsalens östra gång med en bomb (välj bomber på B). I Kristallgrottan: spräng ett block i pelaren." },
+    { inte: "issten", text: "I Eldgången: tänd de fyra lyktorna på ön med eldstenar – välj eldstenar på B och skjut över lavan." },
+    { inte: "bumerang", text: "I Lavasjön (söder om Eldgången): skjut isstenar på lavan rakt nedanför ingången, så stelnar den och du kan gå ut till ön." },
+    { inte: "djupnyckelTagen", text: "I Kristallgrottan: kasta bumerangen över kristallerna för att hämta nyckeln." },
+    { inte: "slutBesegrad", text: "Öppna porten i Trappsalens norra vägg. Mörkerhjärtat: tänd lyktorna med eldstenar, skjut på ögat – och spräng det sedan med en bomb." },
+    { text: "Du har räddat alla världar! Prova bossrusningen i Ekohallen, eller Nytt spel+ från startskärmen." }
+  ],
   namn: "Underjorden",
   start: { rum: "trappsalen", x: 7.5, y: 3.6, riktning: "ner" },
   vakna: { rum: "trappsalen", x: 7.5, y: 3.6, riktning: "ner" },

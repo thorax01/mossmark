@@ -14,6 +14,13 @@
 window.VARLDAR = window.VARLDAR || {};
 
 VARLDAR.frostfjallet = {
+  // Ledtrådar (💡 i menyn): den första vars villkor stämmer visas.
+  ledtradar: [
+    { inte: "klapp", text: "I Isdammen (västerut): kliv ut på isen från översta raden till höger, glid vänster, sedan ner och sedan vänster igen." },
+    { inte: "varTand", text: "Ta kläppen till Vårklockan på Klocktoppen, norrut." },
+    { inte: "besokt_solkusten", text: "En portal har vaknat bredvid Vårklockan på Klocktoppen." },
+    { text: "Det viktigaste på Frostfjället är klart! Frosse vill gärna smaka bröd... Se 🎒 för det som är kvar." }
+  ],
   namn: "Frostfjället",
   start: { rum: "portalkronet", x: 2, y: 2.3, riktning: "ner" },
   vakna: { rum: "portalkronet", x: 5, y: 4.6, riktning: "ner" },

@@ -197,6 +197,11 @@
   .plats { display: flex; gap: 6px; align-items: stretch; }
   .plats .stor { flex: 1 1 auto; text-align: left; display: flex; flex-direction: column; gap: 2px; margin: 5px 0; }
   .plats .stor small { font-weight: 400; opacity: .8; font-size: .82rem; }
+  #lasInText, #kodText {
+    width: 100%; margin: 6px 0; border-radius: 8px; border: 1px solid var(--linje); padding: 8px;
+    background: var(--knapp); color: var(--text); font: 12px/1.3 ui-monospace, Consolas, monospace; resize: vertical; word-break: break-all;
+  }
+  #lasInRuta { text-align: left; }
   .plats .radera {
     margin: 5px 0; border: 0; border-radius: 10px; padding: 0 12px; cursor: pointer;
     background: var(--knapp); color: var(--dov); font: 500 .8rem system-ui, sans-serif;
@@ -217,6 +222,25 @@
   .blomRad span { width: 9.5em; font-size: .85rem; color: var(--dov); }
   .blomRad canvas { image-rendering: pixelated; }
   canvas.karta { display: block; margin: 12px auto 4px; }
+
+  /* Alkemistens tavla – det periodiska systemet */
+  .kort.kemiKort { width: min(760px, 100%); padding: 14px 12px 12px; }
+  .kemiFraga { font-weight: 700; margin: 0 0 8px; min-height: 2.6em; }
+  .kemiInfo { font-size: .88rem; color: var(--dov); min-height: 2.6em; margin: 8px 0; }
+  .kemiTavla { display: grid; grid-template-columns: repeat(18, 1fr); grid-template-rows: repeat(7, auto) .5em auto auto; gap: 2px; }
+  .kemiTavla .amne {
+    aspect-ratio: 1; border: 0; border-radius: 3px; padding: 0; cursor: pointer; position: relative;
+    font: 700 clamp(7px, 2.1vw, 13px)/1 system-ui, sans-serif; color: #1b1b2a; display: flex; align-items: center; justify-content: center;
+  }
+  .kemiTavla .amne small { position: absolute; top: 1px; left: 2px; font-size: .55em; font-weight: 500; opacity: .75; }
+  @media (max-width: 520px) { .kemiTavla .amne small { display: none; } .kemiTavla { gap: 1px; } }
+  .kemiTavla .amne.ratt { outline: 3px solid #2e9e44; outline-offset: -1px; z-index: 1; }
+  .kemiTavla .amne.fel { outline: 3px solid #d0342c; outline-offset: -1px; z-index: 1; }
+  .kemiTavla .amne.visa { outline: 3px solid var(--accent); outline-offset: -1px; z-index: 1; }
+  .k-alkali { background: #f4a6a0; } .k-jordalkali { background: #f7c99a; } .k-overgang { background: #f6e39a; }
+  .k-lantanid { background: #c7e8a0; } .k-aktinid { background: #a9dcc0; } .k-metall { background: #bcd0e0; }
+  .k-halvmetall { background: #b8e0e6; } .k-ickemetall { background: #d9c8f0; } .k-halogen { background: #f2bde0; }
+  .k-adelgas { background: #a8c8f5; }
   .framsteg { background: var(--knapp); border-radius: 10px; padding: 8px 10px; margin: 10px 0 4px; font-size: .88rem; }
   .framsteg .stapel { height: 8px; border-radius: 4px; background: var(--linje); overflow: hidden; margin: 6px 0; }
   .framsteg .stapel span { display: block; height: 100%; background: var(--accent); }
@@ -268,12 +292,29 @@
     <h2>MOSSMARK</h2>
     <p>Ett lugnt litet äventyr</p>
     <div id="platser"></div>
+    <button id="lasInKnapp" class="stor">Läs in sparkod</button>
+    <div id="lasInRuta" hidden>
+      <textarea id="lasInText" rows="3" placeholder="Klistra in sparkoden här (börjar med MOSSMARK:)"></textarea>
+      <div class="rad" id="lasInPlatser"></div>
+      <p id="lasInSvar" class="hjalp"></p>
+    </div>
   </div>
 </div>
 
 <div id="meny" class="tacke" hidden>
   <div class="kort">
     <button id="menyStang" class="stor huvud">Fortsätt spela</button>
+    <div class="rad">
+      <button id="menyLedtrad" class="val">💡 Ledtråd</button>
+      <button id="menySpara" class="val">💾 Spara nu</button>
+      <button id="menyKod" class="val">Sparkod</button>
+    </div>
+    <div id="kodRuta" hidden>
+      <p class="hjalp">Med koden kan du flytta ditt äventyr till en annan telefon, eller spara en säkerhetskopia.</p>
+      <textarea id="kodText" rows="3" readonly></textarea>
+      <button id="kodKopiera" class="stor">Kopiera koden</button>
+      <p id="kodSvar" class="hjalp"></p>
+    </div>
 
     <h3>Grafik</h3>
     <div class="rad">
@@ -313,10 +354,24 @@
       <p>Vid en portal kan du resa till alla världar du redan har besökt.</p>
       <p>Har du hittat slangbellan skjuter du med <b>B</b> (X på tangentbordet). Vissa bossar går bara att träffa med den – och sprickiga klippor kan dölja hemligheter.</p>
       <p>Besegrade monster, kistor och lösta gåtor ger poäng. Var tionde monster ger dig ett hjärta till – och fler hjärtan ligger gömda under buskar, i högt gräs och under stenar.</p>
-      <p>Spelet sparas automatiskt varje gång du kommer till ett nytt område.</p>
+      <p>Spelet sparas automatiskt varje gång du kommer till ett nytt område – och när du trycker <b>💾 Spara nu</b>. Flera kan spela på samma telefon: välj var sitt äventyr på startskärmen och ge det ett namn med ✎.</p>
     </div>
 
     <button id="menyTitel" class="stor">Till startskärmen</button>
+  </div>
+</div>
+
+<div id="kemi" class="tacke" hidden>
+  <div class="kort kemiKort">
+    <p id="kemiFraga" class="kemiFraga"></p>
+    <div id="kemiTavla" class="kemiTavla"></div>
+    <p id="kemiInfo" class="kemiInfo"></p>
+    <div class="rad">
+      <button id="kemiStart" class="val">Börja frågesporten</button>
+      <button id="kemiUtforska" class="val">Utforska tavlan</button>
+      <button id="kemiNasta" class="val" hidden>Nästa fråga</button>
+      <button id="kemiStang" class="val">Stäng</button>
+    </div>
   </div>
 </div>
 
@@ -341,6 +396,7 @@
 
 <script src="js/grafik.js"></script>
 <script src="js/effekter.js"></script>
+<script src="js/kemi.js"></script>
 <script src="js/ljud.js"></script>
 <!-- Världar: lägg till nya världsfiler här (och i sw.js) -->
 <script src="varldar/mossmarken.js"></script>
