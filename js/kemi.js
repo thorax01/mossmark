@@ -106,7 +106,7 @@ var Kemi = (function () {
   var NIVANAMN = ["", "Lätt", "Medel", "Svår"];
 
   // ---------- Tavlan ----------
-  var ruta, fragaEl, tavlaEl, infoEl, nastaEl, stangEl, startEl, utforskaEl;
+  var ruta, fragaEl, tavlaEl, infoEl, nastaEl, stangEl, startEl, utforskaEl, svaraEl, valt = null;
   var niva = 1, lage = "start", fragor = [], nr = 0, ratt = 0, svarat = false, resultat = null, motor = null;
 
   function hamtaEl() {
@@ -121,6 +121,8 @@ var Kemi = (function () {
     nastaEl.onclick = nasta;
     stangEl.onclick = stang;
     utforskaEl.onclick = utforska;
+    svaraEl = document.getElementById("kemiSvara");
+    svaraEl.onclick = function () { if (valt) svara(valt.a, valt.knapp); };
   }
 
   function byggTavla() {
@@ -144,7 +146,30 @@ var Kemi = (function () {
   function tryck(a, knapp) {
     if (lage === "utforska" || lage === "start") { rensaMarkering(); knapp.classList.add("visa"); infoEl.textContent = beskriv(a); return; }
     if (lage !== "quiz" || svarat) return;
+    // Första trycket väljer bara ämnet (så att ett snedtryck inte blir fel svar).
+    // Svara-knappen, eller ett tryck till på samma ruta, bekräftar.
+    if (!valt || valt.a !== a) {
+      rensaMarkering();
+      knapp.classList.add("visa");
+      valt = { a: a, knapp: knapp };
+      infoEl.innerHTML = "";
+      var v = document.createElement("span");
+      v.className = "kemiVal";
+      v.textContent = "Valt: " + a.namn + " (" + a.sym + ", nr " + a.z + ")";
+      infoEl.appendChild(v);
+      infoEl.appendChild(document.createTextNode(" – tryck Svara, eller på rutan igen."));
+      svaraEl.hidden = false;
+      return;
+    }
+    svara(a, knapp);
+  }
+
+  function svara(a, knapp) {
+    if (lage !== "quiz" || svarat) return;
     svarat = true;
+    valt = null;
+    svaraEl.hidden = true;
+    rensaMarkering();
     var f = fragor[nr];
     if (f.ratt(a)) {
       ratt++;
@@ -168,6 +193,8 @@ var Kemi = (function () {
   function visaFraga() {
     rensaMarkering();
     svarat = false;
+    valt = null;
+    if (svaraEl) svaraEl.hidden = true;
     nastaEl.hidden = true;
     fragaEl.textContent = NIVANAMN[niva] + " · fråga " + (nr + 1) + " av " + fragor.length + ": " + fragor[nr].text;
     infoEl.textContent = "Rätt hittills: " + ratt;
@@ -215,7 +242,7 @@ var Kemi = (function () {
     rensaMarkering();
     fragaEl.textContent = "Alkemistens tavla – det periodiska systemet";
     infoEl.textContent = "Välj nivå och svara på " + ANTAL + " frågor genom att trycka på rätt grundämne. Sex rätt ger en belöning – och medalj: brons på Lätt, silver på Medel, guld på Svår.";
-    startEl.hidden = false; utforskaEl.hidden = false; nastaEl.hidden = true;
+    startEl.hidden = false; utforskaEl.hidden = false; nastaEl.hidden = true; svaraEl.hidden = true; valt = null;
     ruta.hidden = false;
     Akademi.nivaKnappar(startEl, startaQuiz);
   }

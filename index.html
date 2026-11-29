@@ -233,10 +233,20 @@
     font: 700 clamp(7px, 2.1vw, 13px)/1 system-ui, sans-serif; color: #1b1b2a; display: flex; align-items: center; justify-content: center;
   }
   .kemiTavla .amne small { position: absolute; top: 1px; left: 2px; font-size: .55em; font-weight: 500; opacity: .75; }
-  @media (max-width: 520px) { .kemiTavla .amne small { display: none; } .kemiTavla { gap: 1px; } }
+  /* På smala skärmar blir rutorna stora och tavlan går att dra i sidled */
+  .kemiRulla { overflow-x: auto; -webkit-overflow-scrolling: touch; margin: 0 -4px; padding: 2px 4px 6px; }
+  @media (max-width: 700px) {
+    .kemiTavla { width: 700px; gap: 3px; }
+    .kemiTavla .amne { font-size: 15px; border-radius: 4px; }
+    .kemiTavla .amne small { font-size: 9px; }
+    p.kemiDra { display: block; }
+  }
+  .kemiDra { display: none; text-align: center; font-size: .78rem; color: var(--dov); margin: 0; }
+  .huvudVal { background: var(--accent); color: var(--pa-accent); font-weight: 700; }
+  .kemiVal { font-size: 1.05rem; font-weight: 700; color: var(--text); }
   .kemiTavla .amne.ratt { outline: 3px solid #2e9e44; outline-offset: -1px; z-index: 1; }
   .kemiTavla .amne.fel { outline: 3px solid #d0342c; outline-offset: -1px; z-index: 1; }
-  .kemiTavla .amne.visa { outline: 3px solid var(--accent); outline-offset: -1px; z-index: 1; }
+  .kemiTavla .amne.visa { outline: 4px solid #1f5fd1; outline-offset: 0; z-index: 2; transform: scale(1.12); box-shadow: 0 0 0 6px rgba(31,95,209,.35); }
   .k-alkali { background: #f4a6a0; } .k-jordalkali { background: #f7c99a; } .k-overgang { background: #f6e39a; }
   .k-lantanid { background: #c7e8a0; } .k-aktinid { background: #a9dcc0; } .k-metall { background: #bcd0e0; }
   .k-halvmetall { background: #b8e0e6; } .k-ickemetall { background: #d9c8f0; } .k-halogen { background: #f2bde0; }
@@ -403,11 +413,13 @@
 <div id="kemi" class="tacke" hidden>
   <div class="kort kemiKort">
     <p id="kemiFraga" class="kemiFraga"></p>
-    <div id="kemiTavla" class="kemiTavla"></div>
+    <div class="kemiRulla"><div id="kemiTavla" class="kemiTavla"></div></div>
+    <p class="kemiDra">← dra i sidled för att se hela tavlan →</p>
     <p id="kemiInfo" class="kemiInfo"></p>
     <div class="rad">
       <div id="kemiStart" class="nivaRad"></div>
       <button id="kemiUtforska" class="val">Utforska tavlan</button>
+      <button id="kemiSvara" class="val huvudVal" hidden>Svara</button>
       <button id="kemiNasta" class="val" hidden>Nästa fråga</button>
       <button id="kemiStang" class="val">Stäng</button>
     </div>
