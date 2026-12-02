@@ -23,7 +23,7 @@ VARLDAR.solkusten = {
     { inte: "bommarUppe", text: "På Klippstigen (västerut): slå på spakarna en i taget längs stigen när en bom står i vägen, och dra den stora spaken längst in." },
     { inte: "kloBesegrad", text: "Kung Klo i Krabbviken (österut): kliv undan när han rusar så att han krockar med klippor eller vatten – slå honom när han är yr." },
     { inte: "fyrTand", text: "Lägg Solstenen i fyrlampan på Fyrudden, norrut." },
-    { text: "Alla fyra världar lyser! I Ljusets tempel i Mossmarken har en trappa öppnat sig ner i Underjorden." }
+    { text: "Alla fyra världar lyser! I Ljusets tempel i Mossmarken har en trappa öppnat sig ner i Underjorden. Och på Fyrudden har en ny portal vaknat – till Hägringsöknen." }
   ],
   namn: "Solkusten",
   start: { rum: "strandkanten", x: 2, y: 2.3, riktning: "ner" },
@@ -288,6 +288,7 @@ VARLDAR.solkusten = {
       ],
       saker: [
         { typ: "blomma", x: 12, y: 2, flagga: "blomma_fyrudden" },
+        { typ: "portal", x: 3, y: 2, vaken: true, om: "fyrTand", till: { varld: "hagringsoknen", rum: "oasen", x: 2, y: 2.4, riktning: "ner", namn: "Hägringsöknen" } },
         { typ: "piedestal", x: 7.5, y: 2.4, kraver: "solsten", flagga: "fyrTand", sten: "solsten", glodFarg: "y", ljusFarg: "255,210,120",
           fore: ["Fyrlampan. Glaset är putsat och blankt, men det är tomt där ljuset ska brinna.", "Här borde Solstenen ligga."],
           efter: [

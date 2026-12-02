@@ -293,6 +293,11 @@
   .medaljRad small { grid-column: 1 / -1; color: var(--dov); font-size: .8rem; }
   .medaljer span { font-size: 1.15rem; margin-left: 2px; }
   .medaljer .saknas { filter: grayscale(1); opacity: .3; }
+  .matare { margin: 0 0 10px; }
+  .matareText { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+  .matareText span { font-weight: 700; font-variant-numeric: tabular-nums; }
+  .matare .stapel { height: 10px; border-radius: 5px; }
+  .matare .stapel span { background: linear-gradient(90deg, var(--accent), #f2d15f); }
   .framstegRader { display: grid; grid-template-columns: 1fr 1fr; gap: 2px 10px; color: var(--dov); }
 </style>
 </head>
@@ -393,6 +398,7 @@
     </div>
 
     <h3>Framsteg</h3>
+    <div id="menyMatare" class="framsteg matare"></div>
     <div id="framsteg" class="hjalp"></div>
 
     <h3>Så spelar du</h3>
@@ -496,6 +502,7 @@
 
 <div id="saker" class="tacke" hidden>
   <div class="kort bred">
+    <div id="sakMatare" class="framsteg matare"></div>
     <div class="rad flikar">
       <button class="val" data-flik="saker">Saker</button>
       <button class="val" data-flik="karta">Karta</button>
@@ -521,6 +528,8 @@
 <script src="varldar/underjorden.js"></script>
 <script src="varldar/djupgruvan.js"></script>
 <script src="varldar/slottet.js"></script>
+<script src="varldar/molnriket.js"></script>
+<script src="varldar/hagringsoknen.js"></script>
 <script src="js/motor.js"></script>
 <script>
   if ("serviceWorker" in navigator) {

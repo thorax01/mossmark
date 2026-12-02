@@ -29,6 +29,8 @@
     brod: { namn: "en limpa", figur: "brod" },
     solros: { namn: "en solros", figur: "solros" },
     solsten: { namn: "Solstenen", figur: "solsten" },
+    regnbagssten: { namn: "Regnbågsstenen", figur: "regnbagssten" },
+    kalldroppe: { namn: "Källdroppen", figur: "kalldroppe" },
     slangbella: { namn: "en slangbella", figur: "slangbella" },
     knapp: { namn: "en glänsande knapp", figur: "knapp" },
     fjader: { namn: "en uggelfjäder", figur: "fjader" },
@@ -2861,7 +2863,7 @@
         skugga(g, x + 6, y + 28, 20);
         g.globalAlpha = e.alfa;
         var of = e.tillstand === "sitt" ? "orn_sitt" : (Math.floor(S.tid / 8) % 2 ? "orn_2" : "orn_1");
-        g.drawImage(F(of, e.vx < 0), x, oy2, 32, 32);
+        g.drawImage(F(of, e.vx < 0, d.byt), x, oy2, 32, 32);
         g.globalAlpha = 1;
         break;
       }
@@ -2898,7 +2900,7 @@
         if (bas !== "troll" && steg4 === "_3") steg4 = "_2";
         var fig = e.tillstand === "yr" || e.tillstand === "besegrad" ? bas + "_yr" : e.tillstand === "laddar" ? bas + "_arg" : bas + steg4;
         var gung = e.tillstand === "gar" && steg4 !== "_1" ? -1 : 0;
-        g.drawImage(F(fig, e.rx < 0), tx, ty + gung, 32, 32);
+        g.drawImage(F(fig, e.rx < 0, d.byt), tx, ty + gung, 32, 32);
         if (e.tillstand === "yr" || e.tillstand === "besegrad") {
           for (var i = 0; i < 3; i++) {
             var v = S.tid / 10 + i * 2.09;
@@ -3466,13 +3468,32 @@
   var PLATSER = 3;
   var plats = inst.plats || 1;
   function sparNyckel(n) { n = n || plats; return n === 1 ? SPARNYCKEL : SPARNYCKEL + "-" + n; }
+  // ---------- Framstegsmätaren: hur mycket av hela spelet som är avklarat ----------
+  function totalFramsteg() {
+    var k = 0, a = 0;
+    Object.keys(VARLDAR).forEach(function (vid) { var fv = varldFramsteg(vid); k += fv.klart; a += fv.alla; });
+    k += medaljer(); a += MEDALJAMNEN.length * 3;
+    return { klart: k, alla: a, procent: Math.floor(k / Math.max(1, a) * 100) };
+  }
+  function ritaMatare(el) {
+    if (!el) return;
+    var f = totalFramsteg();
+    el.innerHTML = '<div class="matareText"><b>Avklarat</b><span>' + f.klart + " av " + f.alla + " · " + f.procent + ' %</span></div>' +
+      '<div class="stapel"><span style="width:' + f.procent + '%"></span></div>';
+  }
+
   function spara() {
     if (!S.varld || !S.ingang || S.lage === "titel") return; // startskärmens bakgrund får aldrig sparas över ett äventyr
+    var tf = totalFramsteg(), nyckel = plats + "|" + (S.namn || "") + "|" + (S.ngPlus || 0);
+    if (S._klartNyckel === nyckel && tf.klart > S._klart) {
+      efter(80, function () { visaOmrade("★ Avklarat " + tf.klart + " av " + tf.alla + " · " + tf.procent + " %", 2800); });
+    }
+    S._klart = tf.klart; S._klartNyckel = nyckel;
     try {
       localStorage.setItem(sparNyckel(), JSON.stringify({
         v: 1, varld: S.varldId, rum: S.ingang.rum, x: S.ingang.x, y: S.ingang.y, riktning: S.ingang.riktning,
         hjartan: Math.max(2, S.hjartan), max: S.max, saker: S.saker, flaggor: S.flaggor,
-        poang: S.poang || 0, dodade: S.dodade || 0, besokt: S.besokt || {}, rekord: S.rekord || {}, ngPlus: S.ngPlus || 0, bSak: S.bSak, namn: S.namn || ""
+        poang: S.poang || 0, dodade: S.dodade || 0, besokt: S.besokt || {}, rekord: S.rekord || {}, ngPlus: S.ngPlus || 0, bSak: S.bSak, namn: S.namn || "", procent: tf.procent
       }));
     } catch (e) { /* tomt */ }
   }
@@ -3538,7 +3559,7 @@
   function sammanfattning(d) {
     var v = VARLDAR[d.varld], r = v && v.rum[d.rum];
     return (v ? v.namn : "") + (r && r.namn && r.namn !== v.namn ? " · " + r.namn : "") +
-      " · ♥ " + Math.round((d.max || 6) / 2) + " · " + (d.poang || 0) + " p" + (d.ngPlus ? " · NG+" + d.ngPlus : "");
+      " · ♥ " + Math.round((d.max || 6) / 2) + " · " + (d.poang || 0) + " p" + (d.procent != null ? " · " + d.procent + " % klart" : "") + (d.ngPlus ? " · NG+" + d.ngPlus : "");
   }
 
   function byggPlatser() {
@@ -3761,6 +3782,8 @@
     { sak: "brod", namn: "Ylvas limpa", text: "Nybakat bröd. Någon har aldrig smakat bröd..." },
     { sak: "solros", namn: "Solros", text: "Den första blomman på Frostfjället efter vintern. Den vänder sig mot ljuset." },
     { sak: "solsten", namn: "Solstenen", text: "Glöder som en liten sol. Den ska lysa i fyren på Solkusten." },
+    { sak: "regnbagssten", namn: "Regnbågsstenen", text: "Skimrar i alla färger. Den hör hemma i Vindharpan i Molnporten." },
+    { sak: "kalldroppe", namn: "Källdroppen", text: "En droppe som aldrig torkar. Lägg den i den torra källan i Oasen." },
     { sak: "slangbella", namn: "Slangbella", text: "Skjut med B (X på tangentbordet). Träffar monster, måltavlor, spakar och sångstenar på avstånd – och spräcker sprickiga klippor." },
     { sak: "mantel", namn: "Ylvas mantel", text: "Sydd med en pärla från havet. Halverar skadan du tar." },
     { sak: "ring", namn: "Linneas ring", text: "Prinsessans tack. Fler hjärtan att plocka upp – och de läker dubbelt så mycket." },
@@ -3816,6 +3839,7 @@
     document.querySelectorAll("[data-flik]").forEach(function (b) { b.setAttribute("aria-pressed", b.dataset.flik === sakFlik); });
     var inne = document.getElementById("sakerInne");
     inne.innerHTML = "";
+    ritaMatare(document.getElementById("sakMatare"));
     if (sakFlik === "saker") byggSakLista(inne); else if (sakFlik === "akademi") byggAkademiFlik(inne); else byggKartFlik(inne);
   }
 
@@ -3939,13 +3963,6 @@
   }
 
   function byggKartFlik(inne) {
-    // Hela spelet
-    var totK = 0, totA = 0;
-    Object.keys(VARLDAR).forEach(function (vid) { var fv = varldFramsteg(vid); totK += fv.klart; totA += fv.alla; });
-    var hela = document.createElement("p");
-    hela.className = "sakTopp";
-    hela.textContent = "Hela spelet: " + Math.round(totK / Math.max(1, totA) * 100) + " % klart";
-    inne.appendChild(hela);
     var rad = document.createElement("div");
     rad.className = "rad";
     Object.keys(VARLDAR).forEach(function (vid) {
@@ -4067,6 +4084,7 @@
     document.querySelectorAll("[data-valstil]").forEach(function (b) { b.setAttribute("aria-pressed", b.dataset.valstil === inst.stil); });
     var vk = document.getElementById("valVibration");
     if (vk) { vk.hidden = !navigator.vibrate; vk.setAttribute("aria-pressed", inst.vibration !== false); vk.textContent = inst.vibration !== false ? "Vibration: på" : "Vibration: av"; }
+    ritaMatare(document.getElementById("menyMatare"));
     var fs = document.getElementById("framsteg");
     if (fs) {
       var kvar = MONSTER_PER_HJ - ((S.dodade || 0) % MONSTER_PER_HJ);

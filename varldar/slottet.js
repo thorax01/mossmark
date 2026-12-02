@@ -18,7 +18,7 @@ VARLDAR.slottet = {
     { inte: "sigill2", text: "I Vapenkammaren (österut): skjut på de tre sköldarna högt upp med slangbellan innan de slocknar." },
     { inte: "haxaBesegrad", text: "I Stora salen: häxan blir yr när hon har kastat sina tre kulor – slå henne då." },
     { inte: "prinsessaFri", text: "Ta nyckeln, gå genom dörren i Stora salens norra vägg och prata med prinsessan." },
-    { text: "Skattkammaren väster om tornet står öppen – ta allt guld!" }
+    { text: "Skattkammaren väster om tornet står öppen – ta allt guld! Och portalen i Tornkammaren leder upp till Molnriket." }
   ],
   namn: "Silverslottet",
   start: { rum: "borggarden", x: 7.5, y: 8.4, riktning: "upp" },
@@ -237,10 +237,12 @@ VARLDAR.slottet = {
       ],
       grind: "prinsessaFri",
       saker: [
+        { typ: "portal", x: 12, y: 7, vaken: true, om: "prinsessaFri", till: { varld: "molnriket", rum: "molnporten", x: 7.5, y: 6.4, riktning: "upp", namn: "Molnriket" } },
         { typ: "npc", namn: "Prinsessan Linnea", figur: "prinsessa", x: 7.5, y: 4, prat: [
           { om: "prinsessaFri", rader: [
             "Tack igen, min räddare! Slottet är ditt hem när du vill.",
-            "Har du varit i skattkammaren? Dörren är västerut, här i tornet. Ta allt!"
+            "Har du varit i skattkammaren? Dörren är västerut, här i tornet. Ta allt!",
+            "Och portalen här i tornet har vaknat! Den leder upp till Molnriket, högt över molnen. Där har det varit så tyst på sistone..."
           ] },
           { rader: [
             "Äntligen! Någon har kommit!",

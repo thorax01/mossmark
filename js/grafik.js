@@ -246,6 +246,16 @@ var Grafik = (function () {
       "...kooyy", "....koyy", ".....koy", "......ko", ".......k", "........", "........", "........"
     ]),
 
+    // Molnriket: Regnbågsstenen. Hägringsöknen: Källdroppen.
+    regnbagssten: sym([
+      "........", "........", "......kk", ".....krr", "....kroo", "...kroyy", "...koyyl", "...kyyll",
+      "...kylbb", "...klbbp", "....kbpp", ".....kpp", "......kk", "........", "........", "........"
+    ]),
+    kalldroppe: sym([
+      "........", ".......k", "......kc", ".....kcC", ".....kcw", "....kccC", "....kcwC", "...kbccC",
+      "...kbccc", "...kbbcc", "....kbbc", ".....kbb", "......kk", "........", "........", "........"
+    ]),
+
     sten: sym([
       "........", "........", "....kkkk", "...kLLLL", "..kLLeee", "..kLeeee", "..kLeeee", "..keeeee",
       "..keeEee", "..keeeee", "..keeeee", "...kEEEE", "....kkkk", "........", "........", "........"
@@ -532,6 +542,8 @@ var Grafik = (function () {
     ikon_mantel: ["..kRk..", ".kRrRk.", ".kRrrRk", "kRrrrRk", "kkkkkkk"],
     ikon_solros: [".y.y.", "yyNyy", ".yyy.", "..G..", ".GG.."],
     ikon_solsten: ["..k..", ".kyk.", "kywyk", ".kok.", "..k.."],
+    ikon_regnbagssten: ["..k..", ".kry.", "kyolk", ".kbp.", "..k.."],
+    ikon_kalldroppe: ["..k..", ".kck.", "kcCck", "kbcck", ".kkk."],
     stjarna: [".y.", "yyy", ".y."],
 
     // Siffror för poängen (3x5). Färgen byts med byt {w: ...}

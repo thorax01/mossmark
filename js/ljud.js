@@ -66,6 +66,22 @@ var Ljud = (function () {
       bas:    "C3 - G3 - C3 - G3 - | F2 - C3 - F2 - C3 - | A2 - E3 - A2 - E3 - | G2 - D3 - G2 - D3 - |" +
               "C3 - G3 - C3 - G3 - | E2 - B2 - E2 - B2 - | F2 - C3 - G2 - D3 - | C3 - G3 - C3 - - -"
     },
+    // Molnriket
+    moln: {
+      tempo: 76, melodiTyp: "sine",
+      melodi: "G5 - E5 - D5 - E5 - | C5 - - - D5 - - - | E5 - G5 - A5 - G5 - | E5 - - - - - - - |" +
+              "D5 - E5 - G5 - E5 - | D5 - C5 - A4 - - - | C5 - D5 - E5 - D5 - | C5 - - - - - - -",
+      bas:    "C3 - - - G3 - - - | A2 - - - E3 - - - | F2 - - - C3 - - - | C3 - - - G2 - - - |" +
+              "F2 - - - C3 - - - | D3 - - - A2 - - - | F2 - - - G2 - - - | C3 - - - G2 - - -"
+    },
+    // Hägringsöknen
+    oken: {
+      tempo: 96, melodiTyp: "triangle",
+      melodi: "E4 - F4 - G#4 - A4 - | B4 - - - A4 - G#4 - | F4 - - - E4 - - - | . . . . . . . . |" +
+              "A4 - B4 - C5 - B4 - | A4 - G#4 - F4 - - - | G#4 - F4 - E4 - D4 - | E4 - - - - - - -",
+      bas:    "E2 - - - B2 - - - | E2 - - - B2 - - - | F2 - - - C3 - - - | E2 - - - - - - - |" +
+              "A2 - - - E3 - - - | D2 - - - A2 - - - | F2 - - - B1 - - - | E2 - - - B2 - - -"
+    },
     natt: {
       tempo: 104, melodiTyp: "triangle",
       melodi: "E4 - G4 - B4 - A4 G4 | F#4 - - - E4 - - - | E4 - G4 - B4 - C5 B4 | A4 - - - - - - - |" +

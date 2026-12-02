@@ -57,6 +57,15 @@ klipporna – och tänd kristallen i templet igen.
   **Akademi** på sakskärmen och medaljtavlan i akademin visar alla medaljer och var ämnena finns.
 - **Mönsterkammaren** i Frosses stuga på Frostfjället: logiska mönsteruppgifter i ett
   rutnät med 3 × 3 rutor (form, antal, färg och fyllning) som skapas av spelet – nya varje gång.
+- **Molnriket** högt över Silverslottet (portalen i Tornkammaren, när prinsessan är fri):
+  röda och blå bommar på Vindbron, sångstenar i Molnträdgården, Stormfågeln Åskar och
+  Vindharpan som ska spela igen.
+- **Hägringsöknen** bakom den nya portalen på Fyrudden (när fyren är tänd): en sten som
+  öppnar Solpyramiden, facklor i gravkammaren, Skorpionkungen Stick och en torr källa
+  som ska porla igen. På ön i Hägringen står en kista – den som har stövlar kan vada dit.
+- **Framstegsmätaren** högst upp på sakskärmen och i menyn visar hur mycket av hela spelet
+  som är avklarat (x av y och procent). Sparplatserna visar procenten, och en liten notis
+  dyker upp varje gång något nytt blir avklarat.
 - **Kartan** på sakskärmen visar hur mycket som är klart i varje värld (och i hela spelet),
   och hur många kistor, gåtor, blommor och bossar som är kvar i varje rum.
 - **Medhjälpare** vid bossarna: Bo, Tindra, måsen Stig, snöugglan Pälle och Mull
@@ -111,6 +120,8 @@ Med handkontroll: styrkors/spak = gå, A = handling, B = använd sak (stäng i m
 - `varldar/underjorden.js` – den femte världen (lava, kristaller, slutbossen, bossrusning)
 - `varldar/djupgruvan.js` – gruvan under brunnen, Pärlstranden och månen
 - `varldar/slottet.js` – Silverslottet med häxan och prinsessan
+- `varldar/molnriket.js` – Molnriket med Vindharpan och Stormfågeln Åskar
+- `varldar/hagringsoknen.js` – Hägringsöknen med Solpyramiden och Skorpionkungen Stick
 - `scripts/ikoner.py` – ritar ikonerna (`python scripts/ikoner.py`)
 
 ## Bygga ut världen
