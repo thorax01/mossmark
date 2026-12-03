@@ -63,11 +63,13 @@ VARLDAR.frostfjallet = {
       skyltar: { "5,7": ["PORTALKRÖNET", "Norrut: Klocktoppen. Västerut: Isdammen.\nÖsterut: Frostskogen. Söderut: Frosses glänta."] },
       saker: [
         { typ: "portal", x: 2, y: 1, vaken: true, till: { varld: "skymningsskogen", rum: "manhojden", x: 10, y: 2.4, riktning: "ner" } },
+        { typ: "portal", x: 13, y: 1, vaken: true, om: "varTand", till: { varld: "nordpolen", rum: "polarstranden", x: 2, y: 2.4, riktning: "ner", namn: "Nordpolen" } },
         { typ: "npc", namn: "Snöfrid", figur: "igelkott", byt: { N: "L", n: "w", s: "P" }, x: 5, y: 3, prat: [
           { om: "varTand", rader: [
             "Hör du? Bäckarna porlar och fåglarna har kommit tillbaka!",
             "Våren är här, tack vare dig. Jag ska ta min första promenad utan halsduk på hundra år.",
-            "Uppe vid klockan har den första solrosen slagit ut, och bredvid den glittrar en portal som luktar salt och sol..."
+            "Uppe vid klockan har den första solrosen slagit ut, och bredvid den glittrar en portal som luktar salt och sol...",
+            "Och här i hörnet har en ny portal vaknat. Den är iskall – den leder ända till Nordpolen, säger pingvinerna."
           ] },
           { om: "klapp", rader: ["Du har kläppen! Skynda dig upp till Klocktoppen, norrut, och ring i Vårklockan!"] },
           { rader: [

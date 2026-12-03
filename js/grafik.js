@@ -152,6 +152,18 @@ var Grafik = (function () {
     ".......k", ".....kky", "....kyby", "...kybyy", "...kykww", "..kybkrw", "..kybkww", "..kyykLw",
     "...kkwww", "..kwwwyy", ".kwLwyby", ".kw.kwww", "....kwLw", "....kwww", "....kwkw", "....kk.k"
   ]);
+  var PINGVIN = sym([
+    "........", "......kk", ".....kEE", "....kEEE", "....kEwk", "....kEEo", "...kEEww", "...kEwww",
+    "..kEEwww", "..kEEwww", "..kEEwww", "...kEwww", "...kEEww", "....kEEw", "....kook", "...koo.."
+  ]);
+  var ISBJORN = sym([
+    "........", "..kk....", ".kLwkkkk", ".kwwwwww", "..kwkwww", "..kwwwww", "..kwwwkk", "...kwwwk",
+    "..kwwwww", ".kwwwwww", ".kwLwwww", ".kwwwwww", ".kwwwwww", "..kwwkww", "..kwwkww", "..kkk.kk"
+  ]);
+  var ISKUNG = sym([
+    "...y.y.y", "...yyyyy", "...kyyyy", "..kCCCCC", "..kCbCCC", "..kCCCCC", "..kwwwww", "..kwwCww",
+    ".kcwwwww", "kcCcwwww", "kcCccwww", ".kcCcccc", ".kcCcCcc", ".kcCcCcc", "..kcccCc", "..kkkkkk"
+  ]);
   var ORN = sym([
     "........", "........", "........", "k.......", "kek.....", "kLek....", ".kLek..k", ".kLLek.k",
     "..kLLekw", "...kLLek", "....kLLL", ".....kLy", "......kk", ".......k", "........", "........"
@@ -510,6 +522,19 @@ var Grafik = (function () {
       "...kwkwk", "...kllll", "....klll", "...kpppp", "..kpPppp", "..kpppPp", ".kppppPp", ".kkkkkkk"
     ]),
     // Faraonernas dal: mumier (snälla har cyan ögon, arga har röda), faraon, sfinx och rubin
+    // Nordpolen: pingviner (snälla), isbjörnar (farliga), Iskungen, istappar och Norrskenskristallen
+    pingvin: PINGVIN,
+    pingvin_2: med(PINGVIN, 8, sym([".kEkEwww", "kEk.Ewww"])),
+    isbjorn_1: ISBJORN,
+    isbjorn_2: med(ISBJORN, 13, sym(["..kwk.kw", "..kwk.kw", "..kk..kk"])),
+    iskung: ISKUNG,
+    iskung_kast: med(ISKUNG, 8, sym(["kc.kwwww", "kc.cwwww"])),
+    iskung_yr: med(ISKUNG, 4, sym(["..kCyCCC"])),
+    istapp: [".w.", "wCw", ".C.", ".c.", ".c."],
+    norrsken: sym([
+      "........", "........", "......kk", ".....klc", ".....klw", "....kllc", "....klwc", "...kgllc",
+      "...kgllc", "...kggll", "....kggl", ".....kgg", "......kk", "........", "........", "........"
+    ]),
     mumie: MUMIE,
     mumie_2: med(MUMIE, 13, sym(["...kwkkw", "...kw.kw", "...kk.kk"])),
     mumie_ond_1: MUMIE.map(function (r) { return r.replace(/c/g, "r"); }),
@@ -569,6 +594,7 @@ var Grafik = (function () {
     ikon_solsten: ["..k..", ".kyk.", "kywyk", ".kok.", "..k.."],
     ikon_regnbagssten: ["..k..", ".kry.", "kyolk", ".kbp.", "..k.."],
     ikon_rubin: [".kkk.", "kPrrk", "krrRk", ".kRk.", "..k.."],
+    ikon_norrsken: ["..k..", ".klk.", "klwck", ".kgk.", "..k.."],
     ikon_kalldroppe: ["..k..", ".kck.", "kcCck", "kbcck", ".kkk."],
     stjarna: [".y.", "yyy", ".y."],
 
@@ -971,6 +997,28 @@ var Grafik = (function () {
       p(blanda("k", "v", 0.4), 0, 0, 16, 16);
       var r = slump(v + 141);
       for (var i = 0; i < 4; i++) p(i ? blanda("w", "c", 0.3) : "y", (r() * 15) | 0, (r() * 15) | 0, 1, 1);
+    },
+    "N": function (v) { // isstaty – smälter bara av eld
+      grasRuta(v);
+      p(modern ? blanda("L", "e", 0.35) : "L", 3, 13, 10, 3);
+      p("c", 5, 3, 6, 10); p("C", 6, 3, 4, 10);
+      p("c", 4, 6, 1, 4); p("c", 11, 6, 1, 4);
+      p(modern ? blanda("C", "w", 0.5) : "C", 6, 0, 4, 3); p("c", 5, 1, 1, 2); p("c", 10, 1, 1, 2);
+      p("b", 7, 1, 1, 1); p("b", 8, 1, 1, 1);
+      p("w", 6, 4, 1, 6); if (modern) { p("w", 9, 1, 1, 1); p(blanda("C", "w", 0.6), 7, 9, 2, 3); }
+    },
+    "U": function (v) { // igloovägg av snöblock
+      grasRuta(v);
+      var lin = modern ? blanda("c", "b", 0.25) : "c";
+      p(modern ? blanda("w", "C", 0.35) : "w", 0, 1, 16, 15);
+      for (var y = 5; y < 16; y += 4) p(lin, 0, y, 16, 1);
+      for (var r = 0; r < 4; r++) for (var x = (r % 2) * 4; x < 16; x += 8) p(lin, x, 1 + r * 4, 1, 4);
+      p(lin, 0, 0, 16, 1); p("w", 0, 1, 16, 1);
+      p(modern ? blanda("c", "k", 0.35) : "c", 0, 15, 16, 1);
+    },
+    "J": function (v) { // igloons ingång
+      RITA_RUTA.U(v);
+      p("k", 3, 5, 10, 11); p("B", 4, 6, 8, 10); p(modern ? blanda("B", "k", 0.5) : "k", 5, 8, 6, 8);
     },
     "j": function (v) { // taggsnår – bara eld biter på det
       grasRuta(v);

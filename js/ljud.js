@@ -90,6 +90,14 @@ var Ljud = (function () {
       bas:    "D3 - - - A2 - - - | D3 - - - A2 - - - | D#3 - - - A#2 - - - | D3 - - - - - - - |" +
               "G2 - - - D3 - - - | C3 - - - G2 - - - | D#3 - - - A2 - - - | D3 - - - A2 - - -"
     },
+    // Nordpolen
+    polar: {
+      tempo: 72, melodiTyp: "sine",
+      melodi: "E5 - - - B4 - - - | C5 - D5 - E5 - - - | A4 - - - E5 - D5 - | C5 - - - B4 - - - |" +
+              "A4 - C5 - E5 - A5 - | G5 - E5 - D5 - - - | C5 - B4 - A4 - G#4 - | A4 - - - - - - -",
+      bas:    "A2 - - - E3 - - - | F2 - - - C3 - - - | A2 - - - E3 - - - | E2 - - - B2 - - - |" +
+              "A2 - - - E3 - - - | C3 - - - G2 - - - | F2 - - - E2 - - - | A2 - - - E2 - - -"
+    },
     natt: {
       tempo: 104, melodiTyp: "triangle",
       melodi: "E4 - G4 - B4 - A4 G4 | F#4 - - - E4 - - - | E4 - G4 - B4 - C5 B4 | A4 - - - - - - - |" +

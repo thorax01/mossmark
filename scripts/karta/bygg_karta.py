@@ -181,6 +181,7 @@ ORDNING = [
     ("slottet", "Slottsvägen öster om Stenringen (Mossmarken).", "Bryt två sigill, besegra häxan Grumla och befria prinsessan Linnea."),
     ("molnriket", "Portalen i Tornkammaren (Silverslottet), när prinsessan är fri.", "Ta tillbaka Regnbågsstenen från Stormfågeln Åskar och få Vindharpan att spela."),
     ("hagringsoknen", "Portalen på Fyrudden (Solkusten), när fyren är tänd.", "Ta tillbaka Källdroppen från Skorpionkungen Stick och väck källan i Oasen."),
+    ("nordpolen", "Portalen i Portalkrönets hörn (Frostfjället), när Vårklockan har ringt.", "Hitta nyckeln i igloorna, besegra Iskungen Kylvald med eld och tänd norrskenet igen."),
     ("faraonernasdal", "Portalen i Oasens hörn (Hägringsöknen), när källan porlar.", "Ta dig in i den stora pyramiden, besegra Mumiefaraon Grymhotep och hitta Kleopatras rubin."),
 ]
 saknas = [v for v in D if v not in [o[0] for o in ORDNING]]

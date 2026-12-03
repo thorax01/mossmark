@@ -63,6 +63,10 @@ klipporna – och tänd kristallen i templet igen.
 - **Hägringsöknen** bakom den nya portalen på Fyrudden (när fyren är tänd): en sten som
   öppnar Solpyramiden, facklor i gravkammaren, Skorpionkungen Stick och en torr källa
   som ska porla igen. På ön i Hägringen står en kista – den som har stövlar kan vada dit.
+- **Nordpolen** bakom portalen i Portalkrönets hörn (när Vårklockan har ringt): igloor att
+  gå in i, snälla pingviner med ledtrådar, farliga isbjörnar (tål flera slag, rädda för eld)
+  och isstatyer som bara smälter av eld och ofta gömmer något. Iskungen Kylvald kastar
+  istappar och biter bara på eld. Tänd norrskenet med Norrskenskristallen.
 - **Faraonernas dal** bakom portalen i Oasens hörn (när källan porlar): Nilen, obelisker
   med sångstenar, en sfinx med gåtor och den stora pyramiden. Snälla mumier (blå ögon)
   hjälper dig och arga mumier (röda ögon) jagar dig. Längst in, bakom Mumiefaraon
@@ -127,6 +131,7 @@ Med handkontroll: styrkors/spak = gå, A = handling, B = använd sak (stäng i m
 - `varldar/djupgruvan.js` – gruvan under brunnen, Pärlstranden och månen
 - `varldar/slottet.js` – Silverslottet med häxan och prinsessan
 - `varldar/molnriket.js` – Molnriket med Vindharpan och Stormfågeln Åskar
+- `varldar/nordpolen.js` – Nordpolen med igloor, pingviner, isbjörnar och Iskungen
 - `varldar/faraonernasdal.js` – Faraonernas dal med pyramiden, mumierna och Kleopatras rubin
 - `varldar/hagringsoknen.js` – Hägringsöknen med Solpyramiden och Skorpionkungen Stick
 - `scripts/ikoner.py` – ritar ikonerna (`python scripts/ikoner.py`)
