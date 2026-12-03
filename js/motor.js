@@ -111,6 +111,7 @@
   function handling() { if (K.a) { K.a = false; return true; } return false; }
 
   document.addEventListener("keydown", function (e) {
+    if (e.target && (e.target.tagName === "INPUT" || e.target.tagName === "TEXTAREA")) return; // man skriver ett namn eller en kod
     if (e.target && e.target.tagName === "BUTTON" && (e.key === " " || e.key === "Enter") && (S.lage === "meny" || S.lage === "titel" || S.lage === "saker" || S.lage === "resa" || S.lage === "kemi" || S.lage === "matte" || S.lage === "monster" || S.lage === "akademi")) return;
     var r = TANGENT[e.key];
     if (r) {
@@ -3464,8 +3465,8 @@
     requestAnimationFrame(loop);
   }
 
-  // ---------- Sparning (tre sparplatser) ----------
-  var PLATSER = 3;
+  // ---------- Sparning (en sparplats per spelare) ----------
+  var MAXPLATSER = 30;
   var plats = inst.plats || 1;
   function sparNyckel(n) { n = n || plats; return n === 1 ? SPARNYCKEL : SPARNYCKEL + "-" + n; }
   // ---------- Framstegsmätaren: hur mycket av hela spelet som är avklarat ----------
@@ -3551,9 +3552,13 @@
     visaOmrade(S.rum.namn);
   }
 
-  // ---------- Titel och meny ----------
+  // ---------- Titel och spelare ----------
+  // Varje spelare har en egen sparplats (mossmark-spar-v1, -2, -3 ...) med sitt namn.
+  // Startskärmen visar "Fortsätt som ..." för den som spelade senast, och
+  // "Välj spelare" öppnar listan med alla spelare.
   var titel = document.getElementById("titel"), meny = document.getElementById("meny");
   var platsLista = document.getElementById("platser");
+  var titelStart = document.getElementById("titelStart"), titelSpelare = document.getElementById("titelSpelare");
   var raderaVantar = 0;
 
   function sammanfattning(d) {
@@ -3561,83 +3566,162 @@
     return (v ? v.namn : "") + (r && r.namn && r.namn !== v.namn ? " · " + r.namn : "") +
       " · ♥ " + Math.round((d.max || 6) / 2) + " · " + (d.poang || 0) + " p" + (d.procent != null ? " · " + d.procent + " % klart" : "") + (d.ngPlus ? " · NG+" + d.ngPlus : "");
   }
+  function spelarNamn(d, n) { return d && d.namn ? d.namn : "Äventyr " + n + " (utan namn)"; }
+  function allaPlatser() {
+    var ut = [];
+    for (var n = 1; n <= MAXPLATSER; n++) if (lasSparning(n)) ut.push(n);
+    return ut;
+  }
+  function ledigPlats() {
+    for (var n = 1; n <= MAXPLATSER; n++) {
+      var finns = false;
+      try { finns = localStorage.getItem(sparNyckel(n)) !== null; } catch (e) { /* tomt */ }
+      if (!finns) return n;
+    }
+    return 0;
+  }
+  // Finns namnet redan hos en annan spelare? (stora och små bokstäver räknas lika)
+  function namnUpptaget(namn, utom) {
+    var t = namn.trim().toLowerCase();
+    return allaPlatser().some(function (n) { var d = lasSparning(n); return n !== utom && d && (d.namn || "").trim().toLowerCase() === t; });
+  }
+  function rensaNamn(namn) { return (namn || "").replace(/\s+/g, " ").trim().slice(0, 16); }
 
+  function startaPlats(n) {
+    Ljud.starta();
+    plats = n; inst.plats = n; sparaInst();
+    titel.hidden = true;
+    fortsattSpel();
+  }
+
+  // Startvyn: "Fortsätt som ..." och "Välj spelare"
+  function byggStart() {
+    var ruta = document.getElementById("fortsattRuta");
+    ruta.innerHTML = "";
+    var d = lasSparning(plats), k = document.createElement("button");
+    k.className = "stor huvud fortsatt";
+    var b = document.createElement("b"), s = document.createElement("small");
+    if (d) {
+      b.textContent = "▶ Fortsätt som " + (d.namn || "Äventyr " + plats);
+      s.textContent = sammanfattning(d);
+      k.addEventListener("click", function () { startaPlats(plats); });
+    } else {
+      b.textContent = "▶ Börja ett nytt äventyr";
+      s.textContent = allaPlatser().length ? "Eller välj en spelare nedanför" : "Skriv ditt namn och sätt igång";
+      k.addEventListener("click", function () { visaSpelare(true); });
+    }
+    k.appendChild(b); k.appendChild(s);
+    ruta.appendChild(k);
+    k.focus();
+  }
+
+  // Spelarlistan
   function byggPlatser() {
     platsLista.innerHTML = "";
-    var forsta = null;
-    for (var n = 1; n <= PLATSER; n++) {
-      (function (n) {
-        var d = lasSparning(n);
-        var rad = document.createElement("div");
-        rad.className = "plats";
-        var k = document.createElement("button");
-        k.className = "stor" + (n === plats && d ? " huvud" : "");
-        k.innerHTML = "";
-        var rubrik = document.createElement("b"); rubrik.textContent = "Äventyr " + n + (d && d.namn ? " – " + d.namn : "");
-        var info = document.createElement("small"); info.textContent = d ? sammanfattning(d) : "Tomt – börja ett nytt äventyr";
-        k.appendChild(rubrik); k.appendChild(info);
-        k.addEventListener("click", function () {
+    var lista = allaPlatser();
+    if (!lista.length) {
+      var tom = document.createElement("p"); tom.className = "hjalp"; tom.textContent = "Inga sparade spelare än. Tryck på Ny spelare för att börja.";
+      platsLista.appendChild(tom);
+    }
+    lista.forEach(function (n) {
+      var d = lasSparning(n);
+      var rad = document.createElement("div");
+      rad.className = "plats";
+      var k = document.createElement("button");
+      k.className = "stor" + (n === plats ? " huvud" : "");
+      var rubrik = document.createElement("b"); rubrik.textContent = spelarNamn(d, n);
+      var info = document.createElement("small"); info.textContent = sammanfattning(d);
+      k.appendChild(rubrik); k.appendChild(info);
+      k.addEventListener("click", function () { startaPlats(n); });
+      rad.appendChild(k);
+
+      var penna = document.createElement("button");
+      penna.className = "radera";
+      penna.textContent = "✎";
+      penna.setAttribute("aria-label", "Byt namn på " + spelarNamn(d, n));
+      penna.addEventListener("click", function () {
+        var namn = null;
+        try { namn = window.prompt("Nytt namn:", d.namn || ""); } catch (e) { /* tomt */ }
+        if (namn === null) return;
+        namn = rensaNamn(namn);
+        if (namn && namnUpptaget(namn, n)) { window.alert("Det finns redan en spelare som heter " + namn + "."); return; }
+        d.namn = namn;
+        try { localStorage.setItem(sparNyckel(n), JSON.stringify(d)); } catch (e) { /* tomt */ }
+        byggPlatser();
+      });
+      rad.appendChild(penna);
+
+      if (d.flaggor && d.flaggor.slutBesegrad) {
+        var plus = document.createElement("button");
+        plus.className = "radera";
+        plus.textContent = "Nytt spel+";
+        plus.setAttribute("aria-label", "Nytt spel plus för " + spelarNamn(d, n));
+        plus.addEventListener("click", function () {
           Ljud.starta();
           plats = n; inst.plats = n; sparaInst();
           titel.hidden = true;
-          if (lasSparning(n)) fortsattSpel();
-          else {
-            var namn = null;
-            try { namn = window.prompt("Vad heter spelaren? (kan lämnas tomt)", ""); } catch (e) { /* tomt */ }
-            S.nyttNamn = (namn || "").trim().slice(0, 16);
-            nyttSpel();
-            S.nyttNamn = "";
-          }
+          nyttSpel(d);
+          visaOmrade("Nytt spel+ " + S.ngPlus + " – monstren är starkare!", 3500);
         });
-        rad.appendChild(k);
-        if (d) {
-          var penna = document.createElement("button");
-          penna.className = "radera";
-          penna.textContent = "✎";
-          penna.setAttribute("aria-label", "Byt namn på äventyr " + n);
-          penna.addEventListener("click", function () {
-            var namn = null;
-            try { namn = window.prompt("Namn på äventyr " + n + ":", d.namn || ""); } catch (e) { /* tomt */ }
-            if (namn === null) return;
-            d.namn = namn.trim().slice(0, 16);
-            try { localStorage.setItem(sparNyckel(n), JSON.stringify(d)); } catch (e) { /* tomt */ }
-            byggPlatser();
-          });
-          rad.appendChild(penna);
-        }
-        if (d && d.flaggor && d.flaggor.slutBesegrad) {
-          var plus = document.createElement("button");
-          plus.className = "radera";
-          plus.textContent = "Nytt spel+";
-          plus.setAttribute("aria-label", "Nytt spel plus på äventyr " + n);
-          plus.addEventListener("click", function () {
-            Ljud.starta();
-            plats = n; inst.plats = n; sparaInst();
-            titel.hidden = true;
-            nyttSpel(d);
-            visaOmrade("Nytt spel+ " + S.ngPlus + " – monstren är starkare!", 3500);
-          });
-          rad.appendChild(plus);
-        }
-        if (d) {
-          var bort = document.createElement("button");
-          bort.className = "radera";
-          bort.textContent = raderaVantar === n ? "Säker?" : "Radera";
-          bort.setAttribute("aria-label", "Radera äventyr " + n);
-          bort.addEventListener("click", function () {
-            if (raderaVantar !== n) { raderaVantar = n; byggPlatser(); return; }
-            raderaVantar = 0;
-            try { localStorage.removeItem(sparNyckel(n)); } catch (e) { /* tomt */ }
-            byggPlatser();
-          });
-          rad.appendChild(bort);
-        }
-        platsLista.appendChild(rad);
-        if (n === plats || !forsta) forsta = k;
-      })(n);
-    }
-    if (forsta) forsta.focus();
+        rad.appendChild(plus);
+      }
+
+      var bort = document.createElement("button");
+      bort.className = "radera";
+      bort.textContent = raderaVantar === n ? "Säker?" : "Radera";
+      bort.setAttribute("aria-label", "Radera " + spelarNamn(d, n));
+      bort.addEventListener("click", function () {
+        if (raderaVantar !== n) { raderaVantar = n; byggPlatser(); return; }
+        raderaVantar = 0;
+        try { localStorage.removeItem(sparNyckel(n)); } catch (e) { /* tomt */ }
+        byggPlatser();
+      });
+      rad.appendChild(bort);
+      platsLista.appendChild(rad);
+    });
   }
+
+  function visaSpelare(nyDirekt) {
+    titelStart.hidden = true;
+    titelSpelare.hidden = false;
+    raderaVantar = 0;
+    byggPlatser();
+    var nyRuta = document.getElementById("nySpelareRuta");
+    nyRuta.hidden = !nyDirekt;
+    document.getElementById("nySpelareSvar").textContent = "";
+    document.getElementById("lasInRuta").hidden = true;
+    if (nyDirekt) document.getElementById("nySpelareNamn").focus();
+    else { var forsta = platsLista.querySelector("button") || document.getElementById("nySpelareKnapp"); forsta.focus(); }
+  }
+  function visaStartvy() {
+    titelSpelare.hidden = true;
+    titelStart.hidden = false;
+    byggStart();
+  }
+  document.getElementById("valjSpelareKnapp").addEventListener("click", function () { Ljud.starta(); visaSpelare(false); });
+  document.getElementById("spelareTillbaka").addEventListener("click", visaStartvy);
+  document.getElementById("nySpelareKnapp").addEventListener("click", function () {
+    var r = document.getElementById("nySpelareRuta");
+    r.hidden = !r.hidden;
+    if (!r.hidden) document.getElementById("nySpelareNamn").focus();
+  });
+  function borjaNySpelare() {
+    var falt = document.getElementById("nySpelareNamn"), svar = document.getElementById("nySpelareSvar");
+    var namn = rensaNamn(falt.value);
+    if (!namn) { svar.textContent = "Skriv ditt namn först, så att du hittar ditt äventyr igen."; falt.focus(); return; }
+    if (namnUpptaget(namn, 0)) { svar.textContent = "Det finns redan en spelare som heter " + namn + ". Välj det namnet i listan, eller skriv ett annat."; falt.focus(); return; }
+    var n = ledigPlats();
+    if (!n) { svar.textContent = "Det får inte plats fler spelare. Radera en gammal spelare först."; return; }
+    Ljud.starta();
+    falt.value = "";
+    plats = n; inst.plats = n; sparaInst();
+    titel.hidden = true;
+    S.nyttNamn = namn;
+    nyttSpel();
+    S.nyttNamn = "";
+  }
+  document.getElementById("nySpelareBorja").addEventListener("click", borjaNySpelare);
+  document.getElementById("nySpelareNamn").addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); borjaNySpelare(); } });
 
   // ---------- Sparkod: flytta ett äventyr mellan telefoner ----------
   function tillKod(d) { return "MOSSMARK:" + btoa(unescape(encodeURIComponent(JSON.stringify(d)))); }
@@ -3650,43 +3734,31 @@
     } catch (e) { return null; }
   }
   var lasInRuta = document.getElementById("lasInRuta"), lasInText = document.getElementById("lasInText"), lasInSvar = document.getElementById("lasInSvar");
-  var lasInVantar = 0;
   document.getElementById("lasInKnapp").addEventListener("click", function () {
     lasInRuta.hidden = !lasInRuta.hidden;
     lasInSvar.textContent = "";
-    byggLasInKnappar();
     if (!lasInRuta.hidden) lasInText.focus();
   });
-  function byggLasInKnappar() {
-    var rad = document.getElementById("lasInPlatser");
-    rad.innerHTML = "";
-    for (var n = 1; n <= PLATSER; n++) {
-      (function (n) {
-        var finns = !!lasSparning(n);
-        var b = document.createElement("button");
-        b.className = "val";
-        b.textContent = lasInVantar === n ? "Skriv över " + n + "?" : "Till äventyr " + n + (finns ? " (finns)" : "");
-        b.addEventListener("click", function () {
-          var d = franKod(lasInText.value);
-          if (!d) { lasInSvar.textContent = "Koden fungerade inte. Kopiera hela koden och försök igen."; return; }
-          if (finns && lasInVantar !== n) { lasInVantar = n; byggLasInKnappar(); return; }
-          lasInVantar = 0;
-          try { localStorage.setItem(sparNyckel(n), JSON.stringify(d)); } catch (e) { /* tomt */ }
-          lasInSvar.textContent = "Klart! Äventyret ligger nu på plats " + n + ".";
-          lasInText.value = "";
-          byggPlatser();
-          byggLasInKnappar();
-        });
-        rad.appendChild(b);
-      })(n);
-    }
-  }
+  document.getElementById("lasInLagg").addEventListener("click", function () {
+    var d = franKod(lasInText.value);
+    if (!d) { lasInSvar.textContent = "Koden fungerade inte. Kopiera hela koden och försök igen."; return; }
+    var n = ledigPlats();
+    if (!n) { lasInSvar.textContent = "Det får inte plats fler spelare. Radera en gammal spelare först."; return; }
+    // Samma namn som en spelare som redan finns? Lägg till en siffra så att de går att skilja åt.
+    var bas = rensaNamn(d.namn) || "Inläst", namn = bas, i = 2;
+    while (namnUpptaget(namn, 0)) namn = rensaNamn(bas.slice(0, 13) + " " + i++);
+    d.namn = namn;
+    try { localStorage.setItem(sparNyckel(n), JSON.stringify(d)); } catch (e) { /* tomt */ }
+    lasInSvar.textContent = "Klart! " + namn + " finns nu i listan.";
+    lasInText.value = "";
+    byggPlatser();
+  });
 
   function visaTitel() {
     var d = lasSparning();
     titel.hidden = false;
     S.lage = "titel";
-    byggPlatser();
+    visaStartvy();
     // Visa senaste äventyrets rum i bakgrunden
     S.flaggor = d ? d.flaggor || {} : {};
     S.saker = d ? d.saker || { nycklar: 0 } : { nycklar: 0 };
@@ -3706,6 +3778,8 @@
     S.foreMeny = S.lage;
     S.lage = "meny";
     meny.hidden = false;
+    document.getElementById("sparaRuta").hidden = true;
+    document.getElementById("kodRuta").hidden = true;
     uppdateraMenyKnappar();
     document.getElementById("menyStang").focus();
   }
@@ -3733,15 +3807,41 @@
     visaDialog([text], "💡 Ledtråd");
   });
 
-  document.getElementById("menySpara").addEventListener("click", function () {
-    var b = this;
+  // Spara nu: första gången skriver man sitt namn, sedan sparas spelet under det namnet
+  var sparaRuta = document.getElementById("sparaRuta");
+  function sparaHar() {
     if (S.sp && S.foreMeny === "spel") S.ingang = { rum: S.rumId, x: S.sp.x, y: S.sp.y, riktning: S.sp.riktning };
     spara();
-    b.textContent = "Sparat ✓";
-    setTimeout(function () { b.textContent = "💾 Spara nu"; }, 1800);
+    var nu = new Date();
+    document.getElementById("sparaNamnRad").hidden = true;
+    document.getElementById("sparaText").textContent = "";
+    document.getElementById("sparaSvar").textContent = "✓ Sparat som " + S.namn + " (kl. " + ("0" + nu.getHours()).slice(-2) + ":" + ("0" + nu.getMinutes()).slice(-2) +
+      "). Nästa gång väljer du ditt namn under Välj spelare på startskärmen.";
+  }
+  function sparaMedNamn() {
+    var falt = document.getElementById("sparaNamn"), svar = document.getElementById("sparaSvar");
+    var namn = rensaNamn(falt.value);
+    if (!namn) { svar.textContent = "Skriv ditt namn först."; falt.focus(); return; }
+    if (namnUpptaget(namn, plats)) { svar.textContent = "Det finns redan en spelare som heter " + namn + ". Skriv ett annat namn, till exempel med en bokstav efter."; falt.focus(); return; }
+    S.namn = namn;
+    falt.value = "";
+    sparaHar();
+  }
+  document.getElementById("menySpara").addEventListener("click", function () {
+    document.getElementById("kodRuta").hidden = true;
+    if (!sparaRuta.hidden) { sparaRuta.hidden = true; return; }
+    sparaRuta.hidden = false;
+    document.getElementById("sparaSvar").textContent = "";
+    if (S.namn) { sparaHar(); return; }
+    document.getElementById("sparaText").textContent = "Vad heter du? Spelet sparas under ditt namn, så att flera kan spela på samma telefon utan att äventyren blandas ihop.";
+    document.getElementById("sparaNamnRad").hidden = false;
+    document.getElementById("sparaNamn").focus();
   });
+  document.getElementById("sparaKnapp").addEventListener("click", sparaMedNamn);
+  document.getElementById("sparaNamn").addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); sparaMedNamn(); } });
   document.getElementById("menyKod").addEventListener("click", function () {
     var ruta = document.getElementById("kodRuta"), text = document.getElementById("kodText");
+    sparaRuta.hidden = true;
     if (!ruta.hidden) { ruta.hidden = true; return; }
     if (S.sp && S.foreMeny === "spel") S.ingang = { rum: S.rumId, x: S.sp.x, y: S.sp.y, riktning: S.sp.riktning };
     spara();
@@ -3752,7 +3852,7 @@
   document.getElementById("kodKopiera").addEventListener("click", function () {
     var text = document.getElementById("kodText"), svar = document.getElementById("kodSvar");
     text.select();
-    var klart = function () { svar.textContent = "Kopierad! Klistra in den på startskärmen i en annan telefon (\"Läs in sparkod\")."; };
+    var klart = function () { svar.textContent = "Kopierad! Klistra in den i en annan telefon: startskärmen → Välj spelare → Läs in sparkod."; };
     if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text.value).then(klart, function () { try { document.execCommand("copy"); klart(); } catch (e) { svar.textContent = "Markera koden och kopiera den själv."; } });
     else { try { document.execCommand("copy"); klart(); } catch (e) { svar.textContent = "Markera koden och kopiera den själv."; } }
   });

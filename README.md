@@ -22,7 +22,7 @@ klipporna – och tänd kristallen i templet igen.
 - Sidouppdrag mellan världarna (Ylvas brev, Bos fiskespö, en solros till Sölve,
   bröd till Frosse), vadarstövlar som öppnar nya ställen, och 16 stjärnblommor att samla.
 - Sakskärm (🎒, I eller Tab) med alla saker, stjärnblommor och en karta över
-  besökta rum. Tre sparplatser, stöd för handkontroll och vibration på mobilen.
+  besökta rum. En sparplats per spelare (med namn), stöd för handkontroll och vibration på mobilen.
 - Högt gräs som vajar och böjer sig, buskar som skakar och vatten som krusar sig.
 - **Slangbella** (B-knappen): skjut monster, måltavlor, spakar och sångstenar på
   avstånd, och spräck sprickiga klippor. Frostörnen går bara att träffa med den.
@@ -81,10 +81,12 @@ klipporna – och tänd kristallen i templet igen.
   konturer, glöd) och **Klassisk 8-bit**.
 - Tre färgteman (Dag, Skymning, Mossgrön) och ljust/mörkt läge runt spelet.
 - Framstegen sparas automatiskt i telefonen (localStorage) varje gång man
-  kommer till ett nytt område, och med **💾 Spara nu** i menyn. Tre sparplatser
-  med namn (✎), så flera kan spela på samma telefon.
+  kommer till ett nytt område, och med **💾 Spara nu** i menyn. Varje spelare har
+  sitt eget äventyr under sitt namn: första gången man trycker på Spara nu skriver
+  man sitt namn. Startskärmen visar **Fortsätt som …** för den som spelade senast,
+  och **👥 Välj spelare** listar alla spelare (och har **＋ Ny spelare**).
 - **Sparkod** i menyn: flytta ett äventyr till en annan telefon eller spara en
-  säkerhetskopia ("Läs in sparkod" på startskärmen).
+  säkerhetskopia (startskärmen → Välj spelare → Läs in sparkod).
 - **💡 Ledtråd** i menyn berättar vad nästa steg är i den värld du är i.
   Varje värld har en lista `ledtradar` som går att bygga ut.
 

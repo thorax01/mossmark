@@ -202,6 +202,16 @@
     background: var(--knapp); color: var(--text); font: 12px/1.3 ui-monospace, Consolas, monospace; resize: vertical; word-break: break-all;
   }
   #lasInRuta { text-align: left; }
+  #titelSpelare h3 { margin-top: 6px; }
+  .fortsatt { display: flex; flex-direction: column; gap: 2px; text-align: left; }
+  .fortsatt small { font-weight: 400; opacity: .85; font-size: .82rem; }
+  .namnRuta { text-align: left; margin: 6px 0; }
+  .namnRuta label { display: block; font-weight: 600; margin: 4px 0; }
+  .namnFalt {
+    width: 100%; margin: 4px 0; border-radius: 10px; border: 2px solid var(--linje); padding: 11px 12px;
+    background: var(--knapp); color: var(--text); font: 600 16px system-ui, sans-serif;
+  }
+  .namnFalt:focus { outline: none; border-color: var(--accent); }
   .plats .radera {
     margin: 5px 0; border: 0; border-radius: 10px; padding: 0 12px; cursor: pointer;
     background: var(--knapp); color: var(--dov); font: 500 .8rem system-ui, sans-serif;
@@ -345,12 +355,30 @@
   <div class="kort">
     <h2>MOSSMARK</h2>
     <p>Ett lugnt litet äventyr</p>
-    <div id="platser"></div>
-    <button id="lasInKnapp" class="stor">Läs in sparkod</button>
-    <div id="lasInRuta" hidden>
-      <textarea id="lasInText" rows="3" placeholder="Klistra in sparkoden här (börjar med MOSSMARK:)"></textarea>
-      <div class="rad" id="lasInPlatser"></div>
-      <p id="lasInSvar" class="hjalp"></p>
+    <div id="titelStart">
+      <div id="fortsattRuta"></div>
+      <button id="valjSpelareKnapp" class="stor">👥 Välj spelare</button>
+    </div>
+    <div id="titelSpelare" hidden>
+      <h3>Vem spelar?</h3>
+      <div id="platser"></div>
+      <button id="nySpelareKnapp" class="stor">＋ Ny spelare</button>
+      <div id="nySpelareRuta" class="namnRuta" hidden>
+        <label for="nySpelareNamn">Vad heter du?</label>
+        <input id="nySpelareNamn" class="namnFalt" type="text" maxlength="16" placeholder="Ditt namn" autocomplete="off" enterkeyhint="go">
+        <button id="nySpelareBorja" class="stor huvud">Börja äventyret</button>
+        <p id="nySpelareSvar" class="hjalp"></p>
+      </div>
+      <div class="rad">
+        <button id="spelareTillbaka" class="val">← Tillbaka</button>
+        <button id="lasInKnapp" class="val">Läs in sparkod</button>
+      </div>
+      <div id="lasInRuta" hidden>
+        <p class="hjalp">Har du en sparkod från en annan telefon? Klistra in den här, så läggs äventyret till som en egen spelare.</p>
+        <textarea id="lasInText" rows="3" placeholder="Klistra in sparkoden här (börjar med MOSSMARK:)"></textarea>
+        <button id="lasInLagg" class="stor">Lägg till spelaren</button>
+        <p id="lasInSvar" class="hjalp"></p>
+      </div>
     </div>
   </div>
 </div>
@@ -362,6 +390,14 @@
       <button id="menyLedtrad" class="val">💡 Ledtråd</button>
       <button id="menySpara" class="val">💾 Spara nu</button>
       <button id="menyKod" class="val">Sparkod</button>
+    </div>
+    <div id="sparaRuta" class="namnRuta" hidden>
+      <p id="sparaText" class="hjalp"></p>
+      <div id="sparaNamnRad" hidden>
+        <input id="sparaNamn" class="namnFalt" type="text" maxlength="16" placeholder="Ditt namn" autocomplete="off" enterkeyhint="done">
+        <button id="sparaKnapp" class="stor huvud">Spara under mitt namn</button>
+      </div>
+      <p id="sparaSvar" class="hjalp"></p>
     </div>
     <div id="kodRuta" hidden>
       <p class="hjalp">Med koden kan du flytta ditt äventyr till en annan telefon, eller spara en säkerhetskopia.</p>
