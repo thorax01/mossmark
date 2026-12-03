@@ -144,6 +144,14 @@ var Grafik = (function () {
     "........", "......ky", ".kk...ky", "krrk..kk", "krk....k", ".krk.kkr", "..krkrkw", "...krrrr",
     "..krrrrr", ".krRrrrr", "krrRrrrr", ".kRRRRRR", "..kRRRRR", ".k.k.k.k", "k.k.k...", "........"
   ]);
+  var MUMIE = sym([
+    "........", "......kk", ".....kww", "....kwLw", "....kwcw", "....kwww", "....kLww", "...kkwLw",
+    "..kwwwww", ".kwLkwLw", ".kw.kwww", "..k.kLww", "....kwwL", "....kwkw", "....kwkw", "....kk.k"
+  ]);
+  var FARAO = sym([
+    ".......k", ".....kky", "....kyby", "...kybyy", "...kykww", "..kybkrw", "..kybkww", "..kyykLw",
+    "...kkwww", "..kwwwyy", ".kwLwyby", ".kw.kwww", "....kwLw", "....kwww", "....kwkw", "....kk.k"
+  ]);
   var ORN = sym([
     "........", "........", "........", "k.......", "kek.....", "kLek....", ".kLek..k", ".kLLek.k",
     "..kLLekw", "...kLLek", "....kLLL", ".....kLy", "......kk", ".......k", "........", "........"
@@ -501,6 +509,23 @@ var Grafik = (function () {
       ".......k", "......kp", ".....kpp", "....kppp", "..kkpppp", ".kpppyyp", "kkkkkkkk", "...klllk",
       "...kwkwk", "...kllll", "....klll", "...kpppp", "..kpPppp", "..kpppPp", ".kppppPp", ".kkkkkkk"
     ]),
+    // Faraonernas dal: mumier (snälla har cyan ögon, arga har röda), faraon, sfinx och rubin
+    mumie: MUMIE,
+    mumie_2: med(MUMIE, 13, sym(["...kwkkw", "...kw.kw", "...kk.kk"])),
+    mumie_ond_1: MUMIE.map(function (r) { return r.replace(/c/g, "r"); }),
+    mumie_ond_2: med(MUMIE, 13, sym(["...kwkkw", "...kw.kw", "...kk.kk"])).map(function (r) { return r.replace(/c/g, "r"); }),
+    faraon: FARAO,
+    faraon_kast: med(FARAO, 9, sym(["k.kwwwyy", "kwwLwyby", ".kk.kwww"])),
+    faraon_yr: med(FARAO, 5, sym(["..kybkyw"])),
+    sfinx: sym([
+      "......kk", "....kkyy", "...kybyy", "..kybyyk", "..kybkTT", "..kyykkT", "..kybkTT", "...kykTT",
+      "....kTtT", "...kTTTT", "..kTTTTT", ".kTtTTTT", ".kTTtTTT", ".kTTTTTT", ".kTkTTkT", ".kkkkkkk"
+    ]),
+    rubin: sym([
+      "........", "........", "........", ".....kkk", "....kPrr", "...kPwrr", "..krrrrr", "..kRrrrr",
+      "...kRrrr", "....kRrr", ".....kRr", "......kk", "........", "........", "........", "........"
+    ]),
+
     prinsessa: sym([
       "........", "....kyky", "....kyyy", "...kyyyy", "...kyssy", "...kysks", "...kssss", "....kssP",
       "...kPPPP", "..kPwPPP", "..ksPPPP", "..ksPPPP", "...kPPPP", "..kPPPPP", "..kPPPPP", "..kkkkkk"
@@ -543,6 +568,7 @@ var Grafik = (function () {
     ikon_solros: [".y.y.", "yyNyy", ".yyy.", "..G..", ".GG.."],
     ikon_solsten: ["..k..", ".kyk.", "kywyk", ".kok.", "..k.."],
     ikon_regnbagssten: ["..k..", ".kry.", "kyolk", ".kbp.", "..k.."],
+    ikon_rubin: [".kkk.", "kPrrk", "krrRk", ".kRk.", "..k.."],
     ikon_kalldroppe: ["..k..", ".kck.", "kcCck", "kbcck", ".kkk."],
     stjarna: [".y.", "yyy", ".y."],
 

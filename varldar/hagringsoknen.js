@@ -18,7 +18,7 @@ VARLDAR.hagringsoknen = {
     { inte: "gravFacklor", text: "Inne i Solpyramiden (norr om Oasen): tänd alla fyra facklorna med din fackla eller lykta." },
     { inte: "stickBesegrad", text: "Skorpionkungen Stick: kliv undan när han rusar så att han krockar med en vägg eller pelare – slå honom när han är yr." },
     { inte: "oasKalla", text: "Lägg Källdroppen i den torra källan mitt i Oasen." },
-    { text: "Källan porlar och öknen grönskar! Se 🎒 för det som är kvar – till exempel ön i Hägringen." }
+    { text: "Källan porlar och öknen grönskar! Portalen i Oasens hörn leder nu till Faraonernas dal. Se 🎒 för det som är kvar." }
   ],
   namn: "Hägringsöknen",
   start: { rum: "oasen", x: 2, y: 2.4, riktning: "ner" },
@@ -59,6 +59,7 @@ VARLDAR.hagringsoknen = {
       ],
       saker: [
         { typ: "portal", x: 2, y: 1, vaken: true, till: { varld: "solkusten", rum: "fyrudden", x: 3, y: 3.4, riktning: "ner", namn: "Solkusten (Fyrudden)" } },
+        { typ: "portal", x: 13, y: 1, vaken: true, om: "oasKalla", till: { varld: "faraonernasdal", rum: "nilstranden", x: 2, y: 2.4, riktning: "ner", namn: "Faraonernas dal" } },
         { typ: "piedestal", x: 7.5, y: 4.6, kraver: "kalldroppe", flagga: "oasKalla", sten: "kalldroppe", glodFarg: "c", ljusFarg: "140,210,255",
           fore: ["Den gamla källan. Stenen är sprucken av torka, och det är tyst där vattnet borde porla.", "I mitten finns en liten grop, formad som en droppe."],
           efter: [
@@ -70,7 +71,8 @@ VARLDAR.hagringsoknen = {
           klar: ["Källan porlar klart och svalt. Det luktar grönt."],
           slutBanner: "Källan porlar igen!" },
         { typ: "npc", namn: "Karavanledaren Zahra", figur: "gumma", byt: { p: "o", P: "y" }, x: 11, y: 8, prat: [
-          { om: "oasKalla", rader: ["Vatten! Riktigt vatten! Nu kan karavanerna vila här igen. Tack, vandrare."] },
+          { om: "oasKalla", rader: ["Vatten! Riktigt vatten! Nu kan karavanerna vila här igen. Tack, vandrare.",
+            "Och se – den gamla karavanportalen i hörnet har vaknat. Den leder till Faraonernas dal vid den stora floden. Det sägs att Kleopatras rubin vilar där..."] },
           { om: "stickBesegrad", rader: ["Du har Källdroppen! Lägg den i källan, mitt i oasen."] },
           { om: "pyramidOppen", rader: ["Pyramidens port är öppen! Därinne är det mörkt – ta med något som lyser."] },
           { rader: [

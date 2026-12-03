@@ -31,6 +31,7 @@
     solsten: { namn: "Solstenen", figur: "solsten" },
     regnbagssten: { namn: "Regnbågsstenen", figur: "regnbagssten" },
     kalldroppe: { namn: "Källdroppen", figur: "kalldroppe" },
+    rubin: { namn: "Kleopatras rubin", figur: "rubin" },
     slangbella: { namn: "en slangbella", figur: "slangbella" },
     knapp: { namn: "en glänsande knapp", figur: "knapp" },
     fjader: { namn: "en uggelfjäder", figur: "fjader" },
@@ -1057,7 +1058,12 @@
     var krabba = e.typ === "krabba";
     if (e.t % 90 === 0 || e.blockad) { e.rikt = krabba ? (Math.random() < 0.5 ? "hoger" : "vanster") : slumpRikt(); e.blockad = false; }
     if (krabba && e.t % 90 > 70) { if (overlapp(ruta(e), spRuta(S.sp))) skada(1, ruta(e)); return; } // stannar och knipsar
-    var fart = (krabba ? 0.7 : 0.45) * (1 + 0.25 * (S.ngPlus || 0));
+    if (e.def.jagar && e.t % 30 === 0) {
+      // Går mot spelaren när den är nära
+      var jx = S.sp.x - e.x, jy = S.sp.y - e.y;
+      if (Math.abs(jx) + Math.abs(jy) < 90) e.rikt = Math.abs(jx) > Math.abs(jy) ? (jx > 0 ? "hoger" : "vanster") : (jy > 0 ? "ner" : "upp");
+    }
+    var fart = (e.def.fart || (krabba ? 0.7 : 0.45)) * (1 + 0.25 * (S.ngPlus || 0));
     var d = RIKT[e.rikt], nx = e.x + d[0] * fart, ny = e.y + d[1] * fart;
     var b = { x: nx + 3, y: ny + 5, w: 10, h: 9 };
     if (inomRummet(b) && !rutKrock(b) && !entKrock(b, e)) { e.x = nx; e.y = ny; e.gang++; } else e.blockad = true;
@@ -1434,7 +1440,7 @@
         if (e.t === 25) {
           var forsta = !S.sett[S.rumId];
           S.sett[S.rumId] = true;
-          halsa(e, forsta ? d.halsning : ["Hihihi! Tillbaka för mer, lilla vän?"], d.namn || "Häxan", function () {
+          halsa(e, forsta ? d.halsning : (d.igen || ["Hihihi! Tillbaka för mer, lilla vän?"]), d.namn || "Häxan", function () {
             e.tillstand = "svava"; e.t = 0; Ljud.musik("natt");
             if (S.revansch && S.revansch.start == null) S.revansch.start = S.tid;
             planeraHjalp(e);
@@ -1499,7 +1505,7 @@
       Ljud.klonk();
       if (!S.sett.haxTips) {
         S.sett.haxTips = true;
-        visaDialog(["Häxan skyddas av en skimrande sköld!", "Vänta tills hon har kastat sina trollkulor – då blir hon yr en liten stund."]);
+        visaDialog(e.def.skoldText || ["Häxan skyddas av en skimrande sköld!", "Vänta tills hon har kastat sina trollkulor – då blir hon yr en liten stund."]);
       }
     }
   }
@@ -2792,8 +2798,9 @@
         if (e.tillstand === "traffad" && (S.tid >> 2) % 2) break;
         g.globalAlpha = e.alfa * 0.5; skugga(g, x + 8, e.basY + oy + 31, 16);
         g.globalAlpha = e.alfa;
-        var hf = e.tillstand === "yr" || e.tillstand === "traffad" ? "haxa_yr" : e.tillstand === "kast" ? "haxa_kast" : "haxa";
-        g.drawImage(F(hf, S.sp && S.sp.x < e.x), x, y, 32, 32);
+        var hb = d.figur || "haxa";
+        var hf = e.tillstand === "yr" || e.tillstand === "traffad" ? hb + "_yr" : e.tillstand === "kast" ? hb + "_kast" : hb;
+        g.drawImage(F(hf, S.sp && S.sp.x < e.x, d.byt), x, y, 32, 32);
         if (e.tillstand === "kast") {
           g.save(); g.globalCompositeOperation = "lighter";
           g.fillStyle = "rgba(200,120,255," + (0.2 + e.t / 100).toFixed(2) + ")";
@@ -2881,7 +2888,7 @@
         break;
       case "bagge":
         skugga(g, x + 2, y + 14, 12);
-        g.drawImage(F((e.gang >> 3) % 2 ? "bagge_2" : "bagge_1", false, e.frusen ? FRUSEN : d.byt), x, y);
+        g.drawImage(F((d.figur || "bagge") + ((e.gang >> 3) % 2 ? "_2" : "_1"), false, e.frusen ? FRUSEN : d.byt), x, y);
         if (e.stel > 0 && !e.frusen) ritaStjarnor(g, x, y);
         break;
       case "fladdermus": {
@@ -3884,6 +3891,7 @@
     { sak: "solsten", namn: "Solstenen", text: "Glöder som en liten sol. Den ska lysa i fyren på Solkusten." },
     { sak: "regnbagssten", namn: "Regnbågsstenen", text: "Skimrar i alla färger. Den hör hemma i Vindharpan i Molnporten." },
     { sak: "kalldroppe", namn: "Källdroppen", text: "En droppe som aldrig torkar. Lägg den i den torra källan i Oasen." },
+    { sak: "rubin", namn: "Kleopatras rubin", text: "Drottningens röda ädelsten. Den glöder varmt, som solnedgången över Nilen." },
     { sak: "slangbella", namn: "Slangbella", text: "Skjut med B (X på tangentbordet). Träffar monster, måltavlor, spakar och sångstenar på avstånd – och spräcker sprickiga klippor." },
     { sak: "mantel", namn: "Ylvas mantel", text: "Sydd med en pärla från havet. Halverar skadan du tar." },
     { sak: "ring", namn: "Linneas ring", text: "Prinsessans tack. Fler hjärtan att plocka upp – och de läker dubbelt så mycket." },

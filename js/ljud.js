@@ -82,6 +82,14 @@ var Ljud = (function () {
       bas:    "E2 - - - B2 - - - | E2 - - - B2 - - - | F2 - - - C3 - - - | E2 - - - - - - - |" +
               "A2 - - - E3 - - - | D2 - - - A2 - - - | F2 - - - B1 - - - | E2 - - - B2 - - -"
     },
+    // Faraonernas dal
+    nil: {
+      tempo: 90, melodiTyp: "triangle",
+      melodi: "D5 - D#5 - F#5 - G5 - | A5 - - - G5 - F#5 - | D#5 - - - D5 - - - | . . . . . . . . |" +
+              "G5 - A5 - A#5 - A5 - | G5 - F#5 - D#5 - - - | F#5 - D#5 - D5 - C5 - | D5 - - - - - - -",
+      bas:    "D3 - - - A2 - - - | D3 - - - A2 - - - | D#3 - - - A#2 - - - | D3 - - - - - - - |" +
+              "G2 - - - D3 - - - | C3 - - - G2 - - - | D#3 - - - A2 - - - | D3 - - - A2 - - -"
+    },
     natt: {
       tempo: 104, melodiTyp: "triangle",
       melodi: "E4 - G4 - B4 - A4 G4 | F#4 - - - E4 - - - | E4 - G4 - B4 - C5 B4 | A4 - - - - - - - |" +
