@@ -111,7 +111,9 @@ VARLDAR.hagringsoknen = {
         { typ: "krabba", x: 7, y: 8, byt: { r: "o", R: "n" } },
         { typ: "krabba", x: 12, y: 6, byt: { r: "o", R: "n" } },
         { typ: "blomma", x: 3, y: 2, flagga: "blomma_dynerna" },
+        { typ: "portal", x: 4, y: 9, vaken: true, om: "oasKalla", till: { varld: "kaktusdalen", rum: "stationen", x: 2, y: 2.4, riktning: "ner", namn: "Kaktusdalen" } },
         { typ: "npc", namn: "Ökensköldpaddan Saga", figur: "groda", byt: { g: "n", l: "y", w: "T" }, x: 13, y: 8, prat: [
+          { om: "oasKalla", rader: ["Källan porlar! Och nere i hörnet har en gammal portal vaknat. Den luktar damm och hästar – den leder till Kaktusdalen."] },
           { om: "pyramidOppen", rader: ["Hörde du mullret? Pyramidens port är öppen. Det har inte hänt sedan min farmor var ung."] },
           { rader: [
             "Hej... jag är Saga. Jag har legat här i solen i hundra år. Det är skönt.",
@@ -214,6 +216,7 @@ VARLDAR.hagringsoknen = {
             "Droppen? Den är MIN! Den håller min håla sval och skön.",
             "Gå härifrån, annars får du känna på min gadd!"
           ],
+          igen: ["SSSST! Du igen? Min gadd är vassare än någonsin!"],
           slut: [
             "Skorpionkungen snurrar runt, tappar Källdroppen och lägger sig platt i sanden.",
             "\"Sssst... okej, okej. Ta den. Jag kan väl gräva en egen svalkande grop.\"",

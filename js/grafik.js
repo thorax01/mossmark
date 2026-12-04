@@ -164,6 +164,36 @@ var Grafik = (function () {
     "...y.y.y", "...yyyyy", "...kyyyy", "..kCCCCC", "..kCbCCC", "..kCCCCC", "..kwwwww", "..kwwCww",
     ".kcwwwww", "kcCcwwww", "kcCccwww", ".kcCcccc", ".kcCcCcc", ".kcCcCcc", "..kcccCc", "..kkkkkk"
   ]);
+  // Tonstaden
+  var TRUMPET = sym([
+    "........", "......kk", "......ky", ".....kyy", "...kkyyy", "..kyyyyy", "..kykkyy", ".kyykryy",
+    ".kyyyyyy", ".kyykkkk", ".kyyyyyy", "..kyyyyy", "..kYyyyy", "...kYYyy", "....kkkk", "........"
+  ]);
+  var TRUMMA = sym([
+    "........", ".k......", "..k.....", "...kkkkk", "..kwwwww", "..kLwwww", "..kkrrrr", "..krkkrr",
+    "..krrrrr", "..kyrrry", "..kryrrr", "..krryrr", "..kyrrry", "..krrrrr", "...kkkkk", "...k...k"
+  ]);
+  var GITARR = sym([
+    "......kk", "......kn", "......kn", "......kn", ".....kkn", "....knnn", "...knnnn", "...knwkn",
+    "....knnn", "...knnnn", "..knnnkk", "..knnnkk", "..knnnnn", "...knnnn", "....kkkk", "........"
+  ]);
+  var CELLO = sym([
+    "......kk", "......kN", "......kN", "......kN", "....kkkN", "...knnnn", "..knnnnn", "..knwknn",
+    "..knnnnn", "...knnnn", "..knnnkn", "..knnnkn", ".knnnnnn", ".knnnnnn", "..kknnnk", "......kk"
+  ]);
+  // Kaktusdalen
+  var KO = sym([
+    "........", ".kL.....", "..kkkkkk", ".kwwwkww", ".kwkwwww", "..kwwwww", "..kPPPPP", "..kPkPPP",
+    "...kkkkk", "..kwwkkw", ".kwkkwww", ".kwwwwww", ".kwwwkkw", "..kkwwww", "..kwk.kw", "..kk..kk"
+  ]);
+  var SKURK = sym([
+    "........", "....kkkk", "...kNNNN", ".kkNNNNN", "...kssks", "...kssss", "...krrrr", "...krwrr",
+    "..kNNNNN", ".kNNNyNN", ".ksNNNNN", "..kNNNNN", "...knnnn", "...knnkn", "...kNNkN", "...kk.kk"
+  ]);
+  var BANDIT = sym([
+    "...kkkkk", "..kNNNNN", "..kNyNNN", "kkkkkkkk", "...kssss", "...kskss", "...kssss", "...kkkkk",
+    "..kRRRRR", ".kRRyRRR", ".ksRRRRR", "..kNNyNN", "..kNNNNN", "...kNNkN", "...kNNkN", "...kk.kk"
+  ]);
   var ORN = sym([
     "........", "........", "........", "k.......", "kek.....", "kLek....", ".kLek..k", ".kLLek.k",
     "..kLLekw", "...kLLek", "....kLLL", ".....kLy", "......kk", ".......k", "........", "........"
@@ -523,6 +553,41 @@ var Grafik = (function () {
     ]),
     // Faraonernas dal: mumier (snälla har cyan ögon, arga har röda), faraon, sfinx och rubin
     // Nordpolen: pingviner (snälla), isbjörnar (farliga), Iskungen, istappar och Norrskenskristallen
+    // Tonstaden: elaka trumpeter och trummor, snälla gitarrer, Cellon, stråken och ackorden
+    trumpet_1: TRUMPET,
+    trumpet_2: med(TRUMPET, 9, sym([".kyyyyyy"])),
+    trumma_1: TRUMMA,
+    trumma_2: med(TRUMMA, 1, sym(["........", "k......."])),
+    gitarr: GITARR,
+    gitarr_2: med(GITARR, 7, sym(["...knnnn"])),
+    cello_1: CELLO,
+    cello_2: med(CELLO, 15, sym(["....k..k"])),
+    cello_3: CELLO,
+    cello_yr: med(CELLO, 7, sym(["..knyknn"])),
+    cello_arg: med(CELLO, 6, sym(["..kknnnn", "..knrknn"])),
+    strake: [
+      "................", "..............k.", ".............kn.", "............kn..", "...........kn...", "..........kn....",
+      ".........kn.....", "........kn......", ".......kn.......", "......kn........", ".....kn.........", "....kn..........",
+      "...kn...........", "..kNk...........", "..kk............", "................"
+    ],
+    ackord: [
+      "................", "..........kkk...", "..........kyyk..", "..........ky.yk.", "..........ky..k.", "..........ky....",
+      "..........ky....", "..........ky....", "..........ky....", "......kkkkky....", ".....kyyyyyk....", ".....kyyyyyk....",
+      "......kkkkk.....", "................", "................", "................"
+    ],
+    // Kaktusdalen: kor att valla hem, skurkar, Svarte Sam, hästskor och tomma flaskor
+    ko: KO,
+    skurk_1: SKURK,
+    skurk_2: med(SKURK, 13, sym(["...knk.n", "...kNk.N", "...kk..k"])),
+    bandit: BANDIT,
+    bandit_kast: med(BANDIT, 9, sym(["kskRyRRR", "k.kRRRRR"])),
+    bandit_yr: med(BANDIT, 5, sym(["...ksyss"])),
+    hastsko: ["L...L", "L...L", "L...L", ".LLL.", "....."],
+    flaska: [
+      "................", "................", ".......kk.......", "......kggk......", "......kggk......", ".....kkggkk.....",
+      "....kggggggk....", "....kglgggk.....", "....kglggggk....", "....kglggggk....", "....kggggggk....", "....kggggggk....",
+      "....kggggggk....", ".....kkkkkk.....", "................", "................"
+    ],
     pingvin: PINGVIN,
     pingvin_2: med(PINGVIN, 8, sym([".kEkEwww", "kEk.Ewww"])),
     isbjorn_1: ISBJORN,
@@ -595,6 +660,7 @@ var Grafik = (function () {
     ikon_regnbagssten: ["..k..", ".kry.", "kyolk", ".kbp.", "..k.."],
     ikon_rubin: [".kkk.", "kPrrk", "krrRk", ".kRk.", "..k.."],
     ikon_norrsken: ["..k..", ".klk.", "klwck", ".kgk.", "..k.."],
+    ikon_flaska: [".k.", "kgk", "kgk", "kgk", "kgk", ".k."],
     ikon_kalldroppe: ["..k..", ".kck.", "kcCck", "kbcck", ".kkk."],
     stjarna: [".y.", "yyy", ".y."],
 
@@ -997,6 +1063,29 @@ var Grafik = (function () {
       p(blanda("k", "v", 0.4), 0, 0, 16, 16);
       var r = slump(v + 141);
       for (var i = 0; i < 4; i++) p(i ? blanda("w", "c", 0.3) : "y", (r() * 15) | 0, (r() * 15) | 0, 1, 1);
+    },
+    "E": function (v) { // kaktus
+      grasRuta(v);
+      var mork = "#2f6a2a", mitt = "#4f8f3a", ljus = "#7fbf5a";
+      p(mork, 6, 1, 4, 14); p(mitt, 7, 1, 2, 14); p(ljus, 7, 2, 1, 11);
+      p(mork, 2, 4, 3, 6); p(mitt, 3, 4, 1, 5); p(mork, 2, 8, 5, 3); p(mitt, 3, 9, 3, 1);
+      p(mork, 11, 2, 3, 6); p(mitt, 12, 2, 1, 5); p(mork, 9, 5, 5, 3); p(mitt, 10, 6, 3, 1);
+      p("w", 6, 4, 1, 1); p("w", 9, 8, 1, 1); p("w", 2, 6, 1, 1); p("w", 13, 3, 1, 1); p("w", 6, 11, 1, 1);
+    },
+    "f": function (v) { // trästaket
+      grasRuta(v);
+      var mork = modern ? blanda("N", "k", 0.3) : "N";
+      p(mork, 1, 3, 3, 13); p("n", 2, 3, 1, 12);
+      p(mork, 12, 3, 3, 13); p("n", 13, 3, 1, 12);
+      p(mork, 0, 6, 16, 3); p("n", 0, 6, 16, 1);
+      p(mork, 0, 11, 16, 3); p("n", 0, 11, 16, 1);
+    },
+    "x": function (v) { // bord med flaskor (saloon)
+      if (!hoppaMark) RITA_RUTA["="](v);
+      var mork = modern ? blanda("N", "k", 0.3) : "N";
+      p(mork, 2, 5, 12, 9); p("n", 3, 5, 10, 7); p(modern ? blanda("n", "t", 0.4) : "t", 4, 6, 8, 1);
+      p(mork, 5, 13, 2, 3); p(mork, 9, 13, 2, 3);
+      p("k", 5, 2, 2, 4); p("g", 5, 3, 2, 3); p("k", 9, 3, 2, 3); p("y", 9, 4, 2, 2);
     },
     "N": function (v) { // isstaty – smälter bara av eld
       grasRuta(v);

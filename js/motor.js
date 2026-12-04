@@ -11,7 +11,7 @@
   var INSTNYCKEL = "mossmark-installningar";
 
   // Rutor man inte kan gå igenom. "G" (grind) och "L" (låst dörr) avgörs av flaggor.
-  var FAST = { "T": 1, "#": 1, "I": 1, "~": 1, "n": 1, "b": 1, "s": 1, "H": 1, "R": 1, "d": 1, "W": 1, "X": 1, "D": 1, "M": 1, "V": 1, "Y": 1, "q": 1, "K": 1, "Z": 1, "F": 1, "C": 1, "j": 1, "c": 1, "k": 1, "N": 1, "U": 1, "J": 1 };
+  var FAST = { "T": 1, "#": 1, "I": 1, "~": 1, "n": 1, "b": 1, "s": 1, "H": 1, "R": 1, "d": 1, "W": 1, "X": 1, "D": 1, "M": 1, "V": 1, "Y": 1, "q": 1, "K": 1, "Z": 1, "F": 1, "C": 1, "j": 1, "c": 1, "k": 1, "N": 1, "U": 1, "J": 1, "E": 1, "f": 1, "x": 1 };
 
   // Saker man kan få. figur = hur den ser ut när man håller upp den.
   var SAKER = {
@@ -33,6 +33,11 @@
     kalldroppe: { namn: "Källdroppen", figur: "kalldroppe" },
     rubin: { namn: "Kleopatras rubin", figur: "rubin" },
     norrsken: { namn: "Norrskenskristallen", figur: "norrsken" },
+    ackord_a: { namn: "A-ackordet", figur: "ackord" },
+    ackord_d: { namn: "D-ackordet", figur: "ackord" },
+    ackord_e: { namn: "E-ackordet", figur: "ackord" },
+    strake: { namn: "Cellons stråke", figur: "strake" },
+    flaskor: { namn: "tomma flaskor", figur: "flaska" },
     slangbella: { namn: "en slangbella", figur: "slangbella" },
     knapp: { namn: "en glänsande knapp", figur: "knapp" },
     fjader: { namn: "en uggelfjäder", figur: "fjader" },
@@ -53,7 +58,7 @@
     skatt: { namn: "en skatt", figur: "skatt" }
   };
   // Saker som kan läggas på B-knappen, i den ordning man bläddrar
-  var BSAKER = ["slangbella", "fackla", "eldsten", "issten", "bumerang", "bomber", "flojt"];
+  var BSAKER = ["slangbella", "fackla", "eldsten", "issten", "bumerang", "bomber", "flojt", "flaskor"];
   var MAXHJ = 40;          // högst 20 hjärtan
   var MONSTER_PER_HJ = 10; // var tionde besegrat monster ger ett hjärta till
   var KLANGFARG = { bla: "c", gron: "l", guld: "y" };
@@ -1108,7 +1113,7 @@
         if (e.t === 25) {
           var forsta = !S.sett[S.rumId];
           S.sett[S.rumId] = true;
-          halsa(e, forsta ? e.def.halsning : ["GRRUMF! Du igen!"], e.def.namn || "Trollet", function () {
+          halsa(e, forsta ? e.def.halsning : (e.def.igen || ["GRRUMF! Du igen!"]), e.def.namn || "Trollet", function () {
             e.tillstand = "gar"; e.t = 0; Ljud.musik("troll"); planeraHjalp(e);
             if (S.revansch && S.revansch.start == null) S.revansch.start = S.tid;
           });
@@ -1253,7 +1258,10 @@
         }
         // Eldstenar bränner buskar och gräs
         if (q.typ === "eld" && BRANNBAR[ch]) { brannaRuta(tx, ty); return false; }
-        if (arFast(ch) && !SKOTT_GENOM[ch]) { poff(q.x, q.y, ["e", "L"], 4); Ljud.klonk(); return false; }
+        if (arFast(ch) && !SKOTT_GENOM[ch]) {
+          if (q.typ === "flaska") { poff(q.x, q.y, ["g", "w", "l"], 8); Ljud.krasch(); return false; }
+          poff(q.x, q.y, ["e", "L"], 4); Ljud.klonk(); return false;
+        }
       }
       return --q.liv > 0;
     });
@@ -1288,7 +1296,7 @@
         if (q.typ === "eld" && !e.tand) { tandFackla(e); return true; }
         Ljud.klonk(); return true;
       case "slutboss": slutbossTraff(e, false); return true;
-      case "haxa": haxaTraff(e, false, q.typ === "eld"); return true;
+      case "haxa": haxaTraff(e, false, q.typ); return true;
       case "spak": vaxla(e); return true;
       case "ekosten": startaRevansch(e); return true;
       case "sak": case "hjartdroppe": case "blomma": return false;
@@ -1517,11 +1525,11 @@
         break;
     }
   }
-  function haxaTraff(e, kapp, eld) {
-    if (e.def.bara === "eld" && !eld) {
+  function haxaTraff(e, kapp, vad) {
+    if (e.def.bara && e.def.bara !== vad) {
       Ljud.klonk();
       poff(e.x + 16, e.y + 14, ["w", "C"], 6);
-      if (!S.sett.eldTips) { S.sett.eldTips = true; visaDialog(e.def.eldText || ["Det biter inte!", "Han är gjord av is. Bara eld kan skada honom."]); }
+      if (!S.sett["baraTips" + e.def.bara]) { S.sett["baraTips" + e.def.bara] = true; visaDialog(e.def.eldText || ["Det biter inte!", "Han är gjord av is. Bara eld kan skada honom."]); }
       return;
     }
     if (e.tillstand === "yr") {
@@ -1620,7 +1628,7 @@
         if (!djurSkada(e, 2)) return;
         e.borta = true; poff(e.x + 8, e.y + 8, ["o", "y", "w"], 10); Ljud.traff(); monsterBesegrat(e, e.def.poang || 10);
       }
-      else if (e.typ === "haxa") haxaTraff(e, false, true);
+      else if (e.typ === "haxa") haxaTraff(e, false, "eld");
     });
   }
 
@@ -1748,7 +1756,17 @@
       case "bomber": laggBomb(); break;
       case "fackla": svingaFackla(); break;
       case "flojt": spelaFlojt(); break;
+      case "flaskor": kastaFlaska(); break;
     }
+  }
+  // Tomma flaskor kastas för hand (ingen slangbella behövs). Svarte Sam biter bara på dem.
+  function kastaFlaska() {
+    var p = S.sp;
+    if ((p.skottVila || 0) > 0) return;
+    var d = RIKT[p.riktning];
+    S.skott.push({ x: p.x + 8 + d[0] * 6, y: p.y + 10 + d[1] * 6, vx: d[0] * 3, vy: d[1] * 3, liv: 55, typ: "flaska" });
+    p.skottVila = 22;
+    Ljud.skott();
   }
   // ---------- Alkemistens tavla (js/kemi.js) ----------
   function oppnaKemi() {
@@ -2573,7 +2591,7 @@
   // ---------- Ritning ----------
   // Modern stil: marken ritas i lager till en sparad bild (mark, mjuka kanter,
   // skuggor, sedan träd/stenar ovanpå) och ritas om bara när något ändras.
-  var MARKBAS = { T: ".", "#": ".", I: ".", b: ".", s: ".", D: ".", M: ".", X: "P", n: "~", Y: ".", q: ".", Z: ".", N: ".", U: ".", J: "." };
+  var MARKBAS = { T: ".", "#": ".", I: ".", b: ".", s: ".", D: ".", M: ".", X: "P", n: "~", Y: ".", q: ".", Z: ".", N: ".", U: ".", J: ".", E: ".", f: ".", x: "=" };
   var KASTAR = { T: 1, H: 1, d: 1, W: 1, D: 1, V: 1, L: 1, R: 1 };
   var SKUGGSAK = { Z: [7.5, 2.6], q: [6.5, 2.2], K: [7.5, 2.4], Y: [6, 2.2], T: [7, 2.8], D: [6, 2.4], M: [7, 2.6], "#": [7.5, 2.4], I: [5.5, 2], b: [6.5, 2.2], s: [4, 1.6], X: [6, 2] };
   var STIGLIK = { ":": 1, S: 1, _: 1 };
@@ -2683,7 +2701,7 @@
         else g.drawImage(F(namn, false, d.byt), x, y + andas);
         break;
       }
-      case "sten": markSkugga(g, x, y, 14); g.drawImage(F("sten"), x, y); break;
+      case "sten": markSkugga(g, x, y, 14); g.drawImage(F(d.figur || "sten", false, d.byt), x, y); break;
       case "klangsten":
         markSkugga(g, x, y - 2, 12);
         g.drawImage(F("klangsten", false, { X: KLANGFARG[d.farg] }), x, y);
@@ -3184,7 +3202,7 @@
     if (S.bSak) {
       var bx2 = Math.round(BRED / 2 - 30);
       ctx.fillStyle = Grafik.blanda("k", "w", 0.15); ctx.fillRect(bx2 - 1, 3, 11, 10);
-      ctx.drawImage(Grafik.figur({ slangbella: "ikon_slangbella", fackla: "ikon_fackla", flojt: "ikon_flojt", eldsten: "ikon_eldsten", issten: "ikon_issten", bumerang: "ikon_bumerang", bomber: "ikon_bomb" }[S.bSak]), bx2 + 1, 5);
+      ctx.drawImage(Grafik.figur({ slangbella: "ikon_slangbella", fackla: "ikon_fackla", flojt: "ikon_flojt", eldsten: "ikon_eldsten", issten: "ikon_issten", bumerang: "ikon_bumerang", bomber: "ikon_bomb", flaskor: "ikon_flaska" }[S.bSak]), bx2 + 1, 5);
     }
     var x = BRED - 12;
     if (S.saker.kapp) { ctx.drawImage(Grafik.figur("ikon_kapp"), x, 4); x -= 11; }
@@ -3361,6 +3379,7 @@
     ritaFigurer(ctx, ox, oy, true);
     S.skott.forEach(function (q) {
       skugga(ctx, q.x + ox - 2, q.y + oy + 5, 4);
+      if (q.typ === "flaska") { ctx.drawImage(Grafik.figur("ikon_flaska"), R(q.x + ox) - 1, R(q.y + oy) - 3); return; }
       var fg = q.typ === "eld" ? ["r", "y"] : q.typ === "is" ? ["c", "w"] : ["e", "L"];
       ctx.fillStyle = Grafik.farg(fg[0]); ctx.fillRect(R(q.x + ox) - 1, R(q.y + oy) - 1, 2, 2);
       ctx.fillStyle = Grafik.farg(fg[1]); ctx.fillRect(R(q.x + ox) - 1, R(q.y + oy) - 1, 1, 1);
@@ -3375,7 +3394,7 @@
       skugga(ctx, S.bum.x + ox - 5, S.bum.y + oy + 8, 10);
       ctx.drawImage(Grafik.figur(Math.floor(S.tid / 4) % 2 ? "bumerang_2" : "bumerang_1"), R(S.bum.x + ox - 8), R(S.bum.y + oy - 8));
     }
-    S.fskott.forEach(function (q) { if (q.typ === "istapp") ctx.drawImage(Grafik.figur("istapp"), R(q.x + ox - 1.5), R(q.y + oy - 2.5)); else ctx.drawImage(Grafik.figur("morkerkula"), R(q.x + ox - 2.5), R(q.y + oy - 2.5)); });
+    S.fskott.forEach(function (q) { if (q.typ === "istapp" || q.typ === "hastsko") ctx.drawImage(Grafik.figur(q.typ), R(q.x + ox - 2), R(q.y + oy - 2.5)); else ctx.drawImage(Grafik.figur("morkerkula"), R(q.x + ox - 2.5), R(q.y + oy - 2.5)); });
     S.hskott.forEach(function (q) {
       var hf = HJALPFARG[q.typ] || ["w", "L"];
       ctx.fillStyle = Grafik.farg(hf[1]); ctx.fillRect(R(q.x + ox) - 1.5, R(q.y + oy) - 1.5, 3, 3);
@@ -3933,6 +3952,11 @@
     { sak: "solsten", namn: "Solstenen", text: "Glöder som en liten sol. Den ska lysa i fyren på Solkusten." },
     { sak: "regnbagssten", namn: "Regnbågsstenen", text: "Skimrar i alla färger. Den hör hemma i Vindharpan i Molnporten." },
     { sak: "kalldroppe", namn: "Källdroppen", text: "En droppe som aldrig torkar. Lägg den i den torra källan i Oasen." },
+    { sak: "ackord_a", namn: "A-ackordet", text: "Ett förlorat ackord. Rockbandet Åskvägg på Rockscenen saknar det." },
+    { sak: "ackord_d", namn: "D-ackordet", text: "Ett förlorat ackord. Rockbandet Åskvägg på Rockscenen saknar det." },
+    { sak: "ackord_e", namn: "E-ackordet", text: "Ett förlorat ackord. Rockbandet Åskvägg på Rockscenen saknar det." },
+    { sak: "strake", namn: "Cellons stråke", text: "Lång och smidig. Den coolaste punkbandet i stan vill nog ha den." },
+    { sak: "flaskor", namn: "Tomma flaskor", text: "Lägg dem på B och kasta! Svarte Sam i Gyllene Sporren tål inget annat." },
     { sak: "norrsken", namn: "Norrskenskristallen", text: "Den skimrar grönt och lila som norrsken. Den hör hemma i Norrskensaltaret i Igloobyn." },
     { sak: "rubin", namn: "Kleopatras rubin", text: "Drottningens röda ädelsten. Den glöder varmt, som solnedgången över Nilen." },
     { sak: "slangbella", namn: "Slangbella", text: "Skjut med B (X på tangentbordet). Träffar monster, måltavlor, spakar och sångstenar på avstånd – och spräcker sprickiga klippor." },

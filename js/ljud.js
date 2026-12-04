@@ -98,6 +98,22 @@ var Ljud = (function () {
       bas:    "A2 - - - E3 - - - | F2 - - - C3 - - - | A2 - - - E3 - - - | E2 - - - B2 - - - |" +
               "A2 - - - E3 - - - | C3 - - - G2 - - - | F2 - - - E2 - - - | A2 - - - E2 - - -"
     },
+    // Tonstaden
+    rock: {
+      tempo: 132, melodiTyp: "square",
+      melodi: "E4 - G4 - A4 - - - | E4 - G4 - A#4 A4 - - | E4 - G4 - A4 - - - | G4 - E4 - - - - - |" +
+              "A4 - C5 - D5 - - - | A4 - C5 - D#5 D5 - - | A4 - C5 - D5 - C5 - | A4 - G4 - E4 - - -",
+      bas:    "E2 - E3 - E2 - E3 - | G2 - G3 - G2 - G3 - | A2 - A3 - A2 - A3 - | E2 - E3 - E2 - E3 - |" +
+              "A2 - A3 - A2 - A3 - | C3 - C4 - C3 - C4 - | D3 - D4 - D3 - D4 - | E2 - E3 - E2 - E3 -"
+    },
+    // Kaktusdalen
+    western: {
+      tempo: 110, melodiTyp: "triangle",
+      melodi: "D4 - G4 - B4 - D5 - | C5 - B4 - A4 - - - | D4 - F#4 - A4 - C5 - | B4 - A4 - G4 - - - |" +
+              "G4 - B4 - D5 - E5 - | D5 - B4 - G4 - - - | A4 - C5 - B4 - A4 - | G4 - - - - - - -",
+      bas:    "G2 - D3 - G2 - D3 - | C3 - G2 - C3 - G2 - | D3 - A2 - D3 - A2 - | G2 - D3 - G2 - D3 - |" +
+              "G2 - D3 - G2 - D3 - | C3 - G2 - C3 - G2 - | D3 - A2 - D3 - A2 - | G2 - D3 - G2 - - -"
+    },
     natt: {
       tempo: 104, melodiTyp: "triangle",
       melodi: "E4 - G4 - B4 - A4 G4 | F#4 - - - E4 - - - | E4 - G4 - B4 - C5 B4 | A4 - - - - - - - |" +

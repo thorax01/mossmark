@@ -253,6 +253,7 @@ VARLDAR.mossmarken = {
             "Hoo! Vad är det som glimmar? En knapp! Den skulle passa perfekt i mitt bo.",
             "Får jag byta? Du kan få en av mina finaste fjädrar."
           ], tar: "knapp", satt: "knappBytt", poang: 50, ger: "fjader", gerText: ["Du bytte till dig en uggelfjäder!", "Den är mjuk som moln. Någon som skriver kanske behöver en penna?"] },
+          { om: "kristallTand", rader: ["Hoo. Hör du? Bakom mig klingar en ny portal. Den leder till Tonstaden, där all musik bor... eller bodde."] },
           { om: "klangLost", rader: ["Hoo. Vackert sjöng de. Det var länge sedan sist."] },
           { inte: "kapp", rader: ["Hoo... Utan något att knacka med blir det ingen sång.", "Har du pratat med Ylva i Gläntan?"] },
           { rader: [
@@ -264,6 +265,7 @@ VARLDAR.mossmarken = {
           ] }
         ] },
         { typ: "blomma", x: 14, y: 1, flagga: "blomma_lunden" },
+        { typ: "portal", x: 12, y: 1, vaken: true, om: "kristallTand", till: { varld: "tonstaden", rum: "notplatsen", x: 2, y: 2.4, riktning: "ner", namn: "Tonstaden" } },
         { typ: "klangsten", farg: "bla", x: 11, y: 3 },
         { typ: "klangsten", farg: "gron", x: 9, y: 7 },
         { typ: "klangsten", farg: "guld", x: 5, y: 8 },

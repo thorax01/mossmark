@@ -181,7 +181,9 @@ ORDNING = [
     ("slottet", "Slottsvägen öster om Stenringen (Mossmarken).", "Bryt två sigill, besegra häxan Grumla och befria prinsessan Linnea."),
     ("molnriket", "Portalen i Tornkammaren (Silverslottet), när prinsessan är fri.", "Ta tillbaka Regnbågsstenen från Stormfågeln Åskar och få Vindharpan att spela."),
     ("hagringsoknen", "Portalen på Fyrudden (Solkusten), när fyren är tänd.", "Ta tillbaka Källdroppen från Skorpionkungen Stick och väck källan i Oasen."),
+    ("tonstaden", "Portalen i Sånglunden (Mossmarken), när Ljuskristallen lyser.", "Hitta rockbandets ackord och punkbandets toner, ta Cellons stråke och ge den till det coolaste punkbandet."),
     ("nordpolen", "Portalen i Portalkrönets hörn (Frostfjället), när Vårklockan har ringt.", "Hitta nyckeln i igloorna, besegra Iskungen Kylvald med eld och tänd norrskenet igen."),
+    ("kaktusdalen", "Portalen i Dynerna (Hägringsöknen), när källan porlar.", "Valla hem tre kor, få sheriffens nyckel och besegra Svarte Sam med tomma flaskor."),
     ("faraonernasdal", "Portalen i Oasens hörn (Hägringsöknen), när källan porlar.", "Ta dig in i den stora pyramiden, besegra Mumiefaraon Grymhotep och hitta Kleopatras rubin."),
 ]
 saknas = [v for v in D if v not in [o[0] for o in ORDNING]]
@@ -201,7 +203,7 @@ punkt("Gömda platser (hemliga rum) är märkta i tabellerna. Ofta ligger de bak
 punkt("Kistor, stjärnblommor, figurer och bossar syns på kartan där de finns innan man har hittat dem.")
 
 doc.add_heading("Världarna i spelordning", level=1)
-p("De fem första världarna är huvudäventyret. De fyra sista är extra världar som man kan besöka när man vill – fast vissa öppnas först längre fram.")
+p("De fem första världarna är huvudäventyret. Resten är extra världar som man kan besöka när man vill – fast de flesta öppnas först när man har klarat en viss värld.")
 tabell(["", "Värld", "Hur man kommer dit", "Uppdraget"],
        [(str(i + 1), (D[v]["namn"],), dit, mal) for i, (v, dit, mal) in enumerate(ORDNING)],
        [0.7, 3.9, 5.3, 6.0])

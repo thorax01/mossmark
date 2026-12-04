@@ -63,6 +63,13 @@ klipporna – och tänd kristallen i templet igen.
 - **Hägringsöknen** bakom den nya portalen på Fyrudden (när fyren är tänd): en sten som
   öppnar Solpyramiden, facklor i gravkammaren, Skorpionkungen Stick och en torr källa
   som ska porla igen. På ön i Hägringen står en kista – den som har stövlar kan vada dit.
+- **Tonstaden** bakom portalen i Sånglunden (när Ljuskristallen lyser): hjälp rockbandet
+  Åskvägg att hitta sina tre ackord och punkbandet Säkerhetsnålarna att minnas sina toner.
+  Elaka trumpeter och trummor jagar dig, snälla gitarrer och elbasen hjälper dig. Nappa
+  Cellons stråke och ge den till det coolaste punkbandet i stan.
+- **Kaktusdalen** bakom portalen i Dynerna (när källan porlar): vilda västern med salooner.
+  Knuffa hem förrymda kor till hagarna, akta dig för skurkarna och besegra Svarte Sam i
+  Saloon Gyllene Sporren med tomma flaskor (ett nytt kastredskap på B).
 - **Nordpolen** bakom portalen i Portalkrönets hörn (när Vårklockan har ringt): igloor att
   gå in i, snälla pingviner med ledtrådar, farliga isbjörnar (tål flera slag, rädda för eld)
   och isstatyer som bara smälter av eld och ofta gömmer något. Iskungen Kylvald kastar
@@ -131,6 +138,8 @@ Med handkontroll: styrkors/spak = gå, A = handling, B = använd sak (stäng i m
 - `varldar/djupgruvan.js` – gruvan under brunnen, Pärlstranden och månen
 - `varldar/slottet.js` – Silverslottet med häxan och prinsessan
 - `varldar/molnriket.js` – Molnriket med Vindharpan och Stormfågeln Åskar
+- `varldar/tonstaden.js` – Tonstaden med banden, instrumenten och Cellon
+- `varldar/kaktusdalen.js` – Kaktusdalen med korna, saloonerna och Svarte Sam
 - `varldar/nordpolen.js` – Nordpolen med igloor, pingviner, isbjörnar och Iskungen
 - `varldar/faraonernasdal.js` – Faraonernas dal med pyramiden, mumierna och Kleopatras rubin
 - `varldar/hagringsoknen.js` – Hägringsöknen med Solpyramiden och Skorpionkungen Stick
