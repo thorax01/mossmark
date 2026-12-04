@@ -95,6 +95,7 @@ VARLDAR.slottet = {
       platta: "sigill1",
       plattaText: ["Ett sigill på väggen flammar upp och spricker! Långt borta hörs ett klick från borggårdens port."],
       saker: [
+        { typ: "portal", figur: "sagobok", x: 13, y: 7, om: "prinsessaFri", till: { varld: "bokstavslandet", rum: "forstasidan", x: 2, y: 2.4, riktning: "ner", namn: "Bokstavslandet" } },
         { typ: "sten", x: 3, y: 7 },
         { typ: "sten", x: 10, y: 7 },
         { typ: "npc", namn: "Bokmalen Berit", figur: "snigel", byt: { P: "b", p: "B", s: "T", S: "t" }, x: 7, y: 8, prat: [

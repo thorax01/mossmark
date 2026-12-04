@@ -201,6 +201,7 @@ VARLDAR.kaktusdalen = {
         "#######::#######"
       ],
       saker: [
+        { typ: "portal", figur: "drakagg", x: 13, y: 5, om: "samBesegrad", till: { varld: "drakon", rum: "vulkanstranden", x: 2, y: 2.4, riktning: "ner", namn: "Drakön" } },
         { typ: "sten", figur: "ko", x: 7, y: 5 },
         { typ: "npc", namn: "Gamle Gustav", figur: "fiskare", byt: { y: "L", w: "b", t: "n" }, x: 10, y: 3, prat: [
           { om: "ko3Hemma", rader: ["Heh heh. Doris är hemma. Hon är lika gammal som jag, och lika envis."] },

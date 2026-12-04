@@ -201,6 +201,7 @@ VARLDAR.skymningsskogen = {
                  till: { rum: "grottan", x: 7.5, y: 8.4, riktning: "upp" } },
                { x: 1, y: 1, kraver: "lykta", nejText: ["Det är kolsvart därinne."], till: { rum: "glodgrottan", x: 7.5, y: 8.4, riktning: "upp" } }],
       saker: [
+        { typ: "portal", figur: "spokport", x: 13, y: 4, om: "manTand", till: { varld: "spokslottet", rum: "porten", x: 2, y: 2.4, riktning: "ner", namn: "Spökslottet" } },
         { typ: "blomma", x: 14, y: 8, flagga: "blomma_svamp" },
         { typ: "fackla", x: 2, y: 2 },
         { typ: "fackla", x: 13, y: 2 },
@@ -348,6 +349,7 @@ VARLDAR.skymningsskogen = {
       ],
       dorrar: [{ x: [7, 8], y: 10, till: { rum: "lyktbyn", x: 12, y: 3.3, riktning: "ner" } }],
       saker: [
+        { typ: "portal", figur: "teleskop", x: 12, y: 7, om: "manTand", till: { varld: "planetresan", rum: "stationen", x: 2, y: 2.4, riktning: "ner", namn: "Planetresan" } },
         { typ: "fackla", x: 4, y: 2, tand: true },
         { typ: "fackla", x: 11, y: 2, tand: true },
         { typ: "tavla", slag: "matte", x: 7.5, y: 2 },

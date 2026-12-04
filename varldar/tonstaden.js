@@ -178,6 +178,7 @@ VARLDAR.tonstaden = {
         "TTTTTTTTTTTTTTTT"
       ],
       saker: [
+        { typ: "portal", figur: "cirkustalt", x: 13, y: 4, om: "punkSpelar", till: { varld: "cirkusen", rum: "entren", x: 2, y: 2.4, riktning: "ner", namn: "Cirkusen" } },
         { typ: "klangsten", farg: "guld", x: 12, y: 3 },
         { typ: "klangsten", farg: "bla", x: 13, y: 6 },
         { typ: "klangsten", farg: "gron", x: 9, y: 8 },

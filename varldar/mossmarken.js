@@ -216,6 +216,7 @@ VARLDAR.mossmarken = {
         "4,4": ["En gammal inristad vers:", "\"Grinden vaknar av tyngd.\nStenen längtar hem till sin grop.\""]
       },
       saker: [
+        { typ: "portal", figur: "ladugard", x: 13, y: 7, om: "kristallTand", till: { varld: "bondgarden", rum: "gardsplanen", x: 2, y: 2.4, riktning: "ner", namn: "Bondgården" } },
         { typ: "sten", x: 10, y: 6 },
         // Gömd under stenen – syns när man har knuffat bort den
         { typ: "sak", sak: "hjarta", x: 10, y: 6, gomd: true, inte: "hjartaHagen", flagga: "hjartaHagen",
@@ -385,6 +386,7 @@ VARLDAR.mossmarken = {
         "TTTTTTTTTTT~~TTT"
       ],
       saker: [
+        { typ: "portal", figur: "bonstjalk", x: 8, y: 7, om: "kristallTand", till: { varld: "jattebonan", rum: "gronsakslandet", x: 2, y: 2.4, riktning: "ner", namn: "Jättebönan" } },
         { typ: "npc", namn: "Bo", figur: "fiskare", x: 9, y: 2, prat: [
           { om: "spoTillbaka", rader: ["Med mitt gamla spö nappar det som aldrig förr! Tack igen, vännen."] },
           { om: "spo", rader: [

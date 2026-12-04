@@ -67,6 +67,7 @@ VARLDAR.solkusten = {
       dorrar: [{ x: 14, y: 9, till: { rum: "smugglargrottan", x: 3.5, y: 8.4, riktning: "upp" } }],
       skyltar: { "5,7": ["STRANDKANTEN", "Norrut: Fyrudden. Västerut: Klippstigen.\nÖsterut: Krabbviken. Söderut: Fiskeläget."] },
       saker: [
+        { typ: "portal", figur: "skattkarta", x: 13, y: 7, om: "fyrTand", till: { varld: "sjorovaron", rum: "stranden", x: 2, y: 2.4, riktning: "ner", namn: "Sjörövarön" } },
         { typ: "portal", x: 2, y: 1, vaken: true, till: { varld: "frostfjallet", rum: "klocktoppen", x: 11, y: 2.4, riktning: "ner" } },
         { typ: "blomma", x: 12, y: 8, gomd: true, flagga: "blomma_strand" },
         { typ: "krabba", x: 10, y: 9 },

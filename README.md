@@ -86,6 +86,21 @@ klipporna – och tänd kristallen i templet igen.
     Sjöormen upp vid just den vaken.
   - **Klocktornet** (stadsklockan på Borggården): dra i tidsspaken så stannar tiden och
     Urverksugglan med den.
+- **Åtta världar till**, med nya sätt att besegra bossarna:
+  - **Sjörövarön** (skattkartan på Strandkanten): vrid och avfyra en kanon och fäll Kapten
+    Krokigs master.
+  - **Cirkusen** (cirkustältet i Punkkvarteret): Trollkarlen Hokus gör kopior av sig själv –
+    bara den riktiga har en skugga.
+  - **Spökslottet** (spökporten i Svampdungen): håll spöklyktans ljus på Greve Gnissel.
+  - **Bondgården** (ladugårdsdörren i Hagen): göm dig i det höga gräset och smyg dig på
+    Räven Rufus bakifrån.
+  - **Bokstavslandet** (sagoboken i Biblioteket): knuffa bokstavsklossar så att de stavar
+    SOL, KATT och TVÅL.
+  - **Planetresan** (teleskopet i Observatoriet): knuffa planeter ut på Kometen Kaos bana.
+    Rymdvarelserna berättar riktiga fakta om planeterna.
+  - **Jättebönan** (bönstjälken i Backen): vattna frön som växer till broar och sjung
+    jätten till sömns med klockblommorna.
+  - **Drakön** (drakägget i Kanjonen): vrid fläktar så att Sotdraken får sin egen rök i näsan.
 - **Bubbellabbet** bakom portalen i Alkemistens kammare (när alkemistens frågesport är klarad):
   knuffa atomer till rätt plattor så att de bildar vatten (H₂O) och koldioxid (CO₂), skjut
   sönder Jättemolekylens fyra bindningar innan de läker och blanda syror och baser vid
@@ -170,6 +185,8 @@ Med handkontroll: styrkors/spak = gå, A = handling, B = använd sak (stäng i m
 - `varldar/pyttelandet.js`, `djungeltemplet.js`, `dinosauriedalen.js`, `rymdbasen.js`, `godisriket.js`,
   `leksaksaffaren.js`, `vikingafjorden.js`, `klocktornet.js` – de åtta nya världarna (varje fil förklarar
   sina nya tecken och saker överst)
+- `varldar/sjorovaron.js`, `cirkusen.js`, `spokslottet.js`, `bondgarden.js`, `bokstavslandet.js`,
+  `planetresan.js`, `jattebonan.js`, `drakon.js` – åtta världar till
 - `varldar/bubbellabbet.js` – Bubbellabbet med atomerna, Jättemolekylen och Professor Galenius
 - `varldar/tonstaden.js` – Tonstaden med banden, instrumenten och Cellon
 - `varldar/kaktusdalen.js` – Kaktusdalen med korna, saloonerna och Svarte Sam

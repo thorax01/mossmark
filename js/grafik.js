@@ -464,6 +464,251 @@ var Grafik = (function () {
   var V8_FICKUR = sym([
       "........", ".......k", "......kY", "......kY", "....kkkk", "...kYYYY", "..kYwwww", "..kYwwwk", "..kYwwwk", "..kYwwww", "..kYwwww", "...kYYYY", "....kkkk", "........", "........", "........"
     ]);
+  // Åtta världar till (Sjörövarön, Cirkusen, Spökslottet, Bondgården, Bokstavslandet,
+  // Planetresan, Jättebönan, Drakön)
+  var V9_KANON = [
+      "................", "................", "................", ".....kkkkkk.....", "....kEEEEEEk....", "...kEeeeeeeEk...", "...kEeLLLLeEk...", "...kEeeeeeeEk...", "....kEEEEEEk....", "..kkkkkkkkkkkk..", ".knnnnnnnnnnnnk.", "kNknNNkkkkNNnkNk", "kNNkNk....kNkNNk", ".kkNNk....kNNkk.", "...kk......kk...", "................"
+    ];
+  var V9_KANONKULA = [
+      ".kkkk.", "kEEeEk", "kEeLek", "kEEeEk", "kEEEEk", ".kkkk."
+    ];
+  var V9_MAST = [
+      ".......kk.......", "......krrk......", ".......kk.......", "...kkkknkkkk....", "...kwwwnwwwk....", "...kwwwnwwwk....", "...kwkwnwkwk....", "...kwwwnwwwk....", "....kwwnwwk.....", "....kwwnwwk.....", ".....kknkk......", ".......n........", ".......n........", ".......n........", "......kNk.......", ".....kNNNk......"
+    ];
+  var V9_FRO = sym([
+      "........", "........", "........", "........", "........", "........", "........", ".......k", ".....kkg", "....kntl", "....knnn", "....knnt", ".....knn", "......kk", "..kNNNNN", "...kkkkk"
+    ]);
+  var V9_BONSTJALK = [
+      "......kggk......", ".....klllgk.....", "....kgl.kgk..kk.", "...kkgk..kgkklgk", "..klgk...kglggk.", "..kggk...kgkkk..", "...kgk..kgk.....", "....kgkkgk......", ".kk..kggk.......", "klgkkgk.........", "kgglggk.........", ".kkkgk..........", "....kgk.........", "....kgk.........", "..kNNNNNk.......", "...kkkkk........"
+    ];
+  var V9_FLAKT_1 = [
+      "................", "......kkk.......", ".....kLLLk......", ".....kLeLk......", "......kLLk......", "..k....kek...k..", ".kLk..kYYk..kLk.", "kLeLkkYyyYkkLeLk", "kLLLkkYyyYkkLLLk", ".kLk..kYYk..kLk.", "..k....kek...k..", "......kLLk......", ".....kLeLk......", ".....kLLLk......", "......kkk.......", "................"
+    ];
+  var V9_FLAKT_2 = [
+      "................", "..kk........kk..", ".kLLk......kLLk.", ".kLeLk....kLeLk.", "..kLLk....kLLk..", "...kkLk..kLkk...", "......kYYk......", "......kyyY......", "......kyyY......", "......kYYk......", "...kkLk..kLkk...", "..kLLk....kLLk..", ".kLeLk....kLeLk.", ".kLLk......kLLk.", "..kk........kk..", "................"
+    ];
+  var V9_KLOCKBLOMMA = sym([
+      "........", "........", "....k...", "...kXk..", "..kXXXkk", "..kXXXXX", "...kXXXX", "...kXXXX", "....kXXX", ".....kkk", ".......g", "......gg", ".....gl.", ".......g", ".......g", "......kk"
+    ]);
+  var V9_KULA = [
+      ".kk.", "kEek", "kEEk", ".kk."
+    ];
+  var V9_STJARNKULA = [
+      "..y..", ".yyy.", "yywyy", ".yyy.", "..y.."
+    ];
+  var V9_SPOKBOLL = [
+      ".CC.", "CwwC", "CwwC", ".CC."
+    ];
+  var V9_KOTTE = [
+      ".n.", "nNn", "NnN", "nNn", ".N."
+    ];
+  var V9_BLACKKLICK = [
+      ".kk.", "kBBk", "kBBk", ".kk."
+    ];
+  var V9_ISBIT = [
+      "CCC", "CwC", "CCC"
+    ];
+  var V9_BONA = [
+      ".g.", "glg", "glg", ".g."
+    ];
+  var V9_ROK = [
+      ".EE.", "EeeE", "EeLE", ".EE."
+    ];
+  var V9_SKATTKARTA = [
+      "................", "..kkkkkkkkkkkk..", ".kTTTTTTTTTTTTk.", ".kTtTTTTTTTTtTk.", ".kTTTnTnTTTTTTk.", ".kTTTTTTnTTTTTk.", ".kTTTTTTTnTTTTk.", ".kTTTTTTTTnTTTk.", ".kTTTTTTTTTrTrk.", ".kTTTTTTTTTTrTk.", ".kTTbbTTTTTrTrk.", ".kTbbbbTTTTTTTk.", ".kTTbbTTTTTtTTk.", ".kTTTTTTTTTTTTk.", "..kkkkkkkkkkkk..", "................"
+    ];
+  var V9_CIRKUSTALT = [
+      ".......kk.......", "......kyyk......", ".......kk.......", "......krwk......", ".....krrwwk.....", "....krrwwrrk....", "...krrwwrrwwk...", "..krrwwrrwwrrk..", ".kkkkkkkkkkkkkk.", ".krrwwrkkrwwrrk.", ".krrwwkppkwwrrk.", ".krrwwkpCkwwrrk.", ".krrwwkCpkwwrrk.", ".krrwwkppkwwrrk.", ".kkkkkkkkkkkkkk.", "................"
+    ];
+  var V9_SPOKPORT = [
+      "....kkkkkkkk....", "...kEEEEEEEEk...", "..kEeeeeeeeeEk..", ".kEekkkkkkkkeEk.", ".kEkvvvvvvvvkEk.", ".kEkvvwwwwvvkEk.", ".kEkvwkwwkwvkEk.", ".kEkvwwwwwwvkEk.", ".kEkvwwkkwwvkEk.", ".kEkvwwwwwwvkEk.", ".kEkvwvwwvwvkEk.", ".kEkvvvvvvvvkEk.", ".kEkvvvvvvvvkEk.", ".kEekkkkkkkkeEk.", ".kEEEEEEEEEEEEk.", ".kkkkkkkkkkkkkk."
+    ];
+  var V9_LADUGARD = [
+      ".......kk.......", "......kRRk......", ".....kRRRRk.....", "....kRRRRRRk....", "...kRRRRRRRRk...", "..kRRRRRRRRRRk..", ".kkkkkkkkkkkkkk.", ".krrrrrrrrrrrrk.", ".krrkkkkkkkkrrk.", ".krrkwnnnnwkrrk.", ".krrknwnnwnkrrk.", ".krrknnwwnnkrrk.", ".krrknwnnwnkrrk.", ".krrkwnnnnwkrrk.", ".kkkkkkkkkkkkkk.", "................"
+    ];
+  var V9_SAGOBOK = [
+      "................", "................", "..kkkkkk.kkkkkk.", ".kwwwwwwkwwwwwwk", ".kwkkkwwkwkkkkwk", ".kwwwwwwkwwwwwwk", ".kwkkkkwkwkkkwwk", ".kwwwwwwkwwwwwwk", ".kwkkwwwkwwkkkwk", ".kwwwwwwkwwwwwwk", ".kwkkkkwkwkkkkwk", ".kwwwwwwkwwwwwwk", "..kkkkkk.kkkkkk.", ".kRRRRRRkRRRRRRk", "..kkkkkkkkkkkkk.", "................"
+    ];
+  var V9_TELESKOP = [
+      "................", "...........kk...", "..........kLLk..", ".........kLebLk.", "........kLeeLk..", ".......kLeeLk...", "......kLeeLk....", ".....kLeeLk.....", "....kYeeLk......", "....kYYLk.......", ".....kNk........", "....kNkNk.......", "...kNk.kNk......", "..kNk...kNk.....", "..kk.....kk.....", "................"
+    ];
+  var V9_DRAKAGG = sym([
+      "........", "........", "......kk", ".....krr", "....krro", "....kroy", "...krrrr", "...kroyr", "...krrrr", "...kyrro", "...krroy", "....krrr", "....kRrr", ".....kkk", "...kEEEE", "....kkkk"
+    ]);
+  var V9_PIRAT = sym([
+      "........", "....kkkk", "...krrrr", "...krwrr", "...kssss", "...kskks", "...kssss", "...kSssS", "....kkkk", "...kwrwr", "..kswrwr", "..kkwrwr", "....kBBB", "....kBkB", "....kNkN", "........"
+    ]);
+  var V9_KAPTEN = sym([
+      "..kkkkkk", ".kkkkkkk", "kkkkwkkk", "...kssss", "...ksskk", "...kssss", "...kNNNN", "..kNNNNN", "..krrNNr", ".krrrrrr", ".kYrrYrr", ".krrrrrr", "..kBBBBB", "..kBBkBB", "..kkk.kk", "........"
+    ]);
+  var V9_KIKARE = sym([
+      "........", "........", "........", "........", "...kkkkk", "..kYYnnn", "..kYwnnn", "..kYYnnn", "...kkkkk", "........", "........", "........", "........", "........", "........", "........"
+    ]);
+  var V9_LEJON = [
+      "................", "...kkkkkkkk.....", "..koooooooook...", ".koonnnnnnnook..", ".kontttttttnok..", ".kontkttkttnok..", ".kontttttttnok..", ".konttkkkttnok..", ".koonttttttnok..", "..koonnnnnnook..", "...kktttttkk....", "...kttttttttk.k.", "...kttttttttkknk", "...ktk.tk.tkk.k.", "...kk..kk.kk....", "................"
+    ];
+  var V9_SJOELEFANT = [
+      "................", "................", ".....kkkk.......", "....keeeek......", "...keweekek.....", "...keeeeeek.....", "...kekkkek......", "...keeeeek......", "..keeeeeeek.....", ".keeeeeeeeek....", "keeLeeeeeeeek...", "keeLLeeeeeeeekk.", ".keeeeeeeeeeekek", "..kkkekkkkkkk.k.", "....k.k.........", "................"
+    ];
+  var V9_CLOWN = sym([
+      "....kk..", "...krrk.", "..krrrrk", "...kbbbb", "...kwwww", "...kwkwk", "...kwwrr", "...kwrww", "...kkkkk", "..kyyyyb", ".kwyyybb", ".kkybbby", "...kbbyy", "...kbbby", "...krrkr", "...kkkkk"
+    ]);
+  var V9_AKROBAT = sym([
+      "........", "....kkkk", "...knnnn", "...kssss", "...kswks", "...kssss", "....kkPP", ".kk.kPPP", "kskkPPPP", ".k.kPPkP", "....kPPP", "....kPPk", "....kpkp", "....kpkp", "....kkkk", "........"
+    ]);
+  var V9_BJORN = [
+      "................", "..kk......kk....", ".knnk....knnk...", ".knnnkkkknnnk...", "..knnnnnnnnk....", "..knwknnwknk....", "..knnnnnnnnk....", "..knnnkkknnk....", "...knnttnnk.....", "..kknnnnnnkk....", ".knknnnnnnknk...", ".kk.knnnnk.kk...", "....knnnnk......", "....knkknk......", "....kk..kk......", "................"
+    ];
+  var V9_APA_1 = [
+      "................", ".....kkkk.......", "...kknnnnkk.....", "..kSknnnnkSk....", "..kSknsssknSk...", "...knswksswk....", "....kssssss.k...", "....kskkkssk....", ".....kssssk.....", "....knnnnnnk....", "...knnsssnnk....", "..knk.kssk.knk..", "..kk..knnk..kk..", "......kn.nk.....", ".....kk...kk....", "................"
+    ];
+  var V9_HOKUS = sym([
+      ".......k", "......kp", ".....kpp", "....kpyp", "...kkkkk", "...kssss", "...kswks", "...kssss", "...kkkSs", "..kppppp", ".kpppypp", ".kspppyp", "...kpppp", "...kpppp", "...kpppp", "...kkkkk"
+    ]);
+  var V9_TROLLSTAV = sym([
+      "........", ".......y", "......yw", ".......y", ".......k", ".......k", ".......k", ".......k", ".......k", ".......k", ".......k", ".......w", ".......w", "........", "........", "........"
+    ]);
+  var V9_SPOKVALP = sym([
+      "........", "........", "........", "...kk...", "..kwwk..", "..kwwkkk", "..kkwwww", "...kwkwk", "...kwwww", "...kwwPP", "...kwwww", "..kwwwww", "..kwwwww", "..kwkwkw", "..kk.k.k", "........"
+    ]);
+  var V9_SPOKE = sym([
+      "........", "....kkkk", "...kwwww", "..kwwwww", "..kwkkww", "..kwkkww", "..kwwwww", "..kwwwkk", "..kwwwww", ".kwwwwww", ".kwwwwww", ".kwwwwww", ".kwwwwww", ".kwkwkww", "..k.k.kk", "........"
+    ]);
+  var V9_RUSTNING = sym([
+      "........", "....kkkk", "...kLLLL", "...kLkkL", "...kLLkk", "...kLLLL", "....kkkk", "..kkLLLL", ".kLkeLLL", ".kLkLLeL", ".kk.keLL", "....kLLL", "....kLeL", "....kLkL", "....kkkk", "........"
+    ]);
+  var V9_FLYGBOK_1 = [
+      "................", "................", "................", "................", "kk............kk", "kwkk........kkwk", "kwwwkk....kkwwwk", ".kwwwwkkkkwwwwk.", ".kwkkwwkkwwkkwk.", "..kwwwwkkwwwwk..", "...kkkkRRkkkk...", ".......kk.......", "................", "................", "................", "................"
+    ];
+  var V9_GREVE = sym([
+      "........", "....kkkk", "...kkkkk", "...kCCCC", "...kCrkC", "...kCCCC", "...kCwwk", "kkkkkkCk", "kRkkkkkk", "kRRkCwkk", "kRRkkwkk", "kRRkkkkk", ".kRkkkkk", "..kkkkkk", "...kkkkk", "....kkkk"
+    ]);
+  var V9_SPOKLYKTA = sym([
+      "........", ".......k", "......kk", ".....kYk", "....kYYY", "....kCcC", "....kcwc", "....kCcC", "....kcwc", "....kCcC", "....kYYY", ".....kkk", "........", "........", "........", "........"
+    ]);
+  var V9_KYCKLING = sym([
+      "........", "........", "........", "........", "......kk", ".....kyy", ".....kkk", "....kyyo", "....kyyy", "...kyyyy", "...kyyyy", "....kyyy", ".....kkk", "......ko", "........", "........"
+    ]);
+  var V9_HUND = [
+      "................", "................", "................", "..........kk....", ".........knnk...", "........kntwnk..", "...k....knttttk.", "..knk...knttkk..", "..knnkkkkntk....", "...knnnnnnnk....", "...knnnnnnnk....", "...knkkkkknk....", "...knk...knk....", "...kk....kk.....", "................", "................"
+    ];
+  var V9_GAS_1 = [
+      "................", "................", "........kk......", ".......kwwk.....", ".......kwkok....", ".......kwwkoo...", "........kwk.....", "........kwk.....", "...kkk..kwk.....", "..kwwwkkwwk.....", ".kwLwwwwwwk.....", ".kwwLwwwwwk.....", "..kwwwwwwk......", "...kkookk.......", "....ko.ko.......", "................"
+    ];
+  var V9_RAVUNGE_1 = [
+      "................", "................", "................", "...........k.k..", "..........kokok.", "..........kowwk.", ".kk.......kookk.", "kook.kkkkkoook..", ".kookoooooook...", "..koooowwwook...", "..kooookkkook...", "..kok.....kok...", "..kk......kk....", "................", "................", "................"
+    ];
+  var V9_RAV = [
+      "................", "...........k.k..", "..........kokok.", "..........kowwko", "..........koowkk", "..kk......koook.", ".kook....kooook.", "kwook.kkkooook..", "kwwokooooooook..", ".kwkoooowwwook..", "..kooooowwwook..", "..koookkkkook...", "..kok.....kok...", "..kok.....kok...", "..kk......kk....", "................"
+    ];
+  var V9_GULDAGG = sym([
+      "........", "........", "........", ".....kkk", "....kyyy", "...kyywy", "...kyyyy", "..kyyyyy", "..kyyyyY", "..kyyyyY", "..kyyyYY", "...kyYYY", "....kkkk", "........", "........", "........"
+    ]);
+  var V9_BOKSTAV_S = [
+      "................", ".kkkkkkkkkkkkkk.", ".kwwwwwwwwwwwYk.", ".kwyyBBBBBByyYk.", ".kwyyBBBBBByyYk.", ".kwyyBByyyyyyYk.", ".kwyyBByyyyyyYk.", ".kwyyBBBBBByyYk.", ".kwyyBBBBBByyYk.", ".kwyyyyyyBByyYk.", ".kwyyyyyyBByyYk.", ".kwyyBBBBBByyYk.", ".kwyyBBBBBByyYk.", ".kYYYYYYYYYYYYk.", ".kkkkkkkkkkkkkk.", "................"
+    ];
+  var V9_BOKSTAV_O = [
+      "................", ".kkkkkkkkkkkkkk.", ".kwwwwwwwwwwwYk.", ".kwyyBBBBBByyYk.", ".kwyyBBBBBByyYk.", ".kwyyBByyBByyYk.", ".kwyyBByyBByyYk.", ".kwyyBByyBByyYk.", ".kwyyBByyBByyYk.", ".kwyyBByyBByyYk.", ".kwyyBByyBByyYk.", ".kwyyBBBBBByyYk.", ".kwyyBBBBBByyYk.", ".kYYYYYYYYYYYYk.", ".kkkkkkkkkkkkkk.", "................"
+    ];
+  var V9_BOKSTAV_L = [
+      "................", ".kkkkkkkkkkkkkk.", ".kwwwwwwwwwwwYk.", ".kwyyBByyyyyyYk.", ".kwyyBByyyyyyYk.", ".kwyyBByyyyyyYk.", ".kwyyBByyyyyyYk.", ".kwyyBByyyyyyYk.", ".kwyyBByyyyyyYk.", ".kwyyBByyyyyyYk.", ".kwyyBByyyyyyYk.", ".kwyyBBBBBByyYk.", ".kwyyBBBBBByyYk.", ".kYYYYYYYYYYYYk.", ".kkkkkkkkkkkkkk.", "................"
+    ];
+  var V9_BOKSTAV_K = [
+      "................", ".kkkkkkkkkkkkkk.", ".kwwwwwwwwwwwYk.", ".kwyyBByyBByyYk.", ".kwyyBByyBByyYk.", ".kwyyBByyBByyYk.", ".kwyyBByyBByyYk.", ".kwyyBBBByyyyYk.", ".kwyyBBBByyyyYk.", ".kwyyBByyBByyYk.", ".kwyyBByyBByyYk.", ".kwyyBByyBByyYk.", ".kwyyBByyBByyYk.", ".kYYYYYYYYYYYYk.", ".kkkkkkkkkkkkkk.", "................"
+    ];
+  var V9_BOKSTAV_A = [
+      "................", ".kkkkkkkkkkkkkk.", ".kwwwwwwwwwwwYk.", ".kwyyyyBByyyyYk.", ".kwyyyyBByyyyYk.", ".kwyyBByyBByyYk.", ".kwyyBByyBByyYk.", ".kwyyBBBBBByyYk.", ".kwyyBBBBBByyYk.", ".kwyyBByyBByyYk.", ".kwyyBByyBByyYk.", ".kwyyBByyBByyYk.", ".kwyyBByyBByyYk.", ".kYYYYYYYYYYYYk.", ".kkkkkkkkkkkkkk.", "................"
+    ];
+  var V9_BOKSTAV_T = [
+      "................", ".kkkkkkkkkkkkkk.", ".kwwwwwwwwwwwYk.", ".kwyyBBBBBByyYk.", ".kwyyBBBBBByyYk.", ".kwyyyyBByyyyYk.", ".kwyyyyBByyyyYk.", ".kwyyyyBByyyyYk.", ".kwyyyyBByyyyYk.", ".kwyyyyBByyyyYk.", ".kwyyyyBByyyyYk.", ".kwyyyyBByyyyYk.", ".kwyyyyBByyyyYk.", ".kYYYYYYYYYYYYk.", ".kkkkkkkkkkkkkk.", "................"
+    ];
+  var V9_BOKSTAV_B = [
+      "................", ".kkkkkkkkkkkkkk.", ".kwwwwwwwwwwwYk.", ".kwyyBBBByyyyYk.", ".kwyyBBBByyyyYk.", ".kwyyBByyBByyYk.", ".kwyyBByyBByyYk.", ".kwyyBBBByyyyYk.", ".kwyyBBBByyyyYk.", ".kwyyBByyBByyYk.", ".kwyyBByyBByyYk.", ".kwyyBBBByyyyYk.", ".kwyyBBBByyyyYk.", ".kYYYYYYYYYYYYk.", ".kkkkkkkkkkkkkk.", "................"
+    ];
+  var V9_BOKSTAV_V = [
+      "................", ".kkkkkkkkkkkkkk.", ".kwwwwwwwwwwwYk.", ".kwyyBByyBByyYk.", ".kwyyBByyBByyYk.", ".kwyyBByyBByyYk.", ".kwyyBByyBByyYk.", ".kwyyBByyBByyYk.", ".kwyyBByyBByyYk.", ".kwyyBByyBByyYk.", ".kwyyBByyBByyYk.", ".kwyyyyBByyyyYk.", ".kwyyyyBByyyyYk.", ".kYYYYYYYYYYYYk.", ".kkkkkkkkkkkkkk.", "................"
+    ];
+  var V9_BOKSTAV_AA = [
+      "................", ".kkkkkkkkkkkkkk.", ".kwwwwwBBwwwwYk.", ".kwyyyyBByyyyYk.", ".kwyyyyyyyyyyYk.", ".kwyyyyyyyyyyYk.", ".kwyyBBBBBByyYk.", ".kwyyBBBBBByyYk.", ".kwyyBByyBByyYk.", ".kwyyBByyBByyYk.", ".kwyyBBBBBByyYk.", ".kwyyBBBBBByyYk.", ".kwyyBByyBByyYk.", ".kYYYBBYYBBYYYk.", ".kkkkkkkkkkkkkk.", "................"
+    ];
+  var V9_BOKSTAV_C = [
+      "................", ".kkkkkkkkkkkkkk.", ".kwwwwwwwwwwwYk.", ".kwyyBBBBBByyYk.", ".kwyyBBBBBByyYk.", ".kwyyBByyyyyyYk.", ".kwyyBByyyyyyYk.", ".kwyyBByyyyyyYk.", ".kwyyBByyyyyyYk.", ".kwyyBByyyyyyYk.", ".kwyyBByyyyyyYk.", ".kwyyBBBBBByyYk.", ".kwyyBBBBBByyYk.", ".kYYYYYYYYYYYYk.", ".kkkkkkkkkkkkkk.", "................"
+    ];
+  var V9_BOKSTAV_M = [
+      "................", ".kkkkkkkkkkkkkk.", ".kwwwwwwwwwwwYk.", ".kwyyBByyBByyYk.", ".kwyyBByyBByyYk.", ".kwyyBBBBBByyYk.", ".kwyyBBBBBByyYk.", ".kwyyBBBBBByyYk.", ".kwyyBBBBBByyYk.", ".kwyyBByyBByyYk.", ".kwyyBByyBByyYk.", ".kwyyBByyBByyYk.", ".kwyyBByyBByyYk.", ".kYYYYYYYYYYYYk.", ".kkkkkkkkkkkkkk.", "................"
+    ];
+  var V9_BOKSTAV_U = [
+      "................", ".kkkkkkkkkkkkkk.", ".kwwwwwwwwwwwYk.", ".kwyyBByyBByyYk.", ".kwyyBByyBByyYk.", ".kwyyBByyBByyYk.", ".kwyyBByyBByyYk.", ".kwyyBByyBByyYk.", ".kwyyBByyBByyYk.", ".kwyyBByyBByyYk.", ".kwyyBByyBByyYk.", ".kwyyBBBBBByyYk.", ".kwyyBBBBBByyYk.", ".kYYYYYYYYYYYYk.", ".kkkkkkkkkkkkkk.", "................"
+    ];
+  var V9_BOKA = [
+      "................", "......rrr.......", "......rrr.......", "...rrr...rrr....", "...rrr...rrr....", "...rrrwrrwrr....", "...rrrkrrkrr....", "...rrr...rrr....", "...rrr...rrr....", "...rrr...rrr....", "...rrr...rrr....", ".....k....k.....", ".....k....k.....", "....kk....kk....", "................", "................"
+    ];
+  var V9_BOKB = [
+      "................", "...bbbbbb.......", "...bbbbbb.......", "...bbb...bbb....", "...bbb...bbb....", "...bbbwbbw......", "...bbbkbbk......", "...bbb...bbb....", "...bbb...bbb....", "...bbbbbb.......", "...bbbbbb.......", ".....k....k.....", ".....k....k.....", "....kk....kk....", "................", "................"
+    ];
+  var V9_BOKC = [
+      "................", "...ggggggggg....", "...ggggggggg....", "...ggg..........", "...ggg..........", "...gggw..w......", "...gggk..k......", "...ggg..........", "...ggg..........", "...ggggggggg....", "...ggggggggg....", ".....k....k.....", ".....k....k.....", "....kk....kk....", "................", "................"
+    ];
+  var V9_KLICK = sym([
+      "........", "........", "........", "........", "........", ".....kk.", "....kBBk", "...kBBBB", "..kBBwBB", "..kBBkBB", ".kBBBBBB", "..kBBBBB", "...kkkBB", "......kk", "........", "........"
+    ]);
+  var V9_PLUMP = sym([
+      "........", ".....k.k", "....kBkB", "...kBBBB", "..kBBBBB", ".kBBwwBB", ".kBBwkBB", "kBBBBBBB", "kBBBBBBB", "kBBkkkkk", "kBBBkrrr", ".kBBBkkk", ".kBBBBBB", "..kkBBkB", "...k.kk.", "........"
+    ]);
+  var V9_GULDPENNA = sym([
+      "........", "........", ".......k", "......ky", "......ky", "......ky", "......ky", "......ky", "......ky", "......ky", "......kY", "......kT", ".......k", ".......k", "........", "........"
+    ]);
+  var V9_STJARNUNGE = sym([
+      "........", "........", ".......k", "......ky", "......ky", "..kkkkyy", "..kyyyyy", "...kywky", "....kyyy", "....kyyy", "...kyyky", "...kykkk", "..kyk...", "..kk....", "........", "........"
+    ]);
+  var V9_PLANET_MARS = sym([
+      "........", "........", ".....kkk", "....krrr", "...krorr", "..krrrrR", "..korrrr", "..krrRrr", "..krrrrr", "..krorrR", "..krrrrr", "...krRrr", "....krrr", ".....kkk", "........", "........"
+    ]);
+  var V9_PLANET_JUPITER = sym([
+      "........", "........", ".....kkk", "....kttt", "...knnnn", "..ktttTT", "..knnnnn", "..kTTttt", "..ktttrr", "..knnnnr", "..kTTttt", "...knnnn", "....kttt", ".....kkk", "........", "........"
+    ]);
+  var V9_PLANET_SATURNUS = [
+      "................", "................", "................", "......kkkk......", ".....kyTyyk.....", "..kkkyyyyyykkk..", ".kTTkkkkkkkkTTk.", "kTk.kyTyyyyk.kTk", ".kTTkkkkkkkkTTk.", "..kkkyyyyyykkk..", ".....kyyTyk.....", "......kkkk......", "................", "................", "................", "................"
+    ];
+  var V9_KOMET = sym([
+      "........", "........", "......Cw", "....Ccww", "...Cwwww", "..ccwyyy", "..cwyyyy", ".cwyykyy", ".cwyyyyy", "..cwyyrr", "..ccwyyy", "...Cwwww", "....Ccww", "......Cw", "........", "........"
+    ]);
+  var V9_STJARNKARTA = sym([
+      "........", "...kkkkk", "..kBBBBB", "..kBwBBB", "..kBBByB", "..kByBBB", "..kBBBBw", "..kBBBBB", "..kBwBBy", "..kBBBBB", "..kByBBB", "..kBBBwB", "...kkkkk", "........", "........", "........"
+    ]);
+  var V9_GULDHONA = sym([
+      "........", "........", "......kk", ".....krr", ".....kyy", "....kywk", "....kyyy", "...kyyyo", "..kyyyyk", ".kyyyYyy", ".kyyYyyy", ".kyyyyyy", "..kyyyyy", "...kkkko", ".....k.k", "........"
+    ]);
+  var V9_JATTE = sym([
+      "...kkkkk", "..knnnnn", "..kssssS", ".kssksss", ".ksswkss", ".kssssss", ".ksskkkk", "..kssrrr", ".kkkssss", "kssgggkg", "ksggggkg", "kskggggg", ".kkbbbbb", "..kbbkbb", "..kNNkNN", "..kkk.kk"
+    ]);
+  var V9_KRAKE = sym([
+      "........", "........", "........", "........", "k.......", "kk......", "kEk...kk", ".kEk.kEE", ".kEEkEwk", "..kEEEEo", "...kEEEk", "....kkkk", "........", "........", "........", "........"
+    ]);
+  var V9_SNIGELOND_1 = [
+      "................", "................", "................", "................", "................", "........kkkk....", ".......kppppk...", "......kpPkkpk...", "..k...kpkppkpk..", "..ko..kpkkpkpk..", "..kook.kpppppk..", "...kooookkkkk...", "....kooooooook..", ".....kkkkkkkkk..", "................", "................"
+    ];
+  var V9_GULDHARPA = sym([
+      "........", "...kkkkk", "..kYyyyy", "..kYkkkk", "..kYk.w.", "..kYk.w.", "..kYk.w.", "..kYk.w.", "..kYk.w.", "..kYk.w.", "..kYkkkk", "..kYyyyy", "...kkkkk", "........", "........", "........"
+    ]);
+  var V9_DRAKUNGE = [
+      "................", "................", "..........kk....", ".....k...kgk....", "....kgk.kggk....", "....kggkgggkk...", ".....kgggwkgk...", "....kgggggggk...", "...kgllgggkk....", "..kgllllgk......", "..kgllllgk..k...", "..kggllggk.kgk..", "...kggggkkgk....", "...kgk.kgk......", "...kk..kk.......", "................"
+    ];
+  var V9_SALAMANDER = [
+      "................", "................", "................", "................", "................", "...........kk...", "..........kowk..", "..kk...kkkoook..", ".kook.kooooook..", "kookkkoyoyook...", ".kk.kooooook....", "....kok..kok....", "....kk...kk.....", "................", "................", "................"
+    ];
+  var V9_SKOLDPADDSDRAKE = [
+      "................", "................", "...........kkk..", "..........keeek.", "..........kewek.", "....kkkkk.keeek.", "...kgGgGgkkeek..", "..kgGgGgGgkek...", ".kgGgGgGgGgk....", ".kGgGgGgGgGk....", "kkkkkkkkkkkkk...", ".keek...keek....", ".kkk....kkk.....", "................", "................", "................"
+    ];
+  var V9_ELDBOLL = sym([
+      "........", "........", "........", "......r.", "....r.rr", "....rroo", "...rrooo", "...rooyy", "...royyw", "...royyy", "....rooy", ".....rro", "......rr", "........", "........", "........"
+    ]);
+  var V9_SOTDRAKE = sym([
+      "........", "..k....k", "..Ek..kE", "...kkkEE", "..kEEEEE", ".kEErEEE", ".kEEEEEE", ".kEEEkkk", "..kEEwkw", ".kkEEEEE", "kEkkEEEE", "kEEkEELL", "kEEkEELL", ".kkkEEEE", "...kEkEk", "...kk.kk"
+    ]);
+  var V9_DRAKFJALL = sym([
+      "........", "........", ".....kkk", "....kggg", "...kgllg", "...kglgg", "..kgllgg", "..kgllgg", "..kggggg", "...kgggg", "...kgggG", "....kgGG", ".....kkk", "........", "........", "........"
+    ]);
   var SKUGGA = sym([
     "......kk", "....kkvv", "...kvvvv", "..kvvvvv", "..kvvvvv", ".kvvvyyv", ".kvvvyvv", "kvvvvvvv",
     "kvvpvvvv", "kvvvvvvp", ".kvvvvvv", "kvvvvpvv", "kvvkvvvv", "kvk.kvvk", "kk...kvk", "......k."
@@ -1028,6 +1273,172 @@ var Grafik = (function () {
     urverksuggla_1: V8_URVERKSUGGLA,
     urverksuggla_2: med(V8_URVERKSUGGLA, 1, sym([
       "........", "........", ".....k..", "..kk.kkk", ".kYYkYYY", "kYYYYwwY", "kYYYYwkY", "kYYYYYYo", ".kkkYYYY"
+    ])),
+    // Åtta världar till
+    kanon: V9_KANON,
+    kanonkula: V9_KANONKULA,
+    mast: V9_MAST,
+    fro: V9_FRO,
+    bonstjalk: V9_BONSTJALK,
+    flakt_1: V9_FLAKT_1,
+    flakt_2: V9_FLAKT_2,
+    klockblomma: V9_KLOCKBLOMMA,
+    kula: V9_KULA,
+    stjarnkula: V9_STJARNKULA,
+    spokboll: V9_SPOKBOLL,
+    kotte: V9_KOTTE,
+    blackklick: V9_BLACKKLICK,
+    isbit: V9_ISBIT,
+    bona: V9_BONA,
+    rok: V9_ROK,
+    skattkarta: V9_SKATTKARTA,
+    cirkustalt: V9_CIRKUSTALT,
+    spokport: V9_SPOKPORT,
+    ladugard: V9_LADUGARD,
+    sagobok: V9_SAGOBOK,
+    teleskop: V9_TELESKOP,
+    drakagg: V9_DRAKAGG,
+    pirat: V9_PIRAT,
+    kapten: V9_KAPTEN,
+    kikare: V9_KIKARE,
+    lejon: V9_LEJON,
+    sjoelefant: V9_SJOELEFANT,
+    clown: V9_CLOWN,
+    akrobat: V9_AKROBAT,
+    bjorn: V9_BJORN,
+    apa_1: V9_APA_1,
+    hokus: V9_HOKUS,
+    trollstav: V9_TROLLSTAV,
+    spokvalp: V9_SPOKVALP,
+    spoke: V9_SPOKE,
+    rustning: V9_RUSTNING,
+    flygbok_1: V9_FLYGBOK_1,
+    greve: V9_GREVE,
+    spoklykta: V9_SPOKLYKTA,
+    kyckling: V9_KYCKLING,
+    hund: V9_HUND,
+    gas_1: V9_GAS_1,
+    ravunge_1: V9_RAVUNGE_1,
+    rav: V9_RAV,
+    guldagg: V9_GULDAGG,
+    bokstav_S: V9_BOKSTAV_S,
+    bokstav_O: V9_BOKSTAV_O,
+    bokstav_L: V9_BOKSTAV_L,
+    bokstav_K: V9_BOKSTAV_K,
+    bokstav_A: V9_BOKSTAV_A,
+    bokstav_T: V9_BOKSTAV_T,
+    bokstav_B: V9_BOKSTAV_B,
+    bokstav_V: V9_BOKSTAV_V,
+    bokstav_AA: V9_BOKSTAV_AA,
+    bokstav_C: V9_BOKSTAV_C,
+    bokstav_M: V9_BOKSTAV_M,
+    bokstav_U: V9_BOKSTAV_U,
+    bokA: V9_BOKA,
+    bokB: V9_BOKB,
+    bokC: V9_BOKC,
+    klick: V9_KLICK,
+    plump: V9_PLUMP,
+    guldpenna: V9_GULDPENNA,
+    stjarnunge: V9_STJARNUNGE,
+    planet_mars: V9_PLANET_MARS,
+    planet_jupiter: V9_PLANET_JUPITER,
+    planet_saturnus: V9_PLANET_SATURNUS,
+    komet: V9_KOMET,
+    stjarnkarta: V9_STJARNKARTA,
+    guldhona: V9_GULDHONA,
+    jatte: V9_JATTE,
+    krake: V9_KRAKE,
+    snigelond_1: V9_SNIGELOND_1,
+    guldharpa: V9_GULDHARPA,
+    drakunge: V9_DRAKUNGE,
+    salamander: V9_SALAMANDER,
+    skoldpaddsdrake: V9_SKOLDPADDSDRAKE,
+    eldboll: V9_ELDBOLL,
+    sotdrake: V9_SOTDRAKE,
+    drakfjall: V9_DRAKFJALL,
+    pirat_1: V9_PIRAT,
+    pirat_2: med(V9_PIRAT, 12, sym([
+      "....kBBB", "...kBk.B", "...kN..k", "........"
+    ])),
+    kapten_kast: med(V9_KAPTEN, 4, sym([
+      "...ksrkr", "...kssss", "...kNkkN", "..kNNNNN"
+    ])),
+    kapten_yr: med(V9_KAPTEN, 4, sym([
+      "...kswks", "...kssss", "...kNNkN"
+    ])),
+    apa_2: med(V9_APA_1, 11, [
+      "..kk..kssk..kk..", "......knnk......", ".....kn..nk.....", "....kk....kk....", "................"
+    ]),
+    hokus_kast: med(V9_HOKUS, 6, sym([
+      "...ksyks", "...kssss", "...kkkrr"
+    ])),
+    hokus_yr: med(V9_HOKUS, 6, sym([
+      "...kskks", "...kssss", "...kkkSk"
+    ])),
+    flygbok_2: med(V9_FLYGBOK_1, 4, [
+      "................", "................", "..kkkkkkkkkkkk..", ".kwwwwwwkwwwwwwk", ".kwkkkwwkwkkkwwk", ".kwwwwwwkwwwwwwk", "..kkkkkRRkkkkk.."
+    ]),
+    greve_kast: med(V9_GREVE, 4, sym([
+      "...kCrrC", "...kCCCC", "...kCrrk"
+    ])),
+    greve_yr: med(V9_GREVE, 4, sym([
+      "...kCwwC", "...kCCCC", "...kCkCk"
+    ])),
+    gas_2: med(V9_GAS_1, 13, [
+      "...kkookk.......", "...ko...ko......", "................"
+    ]),
+    ravunge_2: med(V9_RAVUNGE_1, 11, [
+      ".kok.......kok..", ".kk.........kk..", "................"
+    ]),
+    rav_kast: med(V9_RAV, 3, [
+      "..........kowrko", "..........koowrr"
+    ]),
+    rav_yr: med(V9_RAV, 3, [
+      "..........koykko", "..........koowkk"
+    ]),
+    klick_1: V9_KLICK,
+    klick_2: med(V9_KLICK, 5, sym([
+      "........", "......kk", "....kkBB", "..kkBBBB", ".kBBBwBB", "kBBBBkBB", ".kBBBBBB", "..kkkBBB", "......kk"
+    ])),
+    plump_kast: med(V9_PLUMP, 5, sym([
+      ".kBBrrBB", ".kBBrkBB"
+    ])),
+    plump_yr: med(V9_PLUMP, 5, sym([
+      ".kBBkwBB", ".kBBwkBB"
+    ])),
+    komet_1: V9_KOMET,
+    komet_2: med(V9_KOMET, 2, sym([
+      ".....Cww", "...Cccww", "..Cwwwww"
+    ])),
+    komet_sitt: med(V9_KOMET, 7, sym([
+      ".cwykkky", ".cwyyyyy", "..cwyrry"
+    ])),
+    jatte_1: V9_JATTE,
+    jatte_2: med(V9_JATTE, 12, sym([
+      "..kbbbbb", "..kbbkbb", ".kNNk.kN", ".kkk..kk"
+    ])),
+    jatte_yr: med(V9_JATTE, 3, sym([
+      ".kssssss", ".ksskkss", ".kssssss", ".kssssss", "..ksswws"
+    ])),
+    jatte_arg: med(V9_JATTE, 3, sym([
+      ".kskksss", ".ksswrss", ".kssssss", ".ksskkkk", "..kskrrr"
+    ])),
+    krake_1: V9_KRAKE,
+    krake_2: med(V9_KRAKE, 4, sym([
+      "........", "........", ".kk...kk", "kEEk.kEE", "..kEkEwk", "...kEEEo"
+    ])),
+    snigelond_2: med(V9_SNIGELOND_1, 8, [
+      "...k..kpkppkpk..", "...ko.kpkkpkpk..", "...kookpppppk...", "....kooookkkk...", "...kooooooook...", "....kkkkkkkkk..."
+    ]),
+    eldboll_1: V9_ELDBOLL,
+    eldboll_2: med(V9_ELDBOLL, 3, sym([
+      "....r...", "...rr.r.", "...rroor", "..rrooyo", "...royyw"
+    ])),
+    sotdrake_kast: med(V9_SOTDRAKE, 5, sym([
+      ".kEEyEEE", ".kEEEEEE", ".kEEEkkk", "..kEEeke"
+    ])),
+    sotdrake_yr: med(V9_SOTDRAKE, 5, sym([
+      ".kEEwEEE", ".kEEEEEE", ".kEEEEEk"
     ])),
     // Bubbellabbet: elaka bunsenbrännare och byretter, snälla provrör, kolvar och pipetter
     bunsen_1: BUNSEN,
@@ -1722,6 +2133,29 @@ var Grafik = (function () {
         if (d > tand) continue;
         p(d < 1.6 ? "k" : d < 3 ? "Y" : d > tand - 0.9 ? "k" : d > tand - 2 ? "Y" : "y", x, y);
       }
+    },
+    "{": function (v) { // cirkustältets vägg
+      for (var x = 0; x < 16; x += 4) { p("r", x, 0, 2, 16); p("w", x + 2, 0, 2, 16); }
+      p(blanda("r", "k", 0.4), 0, 14, 16, 2); p("y", 0, 0, 16, 2); p("Y", 0, 2, 16, 1);
+      if (v & 1) { p("y", 7, 6, 2, 2); }
+    },
+    "^": function (v) { // höbal
+      grasRuta(v);
+      var kant = modern ? blanda("Y", "k", 0.4) : "k";
+      p(kant, 1, 3, 14, 12); p("y", 2, 4, 12, 10); p("Y", 2, 11, 12, 3);
+      var r = slump(v + 171);
+      for (var i = 0; i < 10; i++) p(i % 2 ? "Y" : "T", 2 + ((r() * 11) | 0), 4 + ((r() * 8) | 0), 2, 1);
+      p("n", 2, 7, 12, 1); p("n", 2, 10, 12, 1);
+    },
+    "%": function (v) { // bönranka (bro över molnen)
+      if (hoppaMark) return;
+      p("b", 0, 0, 16, 16);
+      var r = slump(v + 181);
+      for (var j = 0; j < 4; j++) p("C", (r() * 14) | 0, (r() * 14) | 0, 2, 1);
+      var mork = modern ? blanda("G", "k", 0.3) : "G";
+      p(mork, 0, 4, 16, 8); p("g", 0, 5, 16, 6);
+      for (var x = 0; x < 16; x += 4) { p("l", x + ((v + x) % 3), 5, 2, 1); p(mork, x + 2, 6, 1, 4); }
+      p("l", 3, 2, 2, 2); p("g", 4, 3, 1, 2); p("l", 11, 12, 2, 2); p("g", 11, 11, 1, 2);
     },
     "x": function (v) { // bord med flaskor (saloon)
       if (!hoppaMark) RITA_RUTA["="](v);

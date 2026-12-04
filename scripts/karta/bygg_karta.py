@@ -194,6 +194,14 @@ ORDNING = [
     ("leksaksaffaren", "Skyltfönstret på Stora torget (Tonstaden), när punkbandet spelar.", "Rädda Nalle Brumma, Dockan Dora och Trähästen Tage och vrid ner fjädern på Gubben i lådan."),
     ("vikingafjorden", "Vikingaskeppet i Krabbviken (Solkusten), när fyren är tänd.", "Hämta hem fåren Ulla, Bä och Molly och ring i skeppsklockorna så att Sjöormen dyker upp där du vill."),
     ("klocktornet", "Stadsklockan på Borggården (Silverslottet), när prinsessan är fri.", "Rädda gökarna Kuku, Tick och Tack och stoppa tiden med tidsspaken när Urverksugglan dyker."),
+    ("sjorovaron", "Skattkartan på Strandkanten (Solkusten), när fyren är tänd.", "Rädda papegojorna Polly, Kalle och Rosa och fäll Kapten Krokigs master med kanonen."),
+    ("cirkusen", "Cirkustältet i Punkkvarteret (Tonstaden), när punkbandet spelar.", "Rädda lejonet Leo, sjöelefanten Selma och clownen Bubbel och hitta den riktiga Trollkarlen Hokus – den med skugga."),
+    ("spokslottet", "Spökporten i Svampdungen (Skymningsskogen), när månen lyser.", "Rädda spökvalparna Puff, Svisch och Bu och fånga Greve Gnissel med spöklyktans ljus."),
+    ("bondgarden", "Ladugårdsdörren i Hagen (Mossmarken), när Ljuskristallen lyser.", "Rädda kycklingarna Pip, Pippi och Kvitt och smyg dig på Räven Rufus bakifrån."),
+    ("bokstavslandet", "Sagoboken i Biblioteket (Silverslottet), när prinsessan är fri.", "Stava SOL och KATT för att rädda bokstäverna A, B och C, och skräm Bläckplumpen med ordet TVÅL."),
+    ("planetresan", "Teleskopet i Observatoriet (Skymningsskogen), när månen lyser.", "Rädda stjärnungarna Glimt, Blink och Tindra och knuffa planeter i vägen för Kometen Kaos."),
+    ("jattebonan", "Bönstjälken i Backen (Mossmarken), när Ljuskristallen lyser.", "Vattna fröna så att bönrankor växer till broar, rädda guldhönorna och sjung Jätten Bullerbom till sömns."),
+    ("drakon", "Drakägget i Kanjonen (Kaktusdalen), när Svarte Sam är besegrad.", "Rädda drakungarna Flamma, Glöd och Gnista och vrid fläktarna så att Sotdraken får sin egen rök i näsan."),
     ("faraonernasdal", "Portalen i Oasens hörn (Hägringsöknen), när källan porlar.", "Ta dig in i den stora pyramiden, besegra Mumiefaraon Grymhotep och hitta Kleopatras rubin."),
 ]
 saknas = [v for v in D if v not in [o[0] for o in ORDNING]]
