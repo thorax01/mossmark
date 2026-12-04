@@ -98,6 +98,7 @@ VARLDAR.tonstaden = {
         "TTTTTTT::TTTTTTT"
       ],
       saker: [
+        { typ: "portal", figur: "skyltfonster", x: 14, y: 3, om: "punkSpelar", till: { varld: "leksaksaffaren", rum: "butiksgolvet", x: 2, y: 2.4, riktning: "ner", namn: "Leksaksaffären" } },
         { typ: "kista", x: 7.5, y: 2, flagga: "kistaTorget", innehall: "ackord_d",
           text: ["Du hittade D-ackordet!", "Det mullrar mjukt och tryggt. Rockbandet Åskvägg saknar det."] },
         { typ: "npc", namn: "Elbasen Basse", figur: "gitarr", byt: { n: "b", N: "B" }, x: 12, y: 6, prat: [

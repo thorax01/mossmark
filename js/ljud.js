@@ -130,6 +130,47 @@ var Ljud = (function () {
       bas:    "D3 - A3 - F#3 - A3 - | G2 - D3 - B2 - D3 - | D3 - A3 - F#3 - A3 - | A2 - E3 - C#3 - E3 - |" +
               "G2 - D3 - B2 - D3 - | D3 - A3 - F#3 - A3 - | A2 - E3 - C#3 - E3 - | D3 - A3 - D3 - - -"
     },
+    // De åtta nya världarna
+    pytte: {
+      tempo: 96, melodiTyp: "sine",
+      melodi: "E5 G5 E5 C5 D5 - G4 - | E5 G5 E5 C5 D5 - - - | F5 A5 F5 D5 E5 - C5 - | D5 - B4 - C5 - - - |A4 C5 E5 - D5 C5 B4 - | G4 B4 D5 - C5 B4 A4 - | F4 A4 C5 - B4 - G4 - | C5 - - - - - - -",
+      bas:    "C3 - G3 - C3 - G3 - | C3 - G3 - C3 - G3 - | F2 - C3 - F2 - C3 - | G2 - D3 - C3 - G2 - |A2 - E3 - A2 - E3 - | E2 - B2 - E2 - B2 - | F2 - C3 - G2 - D3 - | C3 - G2 - C3 - - -"
+    },
+    djungel: {
+      tempo: 100, melodiTyp: "triangle",
+      melodi: "A4 - C5 - D5 E5 - - | G5 - E5 - D5 - C5 - | A4 - C5 - D5 E5 - G5 | A5 - - - G5 - E5 - |D5 - E5 - G5 - E5 D5 | C5 - A4 - G4 - A4 - | C5 - D5 - E5 - D5 C5 | A4 - - - - - - -",
+      bas:    "A2 - A2 E3 A2 - A2 E3 | C3 - C3 G3 C3 - C3 G3 | A2 - A2 E3 A2 - A2 E3 | E2 - E2 B2 E2 - E2 B2 |D3 - D3 A3 D3 - D3 A3 | C3 - C3 G3 C3 - C3 G3 | F2 - F2 C3 G2 - G2 D3 | A2 - E3 - A2 - - -"
+    },
+    dino: {
+      tempo: 88, melodiTyp: "triangle",
+      melodi: "D4 - - A4 - - G4 F4 | E4 - - - D4 - - - | F4 - - C5 - - A4 G4 | A4 - - - - - - - |D5 - C5 - A4 - G4 - | F4 - G4 - A4 - - - | G4 - F4 - E4 - C4 - | D4 - - - - - - -",
+      bas:    "D2 - D3 - D2 - D3 - | C2 - C3 - C2 - C3 - | F2 - F3 - F2 - F3 - | A2 - A3 - A2 - A3 - |D2 - D3 - D2 - D3 - | F2 - F3 - F2 - F3 - | C2 - C3 - C2 - C3 - | D2 - A2 - D2 - - -"
+    },
+    rymd: {
+      tempo: 108, melodiTyp: "square",
+      melodi: "E5 - B4 - G4 - B4 - | E5 - B4 - G4 - B4 - | D5 - A4 - F#4 - A4 - | D5 - - - - - - - |C5 - G4 - E4 - G4 - | B4 - F#4 - D#4 - F#4 - | E5 - D5 - B4 - G4 - | E5 - - - - - - -",
+      bas:    "E2 - - - E3 - - - | E2 - - - E3 - - - | D2 - - - D3 - - - | D2 - - - D3 - - - |C2 - - - C3 - - - | B1 - - - B2 - - - | C2 - - - B1 - - - | E2 - - - E2 - - -"
+    },
+    godis: {
+      tempo: 124, melodiTyp: "triangle",
+      melodi: "G5 - B5 - D6 - B5 - | C6 - A5 - F#5 - - - | G5 - B5 - D6 - E6 - | D6 - - - - - - - |E6 - D6 - B5 - G5 - | A5 - B5 - C6 - - - | B5 - A5 - F#5 - A5 - | G5 - - - - - - -",
+      bas:    "G2 - D3 - G2 - D3 - | D2 - A2 - D2 - A2 - | G2 - D3 - G2 - D3 - | D2 - A2 - D2 - A2 - |C3 - G2 - C3 - G2 - | D3 - A2 - D3 - A2 - | D2 - A2 - D2 - A2 - | G2 - D3 - G2 - - -"
+    },
+    leksak: {
+      tempo: 92, melodiTyp: "triangle",
+      melodi: "C6 - G5 - E5 - G5 - | F5 - A5 - G5 - - - | E5 - G5 - C6 - B5 - | A5 - G5 - - - - - |F5 - A5 - D6 - C6 - | B5 - G5 - E5 - - - | F5 - E5 - D5 - B4 - | C5 - - - - - - -",
+      bas:    "C3 - - - G3 - - - | F2 - - - C3 - - - | C3 - - - E3 - - - | F2 - - - G2 - - - |F2 - - - A2 - - - | G2 - - - E3 - - - | F2 - - - G2 - - - | C3 - - - - - - -"
+    },
+    viking: {
+      tempo: 80, melodiTyp: "triangle",
+      melodi: "D4 - - - A4 - - - | G4 - F4 - E4 - D4 - | F4 - - - C5 - - - | A4 - - - - - - - |A#4 - A4 - G4 - F4 - | G4 - A4 - D4 - - - | E4 - F4 - G4 - E4 - | D4 - - - - - - -",
+      bas:    "D2 - D3 - D2 - D3 - | A#1 - A#2 - A#1 - A#2 - | F2 - F3 - F2 - F3 - | A1 - A2 - A1 - A2 - |A#1 - A#2 - A#1 - A#2 - | G1 - G2 - G1 - G2 - | A1 - A2 - A1 - A2 - | D2 - A2 - D2 - - -"
+    },
+    urverk: {
+      tempo: 104, melodiTyp: "triangle",
+      melodi: "A4 . E5 . A4 . E5 . | B4 . E5 . C5 . E5 . | A4 . C5 . E5 . A5 . | G#5 - - - E5 - - - |F5 . E5 . D5 . C5 . | B4 . C5 . D5 . E5 . | C5 . B4 . A4 . G#4 . | A4 - - - - - - -",
+      bas:    "A2 - E3 - A2 - E3 - | A2 - E3 - A2 - E3 - | A2 - E3 - A2 - E3 - | E2 - B2 - E2 - B2 - |D3 - A3 - D3 - A3 - | E2 - B2 - E2 - B2 - | E2 - B2 - E2 - B2 - | A2 - E3 - A2 - - -"
+    },
     natt: {
       tempo: 104, melodiTyp: "triangle",
       melodi: "E4 - G4 - B4 - A4 G4 | F#4 - - - E4 - - - | E4 - G4 - B4 - C5 B4 | A4 - - - - - - - |" +

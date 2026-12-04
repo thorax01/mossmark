@@ -186,6 +186,14 @@ ORDNING = [
     ("nordpolen", "Portalen i Portalkrönets hörn (Frostfjället), när Vårklockan har ringt.", "Hitta nyckeln i igloorna, besegra Iskungen Kylvald med eld och tänd norrskenet igen."),
     ("kaktusdalen", "Portalen i Dynerna (Hägringsöknen), när källan porlar.", "Valla hem tre kor, få sheriffens nyckel och besegra Svarte Sam med tomma flaskor."),
     ("havsdjupet", "Portalen på stranden i Fiskeläget (Solkusten), när fyren är tänd.", "Rädda sjöjungfrurna Marina, Coralie och Naia, skjut ut kraftsnäckorna och besegra Kung Neptun."),
+    ("pyttelandet", "Den röda svampen vid Näckrosdammen (Mossmarken), när Ljuskristallen lyser.", "Bli pytteliten, rädda nyckelpigorna Prickan, Fläckan och Lilla Röd och lura Spindeldrottningen in i hennes egna nät."),
+    ("djungeltemplet", "Lianportalen i Dimträsket (Skymningsskogen), när månen lyser.", "Rädda papegojungarna Kiwi, Mango och Papaya, vrid speglarna och led solljuset till Jaguarstatyn Ixa."),
+    ("dinosauriedalen", "Fossilet på Pärlstranden (Djupgruvan).", "Knuffa tillbaka tre dinosaurieägg till sina bon och lura Kung Tyrannus att rusa in i stenpelarna."),
+    ("rymdbasen", "Portalen på Månens baksida (Djupgruvan, via raketen).", "Ge robotarna Bip, Bop och Bzzt ström igen och tryck in sladdarna som stänger av Zirkonias sköld."),
+    ("godisriket", "Pepparkakshuset i Molnträdgården (Molnriket), när harpan klingar.", "Rädda pepparkaksbarnen Pelle, Pia och Putte och frys Gelégiganten med slangbellan."),
+    ("leksaksaffaren", "Skyltfönstret på Stora torget (Tonstaden), när punkbandet spelar.", "Rädda Nalle Brumma, Dockan Dora och Trähästen Tage och vrid ner fjädern på Gubben i lådan."),
+    ("vikingafjorden", "Vikingaskeppet i Krabbviken (Solkusten), när fyren är tänd.", "Hämta hem fåren Ulla, Bä och Molly och ring i skeppsklockorna så att Sjöormen dyker upp där du vill."),
+    ("klocktornet", "Stadsklockan på Borggården (Silverslottet), när prinsessan är fri.", "Rädda gökarna Kuku, Tick och Tack och stoppa tiden med tidsspaken när Urverksugglan dyker."),
     ("faraonernasdal", "Portalen i Oasens hörn (Hägringsöknen), när källan porlar.", "Ta dig in i den stora pyramiden, besegra Mumiefaraon Grymhotep och hitta Kleopatras rubin."),
 ]
 saknas = [v for v in D if v not in [o[0] for o in ORDNING]]
@@ -208,7 +216,7 @@ doc.add_heading("Världarna i spelordning", level=1)
 p("De fem första världarna är huvudäventyret. Resten är extra världar som man kan besöka när man vill – fast de flesta öppnas först när man har klarat en viss värld.")
 tabell(["", "Värld", "Hur man kommer dit", "Uppdraget"],
        [(str(i + 1), (D[v]["namn"],), dit, mal) for i, (v, dit, mal) in enumerate(ORDNING)],
-       [0.7, 3.9, 5.3, 6.0])
+       [0.9, 3.8, 5.3, 5.9])
 
 for vid, dit, mal in ORDNING:
     v = D[vid]

@@ -126,6 +126,7 @@ VARLDAR.solkusten = {
         "YYYYYYYYYYYYYYYY"
       ],
       saker: [
+        { typ: "portal", figur: "vikingaskepp", x: 12, y: 9, om: "fyrTand", till: { varld: "vikingafjorden", rum: "bryggan", x: 2, y: 2.4, riktning: "ner", namn: "Vikingafjorden" } },
         { typ: "ekosten", x: 11, y: 8, om: "kloBesegrad",
           boss: { typ: "troll", figur: "krabba_stor", namn: "Kung Klo", x: 7, y: 4, hp: 5, fart: 1.3, skal: true, revansch: "klo",
             halsning: ["KLICK KLACK! Mitt skal är nypolerat och hårdare än sten!", "Den här gången klarar du dig inte!"] } },

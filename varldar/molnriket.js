@@ -139,6 +139,7 @@ VARLDAR.molnriket = {
         { typ: "klangsten", farg: "bla", x: 3, y: 3 },
         { typ: "klangsten", farg: "gron", x: 12, y: 3 },
         { typ: "klangsten", farg: "guld", x: 7, y: 6 },
+        { typ: "portal", figur: "pepparkakshus", x: 13, y: 5, om: "harpaKlingar", till: { varld: "godisriket", rum: "sockertorget", x: 2, y: 2.4, riktning: "ner", namn: "Godisriket" } },
         { typ: "kista", x: 7.5, y: 2, om: "molnKlang", flagga: "kistaMolnKlang", innehall: "hjarta",
           text: ["Du hittade en hjärtbehållare!", "Den är mjuk som ett moln och varm som solen."] },
         { typ: "npc", namn: "Snöugglan Snöa", figur: "uggla", byt: { n: "L", t: "w", T: "C", N: "e" }, x: 2, y: 5, prat: [

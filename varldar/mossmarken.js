@@ -605,6 +605,7 @@ VARLDAR.mossmarken = {
           ] }
         ] },
         { typ: "blomma", x: 7, y: 4, flagga: "blomma_dammen" },
+        { typ: "portal", figur: "svampportal", x: 14, y: 7, om: "kristallTand", till: { varld: "pyttelandet", rum: "maskrosangen", x: 2, y: 2.4, riktning: "ner", namn: "Pyttelandet" } },
         { typ: "sak", sak: "hjarta", x: 13, y: 9, inte: "hjartaDammen", flagga: "hjartaDammen",
           text: ["Du hittade en hjärtbehållare!", "Du orkar lite mer nu."] }
       ]

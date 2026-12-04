@@ -240,6 +240,230 @@ var Grafik = (function () {
     ".kccswwsccck.y..", ".kcccwwcccck.y..", ".kcccccccck..y..", "..kcYcccYck..y..",
     "..kccccccck..y..", "..kbbbbbbbk..y..", "..kbbkbbkbk..y..", "...kkkkkkk...k.."
   ];
+  // De åtta nya världarna (Pyttelandet, Djungeltemplet, Dinosauriedalen, Rymdbasen,
+  // Godisriket, Leksaksaffären, Vikingafjorden, Klocktornet)
+  var V8_SPEGEL = [
+      "................", "...........kk...", "..........kwCk..", ".........kwCk...", "........kwCk....", ".......kwCk.....", "......kwCk......", ".....kwCk.......", "....kwCk........", "...kwCk.........", "...kkk..........", "......kn........", ".....knnk.......", "....knNNnk......", "...kkkkkkkk.....", "................"
+    ];
+  var V8_SOLKALLA = sym([
+      "........", "...y..y.", "....y..y", ".y..kkkk", "..y.kyyy", "....kyyy", "yy.kykyk", "...kyyyy", "...kyyyy", "yy.kyRyy", "....kyRR", "..y.kyyy", ".y..kkkk", "....y..y", "...y..y.", "........"
+    ]);
+  var V8_LJUSMAL = sym([
+      "........", "........", "......kk", ".....kll", "....klll", "....klGl", "....kgGG", ".....kgG", "......kk", ".....kLL", ".....keL", "....kLLL", "....keeL", "...kEEEE", "...kkkkk", "........"
+    ]);
+  var V8_SKEPPSKLOCKA = [
+      "................", ".......kk.......", "...kkkkkkkkkk...", "...knnnnnnnnk...", "...kkkkYYkkkk...", "......kYYk......", ".....kYyyYk.....", ".....kYyyYk.....", "....kYyyyyYk....", "....kYyyyyYk....", "...kYYYYYYYYk...", "...kkkkYYkkkk...", "......kkkk......", "....n.....n.....", "....n.....n.....", "...kkk...kkk...."
+    ];
+  var V8_TIDSSPAK = [
+      "................", "..........kk....", ".........kyok...", ".........kok....", "........kek.....", ".......kek......", "......kek.......", ".....kek........", "....kek.........", "...kkkkkkkkk....", "..kYYYYYYYYYk...", "..kYkYkYkYkYk...", "..kYYYYYYYYYk...", "..kYYYYYYYYYk...", "..kkkkkkkkkkk...", "................"
+    ];
+  var V8_UTTAG = [
+      "................", "................", "....kkkkkkkk....", "...keeeeeeeek...", "...keLLLLLLek...", "...keLkLLkLek...", "...keLkLLkLek...", "...keLLLLLLek...", "...keLLrrLLek...", "...keLLRrLLek...", "...keeeeeeeek...", "...kkkkkkkkkk...", "....kE....Ek....", "....kk....kk....", "................", "................"
+    ];
+  var V8_LADA = [
+      "................", "................", "................", "................", "................", "...kkkkkkkkkk...", "..kbbbbbbbbbbk..", "..kkkkkkkkkkkk..", "..kryyrryyrrk.kk", "..kryyrryyrrkkYk", "..krrrrrrrrrk.k.", "..kryyrryyrrk...", "..kryyrryyrrk...", "..krrrrrrrrrk...", "..kkkkkkkkkkkk..", "................"
+    ];
+  var V8_KUGGHJUL = [
+      "................", ".......kk.......", "...kk.kYYk.kk...", "...kYkYyyYkYk...", "....kYyyyyYk....", "..kkYyyYYyyYkk..", ".kYYyyYkkYyyYYk.", ".kYyyYk..kYyyYk.", ".kYyyYk..kYyyYk.", ".kYYyyYkkYyyYYk.", "..kkYyyYYyyYkk..", "....kYyyyyYk....", "...kYkYyyYkYk...", "...kk.kYYk.kk...", ".......kk.......", "................"
+    ];
+  var V8_KUGGHJUL_2 = [
+      "................", "....kk....kk....", "....kYk..kYk....", "....kYYkkYYk....", "..kk.kYyyYk.kk..", "..kYkYyYYyYkYk..", "...kYyYkkYyYk...", "..kYyYk..kYyYk..", "..kYyYk..kYyYk..", "...kYyYkkYyYk...", "..kYkYyYYyYkYk..", "..kk.kYyyYk.kk..", "....kYYkkYYk....", "....kYk..kYk....", "....kk....kk....", "................"
+    ];
+  var V8_LASER = [
+      ".rr.", "ryyr", "ryyr", ".rr."
+    ];
+  var V8_VATTENDROPPE = [
+      ".c.", "cCc", "cwc", ".c."
+    ];
+  var V8_SPIRALFJADER = [
+      ".LLL.", "e...e", ".LLL.", "e...e", ".LLL."
+    ];
+  var V8_SMARAGD = [
+      ".kk.", "klgk", "kggk", ".kk."
+    ];
+  var V8_SVAMPPORTAL = [
+      "................", "....kkkkkkkk....", "..kkrrrrrrrrkk..", ".krrwwrrrrwwrrk.", ".krwwwrrrrwwwrk.", "krrrrrrwwrrrrrrk", "krrrrrwwwwrrrrrk", "kkkkkkkkkkkkkkkk", "....kwwwwwwk....", "....kwwkkwwk....", "....kwkpckwk....", "....kwkcpkwk....", "....kwkpckwk....", "....kwkkkkwk....", "...kkkkkkkkkk...", "................"
+    ];
+  var V8_LIANPORTAL = [
+      "kGGkkkkkkkkkGGGk", "kgGgGgGgGgGgGgGk", ".kgGlgk..kglGgk.", "..kgk......kgk..", "..kGk.kkkk.kGk..", "..kgkkpccpkkgk..", "..kGkpcwwcpkGk..", "..kgkcwccwckgk..", "..kGkcwccwckGk..", "..kgkpcwwcpkgk..", "..kGkkpccpkkGk..", "..kgk.kkkk.kgk..", "..kGl......lGk..", "..kgk......kgk..", ".kGGGk....kGGGk.", "................"
+    ];
+  var V8_FOSSILPORTAL = [
+      "................", "...kkkkkkkkkk...", "..kLLLLLLLLLLk..", ".kLeLLLLLLLLeLk.", ".kLLewwwwwweLLk.", ".kLLwkLLLLkwLLk.", ".kLLwLLwwLLwLLk.", ".kLLwLwkkwLwLLk.", ".kLLwLwccwLwLLk.", ".kLLwLwkkwLwLLk.", ".kLLwLLwwLLwLLk.", ".kLLwkLLLLkwLLk.", ".kLLewwwwwweLLk.", ".kEEEEEEEEEEEEk.", "..kkkkkkkkkkkk..", "................"
+    ];
+  var V8_PEPPARKAKSHUS = [
+      "................", ".......kk.......", "......kwwk......", ".....kwPPwk.....", "....kwPwwPwk....", "...kwwwwwwwwk...", "..kwnnnnnnnnwk..", "..knnnnnnnnnnk..", "..knwPnkknPwnk..", "..knnnnkpkknnk..", "..knyrnkcpknrk..", "..knnnnkpckynk..", "..knPwnkcpknnk..", "..knnnnkkkknnk..", "..kkkkkkkkkkkk..", "................"
+    ];
+  var V8_SKYLTFONSTER = [
+      "kkkkkkkkkkkkkkkk", "krrwwrrwwrrwwrrk", "kkkkkkkkkkkkkkkk", "knnnnnnnnnnnnnnk", "knkkkkkkkkkkkknk", "knkCCCpcCCCCCknk", "knkCCcwpcCCCCknk", "knkCCpcwcCnCCknk", "knkCCCpcCnnnCknk", "knkCCCCCCCnCCknk", "knkCyCCCCCCCCknk", "knkyyyCCCCPCCknk", "knkkkkkkkkkkkknk", "knnnnnnnnnnnnnnk", "kkkkkkkkkkkkkkkk", "................"
+    ];
+  var V8_VIKINGASKEPP = [
+      "................", ".......kk.......", ".......kn.......", "....kkkknkkkk...", "....krwrnrwrk...", "....kwrwnwrwk...", "....krwrnrwrk...", "....kkkknkkkk...", ".kk....kn....kk.", "kyk....kn....kyk", "kNkkkkkkkkkkkkNk", ".kNyNyNyNyNyNNk.", "..kNNNNNNNNNNk..", "...kkkkkkkkkk...", "..ccbbbbbbbbcc..", "...cc......cc..."
+    ];
+  var V8_STADSKLOCKA = [
+      "................", "......kkkk......", "....kkYYYYkk....", "...kYYwwwwYYk...", "..kYwwwkwwwwYk..", "..kYwwwkwwwwYk..", "..kYwwwkkkkwYk..", "..kYwwwwwwwwYk..", "...kYYwwwwYYk...", "....kkYYYYkk....", "......kccck.....", "......kcpck.....", "......kpcck.....", ".....kkkkkkk....", "....kYYYYYYYk...", "....kkkkkkkkk..."
+    ];
+  var V8_NYCKELPIGA = sym([
+      "........", "........", "....k...", ".....k..", "......kk", ".....kEE", "....kkEw", "...krrkk", "..krrrrk", "..krkrrk", ".krrrrrk", ".krrkkrk", ".krrrrrk", "..krrrrk", "...kkkkk", "..k.k..."
+    ]);
+  var V8_MYRA = [
+      "................", "................", "............k...", "...........k.k..", "..........k...k.", "..........kkk...", ".........kNNNk..", "..kkkk..kNNwNk..", ".kNNNNk.kNNNNk..", "kNnNNNNkkNNNk...", "kNNNNNNkNNkk....", ".kNNNNk.kk......", "..kkkk.k.k.k....", "......k..k..k...", ".....k...k...k..", "................"
+    ];
+  var V8_HUMLA = sym([
+      "........", "........", ".CC....k", "CwwC..k.", "CwwC.kkk", ".CCkkwkk", "...kyyyy", "..kyyyyy", ".kkkkkkk", ".kyyyyyy", ".kkkkkkk", "..kyyyyy", "...kkkkk", ".......k", "........", "........"
+    ]);
+  var V8_GETING_1 = [
+      "................", "................", "....CC..CC......", "...CwwCCwwC.....", "....CCkkCC......", "......kyyk.k.k..", ".....kyykyk.k...", "..kkkkkkkkkwk...", ".kykykykykkkk...", "kkyykyykyyk.....", ".kykykykykk.....", "..kkkkkkkk......", "...k..k..k......", "..k..k..k.......", "................", "................"
+    ];
+  var V8_SKALBAGGE_1 = [
+      "................", "................", "....k.....k.....", ".....k...k......", "......kkk.......", ".....kgGgk......", "....kGlgGlk.....", "...kGgggGggk....", "..kkGgggkggGk...", ".k.kGlggkgggk.k.", "...kGgggkgggk...", "..kkGgggkggGkk..", ".k..kGggkgGk..k.", "....kkkkkkkk....", "...k..k..k..k...", "................"
+    ];
+  var V8_SPINDEL = sym([
+      "........", ".....y.y", ".....yyy", "k...kvvv", ".k.kvrvr", "..kkvvvv", "kk.kkwkw", "..kkvvvv", ".k.kvvpv", "k.kvvpvv", ".kkvvvvp", "k.kvvpvv", "..kvvvvv", ".k.kvvvv", "k...kkkk", "........"
+    ]);
+  var V8_SILKESNYSTAN = sym([
+      "........", "........", "....kkkk", "...kwwww", "..kwLwww", ".kwwwLww", ".kLwwwLw", ".kwLwwwL", ".kwwLwww", ".kwwwLww", "..kwwwLw", "...kwwww", "....kkkk", "......kL", "........", "........"
+    ]);
+  var V8_PAPEGOJA = [
+      "................", "......kkkk......", ".....krrrrk.....", "....krrwkrrk....", "....krrrryyk....", "....krrrkkyk....", "...krrrrk.k.....", "...kbrrrrk......", "..kbbbrrrk......", "..kbbbyrrk......", "..kbbyyrrk......", "...kbyyrk.......", "....kyrrk.......", "....kkokk.......", "....kbbk........", ".....kbk........"
+    ];
+  var V8_APA = [
+      "................", ".....kkkk.......", "...kknnnnkk.....", "..kSknnnnkSk....", "..kSknsssknSk...", "...knswksswk....", "....kssssss.k...", "....kskkkssk....", ".....kssssk.....", "....knnnnnnk....", "...knnsssnnk....", "..knk.kssk.knk..", "..kk..knnk..kk..", "......kn.nk..kk.", ".....kk...kk.kNk", "..............k."
+    ];
+  var V8_ELEFANT = [
+      "................", "..kkk....kkkk...", ".kLLLk..kLLLLk..", ".kLeLLkkLLLLLLk.", ".kLeLLLLLLwkLLk.", ".kLeLLLLLLLLLLk.", ".kLLLLLLLLLLLLLk", "..kkLLLLLLLLwLLk", "...kLLLLLLLLkLk.", "..kLLLLLLLLLkLk.", "..kLLLLLLLLLkLk.", "..kLLkLLLLkLkLk.", "..kLLkkLLkkLk.kk", "..kLLk.kLLkLk...", "..kkkk.kkkkkk...", "................"
+    ];
+  var V8_ORM_1 = [
+      "................", "................", "................", "................", "...........kkk..", "..........kglgk.", "..........kgwkr.", "...........kggk.", "....kkkk...kgk..", "...kgggGk.kgk...", "..kgklkgGkggk...", "..kgk.kgggGk....", "...kgkkkGgk.....", "....kgggGk......", ".....kkkk.......", "................"
+    ];
+  var V8_SPINNARE_1 = [
+      "................", "................", "................", "................", "................", "................", "..k..kkkk..k....", "...kkNNNNkk.....", ".kkkNrNNrNkkk...", "...kNNNNNNk.....", ".kkkNNNNNNkkk...", "...kkNNNNkk.....", "..k..kkkk..k....", "................", "................", "................"
+    ];
+  var V8_JAGUAR = sym([
+      "........", "..kk....", ".kYYk...", ".kYyYkkk", "..kYyyyy", "..kyyyyy", ".kyklkyy", ".kyykkyy", ".kyyyyNN", "..kyyywk", "...kyyyy", "..kYyyyk", ".kYyyyyy", ".kYyNyyN", ".kYYyyyy", "..kkkkkk"
+    ]);
+  var V8_JAGUAROGA = sym([
+      "........", "........", "........", "....kkkk", "...klllg", "..kllwlg", "..klwlgg", ".klllggG", ".kllggGG", "..kgggGG", "..kgGGGG", "...kGGGG", "....kkkk", "........", "........", "........"
+    ]);
+  var V8_AGG = sym([
+      "........", "........", "........", ".....kkk", "....kwww", "...kwwPw", "...kwwww", "..kwPwww", "..kwwwwP", "..kwwwww", "..kwwPww", "...kwwww", "...kLwww", "....kkkk", "........", "........"
+    ]);
+  var V8_DINOUNGE = [
+      "................", "................", "........kkkk....", ".......klllgk...", ".......klwkllk..", ".......klllllk..", "..k....kkgllk...", ".kgk..kgggk.....", ".kgkkkgllgk.....", "..kggggllgk.....", "...kgggggk......", "...kwkwkwk......", "...kgk.kgk......", "...kk..kk.......", "................", "................"
+    ];
+  var V8_BRONTOSAURIE = [
+      "..........kkk...", ".........kgggk..", ".........kgwkgk.", ".........kgggk..", "..........kggk..", "..........kgk...", "..........kgk...", "...kkkkkkkkgk...", "..kgggggggggk...", ".kgglggglgggk...", "kgggggggggggk...", "kgk.kggk.kggk...", ".k..kgk..kgk....", "....kgk..kgk....", "....kkk..kkk....", "................"
+    ];
+  var V8_RAPTOR_1 = [
+      "................", "................", "..........kkkk..", ".........kooook.", ".........kowkook", ".........koookkk", "..kk....kooowk..", ".kook..koookk...", "kook.kkooook....", "kk..kooooook....", "....kooyoook....", ".....kooook.....", ".....kok.kok....", ".....kk..kok....", "....kk...kk.....", "................"
+    ];
+  var V8_TREX_TAND = sym([
+      "........", "........", "......kk", ".....kww", ".....kww", "....kwww", "....kwww", "...kwwww", "...kwwww", "...kwwwL", "...kwwwL", "....kwLL", "....kLLL", ".....kkk", "........", "........"
+    ]);
+  var V8_TREX = [
+      "........kkkkk...", ".......kgggggk..", ".......kgwkggggk", ".......kgggggggk", "......kggggwwwwk", "......kgggkkkkk.", "..k...kggggwwk..", ".kgk..kgggkkk...", "kggk.kggggk.....", "kgggkgggggkgk...", ".kgggggggggk.k..", "..kgggllgggk....", "...kggllggk.....", "....kggkggk.....", "....kgk.kgk.....", "...kkk..kkk....."
+    ];
+  var V8_ROBOT = sym([
+      "........", ".......k", ".......y", "....kkkk", "...keeee", "...kecce", "...keeee", "...kkeLL", "....kkkk", "..kkeeee", ".kekLLLr", ".kekLLLL", ".kk.keee", "....kek.", "....kkk.", "........"
+    ]);
+  var V8_ALIEN = [
+      "................", ".....k....k.....", "......k..k......", ".....kkkkkk.....", "....kllllllk....", "...kllkllklk....", "...klwkllwkk....", "...kllllllllk...", "....kllkkllk....", ".....kllllk.....", "....kggggggk....", "...klkggggklk...", "...kk.kggk.kk...", "......kllk......", ".....kk..kk.....", "................"
+    ];
+  var V8_DRONARE = sym([
+      "........", "........", "..kkk...", ".kLLLk..", "..kkkkkk", "....keee", "...kecre", "...keeee", "....kkkk", ".....k.k", "........", "........", "........", "........", "........", "........"
+    ]);
+  var V8_METEOR = sym([
+      "........", "........", "........", "....kkkk", "...keEee", "..keEeeE", ".keeeeEe", ".kEerrEe", ".keeEeee", ".keEeerk", "..keeEEe", "...keeee", "....kkkk", "........", "........", "........"
+    ]);
+  var V8_ZIRKONIA = sym([
+      "......y.", ".....kyk", "....kLLL", "...kLLLL", "...kLccc", "...kLcbc", "...kLLLL", "....kkLL", "..kkeeee", ".keLLeey", ".keLLeyr", ".ke.keee", ".kk.kLLL", "....kLLe", "....kLek", "....kkkk"
+    ]);
+  var V8_STJARNKRISTALL = sym([
+      "........", ".......k", "......kC", "......kw", ".....kCw", "kkkkkkCw", ".kCCwwww", "..kCwwwc", "...kCwcc", "..kCwcck", "..kCwckk", ".kCck..k", ".kck....", ".kk.....", "........", "........"
+    ]);
+  var V8_PEPPARKAKA = sym([
+      "........", ".....kkk", "....knnn", "....knwn", "....knnn", "....knrr", ".....knn", "..kkknnn", ".knnnnwn", ".knnwknn", "..kk.knn", "....knwn", "....knnk", "...knnk.", "...kkk..", "........"
+    ]);
+  var V8_MARSIPANGRIS = [
+      "................", "................", "...kk......kk...", "..kPPk....kPPk..", "...kPPkkkkPPk...", "...kPPPPPPPPk...", "..kPPkPPPPkPPk..", "..kPPPPPPPPPPk..", "..kPPPkrrkPPPk..", "..kPPPkRRkPPPk..", "...kPPPPPPPPk...", "...kgPPPPPPgk...", "....kPkkkkPk....", "....kk....kk....", "................", "................"
+    ];
+  var V8_KLUBBA = sym([
+      "........", ".....kkk", "...kkrwr", "..krwwrw", "..kwrrww", ".krwwrrw", ".kwrrwwk", ".krwkwwk", ".kwrwwwr", "..krrwww", "..kwwrrr", "...kkrww", ".....kkk", ".......w", ".......w", "......kk"
+    ]);
+  var V8_KARAMELL = sym([
+      "........", "........", "........", "........", "....kkkk", "kk.klyly", "klkkylyl", "klkkkwkw", "kk.klyly", "....kkkk", ".....k.k", "........", "........", "........", "........", "........"
+    ]);
+  var V8_GELE = sym([
+      "........", "........", "........", "........", ".......k", "......kl", "....kkkk", "...kPrrr", "..kPrrrr", "..krrwkr", "..krrrrr", "..krrrkk", "..kRrrrr", "...kRRRR", "....kkkk", "........"
+    ]);
+  var V8_GELEGIGANT = sym([
+      "........", "........", ".....kkk", "...kkrrr", "..krrPrr", ".krrPwrr", ".krrrrrr", "krrkwkrr", "krrkkkrr", "krrrrrrr", "krrrkkkk", "krrrrrrr", ".kRrrrrr", ".kRRrrRr", "..kkRRRR", "...kkkkk"
+    ]);
+  var V8_GULDKLUBBA = sym([
+      "........", ".....kkk", "...kkyYy", "..kyYyyY", "..kYyyYy", "..kyyYyy", "..kyYyyw", "...kyyYy", "....kkkk", ".......n", ".......n", ".......n", ".......n", "......kk", "........", "........"
+    ]);
+  var V8_NALLE = sym([
+      "........", "..kk....", ".kntk.kk", ".knnkknn", "..kknnnn", "...knknn", "...knnnn", "...kntkk", "....kknn", "..kknnnn", ".kntnnnt", ".knknntt", "...knnnn", "...kntnk", "...kkkk.", "........"
+    ]);
+  var V8_DOCKA = sym([
+      "........", "....kkkk", "...kyyyy", "..kyyssy", "..kysssk", "..kysswk", "..kyssss", "..kyssPs", "...kkkss", "...kPPPP", "..kPkPPw", "..ksPPPP", "...kPPPP", "..kPPPPP", "...kssk.", "...kkkk."
+    ]);
+  var V8_TRAHAST = [
+      "................", "...kk...........", "..knnkk.........", "..kwknnk........", "..knnnnnk.......", "...kknnnkkkkkk..", ".....knnnnnnnnk.", ".....knrrnrrnnkk", ".....knnnnnnnnk.", ".....kkkkkkkkk..", "......kn..kn....", "......kn..kn....", ".....kkkkkkkkk..", "....kNNNNNNNNNk.", ".....kkkkkkkkk..", "................"
+    ];
+  var V8_TENNSOLDAT = sym([
+      "........", "....kkkk", "....kBBB", "....kBBB", "....kBBB", "...kkkkk", "....kssw", "....kssk", "...kkrrr", "..kYkrYY", "..ksrrrr", "...kkBkB", "....kBkB", "....kBkB", "....kkkk", "........"
+    ]);
+  var V8_LEKSAKSMUS_1 = [
+      "................", "................", "................", "................", "..kk............", ".kLLk...........", ".kLLkkkk........", "..kLLLLLkk......", "..kLwkLLLLk..Y..", ".kLLLLLLLLLk.Y..", "kkLLLLLLLLLkYY..", ".kkLLLLLLLLk....", "...kkkkkkkk.....", "....kk..kk......", "................", "................"
+    ];
+  var V8_STUDSBOLL = sym([
+      "........", "........", "........", "........", "........", ".....kkk", "....kyyb", "...kwybb", "...kybbr", "...kbbrr", "....krrr", ".....kkk", "........", "........", "........", "........"
+    ]);
+  var V8_GUBBE = sym([
+      ".kk.....", "kyrk....", ".krrk..k", "..krrkkb", "...krbbb", "...kssss", "...kswks", "...kssss", "...ksrrr", "....kkss", ".....kek", "....kLek", "..kkkkkk", ".kbyybby", ".kbyybby", ".kkkkkkk"
+    ]);
+  var V8_SPELDOSA = sym([
+      "........", "........", "....kkkk", "...kPPPP", "..kPwPPP", "..kkkkkk", "..kyYyYy", "..kYPPPP", "..kYPkPk", "..kYPPPP", "..kYYYYY", "..kkkkkk", "........", "........", "........", "........"
+    ]);
+  var V8_VIKING = sym([
+      "........", "...L....", "..kL.kkk", "..kLkeee", "...keLee", "...kyyyy", "...kysss", "...kyswk", "...kysss", "...kyyss", "...kkbbb", "..ksbbbb", "...kbbbn", "....kbbb", "....knnk", "....kkkk"
+    ]);
+  var V8_KORP = [
+      "................", "................", "......kkkk......", ".....kEEEEk.....", ".....kEwkEk.....", ".....kEEEEkk....", "....kEEEEkLLk...", "...kEEEEEk......", "..kEEEEEEk......", ".kEEkEEEEk......", ".kEkEEEEk.......", "..kEEEEk........", "...kkeek........", "....k.k.........", "...kk.kk........", "................"
+    ];
+  var V8_VTROLL_1 = [
+      "................", "................", ".....kkkkk......", "....kmmmmmk.....", "...kmwkmwkmk....", "...kmmmmmmmk....", "...kmmMMmmmk....", "....kmwwmmk.....", "...kkmmmmmkk....", "..kmkMmmmMkmk...", "..kk.kmmmk.kk...", ".....kMmMk......", ".....kmkmk......", ".....kk.kk......", "................", "................"
+    ];
+  var V8_VARG_1 = [
+      "................", "................", "................", "...........k.k..", "..........kLkLk.", "..........kLLwk.", ".kk.......kLLLLk", "kLLk.kkkkkLLLkk.", ".kLLkLLLLLLLLk..", "..kLLLLLLLLLLk..", "..kLLLeLLLLLLk..", "..kLLkkkkkLLk...", "..kLk....kLk....", "..kk.....kk.....", "................", "................"
+    ];
+  var V8_SJOORM = [
+      "..........kkk...", ".........kcccck.", "........kcwkccck", "........kcccccck", ".........kcrrrk.", "..........kcck..", "....kkk...kcck..", "...kccck..kcck..", "..kcCcck.kccCk..", "..kcck.kkcCck...", "..kcck..kcck....", "...kck..kck.....", ".bbcbbbbcbbbb...", "bbcbbbbcbbbbbbb.", ".bbbbbbbbbbbbb..", "................"
+    ];
+  var V8_VIKINGAHJALM = sym([
+      "........", "........", "w.......", "Lw......", "kLw..kkk", ".kLwkLLL", "..kkLeLL", "...kLLLL", "...kLLLL", "..kYYYYY", "..kYkYkY", "...kkkkk", "........", "........", "........", "........"
+    ]);
+  var V8_GOK = [
+      "................", "................", ".......kkk......", "......knnnk.....", ".....knwknnkk...", ".....knnnnkook..", "......knnnkkk...", ".....knnnnnk....", "....kntnnnnk....", "...kntnnnnnk....", "...knnnnnnk.....", "....knnnnk......", ".....kkkk.......", "......kk........", ".....k..k.......", "................"
+    ];
+  var V8_KUGGIS = sym([
+      "........", ".......k", "......kY", "....kkkk", "...kYYYY", "...kYcYc", "...kYYYY", "...kYkkk", "....kkkk", "..kkYYYY", ".kYkYkYk", ".kYkYYYY", "..k.kYkY", "....kYkY", "....kkkk", "........"
+    ]);
+  var V8_URFJADER_1 = [
+      "................", "................", "................", "................", ".....kkkk.......", "....kYYYYk......", "....kYwkYk......", "....kYYYYk......", ".....kkkk.......", "....kLLLLk......", ".....keek.......", "....kLLLLk......", ".....keek.......", "....kLLLLk......", "....kkkkkk......", "................"
+    ];
+  var V8_KUGGE_1 = [
+      "................", "................", "................", "......k..k......", ".....kYkkYk.....", "....kkYyyYkk....", "...kYYykkyYYk...", "....kYk..kYk....", "...kYYykkyYYk...", "....kkYyyYkk....", ".....kYkkYk.....", "......k..k......", "................", "................", "................", "................"
+    ];
+  var V8_URVERKSUGGLA = sym([
+      "........", "kk......", "kYk..k..", "kYYk.kkk", ".kYYkYYY", ".kYYYwwY", ".kYYYwkY", "..kYYYYo", "..kYYYYY", "...kYtYt", "...kYYYY", "...kYtYt", "....kYYY", ".....kok", "........", "........"
+    ]);
+  var V8_URVERKSUGGLA_SITT = sym([
+      "........", "........", "........", ".....k..", ".....kkk", "....kYYY", "...kYYww", "...kYYwk", "...kYYYo", "...kYYYY", "...kYtYt", "...kYYYY", "...kYtYt", "....kYYY", "nnnnnkok", "NNNNNNNN"
+    ]);
+  var V8_FICKUR = sym([
+      "........", ".......k", "......kY", "......kY", "....kkkk", "...kYYYY", "..kYwwww", "..kYwwwk", "..kYwwwk", "..kYwwww", "..kYwwww", "...kYYYY", "....kkkk", "........", "........", "........"
+    ]);
   var SKUGGA = sym([
     "......kk", "....kkvv", "...kvvvv", "..kvvvvv", "..kvvvvv", ".kvvvyyv", ".kvvvyvv", "kvvvvvvv",
     "kvvpvvvv", "kvvvvvvp", ".kvvvvvv", "kvvvvpvv", "kvvkvvvv", "kvk.kvvk", "kk...kvk", "......k."
@@ -616,6 +840,195 @@ var Grafik = (function () {
       "....kkkyykkk....", ".......yy.......", ".......yY.......", ".......yY.......", ".......yY.......",
       ".......yY.......", ".......yY.......", ".......yY.......", ".......yY.......", ".......kk.......", "................"
     ],
+    // De åtta nya världarna
+    spegel: V8_SPEGEL,
+    solkalla: V8_SOLKALLA,
+    ljusmal: V8_LJUSMAL,
+    skeppsklocka: V8_SKEPPSKLOCKA,
+    tidsspak: V8_TIDSSPAK,
+    uttag: V8_UTTAG,
+    lada: V8_LADA,
+    kugghjul: V8_KUGGHJUL,
+    kugghjul_2: V8_KUGGHJUL_2,
+    laser: V8_LASER,
+    vattendroppe: V8_VATTENDROPPE,
+    spiralfjader: V8_SPIRALFJADER,
+    smaragd: V8_SMARAGD,
+    svampportal: V8_SVAMPPORTAL,
+    lianportal: V8_LIANPORTAL,
+    fossilportal: V8_FOSSILPORTAL,
+    pepparkakshus: V8_PEPPARKAKSHUS,
+    skyltfonster: V8_SKYLTFONSTER,
+    vikingaskepp: V8_VIKINGASKEPP,
+    stadsklocka: V8_STADSKLOCKA,
+    nyckelpiga: V8_NYCKELPIGA,
+    myra: V8_MYRA,
+    humla: V8_HUMLA,
+    geting_1: V8_GETING_1,
+    skalbagge_1: V8_SKALBAGGE_1,
+    spindel: V8_SPINDEL,
+    silkesnystan: V8_SILKESNYSTAN,
+    papegoja: V8_PAPEGOJA,
+    apa: V8_APA,
+    elefant: V8_ELEFANT,
+    orm_1: V8_ORM_1,
+    spinnare_1: V8_SPINNARE_1,
+    jaguar: V8_JAGUAR,
+    jaguaroga: V8_JAGUAROGA,
+    agg: V8_AGG,
+    dinounge: V8_DINOUNGE,
+    brontosaurie: V8_BRONTOSAURIE,
+    raptor_1: V8_RAPTOR_1,
+    trex_tand: V8_TREX_TAND,
+    trex: V8_TREX,
+    robot: V8_ROBOT,
+    alien: V8_ALIEN,
+    dronare: V8_DRONARE,
+    meteor: V8_METEOR,
+    zirkonia: V8_ZIRKONIA,
+    stjarnkristall: V8_STJARNKRISTALL,
+    pepparkaka: V8_PEPPARKAKA,
+    marsipangris: V8_MARSIPANGRIS,
+    klubba: V8_KLUBBA,
+    karamell: V8_KARAMELL,
+    gele: V8_GELE,
+    gelegigant: V8_GELEGIGANT,
+    guldklubba: V8_GULDKLUBBA,
+    nalle: V8_NALLE,
+    docka: V8_DOCKA,
+    trahast: V8_TRAHAST,
+    tennsoldat: V8_TENNSOLDAT,
+    leksaksmus_1: V8_LEKSAKSMUS_1,
+    studsboll: V8_STUDSBOLL,
+    gubbe: V8_GUBBE,
+    speldosa: V8_SPELDOSA,
+    viking: V8_VIKING,
+    korp: V8_KORP,
+    vtroll_1: V8_VTROLL_1,
+    varg_1: V8_VARG_1,
+    sjoorm: V8_SJOORM,
+    vikingahjalm: V8_VIKINGAHJALM,
+    gok: V8_GOK,
+    kuggis: V8_KUGGIS,
+    urfjader_1: V8_URFJADER_1,
+    kugge_1: V8_KUGGE_1,
+    urverksuggla: V8_URVERKSUGGLA,
+    urverksuggla_sitt: V8_URVERKSUGGLA_SITT,
+    fickur: V8_FICKUR,
+    humla_2: med(V8_HUMLA, 2, sym([
+      "........", ".......k", ".CCC.kkk", "CwwwCwkk"
+    ])),
+    geting_2: med(V8_GETING_1, 2, [
+      "..CC..CC........", ".CwwCCwwC.......", "..CCkkCC........"
+    ]),
+    skalbagge_2: med(V8_SKALBAGGE_1, 9, [
+      "...kGlggkgggk...", ".k.kGgggkgggk.k.", "...kGgggkggGk...", "..k.kGggkgGk.k..", "....kkkkkkkk....", "..k..k....k..k.."
+    ]),
+    spindel_1: V8_SPINDEL,
+    spindel_2: med(V8_SPINDEL, 3, sym([
+      "..k.kvvv", ".k.kvrvr", "k.kkvvvv", ".k.kkwkw"
+    ])),
+    spindel_yr: med(V8_SPINDEL, 4, sym([
+      ".k.kvwvw"
+    ])),
+    spindel_arg: med(V8_SPINDEL, 4, sym([
+      ".k.kvyvy"
+    ])),
+    orm_2: med(V8_ORM_1, 8, [
+      "...kkkk....kgk..", "..kgggGk..kgk...", ".kgklkgGkkgk....", ".kgk.kgggGk.....", "..kgkkkGgk......", "...kgggGk.......", "....kkkk........"
+    ]),
+    spinnare_2: med(V8_SPINNARE_1, 6, [
+      ".k...kkkk...k...", "..kkkNNNNkkk....", "...kNrNNrNk.....", ".kkkNNNNNNkkk...", "...kNNNNNNk.....", "..kkkNNNNkkk....", ".k...kkkk...k..."
+    ]),
+    jaguar_kast: med(V8_JAGUAR, 6, sym([
+      ".kykrkyy"
+    ])),
+    jaguar_yr: med(V8_JAGUAR, 6, sym([
+      ".kykekyy", ".kyyykyy"
+    ])),
+    raptor_2: med(V8_RAPTOR_1, 12, [
+      ".....kok.kok....", "....kok...kk....", "....kk...kk....."
+    ]),
+    trex_1: V8_TREX,
+    trex_2: med(V8_TREX, 13, [
+      "....kggkggk.....", "...kgk...kgk....", "..kkk....kkk...."
+    ]),
+    trex_arg: med(V8_TREX, 2, [
+      ".......kgrkggggk", ".......kgggggggk", "......kggggwwwwk", "......kgggrrrrk.", "..k...kggggwwk.."
+    ]),
+    trex_yr: med(V8_TREX, 2, [
+      ".......kgykggggk"
+    ]),
+    robot_2: med(V8_ROBOT, 5, sym([
+      "...kekce"
+    ])),
+    dronare_1: V8_DRONARE,
+    dronare_2: med(V8_DRONARE, 2, sym([
+      "........", "kkkkk...", "..k.kkkk"
+    ])),
+    meteor_1: V8_METEOR,
+    meteor_2: med(V8_METEOR, 4, sym([
+      "...keeEe", "..kEeeEe", ".keEeeee", ".keeEerE", ".kEeeeeE", ".keeEork"
+    ])),
+    zirkonia_kast: med(V8_ZIRKONIA, 4, sym([
+      "...kLrrr", "...kLryr"
+    ])),
+    zirkonia_yr: med(V8_ZIRKONIA, 4, sym([
+      "...kLeee", "...kLeEe"
+    ])),
+    karamell_1: V8_KARAMELL,
+    karamell_2: med(V8_KARAMELL, 4, sym([
+      "........", "....kkkk", ".k.klyly", "kkkkylyl", "klkkkwkw", ".k.klyly", "....kkkk", "....k..k"
+    ])),
+    gele_1: V8_GELE,
+    gele_2: med(V8_GELE, 4, sym([
+      "........", ".......k", "......kl", "....kkkk", "..kPrrrr", ".kPrrrrr", ".krrwkrr", ".krrrrkk", ".kRrrrrr", "..kkRRRR"
+    ])),
+    gelegigant_1: V8_GELEGIGANT,
+    gelegigant_2: med(V8_GELEGIGANT, 0, sym([
+      "........", "........", "........", ".....kkk", "..kkkrrr", ".krrPrrr", "krrPwrrr", "krrkwkrr", "krrkkkrr", "krrrrrrr", "krrrkkkk", "krrrrrrr", "kRrrrrrr", ".kRRrrRr", "..kkRRRR", "...kkkkk"
+    ])),
+    gelegigant_yr: med(V8_GELEGIGANT, 7, sym([
+      "krrkrkrr", "krrrkrrr", "krrrrrrr", "krrrrkkk"
+    ])),
+    gelegigant_arg: med(V8_GELEGIGANT, 6, sym([
+      ".krkkrrr", "krrkwkrr", "krrkkkrr", "krrrrrrr", "krrkkkkk", "krrkwwww"
+    ])),
+    leksaksmus_2: med(V8_LEKSAKSMUS_1, 8, [
+      "..kLwkLLLLk.....", ".kLLLLLLLLLk.Y..", "kkLLLLLLLLLkYY..", ".kkLLLLLLLLk.Y..", "...kkkkkkkk.....", "...kk....kk....."
+    ]),
+    studsboll_1: V8_STUDSBOLL,
+    studsboll_2: med(V8_STUDSBOLL, 2, sym([
+      "........", ".....kkk", "....kyyb", "...kwybb", "...kybbr", "...kbbrr", "....krrr", ".....kkk", "........"
+    ])),
+    gubbe_kast: med(V8_GUBBE, 6, sym([
+      "...ksrkr", "...kssss", "...krrrr", "....krrr"
+    ])),
+    gubbe_yr: med(V8_GUBBE, 6, sym([
+      "...kskks", "...kssss", "...kssks"
+    ])),
+    vtroll_2: med(V8_VTROLL_1, 10, [
+      "..kk.kmmmk.kk...", ".....kMmMk......", "....kmk.kmk.....", "....kk...kk....."
+    ]),
+    varg_2: med(V8_VARG_1, 11, [
+      "..kLLkkkkkLLk...", ".kLk......kLk...", ".kk........kk..."
+    ]),
+    sjoorm_kast: med(V8_SJOORM, 2, [
+      "........kcrkccck", "........kcccccck", ".........kcwwwk."
+    ]),
+    sjoorm_yr: med(V8_SJOORM, 2, [
+      "........kcykccck"
+    ]),
+    urfjader_2: med(V8_URFJADER_1, 4, [
+      "................", "................", ".....kkkk.......", "....kYYYYk......", "....kYwkYk......", "....kYYYYk......", ".....kkkk.......", "....kLLLLk......", "....kLLLLk......", "....kLLLLk......"
+    ]),
+    kugge_2: med(V8_KUGGE_1, 3, [
+      ".....k....k.....", "....kYk..kYk....", "...kkYyyyYkk....", "..kYYykkyYYk....", "...kYk..kYk.....", "..kYYykkyYYk....", "...kkYyyyYkk....", "....kYk..kYk....", ".....k....k....."
+    ]),
+    urverksuggla_1: V8_URVERKSUGGLA,
+    urverksuggla_2: med(V8_URVERKSUGGLA, 1, sym([
+      "........", "........", ".....k..", "..kk.kkk", ".kYYkYYY", "kYYYYwwY", "kYYYYwkY", "kYYYYYYo", ".kkkYYYY"
+    ])),
     // Bubbellabbet: elaka bunsenbrännare och byretter, snälla provrör, kolvar och pipetter
     bunsen_1: BUNSEN,
     bunsen_2: med(BUNSEN, 1, sym(["........", "......cb", ".....cbb", "......cb"])),
@@ -1194,6 +1607,120 @@ var Grafik = (function () {
           var dx = Math.round(Math.sin(y / 2.5 + i + v) * 1.2);
           p(mork, x + dx, y, 2, 1); p(y % 4 ? "g" : "l", x + dx, y, 1, 1);
         }
+      }
+    },
+    "1": function (v) { // jättestrå (Pyttelandet)
+      grasRuta(v);
+      var mork = modern ? blanda("G", "k", 0.3) : "G";
+      for (var i = 0; i < 2; i++) {
+        var x = 3 + i * 6 + (v & 1), top = ((v + i) % 2) * 3;
+        for (var y = top; y < 16; y++) {
+          var w = y < top + 3 ? 1 : 3, dx = Math.round(Math.sin((y + v * 3 + i * 5) / 5));
+          p(mork, x + dx - 1, y, w + 1, 1); p("g", x + dx, y, w > 1 ? w - 1 : 1, 1);
+          if (w > 1 && y % 3) p("l", x + dx, y, 1, 1);
+        }
+      }
+    },
+    "2": function (v) { // spindelnät
+      grasRuta(v);
+      var c = modern ? blanda("w", "L", 0.25) : "w";
+      for (var i = 1; i < 15; i++) { p(c, i, i, 1, 1); p(c, 15 - i, i, 1, 1); }
+      p(c, 7, 0, 1, 16); p(c, 0, 7, 16, 1);
+      [3, 6].forEach(function (r) {
+        for (var a = 0; a < 24; a++) { var t = a / 24 * 6.283; p("L", Math.round(7.2 + Math.cos(t) * r), Math.round(7.2 + Math.sin(t) * r), 1, 1); }
+      });
+    },
+    "3": function (v) { // ormbunke
+      grasRuta(v);
+      var mork = modern ? blanda("G", "k", 0.3) : "G";
+      for (var i = 0; i < 5; i++) {
+        var a = -1.2 + i * 0.6 + (v & 1) * 0.15;
+        for (var s = 0; s < 8; s++) {
+          var x = Math.round(7.5 + Math.sin(a) * s * 0.95), y = Math.round(14 - Math.cos(a) * s * 1.2);
+          p(mork, x, y, 2, 1); p(s % 2 ? "g" : "l", x, y, 1, 1);
+          if (s > 1 && s % 2) { p("g", x - 1, y + 1, 1, 1); p("g", x + 2, y + 1, 1, 1); }
+        }
+      }
+    },
+    "5": function (v) { // fågelbo (platta för ägg)
+      grasRuta(v);
+      for (var y = 0; y < 16; y++) for (var x = 0; x < 16; x++) {
+        var dx = (x + 0.5 - 8) / 7.2, dy = (y + 0.5 - 9) / 5.2, d = dx * dx + dy * dy;
+        if (d > 1) continue;
+        p(d > 0.5 ? ((x * 3 + y * 5 + v) % 4 ? "n" : "t") : d > 0.35 ? "N" : blanda("N", "k", 0.4), x, y);
+      }
+      p("t", 3, 7, 3, 1); p("t", 10, 12, 3, 1); p("T", 11, 6, 2, 1);
+    },
+    "6": function (v) { // stenpelare – kan rasa
+      grasRuta(v);
+      var kant = modern ? blanda("E", "k", 0.4) : "k";
+      p(kant, 3, 0, 10, 16); p("e", 4, 0, 8, 15); p("L", 4, 0, 2, 15); p("E", 10, 0, 2, 15);
+      for (var y = 3; y < 13; y += 4) p(blanda("e", "E", 0.5), 4, y, 8, 1);
+      p(kant, 2, 13, 12, 3); p("e", 3, 13, 10, 2);
+      if (v & 1) { p("g", 4, 9, 2, 1); p("G", 5, 10, 1, 1); }
+    },
+    "7": function (v) { // metallgolv
+      if (hoppaMark) return;
+      p("e", 0, 0, 16, 16); p(blanda("e", "L", 0.4), 1, 1, 14, 14);
+      p("E", 0, 15, 16, 1); p("E", 15, 0, 1, 16); p("L", 0, 0, 16, 1); p("L", 0, 0, 1, 16);
+      [[3, 3], [12, 3], [3, 12], [12, 12]].forEach(function (q) { p("E", q[0], q[1], 1, 1); });
+      if (v === 2) { p(blanda("c", "e", 0.4), 5, 7, 6, 2); }
+    },
+    "8": function (v) { // datorpanel
+      p("E", 0, 0, 16, 16); p("e", 1, 1, 14, 13); p("k", 2, 2, 12, 6);
+      var r = slump(v + 151);
+      for (var i = 0; i < 5; i++) p(["l", "c", "r", "y"][(i + v) % 4], 3 + ((r() * 9) | 0), 3 + ((r() * 4) | 0), 2, 1);
+      p("k", 2, 10, 12, 3);
+      for (var j = 0; j < 4; j++) p(j % 2 ? "r" : "l", 3 + j * 3, 11, 1, 1);
+      p("k", 0, 15, 16, 1);
+    },
+    "9": function (v) { // godisklubba
+      grasRuta(v);
+      var f = ["r", "P", "o", "p"][v];
+      p("k", 6, 9, 4, 7); p("w", 7, 9, 2, 7); p("L", 8, 9, 1, 7);
+      for (var y = 0; y < 13; y++) for (var x = 0; x < 16; x++) {
+        var dx = (x + 0.5 - 8) / 6.3, dy = (y + 0.5 - 6) / 5.8, d = dx * dx + dy * dy;
+        if (d > 1) continue;
+        var vk = Math.atan2(dy, dx) + Math.sqrt(d) * 4;
+        p(d > 0.78 ? "k" : ((Math.floor(vk * 1.3) % 2) + 2) % 2 ? f : "w", x, y);
+      }
+    },
+    "&": function (v) { // leksakshylla
+      p("n", 0, 0, 16, 16); p("N", 0, 0, 16, 1); p("N", 0, 7, 16, 2); p("N", 0, 15, 16, 1); p("t", 0, 9, 16, 1);
+      var f = ["r", "b", "y", "g", "P", "c"];
+      for (var i = 0; i < 3; i++) { var x = 1 + i * 5, c = f[(i + v * 2) % 6]; p("k", x, 2, 4, 5); p(c, x + 1, 3, 2, 4); }
+      for (var j = 0; j < 4; j++) { var c2 = f[(j + v + 3) % 6]; p("k", 1 + j * 4, 10, 3, 5); p(c2, 2 + j * 4, 11, 1, 3); }
+    },
+    "<": function (v) { // parkettgolv
+      if (hoppaMark) return;
+      var bas = modern ? blanda("t", "n", 0.22) : "t", fog = modern ? blanda("t", "n", 0.5) : "n", ljus = modern ? blanda("t", "T", 0.3) : "T";
+      p(bas, 0, 0, 16, 16);
+      for (var y = 0; y < 16; y += 8) {
+        var sx = (y + v * 5) % 16;
+        p(fog, 0, y + 7, 16, 1); p(fog, sx, y, 1, 7); p(ljus, 0, y, 16, 1);
+        p(blanda("t", "n", 0.32), (sx + 5) % 16, y + 3, 4, 1);
+      }
+    },
+    "*": function (v) { // byggklossar
+      if (!hoppaMark) RITA_RUTA["<"](v);
+      var f = [["r", "R"], ["b", "B"], ["y", "Y"], ["g", "G"]];
+      function kloss(x, y, c) { p("k", x, y, 7, 7); p(c[0], x + 1, y + 1, 5, 5); p(c[1], x + 1, y + 5, 5, 1); p("w", x + 2, y + 2, 1, 1); }
+      kloss(1, 8, f[v % 4]); kloss(8, 8, f[(v + 1) % 4]); kloss(4, 2, f[(v + 2) % 4]);
+    },
+    "@": function (v) { // timmervägg
+      for (var y = 0; y < 16; y += 4) {
+        p("n", 0, y, 16, 4); p("t", 0, y, 16, 1); p("N", 0, y + 3, 16, 1);
+        p("N", (y * 5 + v * 3) % 14 + 1, y + 1, 1, 2);
+        p(blanda("t", "n", 0.5), 0, y + 1, 2, 2); p(blanda("t", "n", 0.5), 14, y + 1, 2, 2);
+      }
+    },
+    "!": function (v) { // vägg med kugghjul
+      RITA_RUTA.W(v);
+      for (var y = 0; y < 16; y++) for (var x = 0; x < 16; x++) {
+        var dx = x + 0.5 - 8, dy = y + 0.5 - 8, d = Math.sqrt(dx * dx + dy * dy), a = Math.atan2(dy, dx);
+        var tand = Math.cos(a * 8 + v) > 0.3 ? 7 : 5.6;
+        if (d > tand) continue;
+        p(d < 1.6 ? "k" : d < 3 ? "Y" : d > tand - 0.9 ? "k" : d > tand - 2 ? "Y" : "y", x, y);
       }
     },
     "x": function (v) { // bord med flaskor (saloon)

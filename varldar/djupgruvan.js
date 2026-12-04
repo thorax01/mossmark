@@ -187,6 +187,7 @@ VARLDAR.djupgruvan = {
       ],
       saker: [
         { typ: "portal", x: 2, y: 1, vaken: true, till: { varld: "mossmarken", rum: "glantan", x: 10, y: 3.3, riktning: "ner", namn: "Mossmarken (Gläntan)" } },
+        { typ: "portal", figur: "fossilportal", x: 13, y: 2, till: { varld: "dinosauriedalen", rum: "ormbunksdalen", x: 2, y: 2.4, riktning: "ner", namn: "Dinosauriedalen" } },
         { typ: "npc", namn: "Sjöstjärnan Stella", figur: "sjostjarna", x: 7.5, y: 7, prat: [
           { meny: "stella", om: "stellaHalsat", rader: ["Välkommen tillbaka till Pärlstranden! Vad önskar du dig idag?"] },
           { meny: "stella", satt: "stellaHalsat", rader: [
@@ -265,6 +266,7 @@ VARLDAR.djupgruvan = {
         "kkkkkkkkkkkkkkkk"
       ],
       saker: [
+        { typ: "portal", x: 14, y: 4, vaken: true, till: { varld: "rymdbasen", rum: "landning", x: 2, y: 2.4, riktning: "ner", namn: "Rymdbasen" } },
         { typ: "guld", x: 12, y: 5, varde: 1000, flagga: "kistaManen", figur: "mansten",
           text: ["Du hittade Månstenen!", "Den lyser som tusen fullmånar. +1000 poäng!"] },
         { typ: "guld", x: 2, y: 2, varde: 150, flagga: "manGuldB0" },

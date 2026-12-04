@@ -51,6 +51,7 @@ VARLDAR.slottet = {
       grind: ["sigill1", "sigill2"],
       dorrar: [{ x: [7, 8], y: 10, till: { varld: "mossmarken", rum: "slottsvagen", x: 5.5, y: 2.4, riktning: "ner" } }],
       saker: [
+        { typ: "portal", figur: "stadsklocka", x: 13, y: 4, om: "prinsessaFri", till: { varld: "klocktornet", rum: "urverkshallen", x: 2, y: 2.4, riktning: "ner", namn: "Klocktornet" } },
         { typ: "fackla", x: 5, y: 1, tand: true },
         { typ: "fackla", x: 10, y: 1, tand: true },
         { typ: "npc", namn: "Riddar Rune", figur: "riddare", x: 4, y: 3, prat: [

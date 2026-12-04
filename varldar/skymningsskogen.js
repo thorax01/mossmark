@@ -402,6 +402,7 @@ VARLDAR.skymningsskogen = {
         { typ: "sak", sak: "spo", x: 8, y: 7, inte: "spoHittat", flagga: "spoHittat",
           text: ["Du hittade ett fiskespö!", "Det har \"BO\" inristat i handtaget. Har du träffat någon som heter Bo?"] },
         { typ: "blomma", x: 7, y: 8, flagga: "blomma_trask" },
+        { typ: "portal", figur: "lianportal", x: 14, y: 9, om: "manTand", till: { varld: "djungeltemplet", rum: "djungelstigen", x: 2, y: 2.4, riktning: "ner", namn: "Djungeltemplet" } },
         { typ: "fladdermus", x: 4, y: 9 },
         { typ: "bagge", x: 1, y: 6 }
       ]

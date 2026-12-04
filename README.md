@@ -68,6 +68,24 @@ klipporna – och tänd kristallen i templet igen.
   tiden tar slut) och Naia (nyckeln ligger i skeppsvraket). Elaka humrar och krabbor,
   snälla fiskar. Kung Neptuns treudd sprutar eld; skjut ut hans tre kraftsnäckor så slocknar
   den och han blir yr.
+- **Åtta nya världar**, alla med tre som ska räddas, snälla hjälpare, elaka fiender och en
+  boss som besegras på sitt eget sätt:
+  - **Pyttelandet** (röda svampen vid Näckrosdammen): du blir pytteliten. Lura
+    Spindeldrottningen att rusa in i sina egna nät.
+  - **Djungeltemplet** (lianportalen i Dimträsket): vrid speglar så att solljuset träffar
+    gröna stenar och Jaguarstatyn Ixa.
+  - **Dinosauriedalen** (fossilet på Pärlstranden): knuffa ägg till bona och lura Kung
+    Tyrannus in i stenpelare som rasar.
+  - **Rymdbasen** (portalen på Månens baksida): spakar och bommar, och uttag som stänger av
+    Robotdrottningen Zirkonias sköld när sladdarna trycks in med käppen.
+  - **Godisriket** (pepparkakshuset i Molnträdgården): frys Gelégiganten med tre skott från
+    slangbellan.
+  - **Leksaksaffären** (skyltfönstret på Stora torget): Gubben i lådan skramlar i en låda
+    innan han hoppar upp.
+  - **Vikingafjorden** (vikingaskeppet i Krabbviken): ring i skeppsklockorna så dyker
+    Sjöormen upp vid just den vaken.
+  - **Klocktornet** (stadsklockan på Borggården): dra i tidsspaken så stannar tiden och
+    Urverksugglan med den.
 - **Bubbellabbet** bakom portalen i Alkemistens kammare (när alkemistens frågesport är klarad):
   knuffa atomer till rätt plattor så att de bildar vatten (H₂O) och koldioxid (CO₂), skjut
   sönder Jättemolekylens fyra bindningar innan de läker och blanda syror och baser vid
@@ -149,6 +167,9 @@ Med handkontroll: styrkors/spak = gå, A = handling, B = använd sak (stäng i m
 - `varldar/slottet.js` – Silverslottet med häxan och prinsessan
 - `varldar/molnriket.js` – Molnriket med Vindharpan och Stormfågeln Åskar
 - `varldar/havsdjupet.js` – Havsdjupet med sjöjungfrurna, kraftsnäckorna och Kung Neptun
+- `varldar/pyttelandet.js`, `djungeltemplet.js`, `dinosauriedalen.js`, `rymdbasen.js`, `godisriket.js`,
+  `leksaksaffaren.js`, `vikingafjorden.js`, `klocktornet.js` – de åtta nya världarna (varje fil förklarar
+  sina nya tecken och saker överst)
 - `varldar/bubbellabbet.js` – Bubbellabbet med atomerna, Jättemolekylen och Professor Galenius
 - `varldar/tonstaden.js` – Tonstaden med banden, instrumenten och Cellon
 - `varldar/kaktusdalen.js` – Kaktusdalen med korna, saloonerna och Svarte Sam
