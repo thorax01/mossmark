@@ -202,6 +202,30 @@ var Akademi = (function () {
     glosa("modig", "brave", ["bra", "bråkig", "brutal"], 3, true)
   ];
 
+  var SYROR = [
+    { niva: 1, fraga: "Vilket pH har en syra?", svar: ["Under 7", "Exakt 7", "Över 7", "Över 14"], forklaring: "Syror har pH under 7. Ju lägre, desto surare." },
+    { niva: 1, fraga: "Vilket pH har en bas?", svar: ["Över 7", "Under 7", "Exakt 7", "Exakt 0"], forklaring: "Baser har pH över 7." },
+    { niva: 1, fraga: "Vilket pH har rent vatten?", svar: ["7", "0", "14", "3"], forklaring: "Rent vatten är neutralt: pH 7." },
+    { niva: 1, fraga: "Vilken av dessa är sur?", svar: ["Citronsaft", "Tvål", "Rent vatten", "Bakpulver"], forklaring: "Citronsaft innehåller citronsyra." },
+    { niva: 1, fraga: "Vilken av dessa är basisk?", svar: ["Tvål", "Ättika", "Citronsaft", "Läsk"], forklaring: "Tvål är basisk – därför känns den hal." },
+    { niva: 1, fraga: "Vad händer när en syra och en bas blandas i rätt mängd?", svar: ["De tar ut varandra", "Det smäller", "Det blir guld", "Ingenting alls"], forklaring: "De neutraliserar varandra, och det bildas ett salt och vatten." },
+    { niva: 1, fraga: "Vad ska man alltid ha på sig när man blandar syror?", svar: ["Skyddsglasögon", "Solglasögon", "Badmössa", "Vantar"], forklaring: "Skyddsglasögon skyddar ögonen mot stänk." },
+    { niva: 2, fraga: "Vad bildas när saltsyra blandas med natriumhydroxid?", svar: ["Koksalt och vatten", "Socker och vatten", "Guld och syre", "Olja och koldioxid"], forklaring: "HCl + NaOH → NaCl (koksalt) + H₂O." },
+    { niva: 2, fraga: "Vilken syra finns i ättika?", svar: ["Ättiksyra", "Saltsyra", "Svavelsyra", "Citronsyra"], forklaring: "Ättika är utspädd ättiksyra." },
+    { niva: 2, fraga: "Vilken syra finns i magen?", svar: ["Saltsyra", "Ättiksyra", "Citronsyra", "Kolsyra"], forklaring: "Magsaften innehåller saltsyra som hjälper till att bryta ner maten." },
+    { niva: 2, fraga: "Vad kallas natriumhydroxid i vardagligt tal?", svar: ["Kaustiksoda", "Bakpulver", "Koksalt", "Ättika"], forklaring: "Natriumhydroxid kallas kaustiksoda – en stark bas." },
+    { niva: 2, fraga: "Vilken färg får BTB i en sur lösning?", svar: ["Gul", "Blå", "Grön", "Lila"], forklaring: "BTB är gul i sur lösning, grön i neutral och blå i basisk." },
+    { niva: 2, fraga: "Vilken syra ger bubblorna i läsk?", svar: ["Kolsyra", "Saltsyra", "Myrsyra", "Svavelsyra"], forklaring: "Koldioxid löst i vatten blir kolsyra." },
+    { niva: 2, fraga: "Vilken syra finns i myrors bett?", svar: ["Myrsyra", "Citronsyra", "Mjölksyra", "Kolsyra"], forklaring: "Myror sprutar myrsyra – därav namnet." },
+    { niva: 3, fraga: "Hur ska man blanda en stark syra med vatten?", svar: ["Häll syran i vattnet", "Häll vattnet i syran", "Häll allt på en gång", "Värm syran först"], forklaring: "Syra i vatten (\"SIV\")! Annars kan det koka upp och stänka." },
+    { niva: 3, fraga: "Hur mycket surare är pH 3 än pH 4?", svar: ["Tio gånger", "Två gånger", "Hundra gånger", "Lika surt"], forklaring: "Varje pH-steg är en tiopotens." },
+    { niva: 3, fraga: "Vilka joner gör en lösning sur?", svar: ["Vätejoner (H⁺)", "Hydroxidjoner (OH⁻)", "Natriumjoner (Na⁺)", "Kloridjoner (Cl⁻)"], forklaring: "Syror lämnar ifrån sig vätejoner." },
+    { niva: 3, fraga: "Vilka joner gör en lösning basisk?", svar: ["Hydroxidjoner (OH⁻)", "Vätejoner (H⁺)", "Kloridjoner (Cl⁻)", "Kalciumjoner (Ca²⁺)"], forklaring: "Baser ger hydroxidjoner." },
+    { niva: 3, fraga: "Vilket salt bildas av svavelsyra och natriumhydroxid?", svar: ["Natriumsulfat", "Natriumklorid", "Kalciumkarbonat", "Natriumnitrat"], forklaring: "H₂SO₄ + 2 NaOH → Na₂SO₄ + 2 H₂O." },
+    { niva: 3, fraga: "Vilken lösning är surast?", svar: ["pH 1", "pH 4", "pH 6", "pH 9"], forklaring: "Lägst pH är surast." },
+    { niva: 3, fraga: "Vad heter syran med formeln H₂SO₄?", svar: ["Svavelsyra", "Saltsyra", "Salpetersyra", "Fosforsyra"], forklaring: "H₂SO₄ är svavelsyra." }
+  ];
+
   // ---------- Ämnen ----------
   var AMNEN = {
     geografi: { titel: "Geografi", ikon: "🌍", intro: "Huvudstäder, sjöar, berg och flaggor.",
@@ -216,6 +240,8 @@ var Akademi = (function () {
       hamta: function (niva) { return blanda(ORD.filter(function (q) { return q.niva === niva; })).slice(0, 6); } },
     engelska: { titel: "Engelska", ikon: "🇬🇧", intro: "Glosor – och på svår nivå: falska vänner som ser svenska ut men betyder något annat.",
       hamta: function (niva) { return blanda(ENGELSKA.filter(function (q) { return q.niva === niva; })).slice(0, 6); } },
+    syror: { titel: "Syror och baser", ikon: "🧪", intro: "Blanda rätt! Minst 75 % rätt ger perfekta syraflaskor – och medalj.",
+      hamta: function (niva) { return blanda(SYROR.filter(function (q) { return q.niva === niva; })).slice(0, 6); } },
     klocka: { titel: "Klockan", ikon: "🕒", intro: "Läs av klockan och välj rätt tid i ord.",
       hamta: function (niva) { var u = [], sett = {}; while (u.length < 6) { var f = klockfraga(niva); if (!sett[f.svar[0] + f.fraga]) { sett[f.svar[0] + f.fraga] = 1; u.push(f); } } return u; } }
   };

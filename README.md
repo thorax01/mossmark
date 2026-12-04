@@ -63,6 +63,11 @@ klipporna – och tänd kristallen i templet igen.
 - **Hägringsöknen** bakom den nya portalen på Fyrudden (när fyren är tänd): en sten som
   öppnar Solpyramiden, facklor i gravkammaren, Skorpionkungen Stick och en torr källa
   som ska porla igen. På ön i Hägringen står en kista – den som har stövlar kan vada dit.
+- **Bubbellabbet** bakom portalen i Alkemistens kammare (när alkemistens frågesport är klarad):
+  knuffa atomer till rätt plattor så att de bildar vatten (H₂O) och koldioxid (CO₂), skjut
+  sönder Jättemolekylens fem bindningar innan de läker och blanda syror och baser vid
+  blandningsbordet (ett nytt ämne med medaljer). Elaka bunsenbrännare och byretter, snälla
+  provrör, kolvar och pipetter. Professor Galenius biter bara på syra.
 - **Tonstaden** bakom portalen i Sånglunden (när Ljuskristallen lyser): hjälp rockbandet
   Åskvägg att hitta sina tre ackord och punkbandet Säkerhetsnålarna att minnas sina toner.
   Elaka trumpeter och trummor jagar dig, snälla gitarrer och elbasen hjälper dig. Nappa
@@ -138,6 +143,7 @@ Med handkontroll: styrkors/spak = gå, A = handling, B = använd sak (stäng i m
 - `varldar/djupgruvan.js` – gruvan under brunnen, Pärlstranden och månen
 - `varldar/slottet.js` – Silverslottet med häxan och prinsessan
 - `varldar/molnriket.js` – Molnriket med Vindharpan och Stormfågeln Åskar
+- `varldar/bubbellabbet.js` – Bubbellabbet med atomerna, Jättemolekylen och Professor Galenius
 - `varldar/tonstaden.js` – Tonstaden med banden, instrumenten och Cellon
 - `varldar/kaktusdalen.js` – Kaktusdalen med korna, saloonerna och Svarte Sam
 - `varldar/nordpolen.js` – Nordpolen med igloor, pingviner, isbjörnar och Iskungen

@@ -125,7 +125,13 @@ VARLDAR.slottet = {
         { typ: "fackla", x: 4, y: 2, tand: true },
         { typ: "fackla", x: 11, y: 2, tand: true },
         { typ: "tavla", x: 7.5, y: 2 },
+        { typ: "portal", x: 13, y: 6, vaken: true, om: "kemiKlar", till: { varld: "bubbellabbet", rum: "entrehallen", x: 2, y: 2.4, riktning: "ner", namn: "Bubbellabbet" } },
         { typ: "npc", namn: "Alkemisten Agnes", figur: "gumma", byt: { p: "G", P: "g", L: "w" }, x: 4, y: 6, prat: [
+          { om: "kemiKlar", inte: "labbHalsat", satt: "labbHalsat", rader: [
+            "Du kan dina grundämnen! Då är du redo för nästa steg.",
+            "Ser du portalen i hörnet? Den bubblar ända till Bubbellabbet. Där bor min gamle kollega Professor Galenius...",
+            "...men jag har hört att han har blivit alldeles galen. Ta med dig skyddsglasögon!"
+          ] },
           { om: "kemiPerfekt", rader: ["Alla rätt! Du är en riktig alkemist. Kom gärna tillbaka och öva på tavlan."] },
           { om: "kemiKlar", rader: ["Bra jobbat med grundämnena! Klarar du alla åtta rätt får du en extra belöning."] },
           { rader: [

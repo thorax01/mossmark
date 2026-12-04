@@ -194,6 +194,27 @@ var Grafik = (function () {
     "...kkkkk", "..kNNNNN", "..kNyNNN", "kkkkkkkk", "...kssss", "...kskss", "...kssss", "...kkkkk",
     "..kRRRRR", ".kRRyRRR", ".ksRRRRR", "..kNNyNN", "..kNNNNN", "...kNNkN", "...kNNkN", "...kk.kk"
   ]);
+  // Bubbellabbet
+  var BUNSEN = sym([
+    "........", ".......c", "......cb", "......cb", ".....kby", ".....kkk", ".....kLE", ".....kLE",
+    ".....kLE", "...kkkkk", "..kEEEEE", "..kEkrEE", "..kEEEEE", ".kEEkkkk", ".kEEEEEE", ".kkkkkkk"
+  ]);
+  var BYRETT = sym([
+    ".....kkk", ".....kww", ".....kcc", ".....krc", ".....kcc", ".....kkc", ".....kcc", ".....kcc",
+    ".....kcc", ".....kcc", ".....kcc", "...kkkkk", "....kEkk", "......kc", "......kc", ".......k"
+  ]);
+  var PROVROR = sym([
+    "........", "....kkkk", "....kCww", "....kCww", "....kCkw", "....kCww", "....kppp", "....kppk",
+    "....kppp", "....kppp", "....kppp", ".....kpp", "......kk", "........", "........", "........"
+  ]);
+  var PIPETT = sym([
+    "......kk", ".....krr", ".....kkr", ".....krr", "......kk", "......kw", "......kw", "......kw",
+    "......kc", "......kc", "......kc", "......kc", ".......k", "........", "........", "........"
+  ]);
+  var FORSKARE = sym([
+    "...L.L.L", "..LwLwLw", "..kLLLLL", "..ksssss", "..kcckss", "..ksssss", "...kskkk", "....kwww",
+    "..kwwwww", ".kwwwgww", ".kswwwww", "..kwwwww", "..kwwwww", "...kNNkN", "...kNNkN", "...kk.kk"
+  ]);
   var ORN = sym([
     "........", "........", "........", "k.......", "kek.....", "kLek....", ".kLek..k", ".kLLek.k",
     "..kLLekw", "...kLLek", "....kLLL", ".....kLy", "......kk", ".......k", "........", "........"
@@ -554,6 +575,36 @@ var Grafik = (function () {
     // Faraonernas dal: mumier (snälla har cyan ögon, arga har röda), faraon, sfinx och rubin
     // Nordpolen: pingviner (snälla), isbjörnar (farliga), Iskungen, istappar och Norrskenskristallen
     // Tonstaden: elaka trumpeter och trummor, snälla gitarrer, Cellon, stråken och ackorden
+    // Bubbellabbet: elaka bunsenbrännare och byretter, snälla provrör, kolvar och pipetter
+    bunsen_1: BUNSEN,
+    bunsen_2: med(BUNSEN, 1, sym(["........", "......cb", ".....cbb", "......cb"])),
+    byrett_1: BYRETT,
+    byrett_2: med(BYRETT, 15, sym([".......c"])),
+    provror: PROVROR,
+    provror_2: med(PROVROR, 4, sym(["....kCww"])),
+    pipett: PIPETT,
+    kolv: [
+      "................", "......kkkk......", "......kwwk......", "......kwwk......", ".....kwwwwk.....", "....kwwwwwwk....",
+      "...kwkwwwwkwk...", "..klllllllllk...", "..kglggggggggk..", ".kgggkkkkggggk..", ".kgggggggggggk..", ".kkkkkkkkkkkkk..",
+      "................", "................", "................", "................"
+    ],
+    syraflaska: [
+      "................", "......kkkk......", "......kwwk......", "......kwwk......", ".....kwwwwk.....", "....kwwwwwwk....",
+      "...kllllllllk...", "..kgggggggggk...", "..kgggggggggk...", ".kgggggggggggk..", ".kgggggggggggk..", ".kkkkkkkkkkkkk..",
+      "................", "................", "................", "................"
+    ],
+    atom_h: sym(["........", ".....kkk", "...kkwww", "..kwwwww", "..kwwwww", ".kwwwkww", ".kwwwwww", ".kwwwwkk", ".kwwwwww", "..kwwwww", "..kkwwww", "...kkkkk", "........", "........", "........", "........"]),
+    atom_o: sym(["........", ".....kkk", "...kkrrr", "..krwrrr", "..krrrrr", ".krrrkrr", ".krrrrrr", ".krrrrkk", ".krrrrrr", "..krrrrr", "..kkrrrr", "...kkkkk", "........", "........", "........", "........"]),
+    atom_c: sym(["........", ".....kkk", "...kkNNN", "..kNwNNN", "..kNNNNN", ".kNNNkNN", ".kNNNNNN", ".kNNNNkk", ".kNNNNNN", "..kNNNNN", "..kkNNNN", "...kkkkk", "........", "........", "........", "........"]),
+    atom_n: sym(["........", ".....kkk", "...kkbbb", "..kbwbbb", "..kbbbbb", ".kbbbkbb", ".kbbbbbb", ".kbbbbkk", ".kbbbbbb", "..kbbbbb", "..kkbbbb", "...kkkkk", "........", "........", "........", "........"]),
+    bindning: sym([
+      "........", "........", "........", ".....kkk", "....krrr", "...krrww", "kkkkrwww", "rrrrrwww",
+      "rrrrrwww", "kkkkrwww", "...krrww", "....krrr", ".....kkk", "........", "........", "........"
+    ]),
+    forskare: FORSKARE,
+    forskare_kast: med(FORSKARE, 9, sym(["kskwwgww", "k.kwwwww"])),
+    forskare_yr: med(FORSKARE, 4, sym(["..kyykss"])),
+    provror_kast: [".w.", "wCw", "wCw", "wgw", ".k."],
     trumpet_1: TRUMPET,
     trumpet_2: med(TRUMPET, 9, sym([".kyyyyyy"])),
     trumma_1: TRUMMA,
@@ -661,6 +712,7 @@ var Grafik = (function () {
     ikon_rubin: [".kkk.", "kPrrk", "krrRk", ".kRk.", "..k.."],
     ikon_norrsken: ["..k..", ".klk.", "klwck", ".kgk.", "..k.."],
     ikon_flaska: [".k.", "kgk", "kgk", "kgk", "kgk", ".k."],
+    ikon_syra: [".k.", "kwk", "klk", "kgk", "kgk", ".k."],
     ikon_kalldroppe: ["..k..", ".kck.", "kcCck", "kbcck", ".kkk."],
     stjarna: [".y.", "yyy", ".y."],
 

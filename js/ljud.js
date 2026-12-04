@@ -114,6 +114,14 @@ var Ljud = (function () {
       bas:    "G2 - D3 - G2 - D3 - | C3 - G2 - C3 - G2 - | D3 - A2 - D3 - A2 - | G2 - D3 - G2 - D3 - |" +
               "G2 - D3 - G2 - D3 - | C3 - G2 - C3 - G2 - | D3 - A2 - D3 - A2 - | G2 - D3 - G2 - - -"
     },
+    // Bubbellabbet
+    labb: {
+      tempo: 112, melodiTyp: "square",
+      melodi: "C5 - E5 - G5 - E5 - | F5 - D5 - B4 - - - | C5 - G4 - E5 - C5 - | D5 - - - - - - - |" +
+              "E5 - G5 - C6 - G5 - | A5 - F5 - D5 - - - | G5 - E5 - D5 - B4 - | C5 - - - - - - -",
+      bas:    "C3 - G2 - C3 - G2 - | F2 - C3 - G2 - D3 - | C3 - G2 - C3 - G2 - | G2 - D3 - G2 - D3 - |" +
+              "C3 - G2 - C3 - G2 - | F2 - C3 - F2 - C3 - | G2 - D3 - G2 - D3 - | C3 - G2 - C3 - - -"
+    },
     natt: {
       tempo: 104, melodiTyp: "triangle",
       melodi: "E4 - G4 - B4 - A4 G4 | F#4 - - - E4 - - - | E4 - G4 - B4 - C5 B4 | A4 - - - - - - - |" +

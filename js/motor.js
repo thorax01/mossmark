@@ -38,6 +38,7 @@
     ackord_e: { namn: "E-ackordet", figur: "ackord" },
     strake: { namn: "Cellons stråke", figur: "strake" },
     flaskor: { namn: "tomma flaskor", figur: "flaska" },
+    syror: { namn: "syraflaskor", figur: "syraflaska" },
     slangbella: { namn: "en slangbella", figur: "slangbella" },
     knapp: { namn: "en glänsande knapp", figur: "knapp" },
     fjader: { namn: "en uggelfjäder", figur: "fjader" },
@@ -58,7 +59,7 @@
     skatt: { namn: "en skatt", figur: "skatt" }
   };
   // Saker som kan läggas på B-knappen, i den ordning man bläddrar
-  var BSAKER = ["slangbella", "fackla", "eldsten", "issten", "bumerang", "bomber", "flojt", "flaskor"];
+  var BSAKER = ["slangbella", "fackla", "eldsten", "issten", "bumerang", "bomber", "flojt", "flaskor", "syror"];
   var MAXHJ = 40;          // högst 20 hjärtan
   var MONSTER_PER_HJ = 10; // var tionde besegrat monster ger ett hjärta till
   var KLANGFARG = { bla: "c", gron: "l", guld: "y" };
@@ -592,7 +593,11 @@
   function plattorKlara() {
     var stenar = S.ent.filter(function (e) { return e.typ === "sten" && synlig(e) && !e.rorelse; });
     var pl = allaRutor("_");
-    return pl.length > 0 && pl.every(function (q) { return stenar.some(function (s) { return s.tx === q[0] && s.ty === q[1]; }); });
+    var krav = {};
+    (S.rum.molekyl || []).forEach(function (m) { krav[m[0] + "," + m[1]] = m[2]; });
+    return pl.length > 0 && pl.every(function (q) {
+      return stenar.some(function (s) { return s.tx === q[0] && s.ty === q[1] && (!krav[q[0] + "," + q[1]] || s.def.atom === krav[q[0] + "," + q[1]]); });
+    });
   }
 
   function stenStannat(e) {
@@ -1259,7 +1264,7 @@
         // Eldstenar bränner buskar och gräs
         if (q.typ === "eld" && BRANNBAR[ch]) { brannaRuta(tx, ty); return false; }
         if (arFast(ch) && !SKOTT_GENOM[ch]) {
-          if (q.typ === "flaska") { poff(q.x, q.y, ["g", "w", "l"], 8); Ljud.krasch(); return false; }
+          if (q.typ === "flaska" || q.typ === "syra") { poff(q.x, q.y, ["g", "w", "l"], 8); Ljud.krasch(); return false; }
           poff(q.x, q.y, ["e", "L"], 4); Ljud.klonk(); return false;
         }
       }
@@ -1757,14 +1762,15 @@
       case "fackla": svingaFackla(); break;
       case "flojt": spelaFlojt(); break;
       case "flaskor": kastaFlaska(); break;
+      case "syror": kastaFlaska("syra"); break;
     }
   }
   // Tomma flaskor kastas för hand (ingen slangbella behövs). Svarte Sam biter bara på dem.
-  function kastaFlaska() {
+  function kastaFlaska(typ) {
     var p = S.sp;
     if ((p.skottVila || 0) > 0) return;
     var d = RIKT[p.riktning];
-    S.skott.push({ x: p.x + 8 + d[0] * 6, y: p.y + 10 + d[1] * 6, vx: d[0] * 3, vy: d[1] * 3, liv: 55, typ: "flaska" });
+    S.skott.push({ x: p.x + 8 + d[0] * 6, y: p.y + 10 + d[1] * 6, vx: d[0] * 3, vy: d[1] * 3, liv: 55, typ: typ || "flaska" });
     p.skottVila = 22;
     Ljud.skott();
   }
@@ -1849,7 +1855,8 @@
     { id: "ord", namn: "Ordgåtor", ikon: "🔤", plats: "Gläntan – Kunskapsakademin i Ylvas stuga" },
     { id: "engelska", namn: "Engelska", ikon: "🇬🇧", plats: "Gläntan – Kunskapsakademin i Ylvas stuga" },
     { id: "klocka", namn: "Klockan", ikon: "🕒", plats: "Gläntan – Kunskapsakademin i Ylvas stuga" },
-    { id: "musik", namn: "Musikminnet", ikon: "🎵", plats: "Gläntan – Kunskapsakademin i Ylvas stuga" }
+    { id: "musik", namn: "Musikminnet", ikon: "🎵", plats: "Gläntan – Kunskapsakademin i Ylvas stuga" },
+    { id: "syror", namn: "Syror och baser", ikon: "🧪", plats: "Bubbellabbet – Blandningsbordet i Labbhallen" }
   ];
   var MEDALJ = ["", "brons", "silver", "guld"], MEDALJIKON = ["", "🥉", "🥈", "🥇"], MEDALJPOANG = [0, 300, 600, 1000];
   function medaljer() { var n = 0; MEDALJAMNEN.forEach(function (m) { n += S.flaggor["medalj_" + m.id] || 0; }); return n; }
@@ -1876,6 +1883,9 @@
         S.lage = "spel";
         K.a = false;
         if (r) medalj(amne, r);
+        if (amne === "syror" && r && r.ratt / r.totalt >= 0.75 && !S.saker.syror) {
+          fa("syror", ["Du blandade till perfekta syraflaskor!", "Lägg dem på B och kasta. Professor Galenius tål inget annat."]);
+        }
       }
     });
   }
@@ -2771,7 +2781,7 @@
       case "mal": {
         var lyser = e.traffad || (S.rum.malen && har(S.rum.malen.flagga));
         if (lyser && e.kvar > 0 && e.kvar < 90 && (S.tid >> 3) % 2) lyser = false;
-        g.drawImage(F("mal", false, lyser ? { r: "g", w: "l" } : null), x, y);
+        g.drawImage(F(d.figur || "mal", false, lyser ? { r: "g", w: "l" } : null), x, y);
         break;
       }
       case "brunn": markSkugga(g, x, y, 15); g.drawImage(F(d.figur || "brunn"), x, y); break;
@@ -2813,6 +2823,14 @@
             var vm = (S.tid / 40) % (Math.PI * 2);
             g.beginPath(); g.moveTo(x + 8, y + 9); g.lineTo(x + 8 + Math.cos(vm) * 5, y + 9 + Math.sin(vm) * 5); g.stroke();
             g.beginPath(); g.moveTo(x + 8, y + 9); g.lineTo(x + 8, y + 6); g.stroke();
+          } else if (d.slag === "syror") {
+            g.fillStyle = Grafik.blanda("w", "C", 0.3); g.fillRect(bx, by, 28, 14);
+            [["g", 3], ["b", 11], ["r", 19]].forEach(function (k) {
+              g.fillStyle = Grafik.farg("k"); g.fillRect(bx + k[1], by + 2, 6, 11);
+              g.fillStyle = Grafik.farg("w"); g.fillRect(bx + k[1] + 1, by + 3, 4, 4);
+              g.fillStyle = Grafik.farg(k[0]); g.fillRect(bx + k[1] + 1, by + 7, 4, 5);
+            });
+            if ((S.tid >> 4) % 2) { g.fillStyle = Grafik.farg("w"); g.fillRect(bx + 5, by + 1, 1, 1); g.fillRect(bx + 21, by + 2, 1, 1); }
           } else if (d.slag === "musik") {
             g.fillStyle = Grafik.blanda("N", "k", 0.5); g.fillRect(bx, by, 28, 14);
             ["r", "b", "l", "y"].forEach(function (f, i) {
@@ -3202,7 +3220,7 @@
     if (S.bSak) {
       var bx2 = Math.round(BRED / 2 - 30);
       ctx.fillStyle = Grafik.blanda("k", "w", 0.15); ctx.fillRect(bx2 - 1, 3, 11, 10);
-      ctx.drawImage(Grafik.figur({ slangbella: "ikon_slangbella", fackla: "ikon_fackla", flojt: "ikon_flojt", eldsten: "ikon_eldsten", issten: "ikon_issten", bumerang: "ikon_bumerang", bomber: "ikon_bomb", flaskor: "ikon_flaska" }[S.bSak]), bx2 + 1, 5);
+      ctx.drawImage(Grafik.figur({ slangbella: "ikon_slangbella", fackla: "ikon_fackla", flojt: "ikon_flojt", eldsten: "ikon_eldsten", issten: "ikon_issten", bumerang: "ikon_bumerang", bomber: "ikon_bomb", flaskor: "ikon_flaska", syror: "ikon_syra" }[S.bSak]), bx2 + 1, 5);
     }
     var x = BRED - 12;
     if (S.saker.kapp) { ctx.drawImage(Grafik.figur("ikon_kapp"), x, 4); x -= 11; }
@@ -3379,7 +3397,7 @@
     ritaFigurer(ctx, ox, oy, true);
     S.skott.forEach(function (q) {
       skugga(ctx, q.x + ox - 2, q.y + oy + 5, 4);
-      if (q.typ === "flaska") { ctx.drawImage(Grafik.figur("ikon_flaska"), R(q.x + ox) - 1, R(q.y + oy) - 3); return; }
+      if (q.typ === "flaska" || q.typ === "syra") { ctx.drawImage(Grafik.figur(q.typ === "syra" ? "ikon_syra" : "ikon_flaska"), R(q.x + ox) - 1, R(q.y + oy) - 3); return; }
       var fg = q.typ === "eld" ? ["r", "y"] : q.typ === "is" ? ["c", "w"] : ["e", "L"];
       ctx.fillStyle = Grafik.farg(fg[0]); ctx.fillRect(R(q.x + ox) - 1, R(q.y + oy) - 1, 2, 2);
       ctx.fillStyle = Grafik.farg(fg[1]); ctx.fillRect(R(q.x + ox) - 1, R(q.y + oy) - 1, 1, 1);
@@ -3394,7 +3412,7 @@
       skugga(ctx, S.bum.x + ox - 5, S.bum.y + oy + 8, 10);
       ctx.drawImage(Grafik.figur(Math.floor(S.tid / 4) % 2 ? "bumerang_2" : "bumerang_1"), R(S.bum.x + ox - 8), R(S.bum.y + oy - 8));
     }
-    S.fskott.forEach(function (q) { if (q.typ === "istapp" || q.typ === "hastsko") ctx.drawImage(Grafik.figur(q.typ), R(q.x + ox - 2), R(q.y + oy - 2.5)); else ctx.drawImage(Grafik.figur("morkerkula"), R(q.x + ox - 2.5), R(q.y + oy - 2.5)); });
+    S.fskott.forEach(function (q) { if (q.typ === "istapp" || q.typ === "hastsko" || q.typ === "provror_kast") ctx.drawImage(Grafik.figur(q.typ), R(q.x + ox - 2), R(q.y + oy - 2.5)); else ctx.drawImage(Grafik.figur("morkerkula"), R(q.x + ox - 2.5), R(q.y + oy - 2.5)); });
     S.hskott.forEach(function (q) {
       var hf = HJALPFARG[q.typ] || ["w", "L"];
       ctx.fillStyle = Grafik.farg(hf[1]); ctx.fillRect(R(q.x + ox) - 1.5, R(q.y + oy) - 1.5, 3, 3);
@@ -3956,6 +3974,7 @@
     { sak: "ackord_d", namn: "D-ackordet", text: "Ett förlorat ackord. Rockbandet Åskvägg på Rockscenen saknar det." },
     { sak: "ackord_e", namn: "E-ackordet", text: "Ett förlorat ackord. Rockbandet Åskvägg på Rockscenen saknar det." },
     { sak: "strake", namn: "Cellons stråke", text: "Lång och smidig. Den coolaste punkbandet i stan vill nog ha den." },
+    { sak: "syror", namn: "Syraflaskor", text: "Rätt blandad syra. Lägg den på B och kasta! Professor Galenius i Bubbellabbet tål inget annat." },
     { sak: "flaskor", namn: "Tomma flaskor", text: "Lägg dem på B och kasta! Svarte Sam i Gyllene Sporren tål inget annat." },
     { sak: "norrsken", namn: "Norrskenskristallen", text: "Den skimrar grönt och lila som norrsken. Den hör hemma i Norrskensaltaret i Igloobyn." },
     { sak: "rubin", namn: "Kleopatras rubin", text: "Drottningens röda ädelsten. Den glöder varmt, som solnedgången över Nilen." },

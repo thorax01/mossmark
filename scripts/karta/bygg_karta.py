@@ -179,6 +179,7 @@ ORDNING = [
     ("underjorden", "Trappan i Ljusets tempel (Mossmarken), när alla fyra världar lyser.", "Besegra Mörkerhjärtat i Hjärtkammaren – spelets sista strid."),
     ("djupgruvan", "Brunnen i Gläntan (Mossmarken).", "Hitta rätt väg genom gruvgångarna till Pärlstranden – och res till månen."),
     ("slottet", "Slottsvägen öster om Stenringen (Mossmarken).", "Bryt två sigill, besegra häxan Grumla och befria prinsessan Linnea."),
+    ("bubbellabbet", "Portalen i Alkemistens kammare (Silverslottet), när man har klarat alkemistens frågesport.", "Hjälp atomerna bilda vatten och koldioxid, slå sönder Jättemolekylen och besegra Professor Galenius med syra."),
     ("molnriket", "Portalen i Tornkammaren (Silverslottet), när prinsessan är fri.", "Ta tillbaka Regnbågsstenen från Stormfågeln Åskar och få Vindharpan att spela."),
     ("hagringsoknen", "Portalen på Fyrudden (Solkusten), när fyren är tänd.", "Ta tillbaka Källdroppen från Skorpionkungen Stick och väck källan i Oasen."),
     ("tonstaden", "Portalen i Sånglunden (Mossmarken), när Ljuskristallen lyser.", "Hitta rockbandets ackord och punkbandets toner, ta Cellons stråke och ge den till det coolaste punkbandet."),
@@ -233,7 +234,7 @@ for vid, dit, mal in ORDNING:
             continue
         delar = []
         if r["boss"]: delar.append("Boss: " + ", ".join(r["boss"]))
-        if r["npc"]: delar.append("Här bor: " + ", ".join(r["npc"]))
+        if r["npc"]: delar.append("Här bor: " + ", ".join(dict.fromkeys(r["npc"])))
         if r["gator"]: delar.append("Gåta: " + ", ".join(r["gator"]))
         saker = []
         if r["kistor"]: saker.append(f"{r['kistor']} " + ("kista" if r["kistor"] == 1 else "kistor"))
