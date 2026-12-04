@@ -63,9 +63,14 @@ klipporna – och tänd kristallen i templet igen.
 - **Hägringsöknen** bakom den nya portalen på Fyrudden (när fyren är tänd): en sten som
   öppnar Solpyramiden, facklor i gravkammaren, Skorpionkungen Stick och en torr källa
   som ska porla igen. På ön i Hägringen står en kista – den som har stövlar kan vada dit.
+- **Havsdjupet** bakom portalen på stranden i Fiskeläget (när fyren är tänd): rädda
+  sjöjungfrurna Marina (knuffa en sten till plattan), Coralie (skjut tre sjöstjärnor innan
+  tiden tar slut) och Naia (nyckeln ligger i skeppsvraket). Elaka humrar och krabbor,
+  snälla fiskar. Kung Neptuns treudd sprutar eld; skjut ut hans tre kraftsnäckor så slocknar
+  den och han blir yr.
 - **Bubbellabbet** bakom portalen i Alkemistens kammare (när alkemistens frågesport är klarad):
   knuffa atomer till rätt plattor så att de bildar vatten (H₂O) och koldioxid (CO₂), skjut
-  sönder Jättemolekylens fem bindningar innan de läker och blanda syror och baser vid
+  sönder Jättemolekylens fyra bindningar innan de läker och blanda syror och baser vid
   blandningsbordet (ett nytt ämne med medaljer). Elaka bunsenbrännare och byretter, snälla
   provrör, kolvar och pipetter. Professor Galenius biter bara på syra.
 - **Tonstaden** bakom portalen i Sånglunden (när Ljuskristallen lyser): hjälp rockbandet
@@ -143,6 +148,7 @@ Med handkontroll: styrkors/spak = gå, A = handling, B = använd sak (stäng i m
 - `varldar/djupgruvan.js` – gruvan under brunnen, Pärlstranden och månen
 - `varldar/slottet.js` – Silverslottet med häxan och prinsessan
 - `varldar/molnriket.js` – Molnriket med Vindharpan och Stormfågeln Åskar
+- `varldar/havsdjupet.js` – Havsdjupet med sjöjungfrurna, kraftsnäckorna och Kung Neptun
 - `varldar/bubbellabbet.js` – Bubbellabbet med atomerna, Jättemolekylen och Professor Galenius
 - `varldar/tonstaden.js` – Tonstaden med banden, instrumenten och Cellon
 - `varldar/kaktusdalen.js` – Kaktusdalen med korna, saloonerna och Svarte Sam

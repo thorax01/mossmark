@@ -185,6 +185,7 @@ ORDNING = [
     ("tonstaden", "Portalen i Sånglunden (Mossmarken), när Ljuskristallen lyser.", "Hitta rockbandets ackord och punkbandets toner, ta Cellons stråke och ge den till det coolaste punkbandet."),
     ("nordpolen", "Portalen i Portalkrönets hörn (Frostfjället), när Vårklockan har ringt.", "Hitta nyckeln i igloorna, besegra Iskungen Kylvald med eld och tänd norrskenet igen."),
     ("kaktusdalen", "Portalen i Dynerna (Hägringsöknen), när källan porlar.", "Valla hem tre kor, få sheriffens nyckel och besegra Svarte Sam med tomma flaskor."),
+    ("havsdjupet", "Portalen på stranden i Fiskeläget (Solkusten), när fyren är tänd.", "Rädda sjöjungfrurna Marina, Coralie och Naia, skjut ut kraftsnäckorna och besegra Kung Neptun."),
     ("faraonernasdal", "Portalen i Oasens hörn (Hägringsöknen), när källan porlar.", "Ta dig in i den stora pyramiden, besegra Mumiefaraon Grymhotep och hitta Kleopatras rubin."),
 ]
 saknas = [v for v in D if v not in [o[0] for o in ORDNING]]

@@ -245,6 +245,7 @@ VARLDAR.solkusten = {
         { typ: "blomma", x: 7, y: 9, flagga: "blomma_fiske" },
         { typ: "krabba", x: 3, y: 7 },
         { typ: "krabba", x: 12, y: 7 },
+        { typ: "portal", x: 14, y: 7, vaken: true, om: "fyrTand", till: { varld: "havsdjupet", rum: "sandbotten", x: 2, y: 2.4, riktning: "ner", namn: "Havsdjupet" } },
         { typ: "npc", namn: "Moster Tång", figur: "gumma", byt: { p: "g", P: "l" }, x: 5, y: 5, prat: [
           { om: "iskristall", rader: [
             "En iskristall som aldrig smälter?! Då håller sig fisken färsk hela vägen till marknaden!",
@@ -263,6 +264,12 @@ VARLDAR.solkusten = {
           ] }
         ] },
         { typ: "npc", namn: "Lilla Våg", figur: "fiskare", byt: { y: "c", w: "P" }, x: 10, y: 5, prat: [
+          { om: "fyrTand", inte: "neptunBesegrad", rader: [
+            "Ser du portalen längst bort på stranden? Den vaknade när fyren tändes.",
+            "Mormor säger att den leder ner till havsbotten, till Kung Neptuns rike. Där bor sjöjungfrur!",
+            "Men Neptun har visst blivit sur och fångat dem. Kan inte du hjälpa dem?"
+          ] },
+          { om: "neptunBesegrad", rader: ["Har du träffat riktiga sjöjungfrur?! Jag hör dem sjunga när vågorna är stilla."] },
           { om: "fyrTand", rader: ["Pappa kommer hem ikväll! Han har lovat att visa mig hur man knyter en riktig sjömansknut."] },
           { om: "issten", rader: ["Ser du grottan på klippan där ute i vattnet? Ingen har varit där. Det är för djupt att vada..."] },
           { rader: ["Min pappa är fiskare. Han är ute på havet och kan inte hitta hem utan fyren.", "Jag har vadat ut i det grunda vattnet och tittat efter honom. Där ute glittrar det ibland..."] }

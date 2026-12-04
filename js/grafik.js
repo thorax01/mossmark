@@ -219,6 +219,27 @@ var Grafik = (function () {
     "........", "........", "........", "k.......", "kek.....", "kLek....", ".kLek..k", ".kLLek.k",
     "..kLLekw", "...kLLek", "....kLLL", ".....kLy", "......kk", ".......k", "........", "........"
   ]);
+  // Havsdjupet
+  var SJOJUNGFRU = sym([
+    "........", "....kkkk", "...krrrr", "..krrrrr", "..krssss", "..krsbss", "..krssss", "..krrssP",
+    "..krsPPs", "..kskPPs", "...ksccc", "....kccc", "....kcgc", "....kccg", "...kkkcc", "..kcccck"
+  ]);
+  var FISK = [
+    "................", "................", "................", ".....kkkkkk.....",
+    "...kkooooook..kk", "..kowkoyoyookkok", ".koookoyoyoooook", ".kooooooooooooko",
+    "..kooooyoyookkok", "...kkoooookk.kk.", ".....kkkkkk.....", "................",
+    "................", "................", "................", "................"
+  ];
+  var HUMMER = sym([
+    "........", ".kk.....", "krrk....", "kr.rk...", "krrrk...", ".kkrk...", "...krkkk", "...kkwkr",
+    "....krrr", "....kRrr", "....krRr", "....kRrr", "....krRr", ".....krr", "....krrr", "...kkkkk"
+  ]);
+  var NEPTUN = [
+    "....y.y.y..y.y.y", "....yyyyy..y.y.y", "...kssssk..yyyyy", "...kbssbk....y..",
+    "...kssssk....y..", "..kwwwwwwk...y..", ".kcwwwwwwck..y..", ".kccwwwwccksssy.",
+    ".kccswwsccck.y..", ".kcccwwcccck.y..", ".kcccccccck..y..", "..kcYcccYck..y..",
+    "..kccccccck..y..", "..kbbbbbbbk..y..", "..kbbkbbkbk..y..", "...kkkkkkk...k.."
+  ];
   var SKUGGA = sym([
     "......kk", "....kkvv", "...kvvvv", "..kvvvvv", "..kvvvvv", ".kvvvyyv", ".kvvvyvv", "kvvvvvvv",
     "kvvpvvvv", "kvvvvvvp", ".kvvvvvv", "kvvvvpvv", "kvvkvvvv", "kvk.kvvk", "kk...kvk", "......k."
@@ -575,6 +596,26 @@ var Grafik = (function () {
     // Faraonernas dal: mumier (snälla har cyan ögon, arga har röda), faraon, sfinx och rubin
     // Nordpolen: pingviner (snälla), isbjörnar (farliga), Iskungen, istappar och Norrskenskristallen
     // Tonstaden: elaka trumpeter och trummor, snälla gitarrer, Cellon, stråken och ackorden
+    // Havsdjupet: sjöjungfrur, snälla fiskar, elaka humrar, Kung Neptun och hans kraftsnäckor
+    sjojungfru: SJOJUNGFRU,
+    sjojungfru_2: med(SJOJUNGFRU, 14, sym(["...kkcck", "...kccck"])),
+    fisk: FISK,
+    fisk_2: med(FISK, 4, ["...kkooooook...k", "..kowkoyoyookkkk", ".koookoyoyoooook", ".kooooooooooooko", "..kooooyoyookkkk", "...kkoooookk...k"]),
+    hummer_1: HUMMER,
+    hummer_2: med(HUMMER, 2, sym(["krrk....", "krrrk...", "krrrk..."])),
+    neptun: NEPTUN,
+    neptun_kast: med(NEPTUN, 0, ["....y.y.y..o.o.o", "....yyyyy..r.r.r", "...kssssk..ooooo", "...kbssbk....o.."]),
+    neptun_yr: med(NEPTUN, 0, [".....y.y.y.y.y.y", "...yyyyy...y.y.y", "...kssssk..yyyyy", "...kyssyk....y.."]),
+    kraftsnacka: sym([
+      "........", "........", ".......k", "......ky", ".....kyw", "....kyoy", "...kyoyy", "..kyoyoy",
+      "..kyyoyy", "..kyoyoy", "...kyyyy", "....kkoo", ".....kkk", "........", "........", "........"
+    ]),
+    flamma: ["..o..", ".oyo.", "oyyyo", "oywyo", "oyyyo", ".ror.", "..r.."],
+    treudd: [
+      "................", "...y...y...y....", "...y...y...y....", "...yk..y..ky....", "...yyyyyyyyy....",
+      "....kkkyykkk....", ".......yy.......", ".......yY.......", ".......yY.......", ".......yY.......",
+      ".......yY.......", ".......yY.......", ".......yY.......", ".......yY.......", ".......kk.......", "................"
+    ],
     // Bubbellabbet: elaka bunsenbrännare och byretter, snälla provrör, kolvar och pipetter
     bunsen_1: BUNSEN,
     bunsen_2: med(BUNSEN, 1, sym(["........", "......cb", ".....cbb", "......cb"])),
@@ -1131,6 +1172,29 @@ var Grafik = (function () {
       p(mork, 12, 3, 3, 13); p("n", 13, 3, 1, 12);
       p(mork, 0, 6, 16, 3); p("n", 0, 6, 16, 1);
       p(mork, 0, 11, 16, 3); p("n", 0, 11, 16, 1);
+    },
+    "r": function (v) { // korallrev
+      if (!hoppaMark) RITA_RUTA.S(v);
+      var f = [["r", "R", "P"], ["P", "r", "w"], ["o", "r", "y"], ["p", "v", "P"]][v % 4];
+      var mork = modern ? blanda(f[1], "k", 0.25) : f[1];
+      function q(c, x, y, w, h) { p(c, v % 2 ? 16 - x - w : x, y, w, h); }
+      q(mork, 3, 13, 10, 3); q(f[0], 4, 13, 8, 1);
+      q(mork, 6, 4, 3, 10); q(f[0], 7, 4, 1, 9);
+      q(mork, 3, 9, 4, 2); q(mork, 2, 3, 3, 7); q(f[0], 3, 3, 1, 7); q(f[0], 4, 9, 2, 1);
+      q(mork, 9, 7, 4, 2); q(mork, 11, 1, 3, 7); q(f[0], 12, 1, 1, 7); q(f[0], 9, 7, 2, 1);
+      q(f[2], 3, 3, 1, 1); q(f[2], 12, 1, 1, 1); q(f[2], 7, 4, 1, 1);
+      q(mork, 0, 10, 2, 4); q(f[0], 0, 10, 1, 3); q(mork, 14, 9, 2, 5); q(f[0], 15, 9, 1, 4);
+    },
+    "g": function (v, f) { // sjögräs (tång)
+      if (!hoppaMark) RITA_RUTA.S(v);
+      var mork = modern ? blanda("G", "k", 0.3) : "G";
+      for (var i = 0; i < 4; i++) {
+        var x = 1 + i * 4;
+        for (var y = 1 + (i % 2) * 2; y < 16; y++) {
+          var dx = Math.round(Math.sin(y / 2.5 + i + v) * 1.2);
+          p(mork, x + dx, y, 2, 1); p(y % 4 ? "g" : "l", x + dx, y, 1, 1);
+        }
+      }
     },
     "x": function (v) { // bord med flaskor (saloon)
       if (!hoppaMark) RITA_RUTA["="](v);

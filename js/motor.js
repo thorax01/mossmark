@@ -11,7 +11,7 @@
   var INSTNYCKEL = "mossmark-installningar";
 
   // Rutor man inte kan gå igenom. "G" (grind) och "L" (låst dörr) avgörs av flaggor.
-  var FAST = { "T": 1, "#": 1, "I": 1, "~": 1, "n": 1, "b": 1, "s": 1, "H": 1, "R": 1, "d": 1, "W": 1, "X": 1, "D": 1, "M": 1, "V": 1, "Y": 1, "q": 1, "K": 1, "Z": 1, "F": 1, "C": 1, "j": 1, "c": 1, "k": 1, "N": 1, "U": 1, "J": 1, "E": 1, "f": 1, "x": 1 };
+  var FAST = { "T": 1, "#": 1, "I": 1, "~": 1, "n": 1, "b": 1, "s": 1, "H": 1, "R": 1, "d": 1, "W": 1, "X": 1, "D": 1, "M": 1, "V": 1, "Y": 1, "q": 1, "K": 1, "Z": 1, "F": 1, "C": 1, "j": 1, "c": 1, "k": 1, "N": 1, "U": 1, "J": 1, "E": 1, "f": 1, "x": 1, "r": 1, "g": 1 };
 
   // Saker man kan få. figur = hur den ser ut när man håller upp den.
   var SAKER = {
@@ -39,6 +39,7 @@
     strake: { namn: "Cellons stråke", figur: "strake" },
     flaskor: { namn: "tomma flaskor", figur: "flaska" },
     syror: { namn: "syraflaskor", figur: "syraflaska" },
+    treudd: { namn: "Neptuns treudd", figur: "treudd" },
     slangbella: { namn: "en slangbella", figur: "slangbella" },
     knapp: { namn: "en glänsande knapp", figur: "knapp" },
     fjader: { namn: "en uggelfjäder", figur: "fjader" },
@@ -1313,6 +1314,7 @@
   // Rummets "malen": { flagga, tid, text } – när alla tavlor är träffade sätts flaggan.
   function traffaMal(e) {
     var m = S.rum.malen;
+    if (e.def.snacka) { kraftsnacka(e); return; }
     if (e.traffad || (m && har(m.flagga))) { Ljud.klonk(); return; }
     e.traffad = true;
     e.kvar = m && m.tid ? m.tid : 0;
@@ -1328,6 +1330,27 @@
     poang(100, e.x + 8, e.y - 6);
     efter(30, function () { Ljud.losning(); });
     if (m.text) efter(60, function () { visaDialog(m.text); });
+  }
+
+  // Kraftsnäckor ("mal" med snacka: true) ger en boss med snackor: true hans kraft.
+  // Skjut ut alla – då slocknar bossens vapen och han blir yr en lång stund.
+  function kraftsnacka(e) {
+    var boss = S.ent.filter(function (b) { return b.typ === "haxa" && b.def.snackor && !b.borta && synlig(b); })[0];
+    if (e.traffad || !boss || (boss.tillstand !== "svava" && boss.tillstand !== "kast")) { Ljud.klonk(); return; }
+    e.traffad = true;
+    e.kvar = boss.def.snackTid || 600;
+    Ljud.ding();
+    poff(e.x + 8, e.y + 8, ["y", "o", "w"], 10);
+    var alla = S.ent.filter(function (f) { return f.typ === "mal" && f.def.snacka && synlig(f); });
+    var kvar = alla.filter(function (f) { return !f.traffad; }).length;
+    if (kvar > 0) { visaOmrade(kvar === 1 ? "En kraftsnäcka kvar!" : kvar + " kraftsnäckor kvar!", 1500); return; }
+    alla.forEach(function (f) { f.kvar = 0; });
+    boss.tillstand = "yr"; boss.t = -(boss.def.yrTid || 150);
+    S.fskott = [];
+    S.skak = 8; Ljud.krasch();
+    poff(boss.x + 16, boss.y + 6, ["y", "o", "r", "w"], 16);
+    if (!S.sett.snackTips) { S.sett.snackTips = true; visaDialog(boss.def.slocknaText || ["Treudden slocknar!", "Nu – slå till!"]); }
+    else visaOmrade(boss.def.slocknaKort || "Treudden slocknar!", 1500);
   }
 
   // ---------- Frostörnen ----------
@@ -1492,7 +1515,7 @@
           [-0.35, 0, 0.35].forEach(function (o) { S.fskott.push({ x: mitt[0], y: mitt[1], vx: Math.cos(v + o) * 1.6 * f, vy: Math.sin(v + o) * 1.6 * f, liv: 220, typ: d.kast }); });
           Ljud.skott();
         }
-        if (e.t > 60) { e.tillstand = "yr"; e.t = 0; }
+        if (e.t > 60) { e.tillstand = d.snackor ? "svava" : "yr"; e.t = 0; }
         break;
       case "yr":
         if (e.t > 130 / f) { e.tillstand = "forsvinn"; e.t = 0; }
@@ -1503,6 +1526,7 @@
           var pl = d.platser || [[3, 2], [11, 2], [3, 7], [11, 7]], i;
           do { i = (Math.random() * pl.length) | 0; } while (i === e.plats && pl.length > 1);
           e.plats = i; e.x = pl[i][0] * RUTA; e.y = e.basY = pl[i][1] * RUTA;
+          if (d.snackor) S.ent.forEach(function (m) { if (m.typ === "mal" && m.def.snacka) { m.traffad = false; m.kvar = 0; } });
           poff(e.x + 16, e.y + 16, ["p", "P", "w"], 10);
         }
         if (e.t > 15) e.alfa = Math.min(1, (e.t - 15) / 15);
@@ -2601,7 +2625,7 @@
   // ---------- Ritning ----------
   // Modern stil: marken ritas i lager till en sparad bild (mark, mjuka kanter,
   // skuggor, sedan träd/stenar ovanpå) och ritas om bara när något ändras.
-  var MARKBAS = { T: ".", "#": ".", I: ".", b: ".", s: ".", D: ".", M: ".", X: "P", n: "~", Y: ".", q: ".", Z: ".", N: ".", U: ".", J: ".", E: ".", f: ".", x: "=" };
+  var MARKBAS = { T: ".", "#": ".", I: ".", b: ".", s: ".", D: ".", M: ".", X: "P", n: "~", Y: ".", q: ".", Z: ".", N: ".", U: ".", J: ".", E: ".", f: ".", x: "=", r: ".", g: "." };
   var KASTAR = { T: 1, H: 1, d: 1, W: 1, D: 1, V: 1, L: 1, R: 1 };
   var SKUGGSAK = { Z: [7.5, 2.6], q: [6.5, 2.2], K: [7.5, 2.4], Y: [6, 2.2], T: [7, 2.8], D: [6, 2.4], M: [7, 2.6], "#": [7.5, 2.4], I: [5.5, 2], b: [6.5, 2.2], s: [4, 1.6], X: [6, 2] };
   var STIGLIK = { ":": 1, S: 1, _: 1 };
@@ -2779,9 +2803,15 @@
         break;
       }
       case "mal": {
+        if (d.snacka) {
+          var slackt = e.traffad && !(e.kvar > 0 && e.kvar < 90 && (S.tid >> 3) % 2);
+          if (!slackt) { g.save(); g.globalCompositeOperation = "lighter"; g.fillStyle = "rgba(255,200,90," + (0.18 + Math.sin(S.tid / 9) * 0.08).toFixed(2) + ")"; g.beginPath(); g.arc(x + 8, y + 8, 9, 0, 6.29); g.fill(); g.restore(); }
+          g.drawImage(F(d.figur || "kraftsnacka", false, slackt ? { y: "L", o: "e", w: "e" } : null), x, y);
+          break;
+        }
         var lyser = e.traffad || (S.rum.malen && har(S.rum.malen.flagga));
         if (lyser && e.kvar > 0 && e.kvar < 90 && (S.tid >> 3) % 2) lyser = false;
-        g.drawImage(F(d.figur || "mal", false, lyser ? { r: "g", w: "l" } : null), x, y);
+        g.drawImage(F(d.figur || "mal", false, lyser ? (d.lysByt || { r: "g", w: "l" }) : null), x, y);
         break;
       }
       case "brunn": markSkugga(g, x, y, 15); g.drawImage(F(d.figur || "brunn"), x, y); break;
@@ -2881,8 +2911,9 @@
         g.drawImage(F(hf, S.sp && S.sp.x < e.x, d.byt), x, y, 32, 32);
         if (e.tillstand === "kast") {
           g.save(); g.globalCompositeOperation = "lighter";
-          g.fillStyle = "rgba(200,120,255," + (0.2 + e.t / 100).toFixed(2) + ")";
-          g.beginPath(); g.arc(x + 16, y + 10, 4 + e.t / 6, 0, 6.29); g.fill(); g.restore();
+          var kp = d.kastPunkt || [16, 10], kx = S.sp && S.sp.x < e.x ? 32 - kp[0] : kp[0];
+          g.fillStyle = "rgba(" + (d.kastFarg || "200,120,255") + "," + (0.2 + e.t / 100).toFixed(2) + ")";
+          g.beginPath(); g.arc(x + kx, y + kp[1], (d.kastStorlek || 4) + e.t / (d.kastPunkt ? 10 : 6), 0, 6.29); g.fill(); g.restore();
         }
         if (e.tillstand === "yr") ritaStjarnor(g, x + 8, y);
         g.globalAlpha = 1;
@@ -3370,6 +3401,16 @@
 
   function ritaSno(g, ox, oy) {
     var v = S.varld;
+    if (v.bubblor) {
+      g.fillStyle = "rgba(235,250,255,0.8)";
+      for (var b = 0; b < 22; b++) {
+        var bx = ((b * 89 + Math.sin(S.tid / 30 + b) * 4) % BRED + BRED) % BRED;
+        var by = SPELH - ((b * 61 + S.tid * (0.2 + (b % 3) * 0.1)) % (SPELH + 10));
+        if (MODERN) { g.beginPath(); g.arc(ox + bx, oy + by, b % 4 ? 1.1 : 2, 0, 6.29); g.fill(); }
+        else g.fillRect(ox + Math.round(bx), oy + Math.round(by), b % 4 ? 1 : 2, b % 4 ? 1 : 2);
+      }
+      return;
+    }
     if (!v.sno || S.rum.inne || (v.snoTill && har(v.snoTill))) return;
     g.fillStyle = "rgba(255,255,255,0.85)";
     for (var i = 0; i < 46; i++) {
@@ -3412,7 +3453,7 @@
       skugga(ctx, S.bum.x + ox - 5, S.bum.y + oy + 8, 10);
       ctx.drawImage(Grafik.figur(Math.floor(S.tid / 4) % 2 ? "bumerang_2" : "bumerang_1"), R(S.bum.x + ox - 8), R(S.bum.y + oy - 8));
     }
-    S.fskott.forEach(function (q) { if (q.typ === "istapp" || q.typ === "hastsko" || q.typ === "provror_kast") ctx.drawImage(Grafik.figur(q.typ), R(q.x + ox - 2), R(q.y + oy - 2.5)); else ctx.drawImage(Grafik.figur("morkerkula"), R(q.x + ox - 2.5), R(q.y + oy - 2.5)); });
+    S.fskott.forEach(function (q) { if (q.typ === "istapp" || q.typ === "hastsko" || q.typ === "provror_kast" || q.typ === "flamma") ctx.drawImage(Grafik.figur(q.typ), R(q.x + ox - 2), R(q.y + oy - 2.5)); else ctx.drawImage(Grafik.figur("morkerkula"), R(q.x + ox - 2.5), R(q.y + oy - 2.5)); });
     S.hskott.forEach(function (q) {
       var hf = HJALPFARG[q.typ] || ["w", "L"];
       ctx.fillStyle = Grafik.farg(hf[1]); ctx.fillRect(R(q.x + ox) - 1.5, R(q.y + oy) - 1.5, 3, 3);
@@ -3977,6 +4018,7 @@
     { sak: "syror", namn: "Syraflaskor", text: "Rätt blandad syra. Lägg den på B och kasta! Professor Galenius i Bubbellabbet tål inget annat." },
     { sak: "flaskor", namn: "Tomma flaskor", text: "Lägg dem på B och kasta! Svarte Sam i Gyllene Sporren tål inget annat." },
     { sak: "norrsken", namn: "Norrskenskristallen", text: "Den skimrar grönt och lila som norrsken. Den hör hemma i Norrskensaltaret i Igloobyn." },
+    { sak: "treudd", namn: "Neptuns treudd", text: "Havskungens gyllene treudd. Den sprutar inte eld längre – nu bubblar den bara lite, lugnt och snällt." },
     { sak: "rubin", namn: "Kleopatras rubin", text: "Drottningens röda ädelsten. Den glöder varmt, som solnedgången över Nilen." },
     { sak: "slangbella", namn: "Slangbella", text: "Skjut med B (X på tangentbordet). Träffar monster, måltavlor, spakar och sångstenar på avstånd – och spräcker sprickiga klippor." },
     { sak: "mantel", namn: "Ylvas mantel", text: "Sydd med en pärla från havet. Halverar skadan du tar." },

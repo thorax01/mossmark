@@ -122,6 +122,14 @@ var Ljud = (function () {
       bas:    "C3 - G2 - C3 - G2 - | F2 - C3 - G2 - D3 - | C3 - G2 - C3 - G2 - | G2 - D3 - G2 - D3 - |" +
               "C3 - G2 - C3 - G2 - | F2 - C3 - F2 - C3 - | G2 - D3 - G2 - D3 - | C3 - G2 - C3 - - -"
     },
+    // Havsdjupet
+    hav: {
+      tempo: 84, melodiTyp: "triangle",
+      melodi: "D5 - - F#5 A5 - - - | G5 - F#5 - E5 - - - | F#5 - - A5 D6 - - - | C#6 - - - - - - - |" +
+              "B5 - - A5 G5 - - - | F#5 - E5 - D5 - - - | E5 - - F#5 G5 - E5 - | D5 - - - - - - -",
+      bas:    "D3 - A3 - F#3 - A3 - | G2 - D3 - B2 - D3 - | D3 - A3 - F#3 - A3 - | A2 - E3 - C#3 - E3 - |" +
+              "G2 - D3 - B2 - D3 - | D3 - A3 - F#3 - A3 - | A2 - E3 - C#3 - E3 - | D3 - A3 - D3 - - -"
+    },
     natt: {
       tempo: 104, melodiTyp: "triangle",
       melodi: "E4 - G4 - B4 - A4 G4 | F#4 - - - E4 - - - | E4 - G4 - B4 - C5 B4 | A4 - - - - - - - |" +
