@@ -128,6 +128,7 @@ VARLDAR.skymningsskogen = {
                { x: 12, y: 2, till: { rum: "observatoriet", x: 7.5, y: 8.4, riktning: "upp" } }],
       skyltar: { "11,6": ["LYKTBYN", "Här lyser det alltid.\nI huset till höger bor Räknemästaren – knacka på!"] },
       saker: [
+        { typ: "portal", figur: "nackrosportal", x: 13, y: 5, om: "manTand", till: { varld: "grodtrasket", rum: "strandkanten", x: 2, y: 2.4, riktning: "ner", namn: "Grodträsket" } },
         { typ: "sak", sak: "hjarta", x: 14, y: 8, gomd: true, inte: "hjartaLyktbyn", flagga: "hjartaLyktbyn",
           text: ["Bakom busken låg en hjärtbehållare!", "Du orkar lite mer nu."] },
         { typ: "blomma", x: 13, y: 9, gomd: true, flagga: "blomma_lyktbyn" },

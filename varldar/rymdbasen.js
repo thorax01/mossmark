@@ -179,6 +179,7 @@ VARLDAR.rymdbasen = {
         "8888888778888888"
       ],
       saker: [
+        { typ: "portal", figur: "skruvlada", x: 13, y: 4, om: "zirkoniaBesegrad", till: { varld: "robotverkstaden", rum: "verkstaden", x: 2, y: 2.4, riktning: "ner", namn: "Robotverkstaden" } },
         { typ: "npc", namn: "Rymdvarelsen Kosmo", figur: "alien", byt: { l: "c", g: "b" }, x: 11, y: 3, prat: [
           { om: "zirkoniaBesegrad", rader: ["Blopp! Tack! Zirkonia är faktiskt en ganska bra kock nu när hon är snäll."] },
           { rader: [

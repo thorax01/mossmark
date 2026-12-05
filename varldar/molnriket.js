@@ -179,6 +179,7 @@ VARLDAR.molnriket = {
         "~~~~~~~~~~~~~~~~"
       ],
       saker: [
+        { typ: "portal", figur: "ballongportal", x: 13, y: 6, om: "harpaKlingar", till: { varld: "ballongfarden", rum: "starton", x: 2, y: 2.4, riktning: "ner", namn: "Ballongfärden" } },
         { typ: "mal", x: 5, y: 4 },
         { typ: "mal", x: 10, y: 4 },
         { typ: "kista", x: 8, y: 9, flagga: "kistaRegnbage", innehall: "skatt",

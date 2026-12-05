@@ -135,6 +135,7 @@ VARLDAR.mossmarken = {
       dorrText: ["Ylvas stuga. Det luktar nybakat bröd härinne."],
       dorrar: [{ x: 4, y: 3, till: { rum: "akademin", x: 7.5, y: 8.4, riktning: "upp" } }],
       saker: [
+        { typ: "portal", figur: "lovtrad", x: 13, y: 2, om: "kristallTand", till: { varld: "arstidsdalen", rum: "dalporten", x: 2, y: 2.4, riktning: "ner", namn: "Årstidsdalen" } },
         { typ: "blomma", x: 12, y: 4, gomd: true, flagga: "blomma_glantan" },
         { typ: "brunn", x: 10, y: 2, till: { varld: "djupgruvan", rum: "gruvingangen", x: 7.5, y: 6.4, riktning: "ner" },
           text: ["En gammal brunn. Den är torr – och längst ner skymtar gamla gruvgångar.", "Du klättrar ner för den rangliga stegen..."] },

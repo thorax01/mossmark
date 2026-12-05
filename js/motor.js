@@ -11,7 +11,7 @@
   var INSTNYCKEL = "mossmark-installningar";
 
   // Rutor man inte kan gå igenom. "G" (grind) och "L" (låst dörr) avgörs av flaggor.
-  var FAST = { "T": 1, "#": 1, "I": 1, "~": 1, "n": 1, "b": 1, "s": 1, "H": 1, "R": 1, "d": 1, "W": 1, "X": 1, "D": 1, "M": 1, "V": 1, "Y": 1, "q": 1, "K": 1, "Z": 1, "F": 1, "C": 1, "j": 1, "c": 1, "k": 1, "N": 1, "U": 1, "J": 1, "E": 1, "f": 1, "x": 1, "r": 1, "g": 1, "1": 1, "2": 1, "3": 1, "6": 1, "8": 1, "9": 1, "&": 1, "*": 1, "@": 1, "!": 1, "{": 1, "^": 1 };
+  var FAST = { "T": 1, "#": 1, "I": 1, "~": 1, "n": 1, "b": 1, "s": 1, "H": 1, "R": 1, "d": 1, "W": 1, "X": 1, "D": 1, "M": 1, "V": 1, "Y": 1, "q": 1, "K": 1, "Z": 1, "F": 1, "C": 1, "j": 1, "c": 1, "k": 1, "N": 1, "U": 1, "J": 1, "E": 1, "f": 1, "x": 1, "r": 1, "g": 1, "1": 1, "2": 1, "3": 1, "6": 1, "8": 1, "9": 1, "&": 1, "*": 1, "@": 1, "!": 1, "{": 1, "^": 1, "y": 1, "l": 1, "w": 1, "/": 1, "t": 1, "[": 1 };
 
   // Saker man kan få. figur = hur den ser ut när man håller upp den.
   var SAKER = {
@@ -48,6 +48,16 @@
     stjarnkarta: { namn: "Stjärnkartan", figur: "stjarnkarta" },
     guldharpa: { namn: "Guldharpan", figur: "guldharpa" },
     drakfjall: { namn: "Drakfjället", figur: "drakfjall" },
+    vinterkrona: { namn: "Vinterkronan", figur: "vinterkrona" },
+    kulram: { namn: "Den gyllene kulramen", figur: "kulram" },
+    skiftnyckel: { namn: "Guldskiftnyckeln", figur: "skiftnyckel" },
+    guldnackros: { namn: "Guldnäckrosen", figur: "guldnackros" },
+    pensel: { namn: "Regnbågspenseln", figur: "pensel" },
+    frimarke: { namn: "Guldfrimärket", figur: "frimarke" },
+    guldpussel: { namn: "Den gyllene pusselbiten", figur: "guldpussel" },
+    honungsburk: { namn: "Honungsburken", figur: "honungsburk" },
+    vindros: { namn: "Vindrosen", figur: "vindros" },
+    guldsax: { namn: "Den gyllene saxen", figur: "guldsax" },
     silkesnystan: { namn: "Spindeldrottningens silke", figur: "silkesnystan" },
     jaguaroga: { namn: "Jaguarens smaragd", figur: "jaguaroga" },
     trex_tand: { namn: "Tyrannus mjölktand", figur: "trex_tand" },
@@ -230,7 +240,8 @@
 
   function uppdateraVarldsfarger() {
     var v = S.varld, tand = v.flugFlagga && har(v.flugFlagga);
-    Grafik.satVarldsfarger(tand && v.fargerTand ? v.fargerTand : v.farger);
+    var af = v.arstidFarger && v.arstidFarger[arstid()];
+    Grafik.satVarldsfarger(af ? Object.assign({}, v.farger, af) : tand && v.fargerTand ? v.fargerTand : v.farger);
     if (typeof kartBild !== "undefined") kartBild.nyckel = "";
   }
 
@@ -256,6 +267,11 @@
     S.revansch = null;
     S.bum = null; S.bomb = null; S.fskott = []; S.smallar = []; S.utmaning = null; S.rusning = null; S.hskott = [];
     S.tidStopp = 0;
+    S.sjunk = {};
+    S.summor = r.summor ? r.summor.map(function (g) { return { rutor: g.rutor, summa: g.summa }; }) : null;
+    S.harBand = r.karta.some(function (rad) { return /[→←↑↓]/.test(rad); });
+    S.harRor = (r.saker || []).some(function (d) { return d.typ === "kalla"; });
+    if (S.varld.arstider) tillampaArstid(true);
     for (var hy = 0; hy < RAD; hy++) for (var hx = 0; hx < KOL; hx++) {
       var hc = S.karta[hy][hx];
       if ((hc === "q" || hc === "K" || hc === "j" || hc === "N") && har(hemlisFlagga(hx, hy))) S.karta[hy][hx] = "Q";
@@ -266,7 +282,7 @@
       if (!S.besokt[S.varldId + "|" + id] && (S.varld.hemligheter || []).some(function (h) { return h.rum === id; })) S.nyHemlis = id;
       S.besokt[S.varldId + "|" + id] = 1;
     }
-    S.harVatten = r.karta.some(function (rad) { return /[~nvF]/.test(rad); });
+    S.harVatten = r.karta.some(function (rad) { return /[~nvFpew]/.test(rad); }) || S.harBand;
     S.ljusRutor = [];
     S.vattenRutor = [];
     S.ringar = [];
@@ -342,6 +358,12 @@
       case "kanon": e.fast = true; e.svep = def.svep || [4, 5, 6, 7, 0]; e.si = (def.si || 0) % e.svep.length; e.sdir = 1; e.r = e.svep[e.si]; e.svt = 0; e.vila = 0; break;
       case "fro": e.fast = true; break;
       case "flakt": e.fast = true; e.rikt = def.rikt || "hoger"; e.strom = []; break;
+      case "arstidsspak": case "farghink": case "pollenblomma": case "honungskruka": case "kalla": case "rormal": case "talskylt": e.fast = true; e.vila = 0; break;
+      case "fargport": e.fast = true; if (har(def.flagga)) e.borta = true; break;
+      case "pil": e.rikt = def.rikt || "hoger"; break;
+      case "ror": e.rot = def.rot || 0; break;
+      case "robot": e.rikt = def.rikt || "hoger"; e.tx = def.x; e.ty = def.y; e.gar = false; e.hem = { x: def.x, y: def.y, rikt: e.rikt }; break;
+      case "ballong": e.fast = true; e.hem = { x: e.x, y: e.y }; e.flyg = null; break;
       case "mal": e.fast = true; e.traffad = !!(S.rum.malen && har(S.rum.malen.flagga)); e.kvar = 0; break;
       case "ekosten": case "utmaning": case "rusning": case "brunn": case "tavla": e.fast = true; break;
       case "guld": if (def.flagga && har(def.flagga)) e.borta = true; break;
@@ -430,7 +452,7 @@
     if (ch === "G") return !grindOppen();
     if (ch === "L") return !lasOppet();
     if (ch === "v") return !S.saker.stovlar;
-    if (ch === "A" || ch === "B") return !rutOppen(ch);
+    if (ch === "A" || ch === "B" || ch === "(" || ch === ")") return !rutOppen(ch);
     return !!FAST[ch];
   }
   function rutKrock(b) {
@@ -486,6 +508,7 @@
   function uppdateraSpelare() {
     var p = S.sp;
     if (p.osarbar > 0) p.osarbar--;
+    if (p.ballong) { p.x = p.ballong.x; p.y = p.ballong.y - 6; p.riktning = "ner"; K.a = false; return; }
     if (p.knuff > 0) {
       p.knuff--;
       flyttaSpelare(p.kvx, p.kvy, false);
@@ -517,6 +540,10 @@
       if (rorde && rutaUnder(p) === "i") { p.glid = r; rattaUpp(p, r, true); Ljud.glid(); }
     } else p.putt = 0;
     naturen(p, rorde);
+    var bandD = bandRikt(rutaUnder(p));
+    if (bandD) flyttaSpelare(bandD[0] * 1.35, bandD[1] * 1.35, false);
+    var underCh = rutaUnder(p);
+    if (!VATTEN[underCh] && underCh !== "e" && underCh !== "p" && underCh !== "i" && fri(spRuta(p))) p.sakert = { x: p.x, y: p.y };
 
     kollaPlock();
     kollaDorr();
@@ -625,11 +652,12 @@
     (S.rum.molekyl || []).forEach(function (m) { krav[m[0] + "," + m[1]] = m[2]; });
     return pl.length > 0 && pl.every(function (q) {
       return stenar.some(function (s) { return s.tx === q[0] && s.ty === q[1] && (!krav[q[0] + "," + q[1]] || s.def.atom === krav[q[0] + "," + q[1]]); });
-    });
+    }) && (!S.summor || S.summor.every(function (g) { var v = summaNu(g, stenar); return v != null && v === g.summa; }));
   }
 
   function stenStannat(e) {
     var r = S.rum;
+    if (S.summor && S.karta[e.ty][e.tx] === (r.plattTecken || "_")) visaSumma(e);
     if (S.karta[e.ty][e.tx] !== (r.plattTecken || "_") || !r.platta || har(r.platta)) return;
     if (!plattorKlara()) { Ljud.klick(); return; }
     {
@@ -742,6 +770,7 @@
       if (e.typ === "kanon") { kanonSkjut(e); return true; }
       if (e.typ === "fro") { vattna(e); return true; }
       if (e.typ === "flakt") { vridFlakt(e); return true; }
+      if (NYA_A[e.typ] && NYA_A[e.typ](e) !== false) return true;
       if (e.typ === "dekor" && e.def.text) { visaDialog(e.def.text, e.def.namn); return true; }
       if ((e.typ === "utmaning" || e.typ === "rusning") && !S.utmaning && !S.revansch) {
         var nyckelU = "utm" + S.rumId + e.typ;
@@ -1026,6 +1055,10 @@
         vattna(e);
       } else if (e.typ === "flakt") {
         vridFlakt(e);
+      } else if (NYA_SLAG[e.typ]) {
+        NYA_SLAG[e.typ](e);
+      } else if (e.typ === "orn" && e.def.honung && e.tillstand === "sitt") {
+        ornTraff(e);
       } else if (e.typ === "kopia") {
         kopiaTraff(e);
       } else if (e.typ === "orn" && e.def.komet && e.tillstand === "sitt") {
@@ -1155,9 +1188,9 @@
   }
 
   function trollFlytta(e, dx, dy) {
-    var b = ruta(e);
+    var b = ruta(e), fastNu = rutKrock(b); // står den redan i något (en häck som rest sig)? då får den gå ut
     b.x += dx; b.y += dy;
-    if (!inomRummet(b) || rutKrock(b) || entKrock(b, e)) return false;
+    if (!inomRummet(b) || (!fastNu && rutKrock(b)) || entKrock(b, e)) return false;
     e.x += dx; e.y += dy;
     return true;
   }
@@ -1201,7 +1234,8 @@
             poff(tcx + e.rx * 12, tcy + e.ry * 10, ["L", "e", "w"], 6);
             break;
           }
-          e.tillstand = "yr"; e.t = 0; S.skak = 16;
+          e.tillstand = "yr"; e.t = -(e.def.yrTid || 0); S.skak = 16;
+          if (e.def.plums) { Ljud.plask(); poff(tcx + e.rx * 12, tcy + e.ry * 10, ["c", "C", "w"], 16); }
           Ljud.krasch();
           vibrera(50);
           poff(tcx + e.rx * 12, tcy + e.ry * 10, ["L", "e", "t"], 14);
@@ -1245,11 +1279,11 @@
     var b = ruta(e); b.x += e.rx * 4; b.y += e.ry * 4;
     var finns = false, traff = null;
     for (var ty = 0; ty < RAD; ty++) for (var tx = 0; tx < KOL; tx++) {
-      if (d.fastna.indexOf(S.karta[ty][tx]) < 0) continue;
+      if (d.fastna.indexOf(S.karta[ty][tx]) < 0 || !arFast(S.karta[ty][tx])) continue;
       finns = true;
       if (tx * RUTA < b.x + b.w && tx * RUTA + RUTA > b.x && ty * RUTA < b.y + b.h && ty * RUTA + RUTA > b.y) traff = [tx, ty];
     }
-    if (!finns) return true;
+    if (!finns) return !d.baraFastna;
     if (!traff) {
       if (d.studsText && !S.sett["studs" + S.rumId]) { S.sett["studs" + S.rumId] = true; efter(10, function () { visaDialog(d.studsText); }); }
       return false;
@@ -1257,7 +1291,7 @@
     if (d.rasa) {
       S.karta[traff[1]][traff[0]] = d.rasa; S.kartVer++;
       poff(traff[0] * RUTA + 8, traff[1] * RUTA + 6, ["L", "e", "E", "t"], 18);
-    } else poff(traff[0] * RUTA + 8, traff[1] * RUTA + 8, ["w", "L"], 12);
+    } else poff(traff[0] * RUTA + 8, traff[1] * RUTA + 8, d.fastFarg || ["w", "L"], 12);
     if (d.fastText && !S.sett["fast" + S.rumId]) { S.sett["fast" + S.rumId] = true; efter(20, function () { visaDialog(d.fastText); }); }
     else if (d.fastKort) visaOmrade(d.fastKort, 1500);
     return true;
@@ -1315,7 +1349,7 @@
     for (var ty = Math.floor(pb.y / RUTA); ty <= Math.floor((pb.y + pb.h) / RUTA); ty++) {
       for (var tx = Math.floor(pb.x / RUTA); tx <= Math.floor((pb.x + pb.w) / RUTA); tx++) {
         var ch = rutaVid(tx, ty);
-        if ((ch === "A" && !ny) || (ch === "B" && ny)) { visaDialog(["Du står i vägen för bommen!"]); return; }
+        if (((ch === "A" || ch === "(") && !ny) || ((ch === "B" || ch === ")") && ny)) { visaDialog([ch === "A" || ch === "B" ? "Du står i vägen för bommen!" : "Du står i vägen för häcken!"]); return; }
       }
     }
     S.vaxel = ny;
@@ -1325,7 +1359,7 @@
   }
 
   // ---------- Slangbellan ----------
-  var SKOTT_GENOM = { "~": 1, n: 1, v: 1, _: 1, F: 1 }; // stenen flyger över vatten och lava
+  var SKOTT_GENOM = { "~": 1, n: 1, v: 1, _: 1, F: 1, t: 1, w: 1 }; // stenen flyger över vatten och lava
   function skjut(typ) {
     var p = S.sp;
     if (!S.saker.slangbella || (p.skottVila || 0) > 0) return;
@@ -1403,6 +1437,9 @@
         }
         traffaMal(e); return true;
       case "kanon": kanonSkjut(e); return true;
+      case "arstidsspak": case "pil": case "ror": case "robot": NYA_SLAG[e.typ](e); return true;
+      case "flakt": vridFlakt(e); return true;
+      case "honung": case "robotmal": case "ballong": return false;
       case "kopia": kopiaTraff(e); return true;
       case "klangsten": klinga(e); return true;
       case "fackla":
@@ -1614,11 +1651,13 @@
   function vattna(e) {
     var d = e.def;
     if (har(d.flagga)) { Ljud.klonk(); return; }
+    if (d.pollen && !S.sp.pollen) { visaDialog(d.utanText || ["Knoppen är hårt stängd.", "Den behöver pollen. Hämta lite från en blomma!"]); return; }
+    if (d.pollen) S.sp.pollen = false;
     satt(d.flagga);
     (d.rutor || []).forEach(function (q, i) {
       efter(8 + i * 6, function () { if (S.karta[q[1]]) { S.karta[q[1]][q[0]] = d.till || "%"; S.kartVer++; poff(q[0] * RUTA + 8, q[1] * RUTA + 8, ["l", "g", "w"], 6); Ljud.prassel(); } });
     });
-    poff(e.x + 8, e.y + 4, ["c", "C", "w"], 12); Ljud.plask();
+    poff(e.x + 8, e.y + 4, d.pollen ? ["y", "o", "w"] : ["c", "C", "w"], 12); if (d.pollen) Ljud.ding(); else Ljud.plask();
     poang(50, e.x + 8, e.y - 4);
     efter(20 + (d.rutor || []).length * 6, function () { Ljud.losning(); if (d.text) visaDialog(d.text); });
   }
@@ -1654,16 +1693,19 @@
       if (tx < 0 || ty < 0 || tx >= KOL || ty >= RAD) break;
       var ch = S.karta[ty][tx];
       if (arFast(ch) && !SKOTT_GENOM[ch]) break;
-      var blockad = S.ent.some(function (f) { return f !== e && f.fast && synlig(f) && Math.round(f.x / RUTA) === tx && Math.round(f.y / RUTA) === ty; });
+      var blockad = S.ent.some(function (f) { return f !== e && f.fast && f.typ !== "ballong" && synlig(f) && Math.round(f.x / RUTA) === tx && Math.round(f.y / RUTA) === ty; });
       if (blockad) break;
       e.strom.push([tx, ty]);
       S.vind[tx + "," + ty] = d;
     }
   }
   function vindPaSkott(q) {
-    if (q.typ !== "rok") return false;
+    if (q.typ !== "rok" && q.typ !== "paketkast") return false;
     var d = S.vind && S.vind[Math.floor(q.x / RUTA) + "," + Math.floor(q.y / RUTA)];
-    if (d) { q.vx = d[0] * 2.2; q.vy = d[1] * 2.2; q.vand = true; q.liv = Math.max(q.liv, 90); }
+    if (d) {
+      q.vx = d[0] * 2.2; q.vy = d[1] * 2.2; q.vand = true; q.liv = Math.max(q.liv, 90);
+      if (d[0] === 0) q.x += (Math.floor(q.x / RUTA) * RUTA + 8 - q.x) * 0.5; else q.y += (Math.floor(q.y / RUTA) * RUTA + 8 - q.y) * 0.5;
+    }
     if (!q.vand) return false;
     var b = S.ent.filter(function (h) { return h.typ === "haxa" && h.def.flaktar && synlig(h) && h.alfa > 0.5; })[0];
     if (b && overlapp({ x: q.x - 3, y: q.y - 3, w: 6, h: 6 }, ruta(b))) {
@@ -1740,7 +1782,8 @@
         e.x += dx / dd * Math.min(dd, sp); e.y += dy / dd * Math.min(dd, sp);
         e.vx = dx;
         e.hojd = Math.max(4, e.hojd - 1.3);
-        if ((dd < 3 || e.t > 120) && d.komet) { e.tillstand = "cirkla"; e.t = 0; break; }
+        if (d.honung && honungKlibb(e)) break;
+        if ((dd < 3 || e.t > 120) && (d.komet || d.honung)) { e.tillstand = "cirkla"; e.t = 0; break; }
         if (dd < 3 || e.t > 120) {
           e.tillstand = "landa"; e.t = 0;
           e.pinne = (e.pinne + 1 + ((Math.random() * (d.pinnar.length - 1)) | 0)) % d.pinnar.length;
@@ -1856,6 +1899,7 @@
           S.sett[S.rumId] = true;
           halsa(e, forsta ? d.halsning : (d.igen || ["Hihihi! Tillbaka för mer, lilla vän?"]), d.namn || "Häxan", function () {
             e.tillstand = "svava"; e.t = 0; Ljud.musik("natt");
+            if (d.arstid && arstid() === d.arstid) bytArstid(null, 3);
             if (S.revansch && S.revansch.start == null) S.revansch.start = S.tid;
             planeraHjalp(e);
           });
@@ -1865,6 +1909,7 @@
         e.y = e.basY + Math.sin(S.tid / 15) * 2;
         if (d.smyg && smygSer(e)) break;
         if (d.ord && !e.ordKlar && plattorKlara()) { ordKlart(e); break; }
+        if (d.arstid && arstid() === d.arstid) { arstidYr(e); break; }
         if (d.smyg) break;
         if (e.t > 90 / f) { e.tillstand = "kast"; e.t = 0; Ljud.morr(); }
         break;
@@ -1874,7 +1919,8 @@
           [-0.35, 0, 0.35].forEach(function (o) { S.fskott.push({ x: mitt[0], y: mitt[1], vx: Math.cos(v + o) * 1.6 * f, vy: Math.sin(v + o) * 1.6 * f, liv: 220, typ: d.kast }); });
           Ljud.skott();
         }
-        if (e.t > 60) { e.tillstand = d.snackor || d.stralar || d.lykta || d.ord || d.flaktar ? "svava" : d.klockor || d.smyg ? "forsvinn" : "yr"; e.t = 0; }
+        if (d.arstid && arstid() === d.arstid) { arstidYr(e); break; }
+        if (e.t > 60) { e.tillstand = d.snackor || d.stralar || d.lykta || d.ord || d.flaktar || d.arstid || d.robot || d.ror || d.fargKrav || d.ballong ? "svava" : d.klockor || d.smyg ? "forsvinn" : "yr"; e.t = 0; }
         break;
       case "yr":
         if (e.t > 130 / f) { e.tillstand = "forsvinn"; e.t = 0; }
@@ -1890,6 +1936,10 @@
           e.plats = i; e.x = pl[i][0] * RUTA; e.y = e.basY = pl[i][1] * RUTA;
           if (d.snackor) S.ent.forEach(function (m) { if (m.typ === "mal" && m.def.snacka) { m.traffad = false; m.kvar = 0; } });
           if (d.ord) { e.ordKlar = false; S.ent.forEach(function (s) { if (s.typ === "sten") { s.rorelse = null; s.tx = s.def.x; s.ty = s.def.y; s.x = s.tx * RUTA; s.y = s.ty * RUTA; } }); }
+          if (d.tal && S.summor && S.summor[0]) S.summor[0].summa = d.tal[Math.min(d.tal.length - 1, (d.hp || 3) - e.hp)];
+          if (d.arstid && arstid() === d.arstid) { bytArstid(null, 3); visaOmrade(d.vinterKort || "Han blåser fram vintern igen!", 1800); }
+          if (d.ror) blandaRor();
+          if (d.vandBand && S.vaxel) { S.vaxel = false; S.kartVer++; visaOmrade(d.vandKort || "Banden vänder tillbaka!", 1500); }
           if (d.kopior) skapaKopior(e, i);
           if (d.smyg) e.blick = S.sp.x + 8 < e.x + 16 ? 1 : -1;
           poff(e.x + 16, e.y + 16, ["p", "P", "w"], 10);
@@ -2011,6 +2061,7 @@
   }
 
   function haxaTraff(e, kapp, vad) {
+    if (e.def.fargKrav && (e.tillstand === "svava" || e.tillstand === "kast")) { fargTraff(e, kapp); return; }
     if (e.def.smyg && e.tillstand === "svava") {
       if (!bakom(e)) {
         Ljud.klonk();
@@ -2039,6 +2090,546 @@
         visaDialog(e.def.skoldText || ["Häxan skyddas av en skimrande sköld!", "Vänta tills hon har kastat sina trollkulor – då blir hon yr en liten stund."]);
       }
     }
+  }
+
+  // =====================================================================
+  // Tio världar till: årstider, sifferklossar, robot med pilar, sjunkande
+  // näckrosor, färgblandning, rullband, vattenrör, pollen och honung,
+  // luftballong och häckar som flyttar sig.
+  // =====================================================================
+
+  // Figurer som ligger platt på marken ritas under spelaren
+  var PLATT = { honung: 1, pil: 1, robotmal: 1, ror: 1 };
+  var MOT = { upp: "ner", ner: "upp", vanster: "hoger", hoger: "vanster" };
+
+  // ---------- Årstider (Årstidsdalen) ----------
+  // En värld med arstider: true har fyra årstider. Årstidsspaken byter till nästa.
+  // Rutor som ändras: "~" vatten (is på vintern), "p" näckrosor (bara på sommaren),
+  // "y" snödrivor (bara på vintern) och "l" lövväggar (löven faller på hösten).
+  var ARSTIDER = ["var", "sommar", "host", "vinter"];
+  var ARSTIDNAMN = { var: "Våren är här!", sommar: "Sommar!", host: "Hösten kommer...", vinter: "Vinter!" };
+  function arstidIdx() { var v = S.flaggor["arstid_" + S.varldId]; return typeof v === "number" ? v : (S.varld.arstid || 0); }
+  function arstid() { return S.varld && S.varld.arstider ? ARSTIDER[arstidIdx()] : null; }
+  function arstidRuta(o, golv) {
+    var a = arstid();
+    if (o === "~") return a === "vinter" ? "i" : "~";
+    if (o === "p") return a === "sommar" ? "p" : a === "vinter" ? "i" : "~";
+    if (o === "y") return a === "vinter" ? "y" : golv;
+    if (o === "l") return a === "var" || a === "sommar" ? "l" : "å";
+    return null;
+  }
+  function tillampaArstid(tyst) {
+    var r = S.rum, golv = r.golv || S.varld.golv || ".";
+    for (var ty = 0; ty < RAD; ty++) for (var tx = 0; tx < KOL; tx++) {
+      var ny = arstidRuta((r.karta[ty] || "")[tx], golv);
+      if (ny) S.karta[ty][tx] = ny;
+    }
+    if (!tyst) S.kartVer++;
+  }
+  function bytArstid(e, till) {
+    var gammal = arstidIdx(), ny = till != null ? till : (gammal + 1) % 4;
+    S.flaggor["arstid_" + S.varldId] = ny;
+    tillampaArstid();
+    if (e && rutKrock(spRuta(S.sp))) {
+      S.flaggor["arstid_" + S.varldId] = gammal; tillampaArstid();
+      visaDialog(["Du står där det skulle bli is eller snö!", "Flytta dig lite och försök igen."]);
+      return;
+    }
+    spara(); uppdateraVarldsfarger();
+    if (e) {
+      Ljud.ding(); S.skak = 4; vibrera(30);
+      var pf = { var: ["P", "l", "w"], sommar: ["y", "l", "g"], host: ["o", "r", "y"], vinter: ["w", "C", "c"] }[ARSTIDER[ny]];
+      for (var i = 0; i < 24; i++) S.partiklar.push({ x: Math.random() * BRED, y: Math.random() * SPELH * 0.6, vx: (Math.random() - 0.5) * 0.6, vy: 0.4 + Math.random() * 0.6, liv: 60 + Math.random() * 40, farg: pf[i % 3] });
+      visaOmrade(ARSTIDNAMN[ARSTIDER[ny]], 1600);
+      if (!S.sett.arstidTips) { S.sett.arstidTips = true; efter(20, function () { visaDialog(e.def.text || ["Spaken klickar – och årstiden byts!", "Vinter, vår, sommar och höst: varje årstid öppnar olika vägar."]); }); }
+    }
+  }
+  function arstidYr(e) {
+    var d = e.def;
+    e.tillstand = "yr"; e.t = -(d.yrTid || 150); S.fskott = []; S.skak = 6; Ljud.krasch();
+    poff(e.x + 16, e.y + 20, ["c", "C", "w"], 18);
+    if (!S.sett["arstid" + S.rumId]) { S.sett["arstid" + S.rumId] = true; visaDialog(d.smaltText || ["Solen värmer – han börjar smälta!", "Slå till nu!"]); }
+    else visaOmrade(d.smaltKort || "Han smälter – slå till!", 1500);
+  }
+
+  // ---------- Sifferklossar (Sifferlandet) ----------
+  // Rummets summor: [{ rutor: [[x, y], [x, y]], summa: 7 }]. Plattorna i en grupp måste ha
+  // sifferklossar (sten med tal: n) som tillsammans blir summan.
+  function summaNu(g, stenar) {
+    stenar = stenar || S.ent.filter(function (e) { return e.typ === "sten" && synlig(e) && !e.rorelse; });
+    var sum = 0;
+    for (var i = 0; i < g.rutor.length; i++) {
+      var q = g.rutor[i], s = stenar.filter(function (x) { return x.tx === q[0] && x.ty === q[1]; })[0];
+      if (!s) return null;
+      sum += s.def.tal || 0;
+    }
+    return sum;
+  }
+  function visaSumma(e) {
+    if (!S.summor) return;
+    S.summor.forEach(function (g) {
+      if (!g.rutor.some(function (q) { return q[0] === e.tx && q[1] === e.ty; })) return;
+      var v = summaNu(g);
+      if (v == null) return;
+      var delar = g.rutor.map(function (q) { var s = S.ent.filter(function (x) { return x.typ === "sten" && x.tx === q[0] && x.ty === q[1]; })[0]; return s ? s.def.tal : "?"; });
+      visaOmrade(delar.join(" + ") + " = " + v + (v === g.summa ? "" : " – men det ska bli " + g.summa + "!"), 2400);
+      if (v !== g.summa) Ljud.fel();
+    });
+  }
+
+  // ---------- Sjunkande näckrosor (Grodträsket) ----------
+  // "e" är ett näckrosblad. Kliver man på det börjar det sjunka och blir efter en stund
+  // vatten ("w"), som flyter upp igen senare. Trollet med plums: true plumsar i.
+  function uppdateraSjunk() {
+    var p = S.sp;
+    if (!p || !S.karta || !S.sjunk) return;
+    var ptx = Math.floor((p.x + 8) / RUTA), pty = Math.floor((p.y + 12) / RUTA), k0 = ptx + "," + pty;
+    if (!p.ballong && rutaVid(ptx, pty) === "e" && !S.sjunk[k0]) { S.sjunk[k0] = { x: ptx, y: pty, t: 0, fas: 0 }; Ljud.plask(); }
+    Object.keys(S.sjunk).forEach(function (k) {
+      var q = S.sjunk[k];
+      q.t++;
+      if (q.fas === 0) {
+        if (q.t % 12 === 0) S.ringar.push({ x: q.x * RUTA + 8, y: q.y * RUTA + 9, r: 3, liv: 30, max: 30 });
+        if (q.t >= (S.rum.sjunkTid || 55)) {
+          q.fas = 1; q.t = 0; S.karta[q.y][q.x] = "w"; S.kartVer++;
+          Ljud.plask(); poff(q.x * RUTA + 8, q.y * RUTA + 8, ["c", "C", "w"], 10);
+          S.ringar.push({ x: q.x * RUTA + 8, y: q.y * RUTA + 9, r: 4, liv: 40, max: 40 });
+          var pb = spRuta(p);
+          if (!p.ballong && overlapp(pb, { x: q.x * RUTA + 3, y: q.y * RUTA + 3, w: 10, h: 10 })) plumsa();
+          S.ent.forEach(function (t) {
+            if (t.typ !== "troll" || !t.def.plums || !synlig(t) || (t.tillstand !== "gar" && t.tillstand !== "laddar" && t.tillstand !== "rusar")) return;
+            if (overlapp(ruta(t), { x: q.x * RUTA + 2, y: q.y * RUTA + 2, w: 12, h: 12 })) { t.tillstand = "yr"; t.t = -(t.def.yrTid || 0); S.skak = 10; Ljud.krasch(); poff(t.x + 16, t.y + 24, ["c", "C", "w"], 16); visaOmrade(t.def.fastKort || "Plask!", 1500); }
+          });
+        }
+      } else if (q.t >= (S.rum.flytTid || 280)) {
+        S.karta[q.y][q.x] = "e"; S.kartVer++; delete S.sjunk[k];
+      }
+    });
+  }
+  function plumsa() {
+    var p = S.sp, s = p.sakert;
+    Ljud.plask(); poff(p.x + 8, p.y + 12, ["c", "C", "w"], 14);
+    if (s) { p.x = s.x; p.y = s.y; }
+    p.glid = null;
+    skada(1, { x: p.x + 8, y: p.y + 11.5, w: 0, h: 0 });
+    p.knuff = 0;
+    if (!S.sett.plumsTips) { S.sett.plumsTips = true; efter(5, function () { visaDialog(["Plask! Näckrosbladet sjönk!", "Bladen sjunker en stund efter att man klivit på dem. Gå vidare fort!"]); }); }
+  }
+
+  // ---------- Rullband (Postkontoret) ----------
+  var BAND = { "→": [1, 0], "←": [-1, 0], "↑": [0, -1], "↓": [0, 1] };
+  function bandRikt(ch) { var d = BAND[ch]; if (!d) return null; return S.vaxel ? [-d[0], -d[1]] : d; }
+  function bandaSten(e) {
+    var d = bandRikt(S.karta[e.ty][e.tx]);
+    if (!d) { e.bandT = 0; return; }
+    e.bandT = (e.bandT || 0) + 1;
+    if (e.bandT < 26) return;
+    e.bandT = 0;
+    var nx = e.tx + d[0], ny = e.ty + d[1];
+    if (!stenFri(nx, ny, e) || overlapp(spRuta(S.sp), { x: nx * RUTA + 1, y: ny * RUTA + 1, w: 14, h: 14 })) return;
+    e.rorelse = { dx: d[0], dy: d[1], kvar: 16 }; e.tx = nx; e.ty = ny;
+  }
+
+  // ---------- Robot med pilar (Robotverkstaden) ----------
+  // Tryck A på roboten så går den. På en pil ("pil", vrids med A) svänger den.
+  // Kommer den fram till en "robotmal" sätts dess flagga. Haxa med robot: true blir yr
+  // när roboten trycker på hennes av-knapp.
+  function vridPil(e) { e.rikt = FLAKT_VARV[e.rikt]; Ljud.klick(); poff(e.x + 8, e.y + 8, ["y", "w"], 4); }
+  function robotFri(tx, ty, e) {
+    if (tx < 0 || ty < 0 || tx >= KOL || ty >= RAD) return false;
+    if (arFast(S.karta[ty][tx])) return false;
+    return !S.ent.some(function (f) { return f !== e && f.fast && synlig(f) && Math.round(f.x / RUTA) === tx && Math.round(f.y / RUTA) === ty; });
+  }
+  function robotKnapp(e) {
+    if (e.gar) { robotHem(e); Ljud.klick(); return; }
+    e.gar = true; e.steg = 0; e.studs = 0; e.rorelse = null;
+    Ljud.ding(); poff(e.x + 8, e.y + 2, ["y", "c"], 6);
+    if (!S.sett.robotTips) { S.sett.robotTips = true; visaDialog(e.def.text || ["Pip! Roboten börjar gå rakt fram.", "Där den kliver på en pil svänger den. Vrid pilarna med A!", "Tryck A på roboten igen om den ska börja om."]); }
+  }
+  function robotHem(e) {
+    poff(e.x + 8, e.y + 8, ["L", "y", "w"], 8);
+    e.gar = false; e.rorelse = null; e.tx = e.hem.x; e.ty = e.hem.y; e.x = e.tx * RUTA; e.y = e.ty * RUTA; e.rikt = e.hem.rikt;
+  }
+  function uppdateraRobot(e) {
+    if (!e.gar) return;
+    var sp = e.def.fart || 1;
+    if (!e.rorelse) {
+      var pa = function (f) { return synlig(f) && Math.round(f.x / RUTA) === e.tx && Math.round(f.y / RUTA) === e.ty; };
+      var pil = S.ent.filter(function (f) { return f.typ === "pil" && pa(f); })[0];
+      if (pil && pil.rikt !== e.rikt) { e.rikt = pil.rikt; Ljud.klick(); }
+      var mal = S.ent.filter(function (f) { return f.typ === "robotmal" && pa(f); })[0];
+      if (mal && mal.def.flagga && !har(mal.def.flagga)) {
+        e.gar = false; satt(mal.def.flagga); poang(50, e.x + 8, e.y - 4);
+        Ljud.losning(); S.skak = 6; poff(e.x + 8, e.y + 8, ["y", "w", "c"], 18);
+        if (mal.def.text) efter(30, function () { visaDialog(mal.def.text); });
+        return;
+      }
+      var r = RIKT[e.rikt], nx = e.tx + r[0], ny = e.ty + r[1];
+      if (!robotFri(nx, ny, e)) {
+        e.studs++; Ljud.klonk();
+        if (e.studs > 5) { visaOmrade(e.def.trottKort || "Roboten blev snurrig och åkte hem!", 1600); robotHem(e); return; }
+        e.rikt = MOT[e.rikt]; r = RIKT[e.rikt]; nx = e.tx + r[0]; ny = e.ty + r[1];
+        if (!robotFri(nx, ny, e)) { robotHem(e); return; }
+      }
+      if (++e.steg > 140) { robotHem(e); return; }
+      e.rorelse = { kvar: RUTA / sp, dx: r[0] * sp, dy: r[1] * sp }; e.tx = nx; e.ty = ny;
+    } else {
+      e.x += e.rorelse.dx; e.y += e.rorelse.dy; e.gang++;
+      if (--e.rorelse.kvar <= 0) { e.rorelse = null; e.x = e.tx * RUTA; e.y = e.ty * RUTA; }
+    }
+    var b = S.ent.filter(function (h) { return h.typ === "haxa" && h.def.robot && synlig(h) && h.alfa > 0.5; })[0];
+    if (b && (b.tillstand === "svava" || b.tillstand === "kast") && overlapp({ x: e.x + 3, y: e.y + 3, w: 10, h: 10 }, ruta(b))) {
+      b.tillstand = "yr"; b.t = -(b.def.yrTid || 150); S.fskott = []; S.skak = 8; Ljud.krasch(); vibrera(40);
+      poff(b.x + 16, b.y + 16, ["y", "L", "w"], 18);
+      if (!S.sett["robot" + S.rumId]) { S.sett["robot" + S.rumId] = true; visaDialog(b.def.robotText || ["Roboten trycker på av-knappen!", "Nu är han avstängd en stund – slå till!"]); }
+      else visaOmrade(b.def.robotKort || "Klick! Av-knappen – slå till!", 1500);
+      robotHem(e);
+    }
+  }
+
+  // ---------- Vattenrör (Pussellandet) ----------
+  // "kalla" sprutar vatten åt hållet rikt. "ror" (form: rak, horn, t eller kors) vrids med A
+  // (last: true går inte att vrida). Når vattnet en "rormal" sätts dess flagga.
+  var DIRV = [[0, -1], [1, 0], [0, 1], [-1, 0]], RIKTIDX = { upp: 0, hoger: 1, ner: 2, vanster: 3 };
+  function rorOppningar(e) {
+    var f = e.def.form || "rak", r = e.rot % 4;
+    if (f === "kors") return [0, 1, 2, 3];
+    if (f === "t") return [r, (r + 1) % 4, (r + 3) % 4];
+    if (f === "horn") return [r, (r + 1) % 4];
+    return r % 2 ? [0, 2] : [1, 3];
+  }
+  function vridRor(e) {
+    if (e.def.last) { Ljud.klonk(); if (!S.sett.rorLast) { S.sett.rorLast = true; visaDialog(["Det här röret sitter fast med stora skruvar.", "Det går inte att vrida."]); } return; }
+    e.rot = (e.rot + 1) % 4; Ljud.klick(); poff(e.x + 8, e.y + 8, ["L", "c"], 3);
+  }
+  function beraknaFlode() {
+    var karta = {};
+    S.ent.forEach(function (e) {
+      if (e.typ === "ror") e.fylld = false;
+      if ((e.typ === "ror" || e.typ === "rormal") && synlig(e)) karta[Math.round(e.x / RUTA) + "," + Math.round(e.y / RUTA)] = e;
+    });
+    S.ent.forEach(function (k) {
+      if (k.typ !== "kalla" || !synlig(k)) return;
+      var ko = [[Math.round(k.x / RUTA), Math.round(k.y / RUTA), RIKTIDX[k.def.rikt || "hoger"]]], sett = {};
+      while (ko.length) {
+        var q = ko.shift(), nx = q[0] + DIRV[q[2]][0], ny = q[1] + DIRV[q[2]][1], inn = (q[2] + 2) % 4, f = karta[nx + "," + ny];
+        if (!f) continue;
+        if (f.typ === "rormal") { f.fylldNu = true; continue; }
+        var o = rorOppningar(f);
+        if (o.indexOf(inn) < 0 || sett[nx + "," + ny]) continue;
+        sett[nx + "," + ny] = 1; f.fylld = true;
+        o.forEach(function (d) { if (d !== inn) ko.push([nx, ny, d]); });
+      }
+    });
+    S.ent.forEach(function (m) {
+      if (m.typ !== "rormal") return;
+      var nu = !!m.fylldNu; m.fylldNu = false;
+      if (nu && !m.fylld) rorKlart(m);
+      m.fylld = nu;
+    });
+  }
+  function rorKlart(m) {
+    var d = m.def;
+    poff(m.x + 8, m.y + 6, ["c", "C", "w"], 14); Ljud.plask();
+    if (d.flagga && !har(d.flagga)) {
+      satt(d.flagga); poang(50, m.x + 8, m.y - 4);
+      efter(20, function () { Ljud.losning(); S.skak = 6; if (d.text) visaDialog(d.text); });
+    }
+    var b = S.ent.filter(function (h) { return h.typ === "haxa" && h.def.ror && synlig(h); })[0];
+    if (b && (b.tillstand === "svava" || b.tillstand === "kast")) {
+      b.tillstand = "yr"; b.t = -(b.def.yrTid || 160); S.fskott = []; S.skak = 8; Ljud.losning();
+      poff(b.x + 16, b.y + 14, ["c", "C", "w"], 18);
+      if (!S.sett["ror" + S.rumId]) { S.sett["ror" + S.rumId] = true; visaDialog(b.def.rorText || ["Vattnet sprutar rakt på honom!", "Nu – slå till!"]); }
+      else visaOmrade(b.def.rorKort || "Plask! Slå till!", 1500);
+    }
+  }
+  function blandaRor() {
+    var ror = S.ent.filter(function (e) { return e.typ === "ror" && !e.def.last; });
+    for (var forsok = 0; forsok < 30; forsok++) {
+      ror.forEach(function (e) { e.rot = (Math.random() * 4) | 0; });
+      beraknaFlode();
+      if (!S.ent.some(function (m) { return m.typ === "rormal" && m.fylld; })) return;
+    }
+  }
+
+  // ---------- Färger (Färgfabriken) ----------
+  var FARGER = { rod: "r", gul: "y", bla: "b", orange: "o", gron: "g", lila: "p" };
+  var FARGNAMN = { rod: "röd", gul: "gul", bla: "blå", orange: "orange", gron: "grön", lila: "lila" };
+  var FARGBLAND = { "rod+gul": "orange", "gul+rod": "orange", "gul+bla": "gron", "bla+gul": "gron", "rod+bla": "lila", "bla+rod": "lila" };
+  function doppa(e) {
+    var ny = e.def.farg, gam = S.sp.farg, mix = gam && FARGBLAND[gam + "+" + ny];
+    S.sp.farg = mix || ny;
+    Ljud.plask(); poff(e.x + 8, e.y + 4, [FARGER[S.sp.farg], "w"], 10);
+    if (mix) { Ljud.ding(); visaOmrade((FARGNAMN[gam] + " och " + FARGNAMN[ny] + " blir " + FARGNAMN[mix] + "!").replace(/^./, function (c) { return c.toUpperCase(); }), 2200); }
+    else visaOmrade("Penseln är " + FARGNAMN[ny] + ".", 1500);
+    if (!S.sett.fargTips) { S.sett.fargTips = true; efter(10, function () { visaDialog(["Du doppar penseln i hinken.", "Doppa den i två olika färger, så blandas de!", "Röd och gul blir orange. Gul och blå blir grön. Röd och blå blir lila."]); }); }
+  }
+  function malaPort(e) {
+    var d = e.def;
+    if (S.sp.farg === d.farg) {
+      S.sp.farg = null; satt(d.flagga); e.borta = true;
+      poang(50, e.x + 8, e.y - 4); Ljud.losning(); S.skak = 6;
+      for (var i = 0; i < 26; i++) { var v = Math.random() * 6.28, sp = 0.5 + Math.random() * 1.8; S.partiklar.push({ x: e.x + 8, y: e.y + 8, vx: Math.cos(v) * sp, vy: Math.sin(v) * sp - 0.6, liv: 40 + Math.random() * 30, farg: FARGER[d.farg], tyngd: 0.04 }); }
+      if (d.text) efter(30, function () { visaDialog(d.text); });
+      return;
+    }
+    Ljud.klonk();
+    visaDialog(["Porten är " + FARGNAMN[d.farg] + ". Den öppnas bara med " + FARGNAMN[d.farg] + " färg.", S.sp.farg ? "Din pensel är " + FARGNAMN[S.sp.farg] + "." : "Doppa penseln i hinkarna – två färger blir en ny!"]);
+  }
+  function fargBehov(e) { var k = e.def.fargKrav; return k[Math.min(k.length - 1, (e.def.hp || k.length) - e.hp)]; }
+  function fargTraff(e, kapp) {
+    var need = fargBehov(e);
+    if (kapp && S.sp.farg === need) {
+      S.sp.farg = null; e.tillstand = "yr"; e.t = -(e.def.yrTid || 130); S.fskott = []; S.skak = 6; Ljud.krasch();
+      for (var i = 0; i < 22; i++) { var v = Math.random() * 6.28; S.partiklar.push({ x: e.x + 16, y: e.y + 14, vx: Math.cos(v) * 1.4, vy: Math.sin(v) * 1.4, liv: 40, farg: FARGER[need] }); }
+      if (!S.sett["farg" + S.rumId]) { S.sett["farg" + S.rumId] = true; visaDialog(e.def.fargText || ["Plask! Färgen stänker över honom!", "Han blir alldeles yr av alla färger. Slå till!"]); }
+      else visaOmrade(e.def.fargKort || "Plask! Slå till!", 1500);
+      return;
+    }
+    Ljud.klonk();
+    if (!S.sett["fargFel" + need]) { S.sett["fargFel" + need] = true; visaDialog(["Käppen glider av den gråa rocken.", "Pratbubblan visar vilken färg han inte tål: " + FARGNAMN[need] + "! Blanda den i hinkarna och slå honom med penseln."]); }
+    else visaOmrade("Han vill inte ha " + (S.sp.farg ? FARGNAMN[S.sp.farg] : "en tom pensel") + " – det ska vara " + FARGNAMN[need] + "!", 1800);
+  }
+
+  // ---------- Pollen och honung (Bikupan) ----------
+  function plockaPollen(e) {
+    S.sp.pollen = true; Ljud.ding(); poff(e.x + 8, e.y + 4, ["y", "o", "w"], 10);
+    if (!S.sett.pollenTips) { S.sett.pollenTips = true; visaDialog(e.def.text || ["Du skakar blomman – nu är du alldeles gul av pollen!", "Gå till en stängd knopp och tryck A, så slår den ut."]); }
+    else visaOmrade("Pollen!", 1000);
+  }
+  function tippaKruka(e) {
+    if (e.vila > 0) { Ljud.klonk(); visaOmrade("Krukan är tom – den fylls på snart.", 1400); return; }
+    var p = e.def.pol || [Math.round(e.x / RUTA), Math.round(e.y / RUTA) + 1];
+    S.ent.push({ def: { typ: "honung" }, typ: "honung", x: p[0] * RUTA, y: p[1] * RUTA, t: 0, liv: e.def.liv || 560, fast: false, borta: false, gang: 0 });
+    e.vila = (e.def.liv || 560) + 60;
+    Ljud.plask(); poff(p[0] * RUTA + 8, p[1] * RUTA + 8, ["y", "o", "Y"], 12);
+    if (!S.sett.honungTips) { S.sett.honungTips = true; visaDialog(e.def.text || ["Honungen rinner ut i en klibbig pöl.", "Ställ dig vid pölen när hon dyker – så fastnar hon!"]); }
+  }
+  function honungKlibb(e) {
+    var gx = e.x + 16, gy = e.y + 28;
+    var h = S.ent.filter(function (q) { return q.typ === "honung" && !q.borta && Math.hypot(q.x + 8 - gx, q.y + 8 - gy) < 14; })[0];
+    if (!h || e.hojd > 22) return false;
+    e.tillstand = "sitt"; e.t = -(e.def.klibbTid || 60); e.hojd = 14; e.x = h.x + 8 - 16; e.y = h.y + 8 - 28;
+    h.liv = Math.min(h.liv, 230);
+    S.skak = 8; Ljud.krasch(); vibrera(40); poff(h.x + 8, h.y + 8, ["y", "o", "w"], 16);
+    if (!S.sett["honung" + S.rumId]) { S.sett["honung" + S.rumId] = true; visaDialog(e.def.klibbText || ["Hon fastnar i honungen!", "Vingarna klibbar ihop. Slå till!"]); }
+    else visaOmrade(e.def.klibbKort || "Fast i honungen – slå till!", 1500);
+    return true;
+  }
+
+  // ---------- Luftballong (Ballongfärden) ----------
+  // Tryck A vid ballongen för att kliva i. Den flyger med vinden från fläktarna och
+  // landar där nästa ruta är mark. Krockar den med en "haxa" med ballong: true blir hon yr.
+  function stigPa(e) {
+    if (e.x !== e.hem.x || e.y !== e.hem.y) {
+      // Ballongen hittar alltid hem
+      S.sp.ballong = e; e.fast = false; flygHem(e, e.def.hemKort || "Ballongen flyger hem igen!");
+      return;
+    }
+    var tx = Math.round(e.x / RUTA), ty = Math.round(e.y / RUTA), d = S.vind[tx + "," + ty];
+    if (!d) { visaDialog(e.def.stillText || ["Det blåser inte vid ballongen.", "Vrid fläktarna så att vinden blåser på den!"]); return; }
+    S.sp.ballong = e; e.hemLand = { x: S.sp.x, y: S.sp.y };
+    e.flyg = { rikt: d, t: 0 }; e.fast = false;
+    Ljud.hemlis(); poff(e.x + 8, e.y + 4, ["w", "C"], 8);
+    if (!S.sett.ballongTips) { S.sett.ballongTips = true; visaOmrade("Iväg med vinden!", 1600); }
+  }
+  function flygHem(e, text) {
+    e.flyg = { hem: true, t: 0 };
+    if (text) visaOmrade(text, 1600);
+  }
+  function uppdateraBallong(e) {
+    var f = e.flyg;
+    if (!f) return;
+    f.t++;
+    if (f.hem) {
+      var dx = e.hem.x - e.x, dy = e.hem.y - e.y, dd = Math.hypot(dx, dy);
+      if (dd < 2) {
+        e.x = e.hem.x; e.y = e.hem.y; e.flyg = null; e.fast = true;
+        if (S.sp.ballong === e) { S.sp.ballong = null; S.sp.x = e.hemLand.x; S.sp.y = e.hemLand.y; }
+        return;
+      }
+      e.x += dx / dd * 2; e.y += dy / dd * 2;
+      return;
+    }
+    if (e.x % RUTA === 0 && e.y % RUTA === 0) {
+      var tx = e.x / RUTA, ty = e.y / RUTA, w = S.vind[tx + "," + ty];
+      if (w) f.rikt = w;
+      var nx = tx + f.rikt[0], ny = ty + f.rikt[1];
+      if (nx < 0 || ny < 0 || nx >= KOL || ny >= RAD) { flygHem(e, e.def.kantKort || "Vinden blåser tillbaka ballongen!"); return; }
+      var ch = S.karta[ny][nx];
+      if (ch !== "~" && !arFast(ch)) {
+        // Landa: ballongen stannar här och spelaren kliver i land
+        if (S.ent.some(function (q) { return q !== e && q.fast && synlig(q) && Math.round(q.x / RUTA) === nx && Math.round(q.y / RUTA) === ny; })) { flygHem(e, "Bonk! Ballongen studsar tillbaka."); return; }
+        e.flyg = null; e.fast = true;
+        S.sp.ballong = null; S.sp.x = nx * RUTA; S.sp.y = ny * RUTA - 4; S.sp.riktning = f.rikt[0] > 0 ? "hoger" : f.rikt[0] < 0 ? "vanster" : f.rikt[1] > 0 ? "ner" : "upp";
+        Ljud.dorr(); poff(e.x + 8, e.y + 10, ["w", "C"], 8);
+        if (e.def.landText && !S.sett["landa" + S.rumId + nx + ny]) { S.sett["landa" + S.rumId + nx + ny] = true; }
+        return;
+      }
+      if (ch !== "~") { flygHem(e, "Bonk! Ballongen studsar tillbaka."); return; }
+      if (f.t > 1200) { flygHem(e); return; }
+    }
+    e.x += f.rikt[0]; e.y += f.rikt[1];
+    var b = S.ent.filter(function (h) { return h.typ === "haxa" && h.def.ballong && synlig(h) && h.alfa > 0.5; })[0];
+    if (b && (b.tillstand === "svava" || b.tillstand === "kast") && overlapp({ x: e.x + 2, y: e.y - 14, w: 12, h: 22 }, ruta(b))) {
+      b.tillstand = "yr"; b.t = -(b.def.yrTid || 160); S.fskott = []; S.skak = 10; Ljud.krasch(); vibrera(50);
+      if (b.def.yrPlats) { b.x = b.def.yrPlats[0] * RUTA; b.y = b.basY = b.def.yrPlats[1] * RUTA; }
+      poff(b.x + 16, b.y + 16, ["w", "C", "y"], 20);
+      if (!S.sett["ballong" + S.rumId]) { S.sett["ballong" + S.rumId] = true; visaDialog(b.def.ballongText || ["BOING! Ballongen krockar med henne!", "Hon tumlar ner på ön. Skynda dig dit och slå till!"]); }
+      else visaOmrade(b.def.ballongKort || "BOING! Slå till!", 1500);
+      flygHem(e);
+    }
+  }
+  function ritaBallong(g, e, ox, oy, fram) {
+    var x = R(e.x + ox), y = R(e.y + oy + Math.sin(S.tid / 20) * (e.flyg ? 1 : 0.6)), k = Grafik.farg("k");
+    var f1 = Grafik.farg(e.def.farg1 || "r"), f2 = Grafik.farg(e.def.farg2 || "y");
+    if (fram) {
+      g.fillStyle = k; g.fillRect(x + 2, y + 6, 12, 8);
+      g.fillStyle = Grafik.farg("n"); g.fillRect(x + 3, y + 7, 10, 6);
+      g.fillStyle = Grafik.farg("t"); g.fillRect(x + 3, y + 7, 10, 1); g.fillRect(x + 3, y + 10, 10, 1);
+      g.fillStyle = Grafik.farg("N"); for (var i = 4; i < 13; i += 3) g.fillRect(x + i, y + 7, 1, 6);
+      return;
+    }
+    if (!e.flyg) markSkugga(g, x, y + 2, 12);
+    else { g.globalAlpha = 0.25; skugga(g, x + 2, y + 24, 12); g.globalAlpha = 1; }
+    g.fillStyle = k; g.fillRect(x + 3, y - 3, 1, 9); g.fillRect(x + 12, y - 3, 1, 9);
+    var cy = y - 12;
+    g.fillStyle = k; g.beginPath(); g.ellipse(x + 8, cy, 10, 11, 0, 0, 6.29); g.fill();
+    g.fillStyle = f1; g.beginPath(); g.ellipse(x + 8, cy, 9, 10, 0, 0, 6.29); g.fill();
+    g.fillStyle = f2; g.fillRect(x + 5, cy - 10, 2, 20); g.fillRect(x + 10, cy - 10, 2, 20);
+    g.fillStyle = f1; g.fillRect(x + 2, cy - 4, 1, 8); g.fillRect(x + 14, cy - 4, 1, 8);
+    g.fillStyle = "rgba(255,255,255,0.45)"; g.fillRect(x + 3, cy - 6, 2, 4);
+    g.fillStyle = k; g.fillRect(x + 5, cy + 9, 7, 2);
+  }
+
+  // ---------- Saker som kan tryckas på ----------
+  var NYA_A = {
+    arstidsspak: function (e) { bytArstid(e); },
+    farghink: function (e) { doppa(e); },
+    fargport: function (e) { malaPort(e); },
+    pollenblomma: function (e) { plockaPollen(e); },
+    honungskruka: function (e) { tippaKruka(e); },
+    pil: function (e) { vridPil(e); },
+    ror: function (e) { vridRor(e); },
+    robot: function (e) { robotKnapp(e); },
+    ballong: function (e) { if (e.flyg) return false; stigPa(e); },
+    kalla: function (e) { if (!e.def.text) return false; visaDialog(e.def.text, e.def.namn); },
+    rormal: function (e) { if (!e.def.prat) return false; visaDialog(e.def.prat, e.def.namn); },
+    talskylt: function () { return false; },
+    robotmal: function () { return false; },
+    honung: function () { return false; }
+  };
+  var NYA_SLAG = {
+    arstidsspak: function (e) { bytArstid(e); },
+    farghink: function (e) { doppa(e); },
+    pollenblomma: function (e) { plockaPollen(e); },
+    honungskruka: function (e) { tippaKruka(e); },
+    pil: function (e) { vridPil(e); },
+    ror: function (e) { vridRor(e); },
+    robot: function (e) { robotKnapp(e); },
+    fargport: function () { Ljud.klonk(); },
+    kalla: function () { Ljud.klonk(); },
+    rormal: function () { Ljud.klonk(); },
+    talskylt: function () { Ljud.klonk(); },
+    ballong: function () { }
+  };
+
+  function ritaNy(g, e, x, y) {
+    var d = e.def, F = Grafik.figur;
+    switch (e.typ) {
+      case "arstidsspak": {
+        markSkugga(g, x, y, 12);
+        g.drawImage(F("arstidsspak"), x, y);
+        var a = arstidIdx(), v = -Math.PI / 2 + a * Math.PI / 2 + Math.PI / 4;
+        g.strokeStyle = Grafik.farg("k"); g.lineWidth = 2;
+        g.beginPath(); g.moveTo(x + 8, y + 7); g.lineTo(x + 8 + Math.cos(v) * 5, y + 7 + Math.sin(v) * 5); g.stroke(); g.lineWidth = 1;
+        break;
+      }
+      case "farghink": markSkugga(g, x, y, 12); g.drawImage(F("farghink", false, { X: FARGER[d.farg] }), x, y); break;
+      case "fargport": g.drawImage(F("fargport", false, { X: FARGER[d.farg] }), x, y); break;
+      case "pollenblomma": markSkugga(g, x, y, 12); g.drawImage(F("pollenblomma", false, d.byt), x, y + (Math.sin(S.tid / 18 + e.x) > 0.6 ? -1 : 0)); break;
+      case "honungskruka": markSkugga(g, x, y, 12); g.drawImage(F("honungskruka", e.vila > 0, e.vila > 0 ? { y: "n", o: "N" } : null), x, y); break;
+      case "honung": {
+        var a2 = Math.min(1, e.liv / 60);
+        g.globalAlpha = a2;
+        g.fillStyle = Grafik.farg("Y"); g.beginPath(); g.ellipse(x + 8, y + 10, 8, 5, 0, 0, 6.29); g.fill();
+        g.fillStyle = Grafik.farg("y"); g.beginPath(); g.ellipse(x + 8, y + 9.5, 6.5, 3.8, 0, 0, 6.29); g.fill();
+        g.fillStyle = Grafik.farg("w"); g.fillRect(x + 5, y + 8, 2, 1);
+        g.globalAlpha = 1;
+        break;
+      }
+      case "pil": {
+        var vk = { hoger: 0, ner: Math.PI / 2, vanster: Math.PI, upp: -Math.PI / 2 }[e.rikt];
+        g.drawImage(F("pilplatta"), x, y);
+        g.save(); g.translate(x + 8, y + 8); g.rotate(vk); g.drawImage(F("pil"), -8, -8); g.restore();
+        break;
+      }
+      case "robotmal": {
+        var klar = d.flagga && har(d.flagga);
+        if (!klar) { g.save(); g.globalCompositeOperation = "lighter"; g.fillStyle = "rgba(120,220,255," + (0.12 + Math.sin(S.tid / 8) * 0.06).toFixed(2) + ")"; g.beginPath(); g.arc(x + 8, y + 8, 8, 0, 6.29); g.fill(); g.restore(); }
+        g.drawImage(F("robotmal", false, klar ? { c: "l", C: "g" } : null), x, y);
+        break;
+      }
+      case "robot": {
+        markSkugga(g, x, y, 12);
+        var steg = e.gar && (e.gang >> 3) % 2;
+        g.drawImage(F(steg ? "robbi_2" : "robbi_1", e.rikt === "vanster", d.byt), x, y);
+        if (e.gar && (S.tid >> 3) % 2) { g.fillStyle = Grafik.farg("r"); g.fillRect(x + 7, y, 2, 1); }
+        break;
+      }
+      case "ror": {
+        var plat = Grafik.farg(d.last ? "E" : "e"), kant2 = Grafik.farg("k");
+        g.fillStyle = kant2; g.fillRect(x + 1, y + 1, 14, 14);
+        g.fillStyle = plat; g.fillRect(x + 2, y + 2, 12, 12);
+        g.fillStyle = Grafik.farg(d.last ? "k" : "L"); [[3, 3], [12, 3], [3, 12], [12, 12]].forEach(function (q) { g.fillRect(x + q[0], y + q[1], 1, 1); });
+        rorOppningar(e).forEach(function (o) {
+          var r = DIRV[o];
+          var bx = x + 5 + (r[0] > 0 ? 3 : r[0] < 0 ? -5 : 0), by = y + 5 + (r[1] > 0 ? 3 : r[1] < 0 ? -5 : 0);
+          var bw = r[0] ? 8 : 6, bh = r[1] ? 8 : 6;
+          g.fillStyle = kant2; g.fillRect(bx, by, bw, bh);
+          g.fillStyle = Grafik.farg("L"); g.fillRect(bx + (r[0] ? 0 : 1), by + (r[1] ? 0 : 1), bw - (r[0] ? 0 : 2), bh - (r[1] ? 0 : 2));
+          if (e.fylld) { g.fillStyle = Grafik.farg((S.tid >> 3) % 2 ? "c" : "b"); g.fillRect(bx + (r[0] ? 0 : 2), by + (r[1] ? 0 : 2), bw - (r[0] ? 0 : 4), bh - (r[1] ? 0 : 4)); }
+        });
+        g.fillStyle = kant2; g.fillRect(x + 5, y + 5, 6, 6);
+        g.fillStyle = Grafik.farg(e.fylld ? "c" : "L"); g.fillRect(x + 6, y + 6, 4, 4);
+        break;
+      }
+      case "kalla": {
+        markSkugga(g, x, y, 12);
+        var vk2 = { hoger: 0, ner: Math.PI / 2, vanster: Math.PI, upp: -Math.PI / 2 }[d.rikt || "hoger"];
+        g.save(); g.translate(x + 8, y + 8); g.rotate(vk2); g.drawImage(F("kran"), -8, -8); g.restore();
+        if ((S.tid >> 2) % 6 === 0) poff(x + 8 + DIRV[RIKTIDX[d.rikt || "hoger"]][0] * 7 - 0, y + 8 + DIRV[RIKTIDX[d.rikt || "hoger"]][1] * 7, ["c", "C"], 1);
+        break;
+      }
+      case "rormal": {
+        markSkugga(g, x, y, 13);
+        var full = e.fylld || (d.flagga && har(d.flagga));
+        g.drawImage(F(d.figur || "fontan", false, full ? null : { c: "E", C: "e", w: "L", P: "e", r: "E" }), x, y);
+        if (e.fylld && S.tid % 6 === 0) S.partiklar.push({ x: e.x + 8, y: e.y + 2, vx: (Math.random() - 0.5) * 0.8, vy: -0.8, liv: 24, farg: "C", tyngd: 0.06 });
+        break;
+      }
+      case "talskylt": {
+        var txt = d.grupp != null && S.summor && S.summor[d.grupp] ? "=" + S.summor[d.grupp].summa : (d.text || "");
+        if (!d.platt) markSkugga(g, x, y, 13);
+        g.drawImage(F("talskylt"), x, y);
+        var bred = txt.length * 7 - 1, sx = x + 8 - bred / 2;
+        for (var i = 0; i < txt.length; i++) g.drawImage(F("siffra_" + txt[i], false, { w: "k" }), sx + i * 7, y + 3, 6, 10);
+        break;
+      }
+    }
+  }
+  // Det spelaren bär: färg på penseln eller pollen
+  function ritaBarna(g, ox, oy) {
+    var p = S.sp;
+    if (!p || p.ballong) return;
+    var x = R(p.x + ox), y = R(p.y + oy);
+    if (p.farg) {
+      var hy = y - 5 + (Math.sin(S.tid / 10) > 0 ? 0 : 1);
+      g.fillStyle = Grafik.farg("k"); g.fillRect(x + 11, hy, 5, 5); g.fillRect(x + 12, hy - 2, 1, 2);
+      g.fillStyle = Grafik.farg(FARGER[p.farg]); g.fillRect(x + 12, hy + 1, 3, 3);
+      g.fillStyle = Grafik.farg("n"); g.fillRect(x + 12, hy - 4, 1, 2);
+    }
+    if (p.pollen && S.tid % 5 === 0) S.partiklar.push({ x: p.x + 4 + Math.random() * 8, y: p.y + 2 + Math.random() * 8, vx: (Math.random() - 0.5) * 0.3, vy: 0.2, liv: 30, farg: Math.random() < 0.5 ? "y" : "o" });
   }
 
   // ---------- Framsteg (för kartan) ----------
@@ -2225,7 +2816,7 @@
       case "skugga": m.lyst = 220; Ljud.ding(); break;
       case "orn":
         if (m.def.tidstopp) { if (!(S.tidStopp > 0)) { S.tidStopp = 160; m.hojd = Math.min(m.hojd, 14); Ljud.krasch(); } break; }
-        if (m.def.komet) { if (m.tillstand === "cirkla" || m.tillstand === "dyk") { m.tillstand = "sitt"; m.t = 0; m.hojd = 14; Ljud.krasch(); } break; }
+        if (m.def.komet || m.def.honung) { if (m.tillstand === "cirkla" || m.tillstand === "dyk") { m.tillstand = "sitt"; m.t = 0; m.hojd = 14; Ljud.krasch(); } break; }
         if (m.tillstand === "cirkla" || m.tillstand === "dyk") { m.tillstand = "landa"; m.t = 0; Ljud.krasch(); } break;
       case "haxa":
         if (m.tillstand === "svava" || m.tillstand === "kast") {
@@ -2237,7 +2828,7 @@
       default: Ljud.klonk();
     }
   }
-  var HJALPFARG = { mynt: ["y", "Y"], konfetti: ["P", "y"], ljus: ["w", "y"], agg: ["w", "T"], bokstav: ["k", "w"], stjarna: ["y", "w"], bona: ["g", "l"], vatten: ["c", "C"], fisk: ["c", "b"], svamp: ["C", "c"], snacka: ["P", "w"], snoboll: ["w", "C"], glodsten: ["y", "o"], pollen: ["y", "o"], banan: ["y", "Y"], kokos: ["n", "t"], bult: ["L", "c"], socker: ["w", "P"], kloss: ["r", "y"], olja: ["E", "y"] };
+  var HJALPFARG = { mynt: ["y", "Y"], konfetti: ["P", "y"], ljus: ["w", "y"], agg: ["w", "T"], bokstav: ["k", "w"], stjarna: ["y", "w"], bona: ["g", "l"], vatten: ["c", "C"], fisk: ["c", "b"], svamp: ["C", "c"], snacka: ["P", "w"], snoboll: ["w", "C"], glodsten: ["y", "o"], pollen: ["y", "o"], banan: ["y", "Y"], kokos: ["n", "t"], bult: ["L", "c"], socker: ["w", "P"], kloss: ["r", "y"], olja: ["E", "y"], kotte: ["n", "t"], farg: ["P", "y"], brev: ["w", "r"], honungsdroppe: ["y", "o"], vind: ["w", "C"], nyckelpiga: ["r", "k"], sol: ["y", "o"], skruv: ["L", "e"], siffra: ["w", "y"] };
 
   // ---------- B-knappen: välj redskap ----------
   function harB(sak) { return sak === "eldsten" || sak === "issten" ? !!(S.saker[sak] && S.saker.slangbella) : !!S.saker[sak]; }
@@ -3029,6 +3620,9 @@
   function uppdateraEntiteter() {
     var stopp = S.tidStopp > 0;
     S.vind = {};
+    if (S.harBand) for (var by = 0; by < RAD; by++) for (var bx = 0; bx < KOL; bx++) { var bdv = bandRikt(S.karta[by][bx]); if (bdv) S.vind[bx + "," + by] = bdv; }
+    if (S.harRor) beraknaFlode();
+    uppdateraSjunk();
     if (stopp) { if (--S.tidStopp === 0) { Ljud.klick(); visaOmrade("Tiden går igen!", 1000); } }
     else S.urTid = (S.urTid || 0) + 1;
     for (var i = 0; i < S.ent.length; i++) {
@@ -3042,6 +3636,10 @@
           if (++e.svt >= (e.def.fart || 50)) { e.svt = 0; if (e.si + e.sdir < 0 || e.si + e.sdir >= e.svep.length) e.sdir = -e.sdir; e.si += e.sdir; e.r = e.svep[e.si]; Ljud.klick(); }
           break;
         case "flakt": beraknaVind(e); break;
+        case "robot": uppdateraRobot(e); break;
+        case "honung": if (--e.liv <= 0) { e.borta = true; poff(e.x + 8, e.y + 10, ["y", "Y"], 6); } break;
+        case "honungskruka": if (e.vila > 0) e.vila--; break;
+        case "ballong": break;
         case "kopia": uppdateraKopia(e); break;
         case "skeppsklocka": if (e.ring > 0) e.ring--; break;
         case "tidsspak": if (!(S.tidStopp > 0) && e.ladd > 0 && --e.ladd === 0) { Ljud.ding(); poff(e.x + 8, e.y + 4, ["y", "w"], 8); } break;
@@ -3060,7 +3658,7 @@
           if (e.rorelse) {
             e.x += e.rorelse.dx; e.y += e.rorelse.dy;
             if (--e.rorelse.kvar <= 0) { e.rorelse = null; e.x = e.tx * RUTA; e.y = e.ty * RUTA; stenStannat(e); }
-          }
+          } else if (S.harBand) bandaSten(e);
           break;
         case "klangsten": if (e.glod > 0) e.glod--; break;
         case "hjartdroppe": if (--e.liv <= 0) e.borta = true; break;
@@ -3068,7 +3666,8 @@
       }
       if (S.lage !== "spel") return;
     }
-    S.ent = S.ent.filter(function (e) { return !(e.borta && e.typ === "hjartdroppe"); });
+    S.ent.forEach(function (e) { if (e.typ === "ballong" && synlig(e)) uppdateraBallong(e); });
+    S.ent = S.ent.filter(function (e) { return !(e.borta && (e.typ === "hjartdroppe" || e.typ === "honung")); });
   }
 
   function uppdateraPartiklar() {
@@ -3120,12 +3719,12 @@
   // ---------- Ritning ----------
   // Modern stil: marken ritas i lager till en sparad bild (mark, mjuka kanter,
   // skuggor, sedan träd/stenar ovanpå) och ritas om bara när något ändras.
-  var MARKBAS = { T: ".", "#": ".", I: ".", b: ".", s: ".", D: ".", M: ".", X: "P", n: "~", Y: ".", q: ".", Z: ".", N: ".", U: ".", J: ".", E: ".", f: ".", x: "=", r: ".", g: ".", "1": ".", "2": ".", "3": ".", "6": ".", "9": ".", "*": ".", "5": ".", "^": "." };
-  var KASTAR = { T: 1, H: 1, d: 1, W: 1, D: 1, V: 1, L: 1, R: 1, "8": 1, "&": 1, "@": 1, "!": 1, "{": 1 };
+  var MARKBAS = { p: "~", e: "~", w: "~", "4": "t", T: ".", "#": ".", I: ".", b: ".", s: ".", D: ".", M: ".", X: "P", n: "~", Y: ".", q: ".", Z: ".", N: ".", U: ".", J: ".", E: ".", f: ".", x: "=", r: ".", g: ".", "1": ".", "2": ".", "3": ".", "6": ".", "9": ".", "*": ".", "5": ".", "^": "." };
+  var KASTAR = { T: 1, H: 1, d: 1, W: 1, D: 1, V: 1, L: 1, R: 1, "8": 1, "&": 1, "@": 1, "!": 1, "{": 1, "/": 1, "[": 1 };
   var SKUGGSAK = { "6": [6, 2.2], "9": [5, 2], "3": [7, 2.6], Z: [7.5, 2.6], q: [6.5, 2.2], K: [7.5, 2.4], Y: [6, 2.2], T: [7, 2.8], D: [6, 2.4], M: [7, 2.6], "#": [7.5, 2.4], I: [5.5, 2], b: [6.5, 2.2], s: [4, 1.6], X: [6, 2] };
   var STIGLIK = { ":": 1, S: 1, _: 1 };
   var GRASLIK = { ".": 1, ",": 1, T: 1, b: 1, s: 1, "#": 1, I: 1, D: 1, M: 1, m: 1, h: 1, q: 1, K: 1 };
-  var VATTEN = { "~": 1, n: 1, v: 1 };
+  var VATTEN = { "~": 1, n: 1, v: 1, p: 1, e: 1, w: 1 };
   var kartBild = { duk: null, nyckel: "" };
 
   function vattenBild() { return MODERN ? Math.floor(S.tid / 12) % 6 : Math.floor(S.tid / 28) % 3; }
@@ -3134,6 +3733,9 @@
     if (ch === "L") return lasOppet();
     if (ch === "A") return S.vaxel || vaxelKlar();   // nere = öppen
     if (ch === "B") return !S.vaxel || vaxelKlar();
+    if (ch === "(") return S.vaxel || vaxelKlar();   // häck med rosor: nere när växeln är på
+    if (ch === ")") return !S.vaxel || vaxelKlar();  // häck med blåklockor: nere när växeln är av
+    if (BAND[ch]) return S.vaxel;                    // rullbandet går baklänges
     return false;
   }
   function variant(tx, ty) { return (tx * 7 + ty * 13 + S.hash) & 3; }
@@ -3153,7 +3755,7 @@
       ch = S.karta[ty][tx]; v = variant(tx, ty);
       var golv = S.rum.golv || S.varld.golv;
       var bas = MARKBAS[ch] === "." && golv ? golv : (MARKBAS[ch] || ch);
-      g.drawImage(Grafik.ruta(bas, v, VATTEN[bas] || bas === "F" ? fr : 0, rutOppen(ch)), tx * RUTA, ty * RUTA);
+      g.drawImage(Grafik.ruta(bas, v, VATTEN[bas] || bas === "F" || BAND[bas] ? fr : 0, rutOppen(ch)), tx * RUTA, ty * RUTA);
     }
     // 2. Mjuka kanter: gräs över stigar, strandkant i vatten
     var DIR = [[0, -1], [1, 0], [0, 1], [-1, 0]];
@@ -3328,8 +3930,8 @@
       }
       case "fro": {
         markSkugga(g, x, y, 12);
-        g.drawImage(F(har(d.flagga) ? "bonstjalk" : "fro"), x, y);
-        if (!har(d.flagga) && (S.tid >> 4) % 3 === 0) { g.fillStyle = Grafik.farg("c"); g.fillRect(x + 7, y + 2 - ((S.tid >> 2) % 4), 1, 2); }
+        g.drawImage(F(har(d.flagga) ? d.figurKlar || "bonstjalk" : d.figur || "fro"), x, y);
+        if (!har(d.flagga) && (S.tid >> 4) % 3 === 0) { g.fillStyle = Grafik.farg(d.pollen ? "y" : "c"); g.fillRect(x + 7, y + 2 - ((S.tid >> 2) % 4), 1, 2); }
         break;
       }
       case "flakt": {
@@ -3340,6 +3942,10 @@
         g.restore();
         break;
       }
+      case "arstidsspak": case "farghink": case "fargport": case "pollenblomma": case "honungskruka": case "honung":
+      case "pil": case "ror": case "kalla": case "rormal": case "robot": case "robotmal": case "talskylt":
+        ritaNy(g, e, x, y);
+        break;
       case "kopia": {
         g.globalAlpha = e.alfa;
         var kf = d.figur + (e.tillstand === "kast" ? "_kast" : e.tillstand === "yr" ? "_yr" : "");
@@ -3474,6 +4080,12 @@
         var hb = d.figur || "haxa";
         var hf = e.tillstand === "yr" || e.tillstand === "traffad" ? hb + "_yr" : e.tillstand === "kast" ? hb + "_kast" : hb;
         g.drawImage(F(hf, d.smyg ? (e.blick || 1) < 0 : S.sp && S.sp.x < e.x, d.byt), x, y, 32, 32);
+        if (d.fargKrav && (e.tillstand === "svava" || e.tillstand === "kast")) {
+          var fk = FARGER[fargBehov(e)], fy = R(y - 7 + Math.sin(S.tid / 10));
+          g.fillStyle = Grafik.farg("k"); g.fillRect(x + 11, fy, 10, 8); g.fillRect(x + 15, fy + 8, 2, 2);
+          g.fillStyle = Grafik.farg("w"); g.fillRect(x + 12, fy + 1, 8, 6);
+          g.fillStyle = Grafik.farg(fk); g.fillRect(x + 13, fy + 2, 6, 4);
+        }
         if (d.lykta && e.sug > 0) { g.fillStyle = Grafik.farg("k"); g.fillRect(x + 6, y - 4, 20, 3); g.fillStyle = Grafik.farg("C"); g.fillRect(x + 7, y - 3, Math.round(18 * e.sug / 90), 1); }
         if (d.smyg && e.tillstand === "svava" && e.vand > (d.vandTid || 170) / bossFart(e) - 40 && (S.tid >> 3) % 2) ritaText(g, "?", x + 14, y - 6, "y");
         if (e.tillstand === "kast") {
@@ -3698,7 +4310,12 @@
       if (!synlig(e)) return;
       var b = ruta(e);
       // Flygande saker ritas ovanpå det mesta
-      var djup = e.typ === "hjalpare" ? 999 : e.typ === "fladdermus" || e.typ === "skugga" || e.typ === "orn" || e.typ === "slutboss" || e.typ === "haxa" || e.typ === "kopia" ? e.y + 70 : b.y + b.h;
+      if (e.typ === "ballong") {
+        lista.push({ y: e.y + 1, f: function () { ritaBallong(g, e, ox, oy, false); } });
+        lista.push({ y: e.y + 26, f: function () { ritaBallong(g, e, ox, oy, true); } });
+        return;
+      }
+      var djup = PLATT[e.typ] ? e.y - 60 : e.typ === "hjalpare" ? 999 : e.typ === "fladdermus" || e.typ === "skugga" || e.typ === "orn" || e.typ === "slutboss" || e.typ === "haxa" || e.typ === "kopia" ? e.y + 70 : b.y + b.h;
       lista.push({ y: djup, f: function () { ritaEntitet(g, e, ox, oy); } });
     });
     if (medSpelare && S.sp) lista.push({ y: S.sp.y + 15, f: function () { ritaSpelare(g, ox, oy); } });
@@ -4003,7 +4620,7 @@
     }
   }
 
-  var FSKOTT_FIG = { istapp: 1, hastsko: 1, provror_kast: 1, flamma: 1, laser: 1, vattendroppe: 1, spiralfjader: 1, smaragd: 1, kula: 1, stjarnkula: 1, spokboll: 1, kotte: 1, blackklick: 1, isbit: 1, bona: 1, rok: 1 };
+  var FSKOTT_FIG = { istapp: 1, hastsko: 1, provror_kast: 1, flamma: 1, laser: 1, vattendroppe: 1, spiralfjader: 1, smaragd: 1, kula: 1, stjarnkula: 1, spokboll: 1, kotte: 1, blackklick: 1, isbit: 1, bona: 1, rok: 1, paketkast: 1, bult: 1, vindpust: 1, graklick: 1, snoboll: 1, siffernoll: 1, kotte2: 1 };
   function ritaScen(ox, oy) {
     ritaKarta(ctx, ox, oy);
     ritaSkakandeBuskar(ctx, ox, oy);
@@ -4051,6 +4668,7 @@
       ctx.beginPath(); ctx.arc(q.x + ox, q.y + oy, 6 + f * 22, 0, 6.29); ctx.fill();
       ctx.restore();
     });
+    ritaBarna(ctx, ox, oy);
     ritaPartiklar(ctx, ox, oy);
     ritaFlugor(ctx, ox, oy);
     ritaSno(ctx, ox, oy);
@@ -4616,6 +5234,16 @@
     { sak: "stjarnkarta", namn: "Stjärnkartan", text: "En karta över alla planeter och stjärnor. Kometen ritade den själv." },
     { sak: "guldharpa", namn: "Guldharpan", text: "Jättens harpa av guld. Den spelar en vaggvisa alldeles själv." },
     { sak: "drakfjall", namn: "Drakfjället", text: "Ett skimrande grönt fjäll från Sotdraken. Det är varmt som en liten brasa." },
+    { sak: "vinterkrona", namn: "Vinterkronan", text: "Vinterkungens krona av is. Den smälter aldrig, och den glittrar som frost i solen." },
+    { sak: "kulram", namn: "Den gyllene kulramen", text: "Räknetrollets kulram. Med den blir det lätt att räkna ut vad som helst." },
+    { sak: "skiftnyckel", namn: "Guldskiftnyckeln", text: "En skiftnyckel av guld från Robotverkstaden. Den passar alla muttrar i hela världen." },
+    { sak: "guldnackros", namn: "Guldnäckrosen", text: "En näckros av guld från Grodträsket. Den flyter, fast den är av metall!" },
+    { sak: "pensel", namn: "Regnbågspenseln", text: "Gråmannens pensel. Den målar i alla regnbågens färger på en gång." },
+    { sak: "frimarke", namn: "Guldfrimärket", text: "Världens finaste frimärke. Ett brev med det kommer alltid fram." },
+    { sak: "guldpussel", namn: "Den gyllene pusselbiten", text: "Den sista biten i Pusselmästarens stora pussel. Den passar överallt." },
+    { sak: "honungsburk", namn: "Honungsburken", text: "En burk med Bikupans godaste honung. Den tar aldrig slut." },
+    { sak: "vindros", namn: "Vindrosen", text: "Vindhäxans vindros. Den visar alltid åt vilket håll vinden blåser." },
+    { sak: "guldsax", namn: "Den gyllene saxen", text: "Häcktrollets trädgårdssax. Den klipper de vackraste häckar." },
     { sak: "treudd", namn: "Neptuns treudd", text: "Havskungens gyllene treudd. Den sprutar inte eld längre – nu bubblar den bara lite, lugnt och snällt." },
     { sak: "rubin", namn: "Kleopatras rubin", text: "Drottningens röda ädelsten. Den glöder varmt, som solnedgången över Nilen." },
     { sak: "slangbella", namn: "Slangbella", text: "Skjut med B (X på tangentbordet). Träffar monster, måltavlor, spakar och sångstenar på avstånd – och spräcker sprickiga klippor." },

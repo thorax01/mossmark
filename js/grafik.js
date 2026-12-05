@@ -1594,7 +1594,324 @@ var Grafik = (function () {
     siffra_9: ["www", "w.w", "www", "..w", "ww."],
     "siffra_+": ["...", ".w.", "www", ".w.", "..."],
     "siffra_/": ["..w", "..w", ".w.", "w..", "w.."],
-    "siffra_:": ["...", ".w.", "...", ".w.", "..."]
+    "siffra_:": ["...", ".w.", "...", ".w.", "..."],
+    // Tio världar till (Årstidsdalen, Sifferlandet, Robotverkstaden, Grodträsket, Färgfabriken,
+    // Postkontoret, Pussellandet, Bikupan, Ballongfärden, Häcklabyrinten)
+    farghink: sym([
+      "........", "........", "....kkkk", "...k....", "..kkkkkk", ".kXXXXXX", ".kXwXXXX", ".kLXXXLL", "..kLXLLL", "..kLLLLL", "..kLLLLL", "..keLLLL", "..keeLLL", "...keeee", "....kkkk", "........"
+    ]),
+    pollenblomma: sym([
+      "........", ".....kkk", "....kPPP", "..kkkPPP", ".kPPPkPP", ".kPPPPky", ".kPPPkyy", "..kkkyyo", ".kPPPkyy", ".kPPPPky", ".kPPPkkk", "..kkk.kg", "......kg", ".....kgl", "......kg", ".....kkk"
+    ]),
+    knopp: sym([
+      "........", "........", "........", "........", ".......k", "......kP", ".....kPP", ".....kPw", ".....kgP", "......kg", "......kg", "...kk.kg", "..kllkkg", "...kgggg", "....kkkg", "......kk"
+    ]),
+    honungskruka: sym([
+      "........", "........", "...kkkkk", "..kyyyyy", "..kkkkkk", "...kttTT", "..ktttTT", ".kttnttt", ".ktnnnTt", ".ktnyynt", ".ktnnnnt", ".ktttttt", "..kttttt", "...kkkkk", "........", "........"
+    ]),
+    robotmal: sym([
+      "........", "....kkkk", "..kkLLLL", ".kLLeeee", ".kLeCCCC", "kLeCcccc", "kLeCcwcc", "kLeCccyc", "kLeCccyc", "kLeCcwcc", "kLeCcccc", ".kLeCCCC", ".kLLeeee", "..kkLLLL", "....kkkk", "........"
+    ]),
+    robbi_1: sym([
+      "........", ".......k", "......ky", "....kkkk", "...kLLLL", "...kLccL", "...kLckL", "...kLLLL", "....kkkk", "..kkeeee", ".kLkeLLe", ".kLkeLyL", "..kkeeee", "...kEkkE", "...kkk..", "........"
+    ]),
+    robbi_2: sym([
+      "........", ".......k", "......ky", "....kkkk", "...kLLLL", "...kLccL", "...kLckL", "...kLLLL", "....kkkk", "..kkeeee", ".kLkeLLe", ".kLkeLyL", "..kkeeee", "....kEkE", "....kkk.", "........"
+    ]),
+    fontan: sym([
+      "........", "........", ".......w", "......wC", ".....wCc", "......kk", "......kL", "...kkkkL", "..kLLLLL", ".kLccccc", ".kLcCcCc", ".kLccccc", "..kLLLLL", "...keeee", "....kkkk", "........"
+    ]),
+    talskylt: sym([
+      "........", "..kkkkkk", ".kLLLLLL", ".kLwwwww", ".kLwwwww", ".kLwwwww", ".kLwwwww", ".kLwwwww", ".kLwwwww", ".kLwwwww", ".kLwwwww", ".kLwwwww", ".kLwwwww", ".keeeeee", "..kkkkkk", "........"
+    ]),
+    paket: sym([
+      "........", ".kkkkkkk", ".ktttttX", ".ktttttX", ".ktttttX", ".ktttttX", ".kXXXXXX", ".kXXXXXX", ".ktttttX", ".ktttttX", ".ktttttX", ".ktttttX", ".ktttttX", ".kTTTTTX", ".kkkkkkk", "........"
+    ]),
+    krangel: sym([
+      "........", "...kkkkk", "..knnnnn", ".kmmmmmm", ".kmwwmww", ".kmwkmwk", ".kmmmmmm", ".kmmmMMM", "..kmmkkk", "...kmmmm", "..kbbbbb", ".kmbbyby", ".kmbbbbb", "..kbbbbb", "..kMMkMM", "..kkk.kk"
+    ]),
+    krangel_kast: sym([
+      "........", "...kkkkk", "..knnnnn", ".kmmmmmm", ".kmrrmrr", ".kmrkmrk", ".kmmmmmm", ".kmmmMMM", "..kmkrrr", "...kmmmm", "..kbbbbb", ".kmbbyby", ".kmbbbbb", "..kbbbbb", "..kMMkMM", "..kkk.kk"
+    ]),
+    krangel_yr: sym([
+      "........", "...kkkkk", "..knnnnn", ".kmmmmmm", ".kmkkmkk", ".kmwwmww", ".kmmmmmm", ".kmmmMMM", "..kmmwww", "...kmmmm", "..kbbbbb", ".kmbbyby", ".kmbbbbb", "..kbbbbb", "..kMMkMM", "..kkk.kk"
+    ]),
+    gnissla: sym([
+      "......kk", "..kk.kYY", ".kYYkYYY", ".kYYYYYY", "..kYYkkk", ".kYYkLLL", "kYYYkLwk", "kYYYkLLL", "kYYYkLkk", ".kYYkLLL", "..kYYkkk", ".kYYYYYY", ".kYYkYYY", "..kk.kYY", "......kk", "........"
+    ]),
+    gnissla_kast: sym([
+      "......kk", "..kk.kYY", ".kYYkYYY", ".kYYYYYY", "..kYYkkk", ".kYYkLLL", "kYYYkLrk", "kYYYkLLL", "kYYYkkrr", ".kYYkLLL", "..kYYkkk", ".kYYYYYY", ".kYYkYYY", "..kk.kYY", "......kk", "........"
+    ]),
+    gnissla_yr: sym([
+      "......kk", "..kk.kYY", ".kYYkYYY", ".kYYYYYY", "..kYYkkk", ".kYYkLLL", "kYYYkkLk", "kYYYkLLL", "kYYYkLwL", ".kYYkLLL", "..kYYkkk", ".kYYYYYY", ".kYYkYYY", "..kk.kYY", "......kk", "........"
+    ]),
+    krokodil_1: sym([
+      "..kk....", ".kgwk...", ".kgkgkkk", "..kggggg", "..kglggg", "..kggggg", "..kgkgkg", "..kwkwkw", "...kgggg", ".kkgllll", "kgkglkll", "kgkgllll", ".kkglkll", "...kgggg", "..kggkgg", "..kkk.kk"
+    ]),
+    krokodil_2: sym([
+      "..kk....", ".kgwk...", ".kgkgkkk", "..kggggg", "..kglggg", "..kggggg", "..kgkgkg", "..kwkwkw", "...kgggg", ".kkgllll", "kgkglkll", "kgkgllll", ".kkglkll", "...kggkg", "...kgkgg", "...kk.kk"
+    ]),
+    krokodil_arg: sym([
+      "..kk....", ".kgrk...", ".kgkgkkk", "..kggggg", "..kglggg", "..kggggg", "..kgkgkg", "..kwkwkw", "...kgggg", ".kkgllll", "kgkglkll", "kgkgllll", ".kkglkll", "...kgggg", "..kggkgg", "..kkk.kk"
+    ]),
+    krokodil_yr: sym([
+      "..kk....", ".kkkk...", ".kgkgkkk", "..kggggg", "..kglggg", "..kggggg", "..kgkgkg", "..kgwgwg", "...kgggg", ".kkgllll", "kgkglkll", "kgkgllll", ".kkglkll", "...kgggg", "..kggkgg", "..kkk.kk"
+    ]),
+    graman: sym([
+      "....kkkk", "...kEEEE", "...kEEEE", ".kkkkkkk", "...kLLLL", "...kLkLL", "...kLLLL", "...kLLkk", "..kEEkEE", ".kEEEkeE", ".kLkEkEE", ".kLkEEEE", "...kEEEE", "...kEEkE", "...kEk.k", "...kk..."
+    ]),
+    graman_kast: sym([
+      "....kkkk", "...kEEEE", "...kEEEE", ".kkkkkkk", "...kLLLL", "...kLrLL", "...kLLLL", "...kLkrr", "..kEEkEE", ".kEEEkeE", ".kLkEkEE", ".kLkEEEE", "...kEEEE", "...kEEkE", "...kEk.k", "...kk..."
+    ]),
+    graman_yr: sym([
+      "....kkkk", "...kEEEE", "...kEEEE", ".kkkkkkk", "...kLLLL", "...kLwLL", "...kLLLL", "...kLLww", "..kEEkEE", ".kEEEkeE", ".kLkEkEE", ".kLkEEEE", "...kEEEE", "...kEEkE", "...kEk.k", "...kk..."
+    ]),
+    paketmonster: sym([
+      "........", ".kkkkkkk", ".ktttttt", ".ktttyyy", ".kkkkkkk", ".ktttttt", ".ktwwttt", ".ktwkttt", ".ktttyyy", ".ktkkkkk", ".ktkwkwk", ".ktttyyy", ".ktttttt", ".kkkkkkk", "..kN....", "..kk...."
+    ]),
+    paketmonster_kast: sym([
+      "........", ".kkkkkkk", ".ktttttt", ".ktttyyy", ".kkkkkkk", ".ktttttt", ".ktrrttt", ".ktrkttt", ".ktttyyy", ".ktkrrrr", ".ktkrrrr", ".ktttyyy", ".ktttttt", ".kkkkkkk", "..kN....", "..kk...."
+    ]),
+    paketmonster_yr: sym([
+      "........", ".kkkkkkk", ".ktttttt", ".ktttyyy", ".kkkkkkk", ".ktttttt", ".ktkwttt", ".ktwkttt", ".ktttyyy", ".ktttttt", ".ktkkkkk", ".ktttyyy", ".ktttttt", ".kkkkkkk", "..kN....", "..kk...."
+    ]),
+    pusselmastare: sym([
+      "....kkkk", "...kbbbb", "..kkbbrr", ".krrbbrr", "..kkkkkk", "...kssss", "...kswks", "...kssss", "...ksnnn", "..kggggg", ".kggyggg", ".ksgggyg", "..kggggg", "..kggggg", "..kggggg", "..kkkkkk"
+    ]),
+    pusselmastare_kast: sym([
+      "....kkkk", "...kbbbb", "..kkbbrr", ".krrbbrr", "..kkkkkk", "...kssss", "...ksrks", "...kssss", "...ksrrn", "..kggggg", ".kggyggg", ".ksgggyg", "..kggggg", "..kggggg", "..kggggg", "..kkkkkk"
+    ]),
+    pusselmastare_yr: sym([
+      "....kkkk", "...kbbbb", "..kkbbrr", ".krrbbrr", "..kkkkkk", "...kssss", "...kskks", "...kssss", "...kswww", "..kggggg", ".kggyggg", ".ksgggyg", "..kggggg", "..kggggg", "..kggggg", "..kkkkkk"
+    ]),
+    hacktroll_1: sym([
+      "...kkkkk", "..kGgglg", ".kGglggg", ".kgggGgg", ".kgwkggg", ".kgggggg", ".kggkkkk", "..kgggrg", ".kGgglgg", "kgkgggGg", "kgkglggg", ".kkgggGg", "..kgggkg", "..kNNkNN", "..kNNkNN", "..kkk.kk"
+    ]),
+    hacktroll_2: sym([
+      "...kkkkk", "..kGgglg", ".kGglggg", ".kgggGgg", ".kgwkggg", ".kgggggg", ".kggkkkk", "..kgggrg", ".kGgglgg", "kgkgggGg", "kgkglggg", ".kkgggGg", "..kgggkg", "..kNN.kN", ".kNN..kN", ".kkk..kk"
+    ]),
+    hacktroll_arg: sym([
+      "...kkkkk", "..kGgglg", ".kGglggg", ".kgggGgg", ".kgrkggg", ".kgggggg", ".kggkrrk", "..kgggrg", ".kGgglgg", "kgkgggGg", "kgkglggg", ".kkgggGg", "..kgggkg", "..kNNkNN", "..kNNkNN", "..kkk.kk"
+    ]),
+    hacktroll_yr: sym([
+      "...kkkkk", "..kGgglg", ".kGglggg", ".kgggGgg", ".kgkkggg", ".kgggggg", ".kggkwwk", "..kgggrg", ".kGgglgg", "kgkgggGg", "kgkglggg", ".kkgggGg", "..kgggkg", "..kNNkNN", "..kNNkNN", "..kkk.kk"
+    ]),
+    vinterkung: sym([
+      "...k.k.k", "...kCkCk", "...kCCCC", "...kkkkk", "...kssss", "...kscks", "...kssss", "..kwwwww", "..kwwwww", ".kbkwwww", ".kbbkwww", ".kbbbkww", ".kbbbbkw", ".kbbbbbb", ".kBBBBBB", "..kkkkkk"
+    ]),
+    vinterkung_kast: sym([
+      "...k.k.k", "...kCkCk", "...kCCCC", "...kkkkk", "...kssss", "...ksrks", "...kssss", "..kwwwww", "..kwwwww", ".kbkwwww", ".kbbkwww", ".kbbbkww", ".kbbbbkw", ".kbbbbbb", ".kBBBBBB", "..kkkkkk"
+    ]),
+    vinterkung_yr: sym([
+      "...k.k.k", "...kCkCk", "...kCCCC", "...kkkkk", "...kssss", "...kskks", "...kssss", "..kwwwww", "..kwwwww", ".kbkwwww", ".kbbkwww", ".kbbbkww", ".kbbbbkw", ".kbbbbbb", ".kBcBBcB", "..kkckck"
+    ]),
+    virvla: sym([
+      "....kkkk", "..kkCCCC", ".kCCkkCC", ".kCk.kCC", "...kkkkk", "...kssss", "...kscks", "...kssss", "....kssP", "...kcccc", "..kccwcc", ".kscccwc", "...kcccc", "..kccccc", ".kcccccc", ".kkkkkkk"
+    ]),
+    virvla_kast: sym([
+      "....kkkk", "..kkCCCC", ".kCCkkCC", ".kCk.kCC", "...kkkkk", "...kssss", "...ksrks", "...kssss", "....kssP", "...kcccc", "..kccwcc", ".kscccwc", "...kcccc", "..kccccc", ".kcccccc", ".kkkkkkk"
+    ]),
+    virvla_yr: sym([
+      "....kkkk", "..kkCCCC", ".kCCkkCC", ".kCk.kCC", "...kkkkk", "...kssss", "...kskks", "...kssss", "....kssP", "...kcccc", "..kccwcc", ".kscccwc", "...kcccc", "..kccccc", ".kcccccc", ".kkkkkkk"
+    ]),
+    snoflinga_1: sym([
+      "........", ".......k", "...k..kC", "...kk.kC", "....kkkC", "..k..kCw", ".kCCCCwk", "..kkkCkw", "..kkkCww", ".kCCCCww", "..k..kCw", "....kkkC", "...kk.kC", "...k..kC", ".......k", "........"
+    ]),
+    snoflinga_2: sym([
+      "........", ".......k", "...k..kw", "...kk.kw", "....kkkw", "..k..kwC", ".kwwwwCk", "..kkkwkC", "..kkkwCC", ".kwwwwCC", "..k..kwC", "....kkkw", "...kk.kw", "...k..kw", ".......k", "........"
+    ]),
+    mygga_1: sym([
+      "........", "........", "........", "........", "..kk....", ".kCCk...", ".kCwCk.k", "..kCCkkE", "...kkkEE", "....kEEr", "....kkEE", ".....kEk", "....k.k.", "...k..k.", "........", "........"
+    ]),
+    mygga_2: sym([
+      "........", "........", "........", "........", "........", "........", ".kkkk..k", "kCCwCkkE", "...kkkEE", "....kEEr", "....kkEE", ".....kEk", "....k.k.", "...k..k.", "........", "........"
+    ]),
+    fargklick: sym([
+      "........", "........", "........", "........", "........", ".....kkk", "...kkXXX", "..kXXXXX", ".kXwkXXX", ".kXXXXXX", "kXXXXXkk", "kXXXXXXX", ".kXXXXXX", "..kkkkkk", "........", "........"
+    ]),
+    malare: sym([
+      "........", "....kkkk", "...krrrr", "..krrrrr", "...kssss", "...kswks", "...kssss", "...ksnnn", "...kwwww", "..kwwPwy", ".kswywwr", ".kswwwww", "...kwwgw", "...kwwww", "...kBBkB", "...kkk.k"
+    ]),
+    brevbarare: sym([
+      "........", "....kkkk", "...kbbbb", "..kkkkkk", "...kssss", "...kswks", "...kssss", "...kSsss", "...kbbbb", "..kbbybb", ".ksbbbbb", ".ksbbbbn", "...kbbbb", "...kBBBB", "...kBBkB", "...kkk.k"
+    ]),
+    pusselfigur: sym([
+      "........", "......kk", ".....kXX", "..kkkkXX", ".kXXXXXX", ".kXXXXXX", "kXXwkXXX", "kXXXXXXX", ".kXXXkkk", ".kXXXXXX", ".kXXXXXX", "..kkkkkk", "....kXk.", "....kk..", "........", "........"
+    ]),
+    bi: sym([
+      "........", "........", "........", "..kk....", ".kCCk...", ".kCwCk.k", "..kkkkyy", "....kywk", "....kyyy", "....kkkk", "....kyyy", "....kkkk", ".....kyy", "......kk", "........", "........"
+    ]),
+    flygdrake: sym([
+      ".......k", "......kX", ".....kXX", "....kXXX", "...kXwkX", "..kXXXXX", ".kXXXXkk", "kXXXXXXX", ".kXXXXXX", "..kXXXXX", "...kXXXX", "....kXXX", ".....kXX", "......kX", ".......k", ".......n"
+    ]),
+    skeppare: sym([
+      "........", "....kkkk", "...knnnn", "..knnnnn", "...kssss", "..kccckc", "...kssss", "....ksss", "...krrrr", "..kNrnnn", ".ksnnnnn", ".ksnnyny", "...knnnn", "...kNNNN", "...kNNkN", "...kkk.k"
+    ]),
+    tomte: sym([
+      ".......k", "......kX", ".....kXX", "....kXXX", "...kXXXX", "...kkkkk", "...kswks", "...ksssP", "..kwwwww", "..kwwwww", ".kbkwwww", ".kbbkwww", "..kbbbbw", "...kbbbb", "...kNNNk", "...kkkk."
+    ]),
+    tradgardsmastare: sym([
+      "........", "....kkkk", "...kTTTT", ".kkTTTTT", "..kkkkkk", "...kssss", "...kswks", "...kssss", "....ksss", "..kwgggg", ".kswgggg", ".kswgygg", "...kgggg", "...kgggg", "...kNNkN", "...kkk.k"
+    ]),
+    minus_1: sym([
+      "........", "........", "........", "........", "........", "........", ".kkkkkkk", "krrrrrrr", "krrrwkrr", "krrrrrrr", ".kkkkkkk", "...k....", "..kk....", "........", "........", "........"
+    ]),
+    minus_2: sym([
+      "........", "........", "........", "........", "........", ".kkkkkkk", "krrrrrrr", "krrrwkrr", "krrrrrrr", ".kkkkkkk", "....k...", "....kk..", "........", "........", "........", "........"
+    ]),
+    nackrosportal: sym([
+      "........", "........", "........", "........", ".......k", "......kP", "...k.kPw", "..kPkkPP", "..kPPkyy", ".kkkkkkk", "kgllgggg", "kgggglgg", ".kgggggg", "..kkkkkk", "........", "........"
+    ]),
+    guldnackros: sym([
+      "........", "........", "........", "........", ".......k", "......kY", "...k.kYw", "..kYkkYY", "..kYYkyy", ".kkkkkkk", "kywwyyyy", "kyyyywyy", ".kyyyyyy", "..kkkkkk", "........", "........"
+    ]),
+    fargburk: sym([
+      "........", "...kkkkk", "..kLLLLL", ".kLrroyy", ".kkkkkkk", ".krLLLLL", ".krLwLLL", ".koLLLLL", ".kyLLLLL", ".kgLLLLL", ".kbLLLLL", ".kpLLLLL", ".keLLLLL", ".keeeeee", "..kkkkkk", "........"
+    ]),
+    bikupa: sym([
+      "........", "......kk", "....kkYy", "...kYyyy", "..kkkkkk", "..kyYyyy", ".kkkkkkk", ".kyyyYyy", ".kkkkkkk", "kyyyyyYy", "kkkkkkkk", "kyyyykkk", "kYyykNNN", "kkkkkkkk", ".kNNNNNN", "..kkkkkk"
+    ]),
+    ballongportal: sym([
+      ".....kkk", "...kkrry", "..krrryy", ".krrrryy", ".krrrryy", ".kwrrryy", ".krrrryy", "..krrryy", "...kkrry", ".....kkk", ".....k..", "......k.", "....kkkk", "....knnn", "....knNn", "....kkkk"
+    ]),
+    vinterkrona: sym([
+      "........", "........", "........", "........", "...k...k", "..kCk.kC", "..kCCkCC", "..kCwCCC", "..kCCCCc", "..kccccc", "...kkkkk", "........", "........", "........", "........", "........"
+    ]),
+    honungsburk: sym([
+      "........", "........", "...kkkkk", "...krrrr", "..krrrrr", "...kkkkk", "..kCyyyy", ".kCyyyyy", ".kCywwww", ".kCywkkk", ".kCywwww", ".kCyyyyy", ".kYyyyyy", "..kYYYYY", "...kkkkk", "........"
+    ]),
+    vindros: sym([
+      ".......k", "......kr", "......kr", "...k..kr", "...kk.kr", "....kkkr", ".kkkkkyy", "kwwwwwyy", ".kkkkkyy", "....kkkw", "...kk.kw", "...k..kw", "......kw", "......kw", ".......k", "........"
+    ]),
+    arstidsspak: [
+      "................", ".....kkkkkk.....", "...kkCCCPPPkk...", "..kCCCCCPPPPPk..", "..kCCCCCPPPPPk..", ".kCCCCCCPPPPPPk.", ".kooooooyyyyyyk.", ".kooooooyyyyyyk.", "..koooooyyyyyk..", "..koooooyyyyyk..", "...kkoooyyykk...", ".....kkkkkk.....", "......kNNk......", "......kNNk......", "......kNNk......", "....kNNNNNNk...."
+    ],
+    fargport: [
+      "kkkkkkkkkkkkkkkk", "kXXXXXXkXXXXXXXk", "kXwwXXXkXXXXXXXk", "kXwXXXXkXXXXXXXk", "kXXXXXXkXXXXXXXk", "kkkkkkkkkkkkkkkk", "kXXXXXXXXkXXXXXk", "kXXXXXXXXkXXXXXk", "kXXXXkkXXkXXXXXk", "kXXXkwwkXkXXXXXk", "kXXXkwwkXkXXXXXk", "kXXXXkkXXkXXXXXk", "kkkkkkkkkkkkkkkk", "kXXXXXXkXXXXXXXk", "kXXXXXXkXXXXXXXk", "kkkkkkkkkkkkkkkk"
+    ],
+    pilplatta: [
+      "................", ".kkkkkkkkkkkkkk.", ".kEEEEEEEEEEEEk.", ".kEeeeeeeeeeeEk.", ".kEeeeeeeeeeeEk.", ".kEeeeeeeeeeeEk.", ".kEeeeeeeeeeeEk.", ".kEeeeeeeeeeeEk.", ".kEeeeeeeeeeeEk.", ".kEeeeeeeeeeeEk.", ".kEeeeeeeeeeeEk.", ".kEeeeeeeeeeeEk.", ".kEeeeeeeeeeeEk.", ".kEEEEEEEEEEEEk.", ".kkkkkkkkkkkkkk.", "................"
+    ],
+    pil: [
+      "................", "................", "................", "................", "........kk......", "........kyk.....", ".kkkkkkkkyyk....", ".kyyyyyyyyyyk...", ".kyyyyyyyyyyk...", ".kkkkkkkkyyk....", "........kyk.....", "........kk......", "................", "................", "................", "................"
+    ],
+    kran: [
+      "................", "................", "................", "................", "..kkkk..........", ".kLLLLk.........", ".kLeeLkkkkkkk...", ".kLeeLLLLLLLLk..", ".kLeeLeeeeeeLk..", ".kLeeLkkkkkkk...", ".kLLLLk.........", "..kkkk..........", "................", "................", "................", "................"
+    ],
+    brevlada: [
+      "................", "................", "....kkkkkkk.....", "...kXXXXXXXk....", "..kXXXXXXXXXk.k.", "..kXkkkkkkXXkyk.", "..kXkwwwwkXXkyk.", "..kXkkkkkkXXkk..", "..kXXXXXXXXXk...", "..kkkkkkkkkkk...", "......kNk.......", "......kNk.......", "......kNk.......", "......kNk.......", "....kkNNNkk.....", "................"
+    ],
+    brevladaportal: [
+      "................", "................", "....kkkkkkk.....", "...krrrrrrrk....", "..krrrrrrrrrk.k.", "..krkkkkkkrrkyk.", "..krkwwwwkrrkyk.", "..krkkkkkkrrkk..", "..krrrrrrrrrk...", "..kkkkkkkkkkk...", "......kNk.......", "......kNk.......", "......kNk.......", "......kNk.......", "....kkNNNkk.....", "................"
+    ],
+    getingdrottning_1: [
+      "................", "......k.k.k.....", "......kykyk.....", "..kk..kyyyk.....", ".kCCk.kkkkk.....", ".kCwCk.kyyyk....", "..kCCkkykkyk....", "...kkkyyyyyk....", "....kykkkkyk....", "...kyyyyyyyk....", "...kkkkkkkk.....", "...kyyyyyyyk....", "....kkkkkkk.....", ".....kyyyk......", "......kkk.......", ".......k........"
+    ],
+    getingdrottning_2: [
+      "................", "......k.k.k.....", "......kykyk.....", "..kk..kyyyk.....", "......kkkkk.....", ".......kyyyk....", "..kkkkkykkyk....", ".kCCCkyyyyyk....", "..kkkykkkkyk....", "...kyyyyyyyk....", "...kkkkkkkk.....", "...kyyyyyyyk....", "....kkkkkkk.....", ".....kyyyk......", "......kkk.......", ".......k........"
+    ],
+    getingdrottning_sitt: [
+      "................", "......k.k.k.....", "......kykyk.....", "..kk..kyyyk.....", ".kCCk.kkkkk.....", ".kCwCk.kyyyk....", "..kCCkkywwyk....", "...kkkyyyyyk....", "....kykkkkyk....", "...kyyyyyyyk....", "...kkkkkkkk.....", "...kyyyyyyyk....", "....kkkkkkk.....", ".....kyyyk......", "......kkk.......", ".......k........"
+    ],
+    ekorre: [
+      "................", "..kkkk.....k.k..", ".knnnnk...knknk.", "knoonnnk..knnnk.", "knooonnk.knwnnk.", "knoooonkknnnkk..", ".knooonkknnnk...", "..knooknnnTnk...", "...knnknnTTnk...", "....kknnnnnnk...", "......knnnnk....", ".....knk.knk....", ".....kk..kk.....", "................", "................", "................"
+    ],
+    grodyngel: [
+      "................", "................", "................", "................", "................", "................", "....kkkk........", "...kGGGGk.......", "..kGwkGGGk......", "..kGkkGGGkkkk...", "..kGGGGGGGGGGk..", "...kGGGGkkkkk...", "....kkkk........", "................", "................", "................"
+    ],
+    brevduva: [
+      "................", "................", "................", "................", "..........kkk...", ".........kLLLk..", ".........kLkLky.", "..kkkkk..kcLLk..", ".kLLLLLkkLcLk...", "kLeLLLLLLLLk....", "kLeeLLLLLLLk....", ".kkeeLLLLLk.....", "...kkkkkkk......", ".....k.k........", ".....k.k........", "................"
+    ],
+    kuvert_1: [
+      "................", "................", "................", "................", "kk............kk", "kwk..........kwk", ".kwkkkkkkkkkkwk.", "..kwwwwwwwwwwk..", "..kwkwwwwwwkwk..", "..kwwkwwwwkwwk..", "..kwwwkrrkwwwk..", "..kwwwwkkwwwwk..", "..kkkkkkkkkkkk..", "................", "................", "................"
+    ],
+    kuvert_2: [
+      "................", "................", "................", "................", "................", "................", "..kkkkkkkkkkkk..", "kwkwwwwwwwwwwkwk", "kkkwkwwwwwwkwkkk", "..kwwkwwwwkwwk..", "..kwwwkrrkwwwk..", "..kwwwwkkwwwwk..", "..kkkkkkkkkkkk..", "................", "................", "................"
+    ],
+    mas_1: [
+      "................", "................", "................", "................", "kk............kk", ".kwk........kwk.", "..kwk..kk..kwk..", "...kwkkwwkkwk...", "....kwwwwwwkk...", ".....kwwwwwky...", "......kkkkkk....", "................", "................", "................", "................", "................"
+    ],
+    mas_2: [
+      "................", "................", "................", "................", "................", "................", ".......kk.......", "..kkkkkwwkkkk...", ".kwwwwwwwwwwkk..", "kwk..kwwwwwky...", "......kkkkkk....", "................", "................", "................", "................", "................"
+    ],
+    mas: [
+      "................", "................", "................", "................", "kk............kk", ".kwk........kwk.", "..kwk..kk..kwk..", "...kwkkwwkkwk...", "....kwwwwwwkk...", ".....kwwwwwky...", "......kkkkkk....", "................", "................", "................", "................", "................"
+    ],
+    robotvalp: [
+      "................", "................", "................", "................", "...........kk...", "..........kLLk..", "..........kLcLk.", "..k.......kLLLkk", "..kk.kkkkkkLLk..", "...kkLLLLLLLk...", "...kLLeLLeLLk...", "...kLLLLLLLLk...", "....kkkkkkkk....", "....kEk..kEk....", "....kk...kk.....", "................"
+    ],
+    lovtrad: [
+      ".....kkkkk......", "...kkoooyyk.....", "..kooyyooook....", ".koorooooyyok...", ".kooooyroooook..", "kooyooooooroook.", "koooorooyoooook.", ".kooyooooooyok..", "..kkoooroookk...", "....kkkNkkk.....", "......kNk.......", "......kNk.......", "......kNk.......", "...o..kNk..r....", "..kkkkNNNkkkk...", "................"
+    ],
+    rakneboken: [
+      "................", "................", "..kkkkkk.kkkkkk.", ".kwwwwwwkwwwwwwk", ".kwbbwwwkwwbbbwk", ".kwwbwwwkwwwwbwk", ".kwwbwwwkwwbbbwk", ".kwwbwwwkwwbwwwk", ".kwbbbwwkwwbbbwk", ".kwwwwwwkwwwwwwk", ".kwrrwrrkwrrrrwk", ".kwwwwwwkwwwwwwk", "..kkkkkk.kkkkkk.", ".kbbbbbbkbbbbbbk", "..kkkkkkkkkkkkk.", "................"
+    ],
+    skruvlada: [
+      "................", "................", "................", "................", ".....kkkkkk.....", ".....k....k.....", "..kkkkkkkkkkkk..", ".krrrrrrrrrrrrk.", ".kRRRRRRRRRRRRk.", ".krrrrkLLkrrrrk.", ".krrrrkkkkrrrrk.", ".krrrrrrrrrrrrk.", ".krrrrrrrrrrrrk.", ".kRRRRRRRRRRRRk.", "..kkkkkkkkkkkk..", "................"
+    ],
+    pusselportal: [
+      "......kkkk......", ".....kbbbbk.....", ".....kbbbbk.....", ".kkkkkbbbbkkkkk.", ".kbbbbbbbbbbbbk.", ".kbbbbbbbbbbbbkk", ".kbbbbbbbbbbbbbk", ".kbbbwbbbbbbbbbk", ".kbbbbbbbbbbbbbk", ".kbbbbbbbbbbbbkk", ".kbbbbbbbbbbbbk.", ".kkkkkbbbbkkkkk.", ".....kbbbbk.....", ".....kBBBBk.....", "......kkkk......", "................"
+    ],
+    guldpussel: [
+      "......kkkk......", ".....kyyyyk.....", ".....kyyyyk.....", ".kkkkkyyyykkkkk.", ".kyyyyyyyyyyyyk.", ".kyyyyyyyyyyyykk", ".kyyyyyyyyyyyyyk", ".kyyywyyyyyyyyyk", ".kyyyyyyyyyyyyyk", ".kyyyyyyyyyyyykk", ".kyyyyyyyyyyyyk.", ".kkkkkyyyykkkkk.", ".....kyyyyk.....", ".....kYYYYk.....", "......kkkk......", "................"
+    ],
+    rosport: [
+      "....kkkkkkkk....", "..kkgrggggrgkk..", ".kgggggrggggggk.", ".kgrkkkkkkkkrgk.", "kggk........kggk", "kgrk........kgrk", "kggk........kggk", "krgk........kgrk", "kggk........kggk", "kgrk........kgrk", "kggk........kggk", "kggk........kggk", "krgk........kgrk", "kggk........kggk", "kkkk........kkkk", "................"
+    ],
+    kulram: [
+      "................", "................", "................", ".kkkkkkkkkkkkkk.", ".kYkkkkkkkkkkYk.", ".kYLbbLLLLLbbYk.", ".kY..........Yk.", ".kYLLrrLLLrrLYk.", ".kY..........Yk.", ".kYgLLLLLggLLYk.", ".kYkkkkkkkkkkYk.", ".kkkkkkkkkkkkkk.", "................", "................", "................", "................"
+    ],
+    skiftnyckel: [
+      "................", "................", "..........kkk...", ".........kYYYk..", "........kYk..k..", ".......kYk......", "......kYk.......", ".....kYk........", "....kYk.........", "...kYk..........", "..kYYk..........", ".kYyYk..........", ".kYYk...........", "..kk............", "................", "................"
+    ],
+    pensel: [
+      "................", "............kk..", "...........kryk.", "..........kogbk.", "..........kpbk..", ".........kLkk...", "........knk.....", ".......knk......", "......knk.......", ".....knk........", "....knk.........", "...knk..........", "..knk...........", "..kk............", "................", "................"
+    ],
+    frimarke: [
+      "................", "................", "..kkkkkkkkkkkk..", ".kwywywywywywyk.", ".kyrrrrrrrrrrwk.", ".kwrbbbbbbbbryk.", ".kyrbbbybbbbrwk.", ".kwrbbyyybbbryk.", ".kyrbbbybbbbrwk.", ".kwrbbbbbbbbryk.", ".kyrrrrrrrrrrwk.", ".kwywywywywywyk.", "..kkkkkkkkkkkk..", "................", "................", "................"
+    ],
+    guldsax: [
+      "................", "................", "..k.........k...", "..kYk.....kYk...", "...kYk...kYk....", "....kYk.kYk.....", ".....kYkYk......", "......kYk.......", ".....kYkYk......", "....kkk.kkk.....", "...kYYk.kYYk....", "..kY..k.k..Yk...", "..kY..k.k..Yk...", "...kYYk.kYYk....", "....kk...kk.....", "................"
+    ],
+    tal_0: [
+      "................", ".kkkkkkkkkkkkkk.", ".kwwwwwwwwwwwck.", ".kwCCBBBBBBCCck.", ".kwCCBBBBBBCCck.", ".kwCCBBCCBBCCck.", ".kwCCBBCCBBCCck.", ".kwCCBBCCBBCCck.", ".kwCCBBCCBBCCck.", ".kwCCBBCCBBCCck.", ".kwCCBBCCBBCCck.", ".kwCCBBBBBBCCck.", ".kwCCBBBBBBCCck.", ".kcccccccccccck.", ".kkkkkkkkkkkkkk.", "................"
+    ],
+    tal_1: [
+      "................", ".kkkkkkkkkkkkkk.", ".kwwwwwwwwwwwck.", ".kwCCCCBBCCCCck.", ".kwCCCCBBCCCCck.", ".kwCCBBBBCCCCck.", ".kwCCBBBBCCCCck.", ".kwCCCCBBCCCCck.", ".kwCCCCBBCCCCck.", ".kwCCCCBBCCCCck.", ".kwCCCCBBCCCCck.", ".kwCCBBBBBBCCck.", ".kwCCBBBBBBCCck.", ".kcccccccccccck.", ".kkkkkkkkkkkkkk.", "................"
+    ],
+    tal_2: [
+      "................", ".kkkkkkkkkkkkkk.", ".kwwwwwwwwwwwck.", ".kwCCBBBBCCCCck.", ".kwCCBBBBCCCCck.", ".kwCCCCCCBBCCck.", ".kwCCCCCCBBCCck.", ".kwCCCCBBCCCCck.", ".kwCCCCBBCCCCck.", ".kwCCBBCCCCCCck.", ".kwCCBBCCCCCCck.", ".kwCCBBBBBBCCck.", ".kwCCBBBBBBCCck.", ".kcccccccccccck.", ".kkkkkkkkkkkkkk.", "................"
+    ],
+    tal_3: [
+      "................", ".kkkkkkkkkkkkkk.", ".kwwwwwwwwwwwck.", ".kwCCBBBBCCCCck.", ".kwCCBBBBCCCCck.", ".kwCCCCCCBBCCck.", ".kwCCCCCCBBCCck.", ".kwCCCCBBCCCCck.", ".kwCCCCBBCCCCck.", ".kwCCCCCCBBCCck.", ".kwCCCCCCBBCCck.", ".kwCCBBBBCCCCck.", ".kwCCBBBBCCCCck.", ".kcccccccccccck.", ".kkkkkkkkkkkkkk.", "................"
+    ],
+    tal_4: [
+      "................", ".kkkkkkkkkkkkkk.", ".kwwwwwwwwwwwck.", ".kwCCBBCCBBCCck.", ".kwCCBBCCBBCCck.", ".kwCCBBCCBBCCck.", ".kwCCBBCCBBCCck.", ".kwCCBBBBBBCCck.", ".kwCCBBBBBBCCck.", ".kwCCCCCCBBCCck.", ".kwCCCCCCBBCCck.", ".kwCCCCCCBBCCck.", ".kwCCCCCCBBCCck.", ".kcccccccccccck.", ".kkkkkkkkkkkkkk.", "................"
+    ],
+    tal_5: [
+      "................", ".kkkkkkkkkkkkkk.", ".kwwwwwwwwwwwck.", ".kwCCBBBBBBCCck.", ".kwCCBBBBBBCCck.", ".kwCCBBCCCCCCck.", ".kwCCBBCCCCCCck.", ".kwCCBBBBCCCCck.", ".kwCCBBBBCCCCck.", ".kwCCCCCCBBCCck.", ".kwCCCCCCBBCCck.", ".kwCCBBBBCCCCck.", ".kwCCBBBBCCCCck.", ".kcccccccccccck.", ".kkkkkkkkkkkkkk.", "................"
+    ],
+    tal_6: [
+      "................", ".kkkkkkkkkkkkkk.", ".kwwwwwwwwwwwck.", ".kwCCCCBBBBCCck.", ".kwCCCCBBBBCCck.", ".kwCCBBCCCCCCck.", ".kwCCBBCCCCCCck.", ".kwCCBBBBBBCCck.", ".kwCCBBBBBBCCck.", ".kwCCBBCCBBCCck.", ".kwCCBBCCBBCCck.", ".kwCCBBBBBBCCck.", ".kwCCBBBBBBCCck.", ".kcccccccccccck.", ".kkkkkkkkkkkkkk.", "................"
+    ],
+    tal_7: [
+      "................", ".kkkkkkkkkkkkkk.", ".kwwwwwwwwwwwck.", ".kwCCBBBBBBCCck.", ".kwCCBBBBBBCCck.", ".kwCCCCCCBBCCck.", ".kwCCCCCCBBCCck.", ".kwCCCCBBCCCCck.", ".kwCCCCBBCCCCck.", ".kwCCCCBBCCCCck.", ".kwCCCCBBCCCCck.", ".kwCCCCBBCCCCck.", ".kwCCCCBBCCCCck.", ".kcccccccccccck.", ".kkkkkkkkkkkkkk.", "................"
+    ],
+    tal_8: [
+      "................", ".kkkkkkkkkkkkkk.", ".kwwwwwwwwwwwck.", ".kwCCBBBBBBCCck.", ".kwCCBBBBBBCCck.", ".kwCCBBCCBBCCck.", ".kwCCBBCCBBCCck.", ".kwCCBBBBBBCCck.", ".kwCCBBBBBBCCck.", ".kwCCBBCCBBCCck.", ".kwCCBBCCBBCCck.", ".kwCCBBBBBBCCck.", ".kwCCBBBBBBCCck.", ".kcccccccccccck.", ".kkkkkkkkkkkkkk.", "................"
+    ],
+    tal_9: [
+      "................", ".kkkkkkkkkkkkkk.", ".kwwwwwwwwwwwck.", ".kwCCBBBBBBCCck.", ".kwCCBBBBBBCCck.", ".kwCCBBCCBBCCck.", ".kwCCBBCCBBCCck.", ".kwCCBBBBBBCCck.", ".kwCCBBBBBBCCck.", ".kwCCCCCCBBCCck.", ".kwCCCCCCBBCCck.", ".kwCCBBBBCCCCck.", ".kwCCBBBBCCCCck.", ".kcccccccccccck.", ".kkkkkkkkkkkkkk.", "................"
+    ],
+    paketkast: [".kkk.", "ktytk", "kyyyk", "ktytk", ".kkk."],
+    bult: [".k.", "kLk", "kek", "kLk", ".k."],
+    vindpust: [".CC.", "C..C", "..wC", ".CC."],
+    graklick: [".kk.", "kEek", "kEEk", ".kk."],
+    snoboll: [".ww.", "wwCw", "wCww", ".ww."],
+    siffernoll: [".rr.", "r..r", "r..r", ".rr."],
+    "siffra_=": ["...", "www", "...", "www", "..."],
+    "siffra_-": ["...", "...", "www", "...", "..."],
+    "siffra_?": ["ww.", "..w", ".w.", "...", ".w."],
   };
 
   // Ritar en figur till en egen liten canvas (sparas i cache).
@@ -1787,6 +2104,37 @@ var Grafik = (function () {
     p(kant, 2, 1, 12, 14); p(fyll, 3, 2, 10, 11); p(ljus, 3, 2, 10, 2); p(ljus, 3, 2, 2, 9);
     p(mork, 3, 12, 10, 2); p(mork, 11, 4, 2, 8);
     p("w", 4, 3, 2, 1);
+  }
+  // Häck som sjunker ner när växeln slås om (nere = låg, klippt stubbe)
+  function hack(v, nere, blom, ljus) {
+    grasRuta(v);
+    var mork = modern ? blanda("G", "k", 0.45) : "G";
+    if (nere) {
+      p(mork, 1, 10, 14, 5); p("G", 2, 10, 12, 3); p("g", 2, 10, 12, 1);
+      p(blom, 4, 11, 1, 1); p(blom, 10, 11, 1, 1);
+      return;
+    }
+    p(mork, 0, 0, 16, 15); p("G", 1, 1, 14, 12); p("g", 1, 1, 14, 3);
+    var r = slump(v + 213);
+    for (var i = 0; i < 12; i++) p(i % 2 ? "g" : mork, 1 + ((r() * 13) | 0), 3 + ((r() * 9) | 0), 1, 1);
+    for (var j = 0; j < 5; j++) { var x = 2 + ((r() * 11) | 0), y = 2 + ((r() * 9) | 0); p(blom, x, y, 2, 2); p(ljus, x, y, 1, 1); }
+  }
+  // Rullband: pilar som rör sig åt hållet r (0 höger, 1 ner, 2 vänster, 3 upp)
+  function band(f, r) {
+    if (hoppaMark) return;
+    p("E", 0, 0, 16, 16); p(blanda("E", "k", 0.4), 0, 0, 16, 1); p(blanda("E", "k", 0.4), 0, 15, 16, 1);
+    var steg = ((f || 0) * 2) % 8;
+    for (var k = -8; k < 16; k += 8) {
+      var o = k + steg;
+      for (var i = 0; i < 4; i++) {
+        var a = o + i, b1 = 4 + i, b2 = 11 - i;
+        if (a < 0 || a > 15) continue;
+        if (r === 0) { p("L", a, b1, 1, 1); p("L", a, b2, 1, 1); }
+        else if (r === 2) { p("L", 15 - a, b1, 1, 1); p("L", 15 - a, b2, 1, 1); }
+        else if (r === 1) { p("L", b1, a, 1, 1); p("L", b2, a, 1, 1); }
+        else { p("L", b1, 15 - a, 1, 1); p("L", b2, 15 - a, 1, 1); }
+      }
+    }
   }
   function lov() { return modern ? [blanda("G", "k", 0.35), "G", "g", "l", blanda("l", "y", 0.35)] : null; }
 
@@ -2299,6 +2647,107 @@ var Grafik = (function () {
       p("N", 5, 3, 1, 13); p("N", 10, 3, 1, 13);
       p("E", 2, 7, 12, 2); p("E", 2, 12, 12, 2);
       p("Y", 6, 9, 4, 3); p("k", 7, 10, 2, 1);
+    },
+    "y": function (v) { // snödriva (bara på vintern)
+      grasRuta(v);
+      klumpM(8, 9.5, 7.8, 6.2, [blanda("c", "b", 0.3), "c", "C", "w", "w"], v + 191, 0.1);
+      p("w", 4, 5, 3, 1); p("w", 10, 7, 2, 1);
+    },
+    "l": function (v) { // lövvägg (löven faller på hösten)
+      grasRuta(v);
+      var mork = modern ? blanda("G", "k", 0.35) : "G";
+      p(mork, 0, 1, 16, 15);
+      var r = slump(v + 193);
+      for (var i = 0; i < 26; i++) { var x = (r() * 15) | 0, y = 1 + ((r() * 14) | 0); p(i % 3 ? "g" : "l", x, y, 2, 2); }
+      for (var j = 0; j < 3; j++) p(["P", "w", "y"][(j + v) % 3], 2 + ((r() * 11) | 0), 3 + ((r() * 10) | 0), 1, 1);
+      p("N", 0, 0, 16, 1); p("n", 0, 1, 16, 1);
+    },
+    "å": function (v) { // kala kvistar – löven har fallit
+      grasRuta(v);
+      var mork = modern ? blanda("N", "k", 0.2) : "N";
+      p("N", 0, 0, 16, 1); p("n", 0, 1, 16, 1);
+      for (var x = 2; x < 16; x += 5) { p(mork, x, 1, 1, 6); p(mork, x - 1, 4, 1, 1); p(mork, x + 1, 3, 1, 1); }
+      var r = slump(v + 197);
+      for (var i = 0; i < 4; i++) p(["o", "r", "y"][i % 3], (r() * 15) | 0, 9 + ((r() * 6) | 0), 2, 1);
+    },
+    "p": function (v) { // näckros som bär på sommaren
+      if (!hoppaMark) RITA_RUTA["~"](v, 0);
+      var mork = modern ? blanda("G", "k", 0.3) : "G";
+      for (var y = 2; y < 15; y++) for (var x = 1; x < 15; x++) {
+        var dx = (x + 0.5 - 8) / 7, dy = (y + 0.5 - 8.5) / 6.2, d = dx * dx + dy * dy;
+        if (d > 1 || (x >= 8 && x <= 9 && y < 8)) continue;
+        p(d > 0.75 ? mork : d < 0.2 ? "l" : "g", x, y);
+      }
+      p("P", 4, 6, 2, 2); p("w", 4, 6, 1, 1); p("y", 5, 7, 1, 1);
+    },
+    "e": function (v) { // stort näckrosblad – sjunker en stund efter att man klivit på det
+      if (!hoppaMark) RITA_RUTA["~"](v, 0);
+      var mork = modern ? blanda("G", "k", 0.3) : "G";
+      for (var y = 1; y < 16; y++) for (var x = 0; x < 16; x++) {
+        var dx = (x + 0.5 - 8) / 7.8, dy = (y + 0.5 - 8.5) / 7.2, d = dx * dx + dy * dy;
+        if (d > 1 || (x >= 7 && x <= 8 && y < 8 && d > 0.05)) continue;
+        p(d > 0.8 ? mork : (x + y) % 5 === 0 ? "l" : "g", x, y);
+      }
+      p(mork, 4, 10, 4, 1); p(mork, 9, 5, 1, 4); p(mork, 10, 11, 3, 1);
+    },
+    "w": function (v, f) { // sjunket näckrosblad: bubblor i vattnet
+      if (!hoppaMark) RITA_RUTA["~"](v, f);
+      var b = (f || 0) % 6;
+      p("C", 6, 10 - b, 2, 2); p("w", 6, 10 - b, 1, 1);
+      p("C", 10, 7 - (b >> 1), 1, 1);
+      p(blanda("G", "b", 0.5), 4, 12, 8, 1);
+    },
+    "(": function (v, f, nere) { hack(v, nere, "r", "P"); },  // häck med rosor: uppe när växeln är av
+    ")": function (v, f, nere) { hack(v, nere, "b", "c"); },  // häck med blåklockor: uppe när växeln är på
+    "[": function (v) { // klippt häck som aldrig flyttar sig
+      grasRuta(v);
+      var mork = modern ? blanda("G", "k", 0.45) : "G";
+      p(mork, 0, 0, 16, 15); p("G", 1, 1, 14, 12); p("g", 1, 1, 14, 3);
+      var r = slump(v + 211);
+      for (var i = 0; i < 18; i++) p(i % 2 ? "g" : mork, 1 + ((r() * 13) | 0), 2 + ((r() * 10) | 0), 1, 1);
+      p("l", 2, 1, 4, 1); p("l", 9, 1, 3, 1);
+    },
+    "→": function (v, f, bak) { band(f, bak ? 2 : 0); },
+    "←": function (v, f, bak) { band(f, bak ? 0 : 2); },
+    "↑": function (v, f, bak) { band(f, bak ? 1 : 3); },
+    "↓": function (v, f, bak) { band(f, bak ? 3 : 1); },
+    "0": function (v) { // vaxkakor (golv i bikupan)
+      if (hoppaMark) return;
+      p("Y", 0, 0, 16, 16);
+      for (var r = 0; r < 4; r++) for (var c = 0; c < 3; c++) {
+        var x = c * 6 + (r % 2 ? 3 : 0) - 1, y = r * 4;
+        p("y", x + 1, y + 1, 4, 3); p(blanda("y", "w", 0.4), x + 1, y + 1, 2, 1);
+      }
+    },
+    "/": function (v) { // vägg av vax
+      p(blanda("Y", "k", 0.35), 0, 0, 16, 16);
+      for (var r = 0; r < 4; r++) for (var c = 0; c < 3; c++) {
+        var x = c * 6 + (r % 2 ? 3 : 0) - 1, y = r * 4;
+        p("Y", x + 1, y + 1, 4, 3); p(blanda("Y", "k", 0.6), x + 2, y + 2, 2, 1);
+      }
+      p("k", 0, 15, 16, 1);
+    },
+    "t": function (v) { // hål
+      if (hoppaMark) return;
+      p("k", 0, 0, 16, 16); p(blanda("k", "N", 0.3), 1, 3, 14, 12);
+      p(blanda("Y", "k", 0.4), 0, 0, 16, 2);
+      if (v & 1) p(blanda("k", "N", 0.6), 5, 8, 3, 1);
+    },
+    "4": function (v) { // stor blomma – går att gå på
+      for (var y = 0; y < 16; y++) for (var x = 0; x < 16; x++) {
+        var dx = x + 0.5 - 8, dy = y + 0.5 - 8, d = Math.sqrt(dx * dx + dy * dy), a = Math.atan2(dy, dx);
+        var kant = 6.2 + Math.cos(a * 5 + v) * 1.6;
+        if (d > kant + 0.8) continue;
+        p(d > kant ? "k" : d < 2.4 ? (d < 1.2 ? "o" : "y") : d > kant - 1 ? blanda("P", "r", 0.3) : "P", x, y);
+      }
+    },
+    ";": function (v) { // pusselbitsgolv
+      if (hoppaMark) return;
+      var ljus = blanda("T", "w", 0.5), mork = blanda("T", "t", 0.35), fog = blanda("t", "T", 0.4);
+      var a = v & 1 ? ljus : mork, b = v & 1 ? mork : ljus;
+      p(a, 0, 0, 8, 8); p(b, 8, 0, 8, 8); p(b, 0, 8, 8, 8); p(a, 8, 8, 8, 8);
+      p(a, 8, 3, 2, 2); p(b, 3, 8, 2, 2); p(b, 11, 8, 2, 2); p(a, 6, 11, 2, 2);
+      p(fog, 0, 7, 16, 1); p(fog, 7, 0, 1, 16);
     },
     "O": function () {
       p("k", 0, 0, 16, 16); p("v", 1, 0, 14, 10);

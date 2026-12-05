@@ -100,6 +100,7 @@ VARLDAR.leksaksaffaren = {
         "&&&&&&&&&&&&&&&&"
       ],
       saker: [
+        { typ: "portal", figur: "pusselportal", x: 13, y: 2, om: "gubbeBesegrad", till: { varld: "pussellandet", rum: "pusseltorget", x: 2, y: 2.4, riktning: "ner", namn: "Pussellandet" } },
         { typ: "sten", byt: { e: "b", E: "B", L: "c" }, x: 6, y: 7 },
         { typ: "npc", namn: "Nalle Brumma", figur: "nalle", x: 3.5, y: 3.5, prat: [
           { om: "gubbeBesegrad", rader: ["Brumm! Du är den bästa vännen en nalle kan ha."] },

@@ -202,6 +202,16 @@ ORDNING = [
     ("planetresan", "Teleskopet i Observatoriet (Skymningsskogen), när månen lyser.", "Rädda stjärnungarna Glimt, Blink och Tindra och knuffa planeter i vägen för Kometen Kaos."),
     ("jattebonan", "Bönstjälken i Backen (Mossmarken), när Ljuskristallen lyser.", "Vattna fröna så att bönrankor växer till broar, rädda guldhönorna och sjung Jätten Bullerbom till sömns."),
     ("drakon", "Drakägget i Kanjonen (Kaktusdalen), när Svarte Sam är besegrad.", "Rädda drakungarna Flamma, Glöd och Gnista och vrid fläktarna så att Sotdraken får sin egen rök i näsan."),
+    ("arstidsdalen", "Lövträdet i Gläntan (Mossmarken), när Ljuskristallen lyser.", "Byt årstid med spaken: is på vintern, näckrosor på sommaren och nakna lövväggar på hösten. Vinterkungen smälter när det blir sommar."),
+    ("sifferlandet", "Räkneboken på Ordtorget (Bokstavslandet), när Bläckplumpen är besegrad.", "Knuffa sifferklossar så att talen stämmer och rädda Ett, Två och Tre. Räknetrollet Krångel blir yr av rätt svar."),
+    ("robotverkstaden", "Skruvlådan i Hallen (Rymdbasen), när Zirkonia är besegrad.", "Vrid pilarna så att roboten går rätt väg, rädda robotvalparna och led roboten rakt in i Kugghjulet Gnissla."),
+    ("grodtrasket", "Näckrosen i Lyktbyn (Skymningsskogen), när månen lyser.", "Spring över näckrosblad som sjunker, rädda grodynglen och få Krokodilen Klabbe att plumsa i."),
+    ("fargfabriken", "Färgburken i Labbhallen (Bubbellabbet), när Professor Galenius är besegrad.", "Blanda färger så att portarna öppnas, rädda färgklickarna och måla Gråmannen i den färg han inte tål."),
+    ("postkontoret", "Brevlådan på Notplatsen (Tonstaden), när punkbandet spelar.", "Sortera paket, åk rullband och vänd dem med spaken, så att Paketmonstret får sina egna paket tillbaka."),
+    ("pussellandet", "Pusselbiten på Klossavdelningen (Leksaksaffären), när Gubben i Lådan är besegrad.", "Vrid rören så att vattnet når fontänerna och rädda pusselbitarna. Pusselmästaren blir yr av en dusch."),
+    ("bikupan", "Bikupan i Äppelgården (Bondgården), när Räven Rufus är besegrad.", "Bär pollen till knopparna så att blommor växer över hålen. Getingdrottningen fastnar i honungen."),
+    ("ballongfarden", "Luftballongen vid Regnbågsbrunnen (Molnriket), när harpan klingar.", "Vrid fläktarna och flyg luftballong mellan öarna. Krocka med Vindhäxan Virvla så att hon tumlar ner."),
+    ("hacklabyrinten", "Rosenbågen på Borggården (Silverslottet), när prinsessan är fri.", "Spakar byter vilka häckar som står uppe. Häcktrollet rusar in i häcken som reser sig framför honom."),
     ("faraonernasdal", "Portalen i Oasens hörn (Hägringsöknen), när källan porlar.", "Ta dig in i den stora pyramiden, besegra Mumiefaraon Grymhotep och hitta Kleopatras rubin."),
 ]
 saknas = [v for v in D if v not in [o[0] for o in ORDNING]]

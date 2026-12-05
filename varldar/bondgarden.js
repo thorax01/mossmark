@@ -141,6 +141,7 @@ VARLDAR.bondgarden = {
         "TTTTTTTTTTTTTTTT"
       ],
       saker: [
+        { typ: "portal", figur: "bikupa", x: 3, y: 2, om: "rufusBesegrad", till: { varld: "bikupan", rum: "blomsterangen", x: 2, y: 2.4, riktning: "ner", namn: "Bikupan" } },
         { typ: "mal", x: 2, y: 8 },
         { typ: "mal", x: 7, y: 1 },
         { typ: "mal", x: 13, y: 8 },

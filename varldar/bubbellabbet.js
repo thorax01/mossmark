@@ -96,6 +96,7 @@ VARLDAR.bubbellabbet = {
         "WWWWWWWPPWWWWWWW"
       ],
       saker: [
+        { typ: "portal", figur: "fargburk", x: 12, y: 4, om: "forskareBesegrad", till: { varld: "fargfabriken", rum: "entren", x: 2, y: 2.4, riktning: "ner", namn: "Färgfabriken" } },
         { typ: "tavla", slag: "syror", x: 3, y: 1 },
         { typ: "npc", namn: "Kolven Kolbjörn", figur: "kolv", x: 12, y: 2, prat: [
           { om: "syror", rader: ["Plopp! Perfekt blandat! Syran biter på Professor Galenius – men bara när han är yr efter ett kast."] },

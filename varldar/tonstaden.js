@@ -61,6 +61,7 @@ VARLDAR.tonstaden = {
         "TTTTTTTTTTTTTTTT"
       ],
       saker: [
+        { typ: "portal", figur: "brevladaportal", x: 13, y: 4, om: "punkSpelar", till: { varld: "postkontoret", rum: "posthallen", x: 2, y: 2.4, riktning: "ner", namn: "Postkontoret" } },
         { typ: "portal", x: 2, y: 1, vaken: true, till: { varld: "mossmarken", rum: "lunden", x: 12, y: 2.4, riktning: "ner", namn: "Mossmarken (Sånglunden)" } },
         { typ: "npc", namn: "Gitarren Gitta", figur: "gitarr", anim: ["gitarr", "gitarr_2"], animFart: 40, x: 5, y: 5, prat: [
           { om: "punkSpelar", rader: ["Pling plong! Hör du? Hela staden spelar igen! Jag är så glad att mina strängar darrar."] },

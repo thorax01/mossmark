@@ -212,6 +212,56 @@ var Ljud = (function () {
       melodi: "D4 - F4 - A4 - D5 - | C5 - A4 - F4 - - - | A#4 - A4 - G4 - F4 - | E4 - - - A4 - - - |D4 - F4 - A4 - D5 - | E5 - D5 - C#5 - - - | D5 - A4 - F4 - E4 - | D4 - - - - - - -",
       bas:    "D2 - D2 - A2 - D2 - | F2 - F2 - C3 - F2 - | A#1 - A#1 - F2 - A#1 - | A1 - A1 - E2 - A1 - |D2 - D2 - A2 - D2 - | A1 - A1 - E2 - A1 - | A#1 - F2 - A1 - E2 - | D2 - A2 - D2 - - -"
     },
+    arstid: {
+      tempo: 92, melodiTyp: "triangle",
+      melodi: "E5 - D5 - C5 - G4 - | A4 - C5 - E5 - - - | F5 - E5 - D5 - C5 - | D5 - - - G4 - - - |E5 - D5 - C5 - G4 - | A4 - C5 - F5 - E5 - | D5 - C5 - B4 - D5 - | C5 - - - - - - -",
+      bas:    "C3 - G3 - C3 - G3 - | A2 - E3 - A2 - E3 - | F2 - C3 - F2 - C3 - | G2 - D3 - G2 - D3 - |C3 - G3 - C3 - G3 - | F2 - C3 - F2 - C3 - | G2 - D3 - G2 - B2 - | C3 - G2 - C3 - - -"
+    },
+    siffra: {
+      tempo: 112, melodiTyp: "square",
+      melodi: "C5 - D5 - E5 - F5 - | G5 - - - G5 - - - | A5 - G5 - F5 - E5 - | D5 - - - - - - - |E5 - F5 - G5 - A5 - | B5 - - - C6 - - - | G5 - E5 - D5 - B4 - | C5 - - - - - - -",
+      bas:    "C3 - - - G2 - - - | C3 - - - E3 - - - | F2 - - - C3 - - - | G2 - - - D3 - - - |C3 - - - G2 - - - | G2 - - - C3 - - - | G2 - - - G2 - - - | C3 - - - - - - -"
+    },
+    robot: {
+      tempo: 120, melodiTyp: "square",
+      melodi: "A4 A4 - E5 - A4 - G4 | A4 - C5 - D5 - E5 - | A4 A4 - E5 - A4 - G4 | E4 - G4 - A4 - - - |C5 C5 - G5 - C5 - B4 | C5 - D5 - E5 - G5 - | F5 - E5 - D5 - C5 - | A4 - - - - - - -",
+      bas:    "A2 A2 A2 A2 A2 A2 A2 A2 | F2 F2 F2 F2 G2 G2 G2 G2 | A2 A2 A2 A2 A2 A2 A2 A2 | E2 E2 E2 E2 E2 E2 E2 E2 |C3 C3 C3 C3 C3 C3 C3 C3 | F2 F2 F2 F2 G2 G2 G2 G2 | D2 D2 D2 D2 E2 E2 E2 E2 | A2 A2 A2 A2 A2 - - -"
+    },
+    groda: {
+      tempo: 84, melodiTyp: "triangle",
+      melodi: "G4 - - B4 D5 - - - | C5 - B4 - A4 - - - | B4 - - D5 G5 - - - | F#5 - - - - - - - |E5 - - D5 C5 - - - | B4 - A4 - G4 - - - | A4 - - C5 B4 - A4 - | G4 - - - - - - -",
+      bas:    "G2 - - - D3 - - - | C3 - - - G2 - - - | G2 - - - D3 - - - | D2 - - - A2 - - - |C3 - - - G2 - - - | G2 - - - D3 - - - | D2 - - - D3 - - - | G2 - - - - - - -"
+    },
+    farg: {
+      tempo: 116, melodiTyp: "square",
+      melodi: "F5 - A5 - C6 - A5 - | G5 - F5 - D5 - - - | E5 - G5 - A#5 - G5 - | F5 - - - C5 - - - |F5 - A5 - C6 - D6 - | C6 - A#5 - A5 - - - | G5 - A5 - A#5 - E5 - | F5 - - - - - - -",
+      bas:    "F2 - C3 - F2 - C3 - | A#2 - F3 - A#2 - F3 - | C3 - G3 - C3 - G3 - | F2 - C3 - F2 - C3 - |F2 - C3 - F2 - C3 - | A#2 - F3 - A#2 - F3 - | C3 - G3 - C3 - G3 - | F2 - C3 - F2 - - -"
+    },
+    post: {
+      tempo: 132, melodiTyp: "square",
+      melodi: "G4 - B4 - D5 - B4 - | C5 - E5 - G5 - E5 - | D5 - C5 - B4 - A4 - | G4 - A4 - B4 - - - |G4 - B4 - D5 - G5 - | E5 - C5 - A4 - C5 - | B4 - D5 - A4 - F#4 - | G4 - - - - - - -",
+      bas:    "G2 - D3 - G2 - D3 - | C3 - G3 - C3 - G3 - | D3 - A3 - D3 - A3 - | G2 - D3 - G2 - D3 - |G2 - D3 - G2 - D3 - | C3 - G3 - A2 - E3 - | D3 - A3 - D3 - A3 - | G2 - D3 - G2 - - -"
+    },
+    pussel: {
+      tempo: 100, melodiTyp: "triangle",
+      melodi: "D5 - F5 - A5 - F5 - | E5 - G5 - A#5 - G5 - | F5 - A5 - D6 - A5 - | C#5 - E5 - A5 - - - |D5 - F5 - A5 - F5 - | G5 - A#5 - D6 - A#5 - | A5 - G5 - F5 - E5 - | D5 - - - - - - -",
+      bas:    "D3 - - - A2 - - - | C3 - - - G2 - - - | A#2 - - - F2 - - - | A2 - - - E2 - - - |D3 - - - A2 - - - | G2 - - - D3 - - - | A2 - - - A2 - - - | D3 - - - - - - -"
+    },
+    bikupa: {
+      tempo: 108, melodiTyp: "square",
+      melodi: "E5 D#5 E5 - B4 - G#4 - | A4 - B4 - C#5 - - - | E5 D#5 E5 - B4 - G#4 - | F#4 - - - E4 - - - |A4 - C#5 - E5 - C#5 - | D5 - F#5 - A5 - F#5 - | E5 - D5 - C#5 - B4 - | A4 - - - - - - -",
+      bas:    "E2 - B2 - E2 - B2 - | A2 - E3 - A2 - E3 - | E2 - B2 - E2 - B2 - | B1 - F#2 - B1 - F#2 - |A2 - E3 - A2 - E3 - | D2 - A2 - D2 - A2 - | E2 - B2 - E2 - B2 - | A2 - E3 - A2 - - -"
+    },
+    ballong: {
+      tempo: 80, melodiTyp: "sine",
+      melodi: "C5 - - E5 G5 - - - | A5 - G5 - E5 - - - | F5 - - A5 C6 - - - | B5 - - - G5 - - - |C6 - - B5 A5 - - - | G5 - E5 - C5 - - - | D5 - - F5 E5 - D5 - | C5 - - - - - - -",
+      bas:    "C3 - G3 - E3 - G3 - | F2 - C3 - A2 - C3 - | F2 - C3 - A2 - C3 - | G2 - D3 - B2 - D3 - |A2 - E3 - C3 - E3 - | C3 - G3 - E3 - G3 - | G2 - D3 - B2 - D3 - | C3 - G3 - C3 - - -"
+    },
+    hack: {
+      tempo: 96, melodiTyp: "triangle",
+      melodi: "A4 - C5 - E5 - D5 C5 | B4 - - - G4 - - - | A4 - C5 - E5 - A5 - | G#5 - - - E5 - - - |F5 - E5 - D5 - C5 - | B4 - C5 - D5 - - - | C5 - B4 - A4 - G#4 - | A4 - - - - - - -",
+      bas:    "A2 - E3 - A2 - E3 - | G2 - D3 - G2 - D3 - | A2 - E3 - A2 - E3 - | E2 - B2 - E2 - B2 - |D3 - A3 - D3 - A3 - | G2 - D3 - G2 - D3 - | E2 - B2 - E2 - B2 - | A2 - E3 - A2 - - -"
+    },
     natt: {
       tempo: 104, melodiTyp: "triangle",
       melodi: "E4 - G4 - B4 - A4 G4 | F#4 - - - E4 - - - | E4 - G4 - B4 - C5 B4 | A4 - - - - - - - |" +

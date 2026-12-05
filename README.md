@@ -86,6 +86,25 @@ klipporna – och tänd kristallen i templet igen.
     Sjöormen upp vid just den vaken.
   - **Klocktornet** (stadsklockan på Borggården): dra i tidsspaken så stannar tiden och
     Urverksugglan med den.
+- **Tio världar till**, var och en med ett nytt knep:
+  - **Årstidsdalen** (lövträdet i Gläntan): en spak byter årstid – sjön fryser på vintern,
+    näckrosor bär på sommaren och löven faller på hösten. Vinterkungen smälter på sommaren.
+  - **Sifferlandet** (räkneboken på Ordtorget): knuffa sifferklossar så att summan stämmer.
+    Räknetrollet Krångel byter tal varje gång han flyttar sig.
+  - **Robotverkstaden** (skruvlådan i Hallen): vrid pilar på golvet så att roboten går rätt –
+    och rakt in i Kugghjulet Gnisslas av-knapp.
+  - **Grodträsket** (näckrosen i Lyktbyn): näckrosbladen sjunker efter en stund. Krokodilen
+    Klabbe plumsar i när han rusar efter dig.
+  - **Färgfabriken** (färgburken i Labbhallen): blanda färger i hinkarna för att öppna portar
+    och måla Gråmannen.
+  - **Postkontoret** (brevlådan på Notplatsen): sortera paket och vänd rullbanden så att
+    Paketmonstrets paket åker tillbaka till honom.
+  - **Pussellandet** (pusselbiten på Klossavdelningen): vrid rören så att vattnet når fontänen.
+  - **Bikupan** (bikupan i Äppelgården): bär pollen till knopparna och få Getingdrottningen
+    att fastna i honungen.
+  - **Ballongfärden** (ballongen vid Regnbågsbrunnen): vrid fläktar och flyg luftballong
+    mellan svävande öar – och in i Vindhäxan Virvla.
+  - **Häcklabyrinten** (rosenbågen på Borggården): spakar byter vilka häckar som står uppe.
 - **Åtta världar till**, med nya sätt att besegra bossarna:
   - **Sjörövarön** (skattkartan på Strandkanten): vrid och avfyra en kanon och fäll Kapten
     Krokigs master.
@@ -185,6 +204,8 @@ Med handkontroll: styrkors/spak = gå, A = handling, B = använd sak (stäng i m
 - `varldar/pyttelandet.js`, `djungeltemplet.js`, `dinosauriedalen.js`, `rymdbasen.js`, `godisriket.js`,
   `leksaksaffaren.js`, `vikingafjorden.js`, `klocktornet.js` – de åtta nya världarna (varje fil förklarar
   sina nya tecken och saker överst)
+- `varldar/arstidsdalen.js`, `sifferlandet.js`, `robotverkstaden.js`, `grodtrasket.js`, `fargfabriken.js`,
+  `postkontoret.js`, `pussellandet.js`, `bikupan.js`, `ballongfarden.js`, `hacklabyrinten.js` – tio världar till
 - `varldar/sjorovaron.js`, `cirkusen.js`, `spokslottet.js`, `bondgarden.js`, `bokstavslandet.js`,
   `planetresan.js`, `jattebonan.js`, `drakon.js` – åtta världar till
 - `varldar/bubbellabbet.js` – Bubbellabbet med atomerna, Jättemolekylen och Professor Galenius

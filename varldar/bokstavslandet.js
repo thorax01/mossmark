@@ -190,6 +190,7 @@ VARLDAR.bokstavslandet = {
         "&&&&&&&SS&&&&&&&"
       ],
       saker: [
+        { typ: "portal", figur: "rakneboken", x: 12, y: 3, om: "plumpBesegrad", till: { varld: "sifferlandet", rum: "raknegarden", x: 2, y: 2.4, riktning: "ner", namn: "Sifferlandet" } },
         { typ: "npc", namn: "Ordboken Olle", figur: "sagobok", x: 10, y: 3, prat: [
           { om: "plumpBesegrad", rader: ["Nu stämmer alla ord igen. Från A till Ö!"] },
           { rader: [
