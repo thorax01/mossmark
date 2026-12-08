@@ -105,6 +105,13 @@ klipporna – och tänd kristallen i templet igen.
   - **Ballongfärden** (ballongen vid Regnbågsbrunnen): vrid fläktar och flyg luftballong
     mellan svävande öar – och in i Vindhäxan Virvla.
   - **Häcklabyrinten** (rosenbågen på Borggården): spakar byter vilka häckar som står uppe.
+- **Moderkortet** bakom datorlådan i Robotverkstaden (när Gnissla är besegrad): krymp in genom en
+  USB-port till ett riktigt moderkort med processorsockel, kylflänsar, fläktar, minnesplatser,
+  PCIe-plats, kretsbrygga, spänningsregulatorer, kondensatorer, BIOS, CMOS-batteri, SATA, M.2,
+  24-polig strömkontakt, nätaggregat och kablar. Koppla in strömmen, vrid kopparbanor till
+  CPU-fläkten, tänd grafikkortets röda, gröna och blå pixel och hjälp hårddisken Harry att minnas.
+  Elaka ramminnen, dammtussar och gnistor, snälla hårddiskar och kretsar som berättar hur en dator
+  fungerar. Minnesdrottningen RAMona hoppar ur sin minnesplats när man trycker på rätt spärr.
 - **Åtta världar till**, med nya sätt att besegra bossarna:
   - **Sjörövarön** (skattkartan på Strandkanten): vrid och avfyra en kanon och fäll Kapten
     Krokigs master.
@@ -214,6 +221,7 @@ Med handkontroll: styrkors/spak = gå, A = handling, B = använd sak (stäng i m
 - `varldar/nordpolen.js` – Nordpolen med igloor, pingviner, isbjörnar och Iskungen
 - `varldar/faraonernasdal.js` – Faraonernas dal med pyramiden, mumierna och Kleopatras rubin
 - `varldar/hagringsoknen.js` – Hägringsöknen med Solpyramiden och Skorpionkungen Stick
+- `varldar/moderkortet.js` – Moderkortet med processorn, grafikkortet, hårddiskarna och RAMona
 - `scripts/ikoner.py` – ritar ikonerna (`python scripts/ikoner.py`)
 
 ## Bygga ut världen

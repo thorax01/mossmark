@@ -11,7 +11,7 @@
   var INSTNYCKEL = "mossmark-installningar";
 
   // Rutor man inte kan gå igenom. "G" (grind) och "L" (låst dörr) avgörs av flaggor.
-  var FAST = { "T": 1, "#": 1, "I": 1, "~": 1, "n": 1, "b": 1, "s": 1, "H": 1, "R": 1, "d": 1, "W": 1, "X": 1, "D": 1, "M": 1, "V": 1, "Y": 1, "q": 1, "K": 1, "Z": 1, "F": 1, "C": 1, "j": 1, "c": 1, "k": 1, "N": 1, "U": 1, "J": 1, "E": 1, "f": 1, "x": 1, "r": 1, "g": 1, "1": 1, "2": 1, "3": 1, "6": 1, "8": 1, "9": 1, "&": 1, "*": 1, "@": 1, "!": 1, "{": 1, "^": 1, "y": 1, "l": 1, "w": 1, "/": 1, "t": 1, "[": 1 };
+  var FAST = { "T": 1, "#": 1, "I": 1, "~": 1, "n": 1, "b": 1, "s": 1, "H": 1, "R": 1, "d": 1, "W": 1, "X": 1, "D": 1, "M": 1, "V": 1, "Y": 1, "q": 1, "K": 1, "Z": 1, "F": 1, "C": 1, "j": 1, "c": 1, "k": 1, "N": 1, "U": 1, "J": 1, "E": 1, "f": 1, "x": 1, "r": 1, "g": 1, "1": 1, "2": 1, "3": 1, "6": 1, "8": 1, "9": 1, "&": 1, "*": 1, "@": 1, "!": 1, "{": 1, "^": 1, "y": 1, "l": 1, "w": 1, "/": 1, "t": 1, "[": 1, "ö": 1, "Ä": 1, "Å": 1, "$": 1 };
 
   // Saker man kan få. figur = hur den ser ut när man håller upp den.
   var SAKER = {
@@ -58,6 +58,7 @@
     honungsburk: { namn: "Honungsburken", figur: "honungsburk" },
     vindros: { namn: "Vindrosen", figur: "vindros" },
     guldsax: { namn: "Den gyllene saxen", figur: "guldsax" },
+    guldminne: { namn: "Det gyllene minnet", figur: "guldminne" },
     silkesnystan: { namn: "Spindeldrottningens silke", figur: "silkesnystan" },
     jaguaroga: { namn: "Jaguarens smaragd", figur: "jaguaroga" },
     trex_tand: { namn: "Tyrannus mjölktand", figur: "trex_tand" },
@@ -358,7 +359,7 @@
       case "kanon": e.fast = true; e.svep = def.svep || [4, 5, 6, 7, 0]; e.si = (def.si || 0) % e.svep.length; e.sdir = 1; e.r = e.svep[e.si]; e.svt = 0; e.vila = 0; break;
       case "fro": e.fast = true; break;
       case "flakt": e.fast = true; e.rikt = def.rikt || "hoger"; e.strom = []; break;
-      case "arstidsspak": case "farghink": case "pollenblomma": case "honungskruka": case "kalla": case "rormal": case "talskylt": e.fast = true; e.vila = 0; break;
+      case "arstidsspak": case "farghink": case "pollenblomma": case "honungskruka": case "kalla": case "rormal": case "talskylt": case "sparr": e.fast = true; e.vila = 0; break;
       case "fargport": e.fast = true; if (har(def.flagga)) e.borta = true; break;
       case "pil": e.rikt = def.rikt || "hoger"; break;
       case "ror": e.rot = def.rot || 0; break;
@@ -1437,7 +1438,7 @@
         }
         traffaMal(e); return true;
       case "kanon": kanonSkjut(e); return true;
-      case "arstidsspak": case "pil": case "ror": case "robot": NYA_SLAG[e.typ](e); return true;
+      case "arstidsspak": case "pil": case "ror": case "robot": case "sparr": NYA_SLAG[e.typ](e); return true;
       case "flakt": vridFlakt(e); return true;
       case "honung": case "robotmal": case "ballong": return false;
       case "kopia": kopiaTraff(e); return true;
@@ -1920,7 +1921,7 @@
           Ljud.skott();
         }
         if (d.arstid && arstid() === d.arstid) { arstidYr(e); break; }
-        if (e.t > 60) { e.tillstand = d.snackor || d.stralar || d.lykta || d.ord || d.flaktar || d.arstid || d.robot || d.ror || d.fargKrav || d.ballong ? "svava" : d.klockor || d.smyg ? "forsvinn" : "yr"; e.t = 0; }
+        if (e.t > 60) { e.tillstand = d.snackor || d.stralar || d.lykta || d.ord || d.flaktar || d.arstid || d.robot || d.ror || d.fargKrav || d.ballong || d.sparrar ? "svava" : d.klockor || d.smyg ? "forsvinn" : "yr"; e.t = 0; }
         break;
       case "yr":
         if (e.t > 130 / f) { e.tillstand = "forsvinn"; e.t = 0; }
@@ -2287,6 +2288,35 @@
     }
   }
 
+  // ---------- RAM-spärrar (Moderkortet) ----------
+  // Ett ramminne sitter fast i sin minnesplats med en spärr i änden. "sparr" har vak = index i
+  // bossens "platser". En "haxa" med sparrar: true sitter alltid i en av minnesplatserna. Tryck
+  // på spärren vid just den platsen (A, käppen eller slangbellan) så hoppar hon ur och blir yr.
+  function sparrBoss() { return S.ent.filter(function (h) { return h.typ === "haxa" && h.def.sparrar && synlig(h) && !h.borta && h.alfa > 0.5; })[0]; }
+  function bossPlats(b) {
+    var pl = b.def.platser || [];
+    for (var i = 0; i < pl.length; i++) if (Math.abs(pl[i][0] * RUTA - b.x) < 2 && Math.abs(pl[i][1] * RUTA - b.basY) < 2) return i;
+    return -1;
+  }
+  function tryckSparr(e) {
+    if (e.vila > 0) return;
+    e.vila = 40; Ljud.klick(); vibrera(15);
+    poff(e.x + 8, e.y + 5, ["w", "L"], 5);
+    var b = sparrBoss();
+    if (!b || (b.tillstand !== "svava" && b.tillstand !== "kast")) return;
+    if (bossPlats(b) !== e.def.vak) {
+      Ljud.klonk();
+      if (!S.sett["sparrMiss" + S.rumId]) { S.sett["sparrMiss" + S.rumId] = true; visaDialog(b.def.missText || ["Klick! Spärren åker upp – men den minnesplatsen är tom.", "Tryck på spärren vid platsen där hon sitter!"]); }
+      else visaOmrade(b.def.missKort || "Klick! Den platsen är tom.", 1400);
+      return;
+    }
+    b.tillstand = "yr"; b.t = -(b.def.yrTid || 150); b.y = b.basY + 8;
+    S.fskott = []; S.skak = 8; Ljud.krasch(); vibrera(40);
+    poff(b.x + 16, b.y + 28, ["w", "y", "c"], 18);
+    if (!S.sett["sparr" + S.rumId]) { S.sett["sparr" + S.rumId] = true; visaDialog(b.def.sparrText || ["Spärren fjädrar upp – och ramminnet hoppar ur sin plats!", "Nu är hon alldeles yr. Slå till!"]); }
+    else visaOmrade(b.def.sparrKort || "Klick! Hon hoppar ur – slå till!", 1500);
+  }
+
   // ---------- Vattenrör (Pussellandet) ----------
   // "kalla" sprutar vatten åt hållet rikt. "ror" (form: rak, horn, t eller kors) vrids med A
   // (last: true går inte att vrida). Når vattnet en "rormal" sätts dess flagga.
@@ -2299,7 +2329,7 @@
     return r % 2 ? [0, 2] : [1, 3];
   }
   function vridRor(e) {
-    if (e.def.last) { Ljud.klonk(); if (!S.sett.rorLast) { S.sett.rorLast = true; visaDialog(["Det här röret sitter fast med stora skruvar.", "Det går inte att vrida."]); } return; }
+    if (e.def.last) { Ljud.klonk(); if (!S.sett.rorLast) { S.sett.rorLast = true; visaDialog(e.def.el ? ["Den här kopparbanan är lödd fast i kretskortet.", "Den går inte att vrida."] : ["Det här röret sitter fast med stora skruvar.", "Det går inte att vrida."]); } return; }
     e.rot = (e.rot + 1) % 4; Ljud.klick(); poff(e.x + 8, e.y + 8, ["L", "c"], 3);
   }
   function beraknaFlode() {
@@ -2330,7 +2360,8 @@
   }
   function rorKlart(m) {
     var d = m.def;
-    poff(m.x + 8, m.y + 6, ["c", "C", "w"], 14); Ljud.plask();
+    if (m.def.el) { poff(m.x + 8, m.y + 6, ["y", "w", "c"], 14); Ljud.ding(); }
+    else { poff(m.x + 8, m.y + 6, ["c", "C", "w"], 14); Ljud.plask(); }
     if (d.flagga && !har(d.flagga)) {
       satt(d.flagga); poang(50, m.x + 8, m.y - 4);
       efter(20, function () { Ljud.losning(); S.skak = 6; if (d.text) visaDialog(d.text); });
@@ -2512,6 +2543,7 @@
     pil: function (e) { vridPil(e); },
     ror: function (e) { vridRor(e); },
     robot: function (e) { robotKnapp(e); },
+    sparr: function (e) { tryckSparr(e); },
     ballong: function (e) { if (e.flyg) return false; stigPa(e); },
     kalla: function (e) { if (!e.def.text) return false; visaDialog(e.def.text, e.def.namn); },
     rormal: function (e) { if (!e.def.prat) return false; visaDialog(e.def.prat, e.def.namn); },
@@ -2527,6 +2559,7 @@
     pil: function (e) { vridPil(e); },
     ror: function (e) { vridRor(e); },
     robot: function (e) { robotKnapp(e); },
+    sparr: function (e) { tryckSparr(e); },
     fargport: function () { Ljud.klonk(); },
     kalla: function () { Ljud.klonk(); },
     rormal: function () { Ljud.klonk(); },
@@ -2578,7 +2611,9 @@
         break;
       }
       case "ror": {
-        var plat = Grafik.farg(d.last ? "E" : "e"), kant2 = Grafik.farg("k");
+        // el: true = en ledningsbana på ett kretskort (Moderkortet): koppar i stället för rör, ström i stället för vatten
+        var plat = d.el ? Grafik.blanda(d.last ? "k" : "G", "B", 0.3) : Grafik.farg(d.last ? "E" : "e"), kant2 = Grafik.farg("k");
+        var ledare = Grafik.farg(d.el ? "Y" : "L"), flode = d.el ? ((S.tid >> 2) % 2 ? "y" : "w") : ((S.tid >> 3) % 2 ? "c" : "b");
         g.fillStyle = kant2; g.fillRect(x + 1, y + 1, 14, 14);
         g.fillStyle = plat; g.fillRect(x + 2, y + 2, 12, 12);
         g.fillStyle = Grafik.farg(d.last ? "k" : "L"); [[3, 3], [12, 3], [3, 12], [12, 12]].forEach(function (q) { g.fillRect(x + q[0], y + q[1], 1, 1); });
@@ -2587,25 +2622,33 @@
           var bx = x + 5 + (r[0] > 0 ? 3 : r[0] < 0 ? -5 : 0), by = y + 5 + (r[1] > 0 ? 3 : r[1] < 0 ? -5 : 0);
           var bw = r[0] ? 8 : 6, bh = r[1] ? 8 : 6;
           g.fillStyle = kant2; g.fillRect(bx, by, bw, bh);
-          g.fillStyle = Grafik.farg("L"); g.fillRect(bx + (r[0] ? 0 : 1), by + (r[1] ? 0 : 1), bw - (r[0] ? 0 : 2), bh - (r[1] ? 0 : 2));
-          if (e.fylld) { g.fillStyle = Grafik.farg((S.tid >> 3) % 2 ? "c" : "b"); g.fillRect(bx + (r[0] ? 0 : 2), by + (r[1] ? 0 : 2), bw - (r[0] ? 0 : 4), bh - (r[1] ? 0 : 4)); }
+          g.fillStyle = ledare; g.fillRect(bx + (r[0] ? 0 : 1), by + (r[1] ? 0 : 1), bw - (r[0] ? 0 : 2), bh - (r[1] ? 0 : 2));
+          if (e.fylld) { g.fillStyle = Grafik.farg(flode); g.fillRect(bx + (r[0] ? 0 : 2), by + (r[1] ? 0 : 2), bw - (r[0] ? 0 : 4), bh - (r[1] ? 0 : 4)); }
         });
         g.fillStyle = kant2; g.fillRect(x + 5, y + 5, 6, 6);
-        g.fillStyle = Grafik.farg(e.fylld ? "c" : "L"); g.fillRect(x + 6, y + 6, 4, 4);
+        g.fillStyle = e.fylld ? Grafik.farg(d.el ? flode : "c") : ledare; g.fillRect(x + 6, y + 6, 4, 4);
         break;
       }
       case "kalla": {
         markSkugga(g, x, y, 12);
         var vk2 = { hoger: 0, ner: Math.PI / 2, vanster: Math.PI, upp: -Math.PI / 2 }[d.rikt || "hoger"];
-        g.save(); g.translate(x + 8, y + 8); g.rotate(vk2); g.drawImage(F("kran"), -8, -8); g.restore();
-        if ((S.tid >> 2) % 6 === 0) poff(x + 8 + DIRV[RIKTIDX[d.rikt || "hoger"]][0] * 7 - 0, y + 8 + DIRV[RIKTIDX[d.rikt || "hoger"]][1] * 7, ["c", "C"], 1);
+        g.save(); g.translate(x + 8, y + 8); g.rotate(vk2); g.drawImage(F(d.figur || "kran"), -8, -8); g.restore();
+        if ((S.tid >> 2) % 6 === 0) poff(x + 8 + DIRV[RIKTIDX[d.rikt || "hoger"]][0] * 7 - 0, y + 8 + DIRV[RIKTIDX[d.rikt || "hoger"]][1] * 7, d.el ? ["y", "w"] : ["c", "C"], 1);
         break;
       }
       case "rormal": {
         markSkugga(g, x, y, 13);
         var full = e.fylld || (d.flagga && har(d.flagga));
-        g.drawImage(F(d.figur || "fontan", false, full ? null : { c: "E", C: "e", w: "L", P: "e", r: "E" }), x, y);
-        if (e.fylld && S.tid % 6 === 0) S.partiklar.push({ x: e.x + 8, y: e.y + 2, vx: (Math.random() - 0.5) * 0.8, vy: -0.8, liv: 24, farg: "C", tyngd: 0.06 });
+        var rf = d.figur || "fontan";
+        if (d.anim) rf = full ? d.anim[Math.floor(S.tid / 3) % d.anim.length] : d.anim[0];
+        g.drawImage(F(rf, false, full ? null : { c: "E", C: "e", w: "L", P: "e", r: "E" }), x, y);
+        if (e.fylld && S.tid % 6 === 0) S.partiklar.push({ x: e.x + 8, y: e.y + 2, vx: (Math.random() - 0.5) * 0.8, vy: -0.8, liv: 24, farg: d.el ? "w" : "C", tyngd: 0.06 });
+        break;
+      }
+      case "sparr": {
+        var sb = sparrBoss(), har2 = sb && bossPlats(sb) === d.vak && (sb.tillstand === "svava" || sb.tillstand === "kast");
+        if (har2) { g.save(); g.globalCompositeOperation = "lighter"; g.fillStyle = "rgba(255,90,80," + (0.18 + ((S.tid >> 3) % 2) * 0.16).toFixed(2) + ")"; g.beginPath(); g.arc(x + 8, y + 7, 9, 0, 6.29); g.fill(); g.restore(); }
+        g.drawImage(F(e.vila > 0 ? "sparr_oppen" : "sparr"), x, y);
         break;
       }
       case "talskylt": {
@@ -2828,7 +2871,7 @@
       default: Ljud.klonk();
     }
   }
-  var HJALPFARG = { mynt: ["y", "Y"], konfetti: ["P", "y"], ljus: ["w", "y"], agg: ["w", "T"], bokstav: ["k", "w"], stjarna: ["y", "w"], bona: ["g", "l"], vatten: ["c", "C"], fisk: ["c", "b"], svamp: ["C", "c"], snacka: ["P", "w"], snoboll: ["w", "C"], glodsten: ["y", "o"], pollen: ["y", "o"], banan: ["y", "Y"], kokos: ["n", "t"], bult: ["L", "c"], socker: ["w", "P"], kloss: ["r", "y"], olja: ["E", "y"], kotte: ["n", "t"], farg: ["P", "y"], brev: ["w", "r"], honungsdroppe: ["y", "o"], vind: ["w", "C"], nyckelpiga: ["r", "k"], sol: ["y", "o"], skruv: ["L", "e"], siffra: ["w", "y"] };
+  var HJALPFARG = { mynt: ["y", "Y"], konfetti: ["P", "y"], ljus: ["w", "y"], agg: ["w", "T"], bokstav: ["k", "w"], stjarna: ["y", "w"], bona: ["g", "l"], vatten: ["c", "C"], fisk: ["c", "b"], svamp: ["C", "c"], snacka: ["P", "w"], snoboll: ["w", "C"], glodsten: ["y", "o"], pollen: ["y", "o"], banan: ["y", "Y"], kokos: ["n", "t"], bult: ["L", "c"], socker: ["w", "P"], kloss: ["r", "y"], olja: ["E", "y"], kotte: ["n", "t"], farg: ["P", "y"], brev: ["w", "r"], honungsdroppe: ["y", "o"], vind: ["w", "C"], nyckelpiga: ["r", "k"], sol: ["y", "o"], skruv: ["L", "e"], siffra: ["w", "y"], bit: ["c", "w"] };
 
   // ---------- B-knappen: välj redskap ----------
   function harB(sak) { return sak === "eldsten" || sak === "issten" ? !!(S.saker[sak] && S.saker.slangbella) : !!S.saker[sak]; }
@@ -3638,7 +3681,7 @@
         case "flakt": beraknaVind(e); break;
         case "robot": uppdateraRobot(e); break;
         case "honung": if (--e.liv <= 0) { e.borta = true; poff(e.x + 8, e.y + 10, ["y", "Y"], 6); } break;
-        case "honungskruka": if (e.vila > 0) e.vila--; break;
+        case "honungskruka": case "sparr": if (e.vila > 0) e.vila--; break;
         case "ballong": break;
         case "kopia": uppdateraKopia(e); break;
         case "skeppsklocka": if (e.ring > 0) e.ring--; break;
@@ -3719,9 +3762,9 @@
   // ---------- Ritning ----------
   // Modern stil: marken ritas i lager till en sparad bild (mark, mjuka kanter,
   // skuggor, sedan träd/stenar ovanpå) och ritas om bara när något ändras.
-  var MARKBAS = { p: "~", e: "~", w: "~", "4": "t", T: ".", "#": ".", I: ".", b: ".", s: ".", D: ".", M: ".", X: "P", n: "~", Y: ".", q: ".", Z: ".", N: ".", U: ".", J: ".", E: ".", f: ".", x: "=", r: ".", g: ".", "1": ".", "2": ".", "3": ".", "6": ".", "9": ".", "*": ".", "5": ".", "^": "." };
-  var KASTAR = { T: 1, H: 1, d: 1, W: 1, D: 1, V: 1, L: 1, R: 1, "8": 1, "&": 1, "@": 1, "!": 1, "{": 1, "/": 1, "[": 1 };
-  var SKUGGSAK = { "6": [6, 2.2], "9": [5, 2], "3": [7, 2.6], Z: [7.5, 2.6], q: [6.5, 2.2], K: [7.5, 2.4], Y: [6, 2.2], T: [7, 2.8], D: [6, 2.4], M: [7, 2.6], "#": [7.5, 2.4], I: [5.5, 2], b: [6.5, 2.2], s: [4, 1.6], X: [6, 2] };
+  var MARKBAS = { p: "~", e: "~", w: "~", "4": "t", T: ".", "#": ".", I: ".", b: ".", s: ".", D: ".", M: ".", X: "P", n: "~", Y: ".", q: ".", Z: ".", N: ".", U: ".", J: ".", E: ".", f: ".", x: "=", r: ".", g: ".", "1": ".", "2": ".", "3": ".", "6": ".", "9": ".", "*": ".", "5": ".", "^": ".", "Ä": ".", "Å": ".", "$": "." };
+  var KASTAR = { T: 1, H: 1, d: 1, W: 1, D: 1, V: 1, L: 1, R: 1, "8": 1, "&": 1, "@": 1, "!": 1, "{": 1, "/": 1, "[": 1, "ö": 1 };
+  var SKUGGSAK = { "6": [6, 2.2], "9": [5, 2], "3": [7, 2.6], Z: [7.5, 2.6], q: [6.5, 2.2], K: [7.5, 2.4], Y: [6, 2.2], T: [7, 2.8], D: [6, 2.4], M: [7, 2.6], "#": [7.5, 2.4], I: [5.5, 2], b: [6.5, 2.2], s: [4, 1.6], X: [6, 2], "Ä": [5, 2], "Å": [6.5, 2.2], "$": [7, 2] };
   var STIGLIK = { ":": 1, S: 1, _: 1 };
   var GRASLIK = { ".": 1, ",": 1, T: 1, b: 1, s: 1, "#": 1, I: 1, D: 1, M: 1, m: 1, h: 1, q: 1, K: 1 };
   var VATTEN = { "~": 1, n: 1, v: 1, p: 1, e: 1, w: 1 };
@@ -3943,7 +3986,7 @@
         break;
       }
       case "arstidsspak": case "farghink": case "fargport": case "pollenblomma": case "honungskruka": case "honung":
-      case "pil": case "ror": case "kalla": case "rormal": case "robot": case "robotmal": case "talskylt":
+      case "pil": case "ror": case "kalla": case "rormal": case "robot": case "robotmal": case "talskylt": case "sparr":
         ritaNy(g, e, x, y);
         break;
       case "kopia": {
@@ -4620,7 +4663,7 @@
     }
   }
 
-  var FSKOTT_FIG = { istapp: 1, hastsko: 1, provror_kast: 1, flamma: 1, laser: 1, vattendroppe: 1, spiralfjader: 1, smaragd: 1, kula: 1, stjarnkula: 1, spokboll: 1, kotte: 1, blackklick: 1, isbit: 1, bona: 1, rok: 1, paketkast: 1, bult: 1, vindpust: 1, graklick: 1, snoboll: 1, siffernoll: 1, kotte2: 1 };
+  var FSKOTT_FIG = { istapp: 1, hastsko: 1, provror_kast: 1, flamma: 1, laser: 1, vattendroppe: 1, spiralfjader: 1, smaragd: 1, kula: 1, stjarnkula: 1, spokboll: 1, kotte: 1, blackklick: 1, isbit: 1, bona: 1, rok: 1, paketkast: 1, bult: 1, vindpust: 1, graklick: 1, snoboll: 1, siffernoll: 1, kotte2: 1, bit: 1 };
   function ritaScen(ox, oy) {
     ritaKarta(ctx, ox, oy);
     ritaSkakandeBuskar(ctx, ox, oy);
@@ -5244,6 +5287,7 @@
     { sak: "honungsburk", namn: "Honungsburken", text: "En burk med Bikupans godaste honung. Den tar aldrig slut." },
     { sak: "vindros", namn: "Vindrosen", text: "Vindhäxans vindros. Den visar alltid åt vilket håll vinden blåser." },
     { sak: "guldsax", namn: "Den gyllene saxen", text: "Häcktrollets trädgårdssax. Den klipper de vackraste häckar." },
+    { sak: "guldminne", namn: "Det gyllene minnet", text: "RAMonas finaste minnessticka, av rent guld. Den glömmer aldrig någonting – inte ens när strömmen går." },
     { sak: "treudd", namn: "Neptuns treudd", text: "Havskungens gyllene treudd. Den sprutar inte eld längre – nu bubblar den bara lite, lugnt och snällt." },
     { sak: "rubin", namn: "Kleopatras rubin", text: "Drottningens röda ädelsten. Den glöder varmt, som solnedgången över Nilen." },
     { sak: "slangbella", namn: "Slangbella", text: "Skjut med B (X på tangentbordet). Träffar monster, måltavlor, spakar och sångstenar på avstånd – och spräcker sprickiga klippor." },

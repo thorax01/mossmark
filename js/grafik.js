@@ -1912,7 +1912,147 @@ var Grafik = (function () {
     "siffra_=": ["...", "www", "...", "www", "..."],
     "siffra_-": ["...", "...", "www", "...", "..."],
     "siffra_?": ["ww.", "..w", ".w.", "...", ".w."],
+    // ---------- Moderkortet ----------
+    datorlada: [
+      "................", "...kkkkkkkkkk...", "...kEEEEEEEEk...", "...kEkkkkkkEk...", "...kEkLLLLkEk...", "...kEkkkkkkEk...", "...kEEEEEEEEk...", "...kEkkkkkkEk...",
+      "...kEkcBBckEk...", "...kEkBccBkEk...", "...kEkcBBckEk...", "...kEkkkkkkEk...", "...kEEEEEEgEk...", "...kEEEEEEEEk...", "...kkkkkkkkkk...", "....kk....kk...."
+    ],
+    cpu: [
+      "................", "...Y.Y.YY.Y.Y...", "..kkkkkkkkkkkk..", ".YkLLLLLLLLLLkY.", "..kLwLLLLLLLLk..", ".YkLLkkLLkkLLkY.", "..kLLkwLLkwLLk..", ".YkLLLLLLLLLLkY.",
+      "..kLLkLLLLkLLk..", ".YkLLLkkkkLLLkY.", "..kLLLLLLLLLLk..", ".YkLeeeeeeeeLkY.", "..kkkkkkkkkkkk..", "...Y.Y.YY.Y.Y...", "................", "................"
+    ],
+    gpu: [
+      "................", "................", "................", ".kkkkkkkkkkkkkk.", ".kEccccccccccEkk", ".kEEkkkEEkkkEEk.", ".kEkLeLkkLeLkEk.", ".kEkekekkekekEk.",
+      ".kEkLeLkkLeLkEk.", ".kEEkkkEEkkkEEk.", ".kEEEEkPPkEEEEk.", ".kkkkkkkkkkkkkk.", "..kYYYYYYYYk....", "...kkkkkkkk.....", "................", "................"
+    ],
+    harddisk: [
+      "................", "..kkkkkkkkkkkk..", "..kLLLLLLLLLLk..", "..kLwkLLLLwkLk..", "..kLkkLLLLkkLk..", "..kLLLkLLkLLLk..", "..kLLLLkkLLLLk..", "..kLLkkkkkkLLk..",
+      "..kLkeeLLeekLk..", "..kLkeLkkLekLk..", "..kLkeLkkLekLk..", "..kLkeeLLeekek..", "..kLLkkkkkkeLk..", "..kLLLLLLLLLLk..", "..kkkkkkkkkkkk..", "................"
+    ],
+    ssd: [
+      "................", "................", "................", "................", "..kkkkkkkkkkkk..", ".kYkbbbbbbbbbbk.", ".kYkbwkbbbwkbbk.", ".kYkbkkbbbkkbbk.",
+      ".kYkbbbkkkbbbbk.", ".kYkbbbbbbbbbbk.", "..kkkkkkkkkkkk..", "................", "................", "................", "................", "................"
+    ],
+    cmosbatteri: [
+      "................", "................", ".....kkkkkk.....", "...kkLLLLLLkk...", "..kLLLLkkLLLLk..", "..kLLLkkkkLLLk..", ".kLLLLLkkLLLLLk.", ".kLLwkLLLLwkLLk.",
+      ".kLLkkLLLLkkLLk.", ".kLLLLLLLLLLLLk.", ".kLLLkLLLLkLLLk.", "..kLLLkkkkLLLk..", "..keLLLLLLLLek..", "...kkeeeeeekk...", ".....kkkkkk.....", "................"
+    ],
+    bioskrets: [
+      "................", "...L.L.L.L.L....", "..kkkkkkkkkkk...", "..kEEEEEEEEEk...", "..kEwwwEwwwEk...", "..kwkkwkwkkwk...", "..kEwwwEwwwEk...", "..kEEEEEEEEEk...",
+      "..kEEkEEEkEEk...", "..kEEEkkkEEEk...", "..kEEEEEEEEEk...", "..kLEEEEEEEEk...", "..kkkkkkkkkkk...", "...L.L.L.L.L....", "................", "................"
+    ],
+    krets: [
+      "................", "................", "..L.L.L.L.L.L...", ".kkkkkkkkkkkkk..", ".kEEEEEEEEEEEk..", ".kEEwkEEEwkEEk..", ".kEEkkEEEkkEEk..", ".kEEEEEEEEEEEk..",
+      ".kEEEkEEEkEEEk..", ".kEEEEkkkEEEEk..", ".kLEEEEEEEEEEk..", ".kkkkkkkkkkkkk..", "..L.L.L.L.L.L...", "................", "................", "................"
+    ],
+    spole: [
+      "................", "................", "...kkkkkkkkkk...", "..kEEEEEEEEEEk..", "..kEnnnnnnnnEk..", "..kEnwknnwknEk..", "..kEnkknnkknEk..", "..kEnnnnnnnnEk..",
+      "..kEnnknnknnEk..", "..kEnnnkknnnEk..", "..kEnnnnnnnnEk..", "..kEEEEEEEEEEk..", "...kkkkkkkkkk...", "....Y......Y....", "................", "................"
+    ],
+    kondensator: [
+      "................", "......kkkk......", ".....kLLLLk.....", "....kLwLeLLk....", "....kLeeeeLk....", "....kLLeLLLk....", "....kbbbbbbk....", "....kbwkbwkk....",
+      "....kbkkbkkk....", "....kbbbbbbk....", "....kbbkkbbk....", "....kcbbbbbk....", "....kcbbbbbk....", ".....kkkkkk.....", "......Y..Y......", "................"
+    ],
+    ram_1: [
+      "................", "................", "................", ".kkkkkkkkkkkkkk.", ".kggggggggggggk.", ".kgkkkkggkkkkgk.", ".kgkwrkggkrwkgk.", ".kgkkkkggkkkkgk.",
+      ".kgggkkkkkkgggk.", ".kggggggggggggk.", ".kYkYkYkkYkYkYk.", ".kkkkkkkkkkkkkk.", "..kk........kk..", "..kk........kk..", "................", "................"
+    ],
+    ram_2: [
+      "................", "................", "................", ".kkkkkkkkkkkkkk.", ".kggggggggggggk.", ".kgkkkkggkkkkgk.", ".kgkwrkggkrwkgk.", ".kgkkkkggkkkkgk.",
+      ".kgggkkkkkkgggk.", ".kggggggggggggk.", ".kYkYkYkkYkYkYk.", ".kkkkkkkkkkkkkk.", "...kk......kk...", "....kk....kk....", "................", "................"
+    ],
+    dammtuss_1: [
+      "................", "................", "................", ".....k.kk.k.....", "....kLkLLkLk....", "...kLLeLLeLLk...", "..kLLLLLLLLLLk..", "..kLwkLLLLwkLk..",
+      ".kLLkkLLLLkkLLk.", ".kLeLLLLLLLLeLk.", ".kLLLLkkkkLLLLk.", ".kLLeLLLLLLeLLk.", "..kLLLLeeLLLLk..", "...kkLLLLLLkk...", ".....kkkkkk.....", "................"
+    ],
+    dammtuss_2: [
+      "................", "................", "................", "................", ".....k.kk.k.....", "...kkLkLLkLkk...", "..kLLLeLLeLLLk..", ".kLLwkLLLLwkLLk.",
+      ".kLLkkLLLLkkLLk.", "kLeLLLLLLLLLLeLk", "kLLLLLkkkkLLLLLk", ".kLLeLLLLLLeLLk.", "..kLLLLeeLLLLk..", "...kkLLLLLLkk...", ".....kkkkkk.....", "................"
+    ],
+    gnista_1: [
+      "................", ".......k........", "......kyk.......", "..k..kyyk..k....", "..kykyyyykyk....", "...kyyyyyyk.....", ".kkyywkywkyykk..", "kyyyykkykkyyyyk.",
+      ".kkyyyyyyyyykk..", "...kyyoooyyk....", "..kykyyyykyk....", "..k..kyyk..k....", "......kyk.......", ".......k........", "................", "................"
+    ],
+    gnista_2: [
+      "................", "................", "....k.....k.....", ".....k.k.k......", "...kkyyyyykk....", "..kyyyyyyyyyk...", "kkyyywkywkyyykk.", ".kyyykkykkyyyk..",
+      "kkyyyyyyyyyyykk.", "..kyyyoooyyyk...", "...kkyyyyykk....", ".....k.k.k......", "....k.....k.....", "................", "................", "................"
+    ],
+    ramona: [
+      "................", "....y..yy..y....", "....yyyyyyyy....", "....yryyyyry....", "...kkkkkkkkkk...", "...kcPcPcPcPk...", "...kpkkppkkpk...", "...kpwrpprwpk...",
+      "...kpkkppkkpk...", ".k.kppppppppk.k.", "kpkkpkkkkkkpkkpk", ".k.kppppppppk.k.", "...kpkkppkkpk...", "...kpkkppkkpk...", "...kYkYkkYkYk...", "...kkkkkkkkkk..."
+    ],
+    ramona_kast: [
+      "................", "....y..yy..y....", "....yyyyyyyy....", "....yryyyyry....", "...kkkkkkkkkk...", "...kPcPcPcPck...", "...kpkkppkkpk...", "...kprrpprrpk...",
+      "...kpkkppkkpk...", "kk.kppppppppk.kk", "kpkkpkrrrrkpkkpk", "kk.kpkrrrrkpk.kk", "...kpkkkkkkpk...", "...kpkkppkkpk...", "...kYkYkkYkYk...", "...kkkkkkkkkk..."
+    ],
+    ramona_yr: [
+      "................", "................", "....y..yy..y....", "....yyyyyyyy....", "...kkkkkkkkkk...", "...kePePePePk...", "...kpkkppkkpk...", "...kpwkppwkpk...",
+      "...kpkwppkwpk...", "...kppppppppk...", "...kpppkkpppk...", "...kppkppkppk...", "...kpkkppkkpk...", "...kpkkppkkpk...", "...kYkYkkYkYk...", "...kkkkkkkkkk..."
+    ],
+    sparr: [
+      "................", "................", "......kkkk......", ".....kwwwwk.....", ".....kwLLwk.....", ".....kwwwwk.....", "......kwwk......", "......kwwk......",
+      "......kwwk......", "......kwwk......", ".....kkwwkk.....", "....kEEEEEEk....", "....kEkkkkEk....", "....kkkkkkkk....", "................", "................"
+    ],
+    sparr_oppen: [
+      "................", "................", "................", "................", "..........kkkk..", ".........kwwwwk.", "........kwwLLwk.", ".......kwwwwkk..",
+      "......kwwkk.....", ".....kwwk.......", ".....kkwkk......", "....kEEEEEEk....", "....kEkkkkEk....", "....kkkkkkkk....", "................", "................"
+    ],
+    stromkontakt: [
+      "................", "................", "................", "...kkkkkk.......", "...kEEEEk.......", "...kEyyEkkYYYY..", "...kEEEEk.......", "...kEyyEkkYYYY..",
+      "...kEEEEk.......", "...kEyyEkkYYYY..", "...kEEEEk.......", "...kkkkkk.......", "................", "................", "................", "................"
+    ],
+    kontakt24: [
+      "...kykrkbkyk....", "...kykrkbkyk....", "...kykrkbkyk....", "..kkkkkkkkkkk...", "..kwwwwwwwwwk...", "..kwkkkkkkkwk...", "..kwkYkYkYkwk...", "..kwkkkkkkkwk...",
+      "..kwkYkYkYkwk...", "..kwkkkkkkkwk...", "..kwwwwwwwwwk...", "..kTTTTTTTTTk...", "..kkkkkkkkkkk...", "....kTTTk.......", "....kkkkk.......", "................"
+    ],
+    datablock: [
+      "................", ".kkkkkkkkkkkkkk.", ".kCCCCCCCCCCCCk.", ".kCccccccccccBk.", ".kCckkcckcckcBk.", ".kCcckcckckkcBk.", ".kCcckcckcckcBk.", ".kCckkkckkkkcBk.",
+      ".kCccccccccccBk.", ".kCckkcckkcccBk.", ".kCckckcckcccBk.", ".kCckkcckkcccBk.", ".kCccccccccccBk.", ".kBBBBBBBBBBBBk.", ".kkkkkkkkkkkkkk.", "................"
+    ],
+    guldminne: [
+      "................", "................", "................", "................", ".kkkkkkkkkkkkkk.", ".kyyyyyyyyyyyyk.", ".kykkkykkykkkyk.", ".kykwkykkykwkyk.",
+      ".kykkkykkykkkyk.", ".kyyyyyyyyyyyyk.", ".kYkYkYkkYkYkYk.", ".kkkkkkkkkkkkkk.", "................", "................", "................", "................"
+    ],
+    pixel: [
+      "................", "................", "..kkkkkkkkkkkk..", "..kLLLLLLLLLLk..", "..kLwwLLLLLLLk..", "..kLwLLLLLLLLk..", "..kLLLLLLLLLLk..", "..kLLLLLLLLLLk..",
+      "..kLLLLLLLLLLk..", "..kLLLLLLLLLLk..", "..kLLLLLLLLLLk..", "..keeeeeeeeeek..", "..kkkkkkkkkkkk..", "......kEEk......", ".....kkkkkk.....", "................"
+    ],
+    usbport: [
+      "................", "................", "................", "..kkkkkkkkkkkk..", "..kLLLLLLLLLLk..", "..kLkkkkkkkkLk..", "..kLkbbbbbbkLk..", "..kLkbbbbbbkLk..",
+      "..kLkkkkkkkkLk..", "..kLkkkkkkkkLk..", "..kLLLLLLLLLLk..", "..kkkkkkkkkkkk..", "................", "................", "................", "................"
+    ],
+    bit: [".kk..", "kck..", ".ck..", ".ck..", "kcck."],
   };
+
+
+  // Fläktar (Moderkortet) ritas med kod: fem blad som snurrar i en fyrkantig ram.
+  // Bladen är cyan ("c"/"C") så att de blir gråa när fläkten saknar ström.
+  function flaktFigur(vrid) {
+    var ut = [];
+    for (var y = 0; y < 16; y++) {
+      var rad = "";
+      for (var x = 0; x < 16; x++) {
+        var dx = x + 0.5 - 8, dy = y + 0.5 - 8, d = Math.sqrt(dx * dx + dy * dy), a = Math.atan2(dy, dx) + vrid;
+        var ch;
+        if (x === 0 || y === 0 || x === 15 || y === 15) ch = "k";
+        else if ((x === 2 || x === 13) && (y === 2 || y === 13)) ch = "k";
+        else if (d > 7.2) ch = "E";
+        else if (d > 6.4) ch = "k";
+        else if (d < 1.3) ch = "L";
+        else if (d < 2.4) ch = "e";
+        else {
+          var b = ((a % (Math.PI * 2 / 5)) + Math.PI * 2) % (Math.PI * 2 / 5);
+          ch = b < 0.18 ? "C" : b < 0.62 ? "c" : "B";
+        }
+        rad += ch;
+      }
+      ut.push(rad);
+    }
+    return ut;
+  }
+  FIGURER.chassiflakt_1 = flaktFigur(0);
+  FIGURER.chassiflakt_2 = flaktFigur(Math.PI * 2 / 15);
+  FIGURER.chassiflakt_3 = flaktFigur(Math.PI * 4 / 15);
 
   // Ritar en figur till en egen liten canvas (sparas i cache).
   // spegel = vänd vänster/höger, byt = byt färgtecken, t.ex. {X: "c"}.
@@ -2137,6 +2277,27 @@ var Grafik = (function () {
     }
   }
   function lov() { return modern ? [blanda("G", "k", 0.35), "G", "g", "l", blanda("l", "y", 0.35)] : null; }
+
+  // Kretskort (Moderkortet): grön skiva med kopparbanor. Banorna slutar på samma
+  // ställen i kanterna (rad 4 och 12, kolumn 3 och 11) så att de ofta möts mellan rutorna.
+  function kortRuta(v) {
+    if (hoppaMark) return;
+    var bas = modern ? blanda("G", "B", 0.22) : "G", prick = modern ? blanda("G", "g", 0.3) : "g";
+    var bana = modern ? blanda("Y", "G", 0.64) : "Y", bana2 = modern ? blanda("Y", "G", 0.8) : "G";
+    p(bas, 0, 0, 16, 16);
+    var r = slump(v + 301);
+    for (var i = 0; i < 4; i++) p(prick, (r() * 16) | 0, (r() * 16) | 0, 1, 1);
+    if (v === 0) { p(bana, 0, 4, 12, 1); p(bana, 11, 4, 1, 12); p(bana2, 0, 12, 7, 1); }
+    else if (v === 1) { p(bana, 3, 0, 1, 13); p(bana, 3, 12, 13, 1); p(bana2, 11, 0, 1, 7); }
+    else if (v === 2) { p(bana, 0, 12, 16, 1); p(bana, 11, 0, 1, 4); p(bana, 11, 4, 5, 1); }
+    else {
+      p(bana, 0, 4, 4, 1);
+      for (var d = 0; d < 8; d++) p(bana, 4 + d, 4 + d, 1, 1);
+      p(bana, 11, 11, 5, 1); p(bana2, 3, 13, 1, 3);
+    }
+    var via = [[13, 1], [6, 8], [1, 14]][v % 3];
+    p(bana, via[0], via[1], 2, 2); p(blanda("k", "G", 0.4), via[0] + 1, via[1] + 1, 1, 1);
+  }
 
   var RITA_RUTA = {
     ".": function (v) { grasRuta(v); },
@@ -2748,6 +2909,68 @@ var Grafik = (function () {
       p(a, 0, 0, 8, 8); p(b, 8, 0, 8, 8); p(b, 0, 8, 8, 8); p(a, 8, 8, 8, 8);
       p(a, 8, 3, 2, 2); p(b, 3, 8, 2, 2); p(b, 11, 8, 2, 2); p(a, 6, 11, 2, 2);
       p(fog, 0, 7, 16, 1); p(fog, 7, 0, 1, 16);
+    },
+    // ---------- Moderkortet ----------
+    "ä": function (v) { kortRuta(v); }, // kretskort – golvet
+    "ö": function (v) { // rad av svarta kretsar med silverben (vägg)
+      var kant = modern ? blanda("k", "E", 0.2) : "k", kropp = modern ? blanda("k", "E", 0.35) : "E";
+      p(blanda("G", "B", 0.22), 0, 0, 16, 16);
+      for (var x = 1; x < 16; x += 2) { p("L", x, 0, 1, 3); p("L", x, 13, 1, 3); }
+      p(kant, 0, 2, 16, 12); p(kropp, 1, 3, 14, 10);
+      p(blanda(kropp, "w", 0.12), 1, 3, 14, 1);
+      p(blanda(kropp, "L", 0.35), 3, 6, 7, 1); p(blanda(kropp, "L", 0.25), 3, 8, 5, 1);
+      if (v & 1) p(blanda(kropp, "L", 0.3), 3, 10, 8, 1);
+      p("L", 12, 10, 1, 1);
+      p("k", 0, 15, 16, 1);
+    },
+    "Ä": function (v) { // kondensator – en liten burk som sparar ström
+      kortRuta(v);
+      var f = ["B", "k", "B", "p"][v], ljus = blanda(f, "w", 0.25), kant = modern ? blanda(f, "k", 0.55) : "k";
+      p(kant, 3, 3, 10, 12); p(kant, 4, 2, 8, 1); p(kant, 4, 15, 8, 1);
+      p(f, 4, 6, 8, 8); p(ljus, 5, 6, 2, 8);
+      p(blanda("Y", f, 0.35), 10, 6, 1, 8);
+      p("L", 4, 3, 8, 3); p("w", 5, 3, 3, 1); p("e", 7, 3, 1, 3); p("e", 4, 4, 8, 1);
+      p(kant, 4, 14, 8, 1);
+    },
+    "Å": function (v) { // kylfläns av aluminium
+      kortRuta(v);
+      var kant = modern ? blanda("e", "k", 0.5) : "k";
+      p(kant, 1, 1, 14, 14); p("E", 2, 12, 12, 2);
+      for (var x = 2; x < 14; x += 3) { p("L", x, 2, 2, 10); p("w", x, 2, 1, 6); p(blanda("e", "E", 0.4), x + 2, 2, 1, 10); }
+      p(kant, 1, 14, 14, 1);
+    },
+    "$": function (v) { // kabelhärva – alldeles för trasslig att gå igenom
+      kortRuta(v);
+      var f = [["r", "y", "k"], ["b", "r", "k"], ["y", "k", "o"], ["k", "r", "y"]][v];
+      for (var j = 0; j < 3; j++) {
+        var ky = 3 + j * 4;
+        for (var x = 0; x < 16; x++) {
+          var y = ky + Math.round(Math.sin((x + v * 3 + j * 5) / 2.6) * 1.6);
+          p("k", x, y - 1, 1, 4); p(f[j], x, y, 1, 2); if (f[j] !== "k") p(blanda(f[j], "w", 0.4), x, y, 1, 1);
+          else p("E", x, y, 1, 1);
+        }
+      }
+    },
+    "Ö": function (v) { // minnesplats (lodrät) – här sitter ramminnena
+      kortRuta(v);
+      var kant = modern ? blanda("k", "E", 0.15) : "k";
+      p(kant, 4, 0, 8, 16); p("E", 5, 0, 6, 16); p("k", 7, 0, 2, 16);
+      for (var y = 1; y < 16; y += 2) { p("Y", 7, y, 1, 1); p("Y", 8, y + 1, 1, 1); }
+      p(blanda("E", "w", 0.2), 5, 0, 1, 16);
+    },
+    "]": function (v) { // PCIe-plats (vågrät) – här sitter grafikkortet
+      kortRuta(v);
+      var kant = modern ? blanda("k", "E", 0.15) : "k";
+      p(kant, 0, 4, 16, 8); p("E", 0, 5, 16, 6); p("k", 0, 7, 16, 2);
+      for (var x = 1; x < 16; x += 2) { p("Y", x, 7, 1, 1); p("Y", x + 1, 8, 1, 1); }
+      p(blanda("E", "w", 0.2), 0, 5, 16, 1);
+      if (v === 1) { p(kant, 9, 5, 2, 6); }
+    },
+    "?": function (v) { // uttag på kretskortet (för 24-poliga strömkontakten)
+      kortRuta(v);
+      p("k", 1, 1, 14, 14); p("w", 2, 2, 12, 12); p(blanda("w", "T", 0.4), 2, 13, 12, 1);
+      for (var y = 0; y < 3; y++) for (var x = 0; x < 4; x++) { p("k", 3 + x * 3, 3 + y * 3, 2, 2); p("Y", 3 + x * 3, 4 + y * 3, 1, 1); }
+      p(blanda("w", "k", 0.3), 6, 12, 4, 1);
     },
     "O": function () {
       p("k", 0, 0, 16, 16); p("v", 1, 0, 14, 10);

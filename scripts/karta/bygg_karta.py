@@ -205,6 +205,7 @@ ORDNING = [
     ("arstidsdalen", "Lövträdet i Gläntan (Mossmarken), när Ljuskristallen lyser.", "Byt årstid med spaken: is på vintern, näckrosor på sommaren och nakna lövväggar på hösten. Vinterkungen smälter när det blir sommar."),
     ("sifferlandet", "Räkneboken på Ordtorget (Bokstavslandet), när Bläckplumpen är besegrad.", "Knuffa sifferklossar så att talen stämmer och rädda Ett, Två och Tre. Räknetrollet Krångel blir yr av rätt svar."),
     ("robotverkstaden", "Skruvlådan i Hallen (Rymdbasen), när Zirkonia är besegrad.", "Vrid pilarna så att roboten går rätt väg, rädda robotvalparna och led roboten rakt in i Kugghjulet Gnissla."),
+    ("moderkortet", "Datorlådan i Verkstaden (Robotverkstaden), när Gnissla är besegrad.", "Koppla in strömmen, kyl processorn, tänd grafikkortets pixlar och hjälp hårddisken att minnas. Tryck på spärren under minnesplatsen där RAMona sitter så hoppar hon ur."),
     ("grodtrasket", "Näckrosen i Lyktbyn (Skymningsskogen), när månen lyser.", "Spring över näckrosblad som sjunker, rädda grodynglen och få Krokodilen Klabbe att plumsa i."),
     ("fargfabriken", "Färgburken i Labbhallen (Bubbellabbet), när Professor Galenius är besegrad.", "Blanda färger så att portarna öppnas, rädda färgklickarna och måla Gråmannen i den färg han inte tål."),
     ("postkontoret", "Brevlådan på Notplatsen (Tonstaden), när punkbandet spelar.", "Sortera paket, åk rullband och vänd dem med spaken, så att Paketmonstret får sina egna paket tillbaka."),

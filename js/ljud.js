@@ -227,6 +227,11 @@ var Ljud = (function () {
       melodi: "A4 A4 - E5 - A4 - G4 | A4 - C5 - D5 - E5 - | A4 A4 - E5 - A4 - G4 | E4 - G4 - A4 - - - |C5 C5 - G5 - C5 - B4 | C5 - D5 - E5 - G5 - | F5 - E5 - D5 - C5 - | A4 - - - - - - -",
       bas:    "A2 A2 A2 A2 A2 A2 A2 A2 | F2 F2 F2 F2 G2 G2 G2 G2 | A2 A2 A2 A2 A2 A2 A2 A2 | E2 E2 E2 E2 E2 E2 E2 E2 |C3 C3 C3 C3 C3 C3 C3 C3 | F2 F2 F2 F2 G2 G2 G2 G2 | D2 D2 D2 D2 E2 E2 E2 E2 | A2 A2 A2 A2 A2 - - -"
     },
+    dator: {
+      tempo: 126, melodiTyp: "square",
+      melodi: "E5 - B4 - E5 - G5 - | F#5 - E5 - D5 - B4 - | C5 - E5 - G5 - C6 - | B5 - - - G5 - - - |E5 - B4 - E5 - G5 - | A5 - G5 - F#5 - D5 - | E5 - F#5 - G5 - B5 - | E5 - - - - - - -",
+      bas:    "E2 E3 E2 E3 E2 E3 E2 E3 | D2 D3 D2 D3 D2 D3 D2 D3 | C2 C3 C2 C3 C2 C3 C2 C3 | G2 G3 G2 G3 B2 B3 B2 B3 |E2 E3 E2 E3 E2 E3 E2 E3 | D2 D3 D2 D3 D2 D3 D2 D3 | C2 C3 C2 C3 B2 B3 B2 B3 | E2 E3 E2 E3 E2 - - -"
+    },
     groda: {
       tempo: 84, melodiTyp: "triangle",
       melodi: "G4 - - B4 D5 - - - | C5 - B4 - A4 - - - | B4 - - D5 G5 - - - | F#5 - - - - - - - |E5 - - D5 C5 - - - | B4 - A4 - G4 - - - | A4 - - C5 B4 - A4 - | G4 - - - - - - -",

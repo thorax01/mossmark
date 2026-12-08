@@ -61,7 +61,7 @@ VARLDAR.robotverkstaden = {
       saker: [
         { typ: "portal", figur: "skruvlada", x: 2, y: 1, vaken: true, till: { varld: "rymdbasen", rum: "hallen", x: 13, y: 4.9, riktning: "ner", namn: "Rymdbasen (Hallen)" } },
         { typ: "npc", namn: "Mekanikern Maja", figur: "brevbarare", byt: { b: "o", B: "n", y: "L" }, x: 5, y: 2, prat: [
-          { om: "gnisslaBesegrad", rader: ["Tack! Nu bygger vi robotar som hjälper till igen, i stället för att lyda Gnissla."] },
+          { om: "gnisslaBesegrad", rader: ["Tack! Nu bygger vi robotar som hjälper till igen, i stället för att lyda Gnissla.", "Har du sett datorlådan i hörnet? Därinne surrar ett helt moderkort – men det låter som om något är fel..."] },
           { rader: [
             "Hej! Jag är Maja, mekaniker. Gnissla har tagit över verkstaden!",
             "Hon har låst in tre robotvalpar: Bult, Mutter och Skruva.",
@@ -82,7 +82,8 @@ VARLDAR.robotverkstaden = {
         { typ: "robotmal", x: 10, y: 6, flagga: "ovningRobot", text: ["Pip! Roboten kom fram till laddplattan!", "Så funkar det: vrid pilarna så att roboten går rätt väg."] },
         { typ: "guld", x: 12, y: 6, varde: 50, om: "ovningRobot", flagga: "robotGuldOvning" },
         { typ: "bagge", figur: "kugge", fart: 0.5, poang: 15, x: 7, y: 4 },
-        { typ: "blomma", x: 14, y: 2, flagga: "blomma_verkstaden" }
+        { typ: "blomma", x: 14, y: 2, flagga: "blomma_verkstaden" },
+        { typ: "portal", figur: "datorlada", x: 13, y: 8, om: "gnisslaBesegrad", till: { varld: "moderkortet", rum: "iopanelen", x: 7.5, y: 7.4, riktning: "upp", namn: "Moderkortet" } }
       ]
     },
 
