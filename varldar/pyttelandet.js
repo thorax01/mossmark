@@ -85,6 +85,7 @@ VARLDAR.pyttelandet = {
       plats: [0, 2],
       platta: "prickanFri",
       grind: "prickanFri",
+      rulla: true,
       plattaText: ["Stenen rullar upp på plattan – klonk!", "Spindelnätet runt Prickan går sönder. Hon är fri!"],
       karta: [
         "1111111111111111",
@@ -115,7 +116,7 @@ VARLDAR.pyttelandet = {
           ] }
         ] },
         { typ: "npc", namn: "Myran Mats", figur: "myra", x: 12, y: 3, prat: [
-          { om: "prickanFri", rader: ["Bra jobbat! Om stenen hade fastnat kunde du ha gått ut och in igen – då ligger den där den låg först."] },
+          { om: "prickanFri", rader: ["Bra jobbat! Om stenen fastnar i ett hörn hoppar den tillbaka dit den låg först."] },
           { rader: ["Jag skulle hjälpa till att knuffa, men jag bär redan tjugo gånger min egen vikt. Den här stenen klarar du!"] }
         ] },
         { typ: "bagge", figur: "geting", fart: 0.5, poang: 15, x: 10, y: 3 },
