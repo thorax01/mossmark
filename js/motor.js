@@ -657,18 +657,28 @@
     }) && (!S.summor || S.summor.every(function (g) { var v = summaNu(g, stenar); return v != null && v === g.summa; }));
   }
 
-  // Kan rullstenen fortfarande knuffas fram till en tryckplatta? (annars har den fastnat)
+  // Kan stenen fortfarande knuffas fram till en tryckplatta? (annars har den fastnat)
+  // Bara väggar och sådant som står still räknas – andra stenar och djur kan flytta på sig.
   function stenFastnat(e) {
     var platt = S.rum.plattTecken || "_", sett = {}, ko = [[e.tx, e.ty]];
+    var fritt = function (x, y) {
+      if (x < 0 || y < 0 || x >= KOL || y >= RAD) return false;
+      var ch = S.karta[y][x];
+      if (arFast(ch) || ch === "v") return false;
+      var b = { x: x * RUTA + 1, y: y * RUTA + 1, w: 14, h: 14 };
+      return !S.ent.some(function (s) { return s !== e && s.fast && s.typ !== "sten" && s.typ !== "ballong" && synlig(s) && overlapp(b, ruta(s)); });
+    };
     sett[e.tx + "," + e.ty] = 1;
     while (ko.length) {
       var q = ko.shift();
       if (S.karta[q[1]][q[0]] === platt) return false;
       for (var i = 0; i < 4; i++) {
-        var d = RIKT[["upp", "ner", "vanster", "hoger"][i]], bx = q[0] - d[0], by = q[1] - d[1];
-        if (bx < 0 || by < 0 || bx >= KOL || by >= RAD || arFast(S.karta[by][bx])) continue;
-        var x = q[0], y = q[1];
-        while (stenFri(x + d[0], y + d[1], e)) { x += d[0]; y += d[1]; if (S.karta[y][x] === platt) break; }
+        var d = RIKT[["upp", "ner", "vanster", "hoger"][i]];
+        // Man måste kunna stå bakom stenen, och rutan framför måste vara fri
+        if (!fritt(q[0] - d[0], q[1] - d[1]) || !fritt(q[0] + d[0], q[1] + d[1])) continue;
+        var x = q[0] + d[0], y = q[1] + d[1];
+        // Samma glidning som i puttaSten: på is, och i rullrum ända fram till en platta
+        while ((S.karta[y][x] === "i" || (S.rum.rulla && S.karta[y][x] !== platt)) && fritt(x + d[0], y + d[1])) { x += d[0]; y += d[1]; }
         if (!sett[x + "," + y]) { sett[x + "," + y] = 1; ko.push([x, y]); }
       }
     }
@@ -676,14 +686,16 @@
   }
 
   function stenStannat(e) {
-    var r = S.rum;
-    // Rullstenar som fastnat hoppar tillbaka dit de låg från början
-    if (r.rulla && S.karta[e.ty][e.tx] !== (r.plattTecken || "_") && stenFastnat(e)) {
+    var r = S.rum, platt = r.plattTecken || "_";
+    // Stenar som ska till en platta men har fastnat hoppar tillbaka dit de låg från början
+    if (S.karta[e.ty][e.tx] !== platt && (e.tx !== e.def.x || e.ty !== e.def.y) &&
+        !(r.platta && har(r.platta)) && allaRutor(platt).length && stenFastnat(e)) {
       var rum = S.rumId;
       var tillbaka = function () {
-        if (S.rumId !== rum || e.rorelse || !stenFastnat(e)) return;
-        // Står man där stenen ska hamna väntar den en stund
-        if (overlapp(spRuta(S.sp), { x: e.def.x * RUTA, y: e.def.y * RUTA, w: RUTA, h: RUTA })) { efter(30, tillbaka); return; }
+        if (S.rumId !== rum || e.rorelse || !synlig(e) || !stenFastnat(e)) return;
+        // Står man (eller en annan sten) där stenen ska hamna väntar den en stund
+        var hem = { x: e.def.x * RUTA, y: e.def.y * RUTA, w: RUTA, h: RUTA };
+        if (overlapp(spRuta(S.sp), hem) || S.ent.some(function (s) { return s !== e && s.typ === "sten" && synlig(s) && overlapp(ruta(s), hem); })) { efter(30, tillbaka); return; }
         poff(e.x + 8, e.y + 8, ["w", "e"], 12);
         e.tx = e.def.x; e.ty = e.def.y; e.x = e.tx * RUTA; e.y = e.ty * RUTA;
         poff(e.x + 8, e.y + 8, ["w", "e"], 12);
