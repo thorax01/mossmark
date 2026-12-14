@@ -84,6 +84,7 @@ VARLDAR.dinosauriedalen = {
       plats: [0, 2],
       platta: "aggA",
       plattTecken: "5",
+      rulla: true,
       plattaText: ["Ägget rullar försiktigt ner i boet.", "Knack, knack... Det rör sig därinne!"],
       karta: [
         "TTTTTTTTTTTTTTTT",
@@ -122,6 +123,7 @@ VARLDAR.dinosauriedalen = {
       plats: [2, 2],
       platta: "aggB",
       plattTecken: "5",
+      rulla: true,
       plattaText: ["Båda äggen ligger tryggt i sina bon!", "De är varma av vulkanen. Snart kläcks de!"],
       morker: 0.15, morkerFarg: "120,40,10",
       karta: [
@@ -231,6 +233,7 @@ VARLDAR.dinosauriedalen = {
       morker: 0.3,
       platta: "aggC",
       plattTecken: "5",
+      rulla: true,
       plattaText: ["Ägget rullar ner i boet!", "Det sista ägget är räddat. Nu öppnas porten till Tyrannus slätt!"],
       karta: [
         "WWWWWWWWWWWWWWWW",
