@@ -234,6 +234,8 @@ förklaring av alla tecken och alla sorters saker.
 - **Inomhus:** ett rum utan `plats` som nås via `dorrar` (se templet).
 - **Ny gåta:** använd flaggor. Allt kan ha `om`/`inte` för att bara synas
   ibland, och figurer kan säga olika saker beroende på vad man gjort.
+- **Smarta monster:** ge en värld `smartaMonster: true` så hittar monster med `jagar: true` runt
+  väggar och stenar i stället för att fastna. Provas först i Faraonernas dal.
 - **Ljus och mörker:** ge ett rum `morker: 0.7` (0 = dagsljus, 1 = kolsvart) och
   gärna `morkerTand` för hur mörkt det är när världens ljus är tillbaka. Lyktor
   (`fackla`), lysande svampar, kristaller och spelarens lykta lyser upp.

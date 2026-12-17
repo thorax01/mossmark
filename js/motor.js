@@ -1215,18 +1215,65 @@
     poff(e.x + 8, e.y + 8, ["w", "L"], 6);
     return false;
   }
+  // Smarta monster (smartaMonster: true i världen): monster med jagar hittar runt väggar och stenar.
+  // Avståndet i rutor från spelaren räknas ut en gång för hela rummet, och alla monster delar på det.
+  var JAKT_RACKVIDD = 90, JAKT_RUTOR = 12; // så nära (pixlar) och så kort väg (rutor) krävs för jakt
+  function monsterRuta(tx, ty) { return { x: tx * RUTA + 3, y: ty * RUTA + 5, w: 10, h: 9 }; }
+  function jaktfalt() {
+    var p = S.sp, sx = klamp(Math.floor((p.x + 8) / RUTA), 0, KOL - 1), sy = klamp(Math.floor((p.y + 9.5) / RUTA), 0, RAD - 1);
+    var f = S.jakt;
+    if (f && f.karta === S.karta && f.sx === sx && f.sy === sy && S.tid - f.tid < 15) return f;
+    var avst = [], ko = [[sx, sy]];
+    for (var y = 0; y < RAD; y++) { avst.push([]); for (var x = 0; x < KOL; x++) avst[y].push(-1); }
+    avst[sy][sx] = 0;
+    for (var i = 0; i < ko.length; i++) {
+      var q = ko[i], n = avst[q[1]][q[0]] + 1;
+      if (n > JAKT_RUTOR) break;
+      for (var r in RIKT) {
+        var nx = q[0] + RIKT[r][0], ny = q[1] + RIKT[r][1];
+        if (nx < 0 || ny < 0 || nx >= KOL || ny >= RAD || avst[ny][nx] >= 0) continue;
+        var b = monsterRuta(nx, ny);
+        if (rutKrock(b) || entKrock(b)) continue;
+        avst[ny][nx] = n; ko.push([nx, ny]);
+      }
+    }
+    return (S.jakt = { karta: S.karta, sx: sx, sy: sy, tid: S.tid, avst: avst });
+  }
+  // Vilket håll monstret ska gå åt för att närma sig spelaren, eller null om det inte ska jaga
+  function jaktRikt(e, fart) {
+    var dx = S.sp.x - e.x, dy = S.sp.y - e.y;
+    if (Math.abs(dx) + Math.abs(dy) >= JAKT_RACKVIDD) return null;
+    var tx = klamp(Math.floor((e.x + 8) / RUTA), 0, KOL - 1), ty = klamp(Math.floor((e.y + 9.5) / RUTA), 0, RAD - 1);
+    var avst = jaktfalt().avst, har0 = avst[ty][tx], bast = null;
+    if (har0 < 0) return null;
+    if (har0 === 0) return Math.abs(dx) > Math.abs(dy) ? (dx > 0 ? "hoger" : "vanster") : (dy > 0 ? "ner" : "upp");
+    // Är två vägar lika korta väljs den som går åt det håll där spelaren är längst bort
+    (Math.abs(dx) > Math.abs(dy) ? ["hoger", "vanster", "ner", "upp"] : ["ner", "upp", "hoger", "vanster"]).forEach(function (r) {
+      var rad = avst[ty + RIKT[r][1]], a = rad && rad[tx + RIKT[r][0]];
+      if (a >= 0 && a < har0 && !bast) bast = r;
+    });
+    if (!bast) return null;
+    // Rätta in sig mitt i gången först, så att monstret inte fastnar i hörnen
+    var ax = tx * RUTA - e.x, ay = ty * RUTA - e.y;
+    if (RIKT[bast][0] && Math.abs(ay) > fart) return ay > 0 ? "ner" : "upp";
+    if (RIKT[bast][1] && Math.abs(ax) > fart) return ax > 0 ? "hoger" : "vanster";
+    return bast;
+  }
+
   function uppdateraBagge(e) {
     if (e.stel > 0) { if (--e.stel === 0) e.frusen = false; return; }
     e.t++;
     var krabba = e.typ === "krabba";
     if (e.t % 90 === 0 || e.blockad) { e.rikt = krabba ? (Math.random() < 0.5 ? "hoger" : "vanster") : slumpRikt(); e.blockad = false; }
     if (krabba && e.t % 90 > 70) { if (overlapp(ruta(e), spRuta(S.sp))) skada(1, ruta(e)); return; } // stannar och knipsar
-    if (e.def.jagar && e.t % 30 === 0) {
+    var smart = !!(e.def.jagar && S.varld.smartaMonster);
+    if (e.def.jagar && !smart && e.t % 30 === 0) {
       // Går mot spelaren när den är nära
       var jx = S.sp.x - e.x, jy = S.sp.y - e.y;
       if (Math.abs(jx) + Math.abs(jy) < 90) e.rikt = Math.abs(jx) > Math.abs(jy) ? (jx > 0 ? "hoger" : "vanster") : (jy > 0 ? "ner" : "upp");
     }
     var fart = (e.def.fart || (krabba ? 0.7 : 0.45)) * (1 + 0.25 * (S.ngPlus || 0));
+    if (smart) e.rikt = jaktRikt(e, fart) || e.rikt;
     var d = RIKT[e.rikt], nx = e.x + d[0] * fart, ny = e.y + d[1] * fart;
     var b = { x: nx + 3, y: ny + 5, w: 10, h: 9 };
     if (inomRummet(b) && !rutKrock(b) && !entKrock(b, e)) { e.x = nx; e.y = ny; e.gang++; } else e.blockad = true;

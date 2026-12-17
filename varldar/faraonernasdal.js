@@ -11,6 +11,7 @@
 // (följ den tända facklan), besegrar faraon och hittar rubinen i Kleopatras kammare.
 //
 // Arga mumier är "bagge" med figur "mumie_ond", jagar: true (går mot spelaren).
+// smartaMonster: true gör att de hittar runt väggar och stenar i stället för att fastna.
 // Faraon är en "haxa" med figur "faraon" (egna repliker: igen, skoldText).
 
 window.VARLDAR = window.VARLDAR || {};
@@ -27,6 +28,7 @@ VARLDAR.faraonernasdal = {
     { text: "Kleopatras rubin är hittad och mumierna kan vila i frid! Se 🎒 för det som är kvar." }
   ],
   namn: "Faraonernas dal",
+  smartaMonster: true,
   start: { rum: "nilstranden", x: 2, y: 2.4, riktning: "ner" },
   vakna: { rum: "nilstranden", x: 7.5, y: 5.4, riktning: "upp" },
   vaknaText: ["Du vaknar i skuggan av en palm vid Nilen.", "Linda: \"Oj då! Vila lite. De arga mumierna är starka, men långsamma.\""],
