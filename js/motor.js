@@ -225,6 +225,20 @@
   });
   document.getElementById("dialog").addEventListener("pointerdown", function (e) { e.preventDefault(); K.a = true; });
 
+  // En meny kan öppnas medan fingret ligger på A-knappen. När fingret lyfts skulle det räknas
+  // som ett tryck på den menyknapp som råkar hamna under det. Därför gäller ett tryck i en
+  // meny bara om fingret också sattes ner på samma knapp, och inte precis när menyn öppnades.
+  var nerKnapp = null, spokTill = 0;
+  document.addEventListener("pointerdown", function (e) {
+    var k = e.target && e.target.closest ? e.target.closest("button") : null;
+    nerKnapp = performance.now() < spokTill ? null : k;
+  }, true);
+  document.addEventListener("click", function (e) {
+    if (!e.detail) return; // tangentbord och handkontroll
+    var k = e.target && e.target.closest ? e.target.closest(".tacke button") : null;
+    if (k && k !== nerKnapp) { e.preventDefault(); e.stopPropagation(); }
+  }, true);
+
   // ---------- Världar och rum ----------
   function valjVarld(id) {
     S.varldId = id;
@@ -3433,6 +3447,7 @@
       ruta3.appendChild(k);
     });
     resaRuta.hidden = false;
+    spokTill = performance.now() + 350; // ett snabbt dubbeltryck på A ska inte välja något
     ruta3.firstChild.focus();
   }
 
